@@ -1,4 +1,4 @@
-// src/game-render/audio/AudioManager.ts
+// src/audio/AudioManager.ts
 // Raw WebAudio ambient loop. Replaces the Phaser sound version; the EventBus
 // contract (audio:changed, audio:mute) is unchanged, so StatusBar needs no edit.
 //
@@ -6,11 +6,14 @@
 // throwing or logging on every load, this stays silent and resumes on the
 // player's first interaction.
 
-import { EventBus } from '../../EventBus'
+import { EventBus } from '../EventBus'
 import { createAmbientBed } from './ambient'
 import type { AmbientBed } from './ambient'
 
 const ASSET_BASE = 'assets/audio'
+
+/** The ambient loop both hosts play. */
+export const AMBIENT_DESERT = 'ambient_desert'
 
 export class AudioManager {
   private context: AudioContext | null = null

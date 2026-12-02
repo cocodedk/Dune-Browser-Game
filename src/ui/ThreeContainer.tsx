@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react'
 import { world } from '../game-engine/GameState'
 import { DAY_SECONDS } from '../game-engine/TimeSystem'
-import { paletteForTime } from '../scene/atmosphere'
+import { dayFraction, paletteForTime } from '../scene/atmosphere'
 import { initLoop } from '../runtime/GameDriver'
 import { startFrameLoop } from '../runtime/frameLoop'
 import { INITIAL_MODE_STATE, modeSignals, readModeState } from '../runtime/modeSignals'
@@ -19,7 +19,7 @@ import { COMMAND_COLUMN_WIDTH } from './theme'
 import { attachDebugHandle, detachDebugHandle } from '../runtime/debug/DebugHandle'
 import { wireDebugSources } from '../runtime/debug/debugSources'
 import { sceneDebugExtras } from '../game-render/core/wireDebugHandle'
-import { AudioManager } from '../game-render/audio/AudioManager'
+import { AMBIENT_DESERT, AudioManager } from '../audio/AudioManager'
 import { attachSceneInput } from './sceneInput'
 
 export default function ThreeContainer() {
@@ -44,7 +44,7 @@ export default function ThreeContainer() {
 
     const unwire = wireCommands()
     const audio = new AudioManager()
-    audio.playAmbient('ambient_desert')
+    audio.playAmbient(AMBIENT_DESERT)
     const debug = attachDebugHandle(dispatchPick, {
       renderInfo: handle.info(),
       ...sceneDebugExtras({
@@ -93,7 +93,7 @@ export default function ThreeContainer() {
       }
 
       // Wind rises and falls with the sun, on the same clock as the sky.
-      audio.setDayFraction((world.time % 60) / 60)
+      audio.setDayFraction(dayFraction(world.time, DAY_SECONDS))
 
       if (debug) {
         debug.frame += 1
