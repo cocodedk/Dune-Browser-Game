@@ -21,6 +21,8 @@ import { positionToCanvas } from './map2d/positionToCanvas'
 import { drawMap } from './map2d/drawMap'
 import { wireDebugExtras2d } from './map2d/debugExtras2d'
 import { startAmbientAudio } from './map2d/ambientAudio'
+import { attachInput2D } from './map2d/input2d'
+import type { EngineSignal } from '../game-render/core/SceneModes'
 import type { Village } from '../types'
 
 /** A click this close to a marker's centre picks it. */
@@ -54,6 +56,12 @@ export default function Map2DContainer() {
     const audio = startAmbientAudio()
     let modeState = INITIAL_MODE_STATE
     let mode = INITIAL_MODE_2D
+    function apply(signal: EngineSignal): void {
+      const stepped = stepMode(mode, signal)
+      if (stepped !== mode) EventBus.emit('scene:mode', { mode: stepped.current })
+      mode = stepped
+    }
+    const detachInput = attachInput2D(apply)
     EventBus.emit('scene:mode', { mode: mode.current })
 
     const loop = startFrameLoop(() => {
@@ -61,11 +69,7 @@ export default function Map2DContainer() {
       if (canvasRef.current) drawMap(canvasRef.current, world.villages, world.time)
       audio.update(world.time)
       const next = readModeState(world)
-      for (const signal of modeSignals(modeState, next)) {
-        const stepped = stepMode(mode, signal)
-        if (stepped !== mode) EventBus.emit('scene:mode', { mode: stepped.current })
-        mode = stepped
-      }
+      for (const signal of modeSignals(modeState, next)) apply(signal)
       modeState = next
       if (debug) {
         debug.frame += 1
@@ -77,6 +81,7 @@ export default function Map2DContainer() {
     return () => {
       loop.stop()
       audio.dispose()
+      detachInput()
       unwire()
       detachDebugHandle()
     }
