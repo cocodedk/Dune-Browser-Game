@@ -4,7 +4,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { fogColorFor, fogDensityFor } from './DesertSky'
-import type { Rgb } from '../../materials/Atmosphere'
+import type { Rgb } from '../../../scene/atmosphere'
 
 const HORIZON: Rgb = [0.98, 0.42, 0.22] // dusk horizon, from Atmosphere.ts's keyframes
 const ZENITH: Rgb = [0.3, 0.2, 0.42] // dusk zenith

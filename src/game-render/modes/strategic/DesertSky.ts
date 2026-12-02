@@ -8,7 +8,7 @@
 import { Color, FogExp2, type Scene } from 'three'
 import { createSkyDome, sunDiskBoostFor } from '../../materials/SkyDome'
 import { createLighting } from '../../env/Lighting'
-import { paletteForTime, type Rgb } from '../../materials/Atmosphere'
+import { paletteForTime, type Rgb } from '../../../scene/atmosphere'
 import type { SandMaterial } from '../../materials/SandMaterial'
 import { configureSunShadow, type ShadowSettings } from '../../env/shadowRig'
 // Imported, not edited — orbits.ts is out of scope for this task.

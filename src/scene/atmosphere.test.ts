@@ -1,8 +1,8 @@
-// src/game-render/materials/Atmosphere.test.ts
+// src/scene/atmosphere.test.ts
 
 import { describe, it, expect } from 'vitest'
-import { DAY_START_FRACTION, dayFraction, paletteAt, paletteForTime } from './Atmosphere'
-import type { Rgb } from './Atmosphere'
+import { DAY_START_FRACTION, dayFraction, paletteAt, paletteForTime } from './atmosphere'
+import type { Rgb } from './atmosphere'
 
 function channelsInRange(c: Rgb): boolean {
   return c.every(v => Number.isFinite(v) && v >= 0 && v <= 1)

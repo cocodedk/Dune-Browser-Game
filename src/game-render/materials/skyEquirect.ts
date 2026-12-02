@@ -10,7 +10,7 @@
 // (see DEFAULT_EQUIRECT_SIZE), so sub-pixel detail would just be discarded —
 // the vertical gradient is the part a reflection actually shows.
 
-import type { AtmospherePalette, Rgb } from './Atmosphere'
+import type { AtmospherePalette, Rgb } from '../../scene/atmosphere'
 
 export interface EquirectSize {
   width: number

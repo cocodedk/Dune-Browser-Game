@@ -19,7 +19,7 @@
 // on a different bearing from the sun, which also gives the shadow map in
 // shadowRig.ts something to cast at night instead of nothing.
 
-import type { Rgb } from '../materials/Atmosphere'
+import type { Rgb } from '../../scene/atmosphere'
 
 /**
  * How far below the horizon the sun must sink before the moons are the whole
