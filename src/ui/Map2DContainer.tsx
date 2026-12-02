@@ -25,6 +25,7 @@ import { attachInput2D } from './map2d/input2d'
 import type { EngineSignal } from '../game-render/core/SceneModes'
 import { drawPlayerMarker } from './map2d/drawPlayerMarker'
 import { wireDebugSources } from '../runtime/debug/debugSources'
+import { registerWebMcpTools } from './webmcp/registerTools'
 import type { Village } from '../types'
 
 /** A click this close to a marker's centre picks it. */
@@ -47,6 +48,9 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 
 export default function Map2DContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+
+  // WebMCP read tools; first, so they hear the lifecycle's first scene:mode.
+  useEffect(() => registerWebMcpTools(), [])
 
   // Game lifecycle, the 2D twin of ThreeContainer's: commands, engine loop,
   // scene mode and the debug handle with the 2D extras (renderInfo, inspect).

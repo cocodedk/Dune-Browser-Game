@@ -1,0 +1,93 @@
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import { createInitialState } from '../../game-engine/GameState'
+import type { DialogueNode } from '../../types'
+import { TOOL_NAMES, describePage, listHotspots, listOptions, listPlaces } from './tools'
+import { registerWebMcpTools } from './registerTools'
+
+const keys = (o: object): string[] => Object.keys(o).sort()
+
+const NODE: DialogueNode = {
+  id: 'n1', speaker: 'Lord Aurel Orrin', text: 'Sit.',
+  choices: [{ id: 'c1', text: 'I will.', nextId: null }],
+}
+
+describe('WebMCP tool answers', () => {
+  it('describe answers its closed shape', () => {
+    const world = createInitialState()
+    const answer = describePage(world, 'strategic')
+    expect(keys(answer)).toEqual(['mode', 'page', 'playerLocation', 'tools', 'traveling'])
+    expect(answer.mode).toBe('strategic')
+    expect(answer.playerLocation?.id).toBe(world.player.location)
+    expect(keys(answer.playerLocation!)).toEqual(['id', 'name'])
+    expect(answer.tools).toEqual(Object.values(TOOL_NAMES))
+  })
+
+  it('map_places lists discovered places only and counts the rest', () => {
+    const world = createInitialState()
+    const answer = listPlaces(world)
+    expect(keys(answer)).toEqual(['places', 'undiscovered'])
+    const discovered = world.villages.filter(v => v.discovered).length
+    expect(answer.places).toHaveLength(discovered)
+    expect(answer.undiscovered).toBe(world.villages.length - discovered)
+    for (const place of answer.places) expect(keys(place)).toEqual(['here', 'id', 'kind', 'name'])
+    expect(answer.places.filter(p => p.here).map(p => p.id)).toEqual([world.player.location])
+  })
+
+  it('location_hotspots answers the spots in location mode and nothing elsewhere', () => {
+    const world = createInitialState()
+    const den = world.villages.find(v => v.kind === 'smuggler_den')!
+    world.player.location = den.id
+    const answer = listHotspots(world, 'location')
+    expect(keys(answer)).toEqual(['available', 'hotspots', 'location', 'mode'])
+    expect(answer.available).toBe(true)
+    expect(answer.location).toEqual({ id: den.id, name: den.name })
+    expect(answer.hotspots.map(h => h.id)).toContain('trade')
+    for (const spot of answer.hotspots) expect(keys(spot)).toEqual(['id', 'label'])
+    expect(listHotspots(world, 'strategic')).toEqual({ available: false, mode: 'strategic', location: null, hotspots: [] })
+  })
+
+  it('conversation_options answers the open line in conversation mode and nothing elsewhere', () => {
+    const answer = listOptions(NODE, 'conversation')
+    expect(answer).toEqual({
+      available: true, mode: 'conversation', speaker: 'Lord Aurel Orrin', text: 'Sit.',
+      options: [{ id: 'c1', text: 'I will.' }],
+    })
+    const closed = { available: false, mode: 'strategic', speaker: null, text: null, options: [] }
+    expect(listOptions(NODE, 'strategic')).toEqual(closed)
+    expect(listOptions(null, 'conversation')).toEqual({ ...closed, mode: 'conversation' })
+  })
+})
+
+describe('registerWebMcpTools', () => {
+  afterEach(() => { vi.unstubAllGlobals() })
+
+  it('does nothing without document.modelContext', () => {
+    vi.stubGlobal('document', {})
+    expect(() => registerWebMcpTools()()).not.toThrow()
+  })
+
+  it('registers every tool read-only even when some are refused, and withdraws them', async () => {
+    type Tool = { name: string; annotations: { readOnlyHint: boolean }; execute: () => Promise<unknown> }
+    const tools: Tool[] = []
+    const signals: AbortSignal[] = []
+    // One refusal throws synchronously, one rejects; neither may stop the rest or escape.
+    const registerTool = vi.fn((tool: Tool, options: { signal: AbortSignal }): Promise<void> => {
+      if (tool.name === TOOL_NAMES.describe) throw new Error('refused')
+      if (tool.name === TOOL_NAMES.places) return Promise.reject(new Error('refused'))
+      tools.push(tool)
+      signals.push(options.signal)
+      return Promise.resolve()
+    })
+    vi.stubGlobal('document', { modelContext: { registerTool } })
+    const withdraw = registerWebMcpTools()
+    await Promise.resolve()
+    expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length)
+    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options])
+    for (const [tool] of registerTool.mock.calls) {
+      expect(tool.annotations.readOnlyHint).toBe(true)
+      expect(await tool.execute()).toBeTypeOf('object')
+    }
+    withdraw()
+    expect(signals.every(s => s.aborted)).toBe(true)
+  })
+})
