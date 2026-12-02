@@ -94,7 +94,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
   1. Move dispatchPick (decideVisit -> startTravel / startDialogue / pushEvent, then village:selected) from ThreeContainer.tsx to src/runtime/pickDispatch.ts.
   2. Make ThreeContainer import it.
 - **Files**: `src/runtime/pickDispatch.ts`, `src/runtime/pickDispatch.test.ts`, `src/ui/ThreeContainer.tsx`
-- **Tests**: Unit: pickDispatch on a reachable village starts travel, on the current village opens dialogue, on a refused village pushes the refusal event. · Existing e2e stay green.
+- **Tests**: Unit: pickDispatch on a reachable village starts travel, on the current village opens dialogue, on a refused village does nothing (a map click is an idle click, as in onSpeakTo). · Existing e2e stay green.
 - **Out of scope**: Changing visit rules.
 
 ### S05 — Move three-free helpers out of game-render

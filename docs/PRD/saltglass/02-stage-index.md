@@ -23,22 +23,22 @@ tests) live in the plan; this board holds only status.
 | # | Slice | Phase | Depends on | Builder | ❓ | Status |
 |---|---|---|---|---|---|---|
 | S00 | Tiered pre-commit hook | P0 | — | session |  | **VERIFIED** |
-| S01 | Plain 2D map behind ?view=2d | P1 | S02, S04, S05 | session |  | TODO |
+| S01 | Plain 2D map behind ?view=2d | P1 | S02, S04, S05 | session |  | **BUILT** |
 | S02 | Saltglass stage board and live gate check | P1 | — | session |  | **BUILT** |
-| S03 | Deploy policy during the pivot | P1 | S02 | session | ❓ | TODO |
-| S04 | Move dispatchPick into runtime | P1 | S02 | oc-agent |  | TODO |
-| S05 | Move three-free helpers out of game-render | P1 | S02 | oc-agent |  | TODO |
-| S06 | Extract frame loop and mode signals | P1 | S04 | oc-agent |  | TODO |
-| S07 | Move the debug handle out of game-render | P1 | S06 | session |  | TODO |
-| S08 | 2D host runs the game | P1 | S01, S06, S07 | session |  | TODO |
-| S09 | 2D debug extras | P1 | S08 | oc-agent |  | TODO |
-| S10 | First WebMCP read tools on the game page | P1 | S08 | session |  | TODO |
-| S11 | 2D keyboard and skip input | P1 | S08 | oc-agent |  | TODO |
-| S12 | 2D travel on the map | P1 | S08 | session |  | TODO |
-| S13 | 2D map drawing | P1 | S12 | session |  | TODO |
+| S03 | Deploy policy during the pivot | P1 | S02 | session |  | DROPPED (Babak: keep auto-deploy) |
+| S04 | Move dispatchPick into runtime | P1 | S02 | oc-agent |  | **BUILT** |
+| S05 | Move three-free helpers out of game-render | P1 | S02 | oc-agent |  | **BUILT** |
+| S06 | Extract frame loop and mode signals | P1 | S04 | oc-agent |  | **BUILT** |
+| S07 | Move the debug handle out of game-render | P1 | S06 | session |  | **BUILT** |
+| S08 | 2D host runs the game | P1 | S01, S06, S07 | session |  | **BUILT** |
+| S09 | 2D debug extras | P1 | S08 | oc-agent |  | **BUILT** |
+| S10 | First WebMCP read tools on the game page | P1 | S08 | session |  | **BUILT** |
+| S11 | 2D keyboard and skip input | P1 | S08 | oc-agent |  | **BUILT** |
+| S12 | 2D travel on the map | P1 | S08 | session |  | **BUILT** |
+| S13 | 2D map drawing | P1 | S12 | session |  | **BUILT** |
 | S14 | 2D location scene with hotspots | P1 | S13 | session |  | TODO |
 | S15 | 2D conversation view | P1 | S14 | oc-agent |  | TODO |
-| S16 | Audio in 2D | P1 | S08 | oc-agent |  | TODO |
+| S16 | Audio in 2D | P1 | S08 | oc-agent |  | **BUILT** |
 | S17 | Whole e2e suite on 2D | P1 | S11, S12, S15, S16, S09, S10, S115 | session |  | TODO |
 | S18 | Bible palette tokens | P2 | S03 | oc-agent | ❓ | TODO |
 | S19 | Sprite registry with procedural placeholders | P2 | S13, S14, S18 | session |  | TODO |
@@ -63,8 +63,8 @@ tests) live in the plan; this board holds only status.
 | S38 | Grey storm state | P4 | S33 | session | ❓ | TODO |
 | S39 | Grey storm effects | P4 | S38 | session | ❓ | TODO |
 | S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | TODO |
-| S41 | Speaker guard test | P5 | S02 | oc-agent |  | TODO |
-| S42 | Rename characters and speakers | P5 | S41, S03 | session |  | TODO |
+| S41 | Speaker guard test | P5 | S02 | oc-agent |  | **BUILT** |
+| S42 | Rename characters and speakers | P5 | S41, S03 | session |  | **BUILT** |
 | S43 | Place mapping table | P5 | S02 | session | ❓ | TODO |
 | S44 | Rename places | P5 | S42, S43 | session |  | TODO |
 | S45 | Rename factions shown to players | P5 | S42 | session |  | TODO |
@@ -138,4 +138,4 @@ tests) live in the plan; this board holds only status.
 | S113 | Go live | P11 | S112 | babak | ❓ | TODO |
 | S114 | WebMCP action tools for play scripts | P1 | S10 | session |  | TODO |
 | S115 | Play scripts test the game through WebMCP | P1 | S114 | session |  | TODO |
-| S116 | Retire the CI verify job | P0 | S00 | session |  | TODO |
+| S116 | Retire the CI verify job | P0 | S00 | session |  | **BUILT** |
