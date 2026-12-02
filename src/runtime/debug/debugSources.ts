@@ -19,10 +19,11 @@ interface AudioLike {
   debugState: () => Record<string, unknown>
 }
 
-export function wireDebugSources(debug: DebugHandle | null, audio: AudioLike): void {
+/** `audio` is optional: the 2D host has no audio engine. */
+export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): void {
   if (!debug) return
   Object.assign(debug, {
-    audio: audio.debugState,
+    audio: audio?.debugState,
     setTime: seconds => { world.time = seconds },
     setVegetation: value => {
       for (const region of world.ecology) region.vegetation = value
