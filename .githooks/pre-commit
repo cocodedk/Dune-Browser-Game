@@ -4,18 +4,29 @@ set -eu
 # Enforce repository file-size rule before slower checks.
 scripts/check-file-length.sh
 
-staged=$(git diff --cached --name-only --diff-filter=ACMR)
-[ -z "$staged" ] && exit 0
+# Paths are split on newlines only, and never globbed.
+IFS='
+'
+set -f
+
+# Deletions count when picking checks; only files that still exist are passed on.
+all=$(git diff --cached --name-only --diff-filter=ACMRD)
+[ -z "$all" ] && exit 0
+present=$(git diff --cached --name-only --diff-filter=ACMR)
 
 # Run only the checks the staged files need (scripts/check-tier.sh).
-# CI still runs the full suite on every pull request.
-needs=$(printf '%s\n' "$staged" | scripts/check-tier.sh)
-code=$(printf '%s\n' "$staged" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
+# CI runs lint, types, build, Vitest and Playwright on every pull request.
+needs=$(printf '%s\n' "$all" | scripts/check-tier.sh)
+code=$(printf '%s\n' "$present" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
+related=$(printf '%s\n' "$present" | grep -E '^(src/|[a-z]+-shop/)' || true)
 has() { printf '%s\n' "$needs" | grep -qx "$1"; }
 
 if has lint && [ -n "$code" ]; then npx eslint $code; fi
 if has types; then npx tsc --noEmit; fi
 if has shop; then npm run shop:check; fi
-if has unit && [ -n "$code" ]; then npx vitest related --run --passWithNoTests $code; fi
+if has unit; then
+  if [ -n "$related" ]; then npx vitest related --run --passWithNoTests $related
+  else npm run test:unit; fi
+fi
 if has build; then npm run build; fi
 if has e2e; then npm test; fi
