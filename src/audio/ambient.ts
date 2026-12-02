@@ -1,4 +1,4 @@
-// src/game-render/audio/ambient.ts
+// src/audio/ambient.ts
 // Procedurally synthesised desert ambience.
 //
 // Generated in WebAudio rather than streamed from a file, so it needs no asset

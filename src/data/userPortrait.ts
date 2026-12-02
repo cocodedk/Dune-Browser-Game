@@ -17,7 +17,7 @@
 // folder ships with the README and a .gitkeep only — no sample binaries —
 // so this always falls back today, exactly as before this chunk.
 
-// No leading slash — matches game-render/audio/AudioManager.ts's own
+// No leading slash — matches audio/AudioManager.ts's own
 // ASSET_BASE convention (a relative URL resolved against the document,
 // not an absolute one), so this keeps working the same way audio assets do
 // if the app is ever served from anything other than the domain root.
