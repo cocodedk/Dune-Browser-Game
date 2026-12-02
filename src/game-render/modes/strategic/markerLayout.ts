@@ -3,9 +3,7 @@
 // positions. Split out from the three.js layer so the projection is testable —
 // a silent off-by-one here puts every sietch in the wrong place.
 
-/** Engine village positions use the original 800x500 canvas coordinate space. */
-export const SOURCE_WIDTH = 800
-export const SOURCE_HEIGHT = 500
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../../data/mapSize'
 
 export interface MarkerPlacement {
   id: string

@@ -5,8 +5,8 @@ import {
   longitudeDelta, angularDistance, localPlacements, seedForLocation,
   surfaceCentre, descentTarget,
 } from './localMap'
-import { canvasToLatLon } from '../../planet/sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from './markerLayout'
+import { canvasToLatLon } from '../../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../../data/mapSize'
 
 const canvasToLatLonAt = (p: { x: number; y: number }) =>
   canvasToLatLon(p, SOURCE_WIDTH, SOURCE_HEIGHT)

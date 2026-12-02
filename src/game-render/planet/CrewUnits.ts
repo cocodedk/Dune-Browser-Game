@@ -18,8 +18,9 @@ import type { WorldState } from '../../types'
 import { placeCrews, scatterOffset } from '../../game-engine/crews/placement'
 import type { CrewActivity, PlacedCrew } from '../../game-engine/crews/placement'
 import { createHarvester } from '../machines/Harvester'
-import { latLonToVec3, canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { latLonToVec3 } from './sphere'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 /** One colour per activity, so the map reads without a legend. */
 const ACTIVITY_COLOR: Record<CrewActivity, number> = {

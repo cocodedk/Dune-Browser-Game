@@ -40,26 +40,6 @@ export function vec3ToLatLon(v: Vec3): LatLon {
   return { lat, lon: ((lon + 540) % 360) - 180 }
 }
 
-/**
- * Map the engine's flat canvas coordinates onto a band of the globe.
- *
- * Deliberately not the whole sphere: the playable region occupies a
- * recognisable continent rather than being smeared pole to pole, which would
- * make the far sietches unreachable-looking and distort the map badly at the
- * poles.
- */
-export function canvasToLatLon(
-  point: { x: number; y: number },
-  sourceWidth: number,
-  sourceHeight: number,
-  spanLonDeg = 110,
-  spanLatDeg = 64,
-): LatLon {
-  const u = point.x / sourceWidth - 0.5
-  const v = point.y / sourceHeight - 0.5
-  return { lat: -v * spanLatDeg, lon: u * spanLonDeg }
-}
-
 /** Great-circle angle between two points, in radians. */
 export function angularDistance(a: LatLon, b: LatLon): number {
   const dLat = (b.lat - a.lat) * DEG

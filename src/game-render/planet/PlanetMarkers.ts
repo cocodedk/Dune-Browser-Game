@@ -11,8 +11,9 @@ import { Group, Object3D, Vector3, type PerspectiveCamera, type Sprite } from 't
 import type { WorldState } from '../../types'
 import { createSietchMarkers, PILLAR_HEIGHT } from '../modes/strategic/SietchMarkers'
 import { createMarkerLabels } from '../modes/strategic/MarkerLabels'
-import { latLonToVec3, canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { latLonToVec3 } from './sphere'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 export interface PlanetMarkers {
   /** Add this to the scene; it holds both the markers and their labels. */

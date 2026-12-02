@@ -11,8 +11,9 @@ import {
 } from 'three'
 import type { WorldState } from '../../types'
 import { activeSightings } from '../../game-engine/worms/wormsign'
-import { latLonToVec3, canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { latLonToVec3 } from './sphere'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 /** Dried-blood red. Never the faction reds, so it cannot be misread as one. */
 const WORM_COLOR = 0x8e2318
