@@ -19,13 +19,11 @@ describe('debugExtras2d', () => {
   it('inspect lists every drawn marker at its canvas position', () => {
     const debug = bareHandle()
     wireDebugExtras2d(debug, () => CANVAS, () => VILLAGES)
-    const inspected = debug.inspect?.() ?? []
-    expect(inspected).toHaveLength(VILLAGES.length)
-    VILLAGES.forEach((village, i) => {
+    const expected = VILLAGES.map(village => {
       const p = positionToCanvas(village.position, CANVAS.width, CANVAS.height)
-      expect(inspected[i].name).toBe(village.id)
-      expect(inspected[i].screen).toEqual([p.x, p.y])
+      return { id: village.id, x: p.x, y: p.y }
     })
+    expect(debug.inspect?.()).toEqual(expected)
   })
 
   it('renderInfo counts the sprites drawn, read live', () => {

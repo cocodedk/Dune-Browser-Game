@@ -28,6 +28,13 @@ export interface InspectedObject {
   screenRadius: number | null
 }
 
+/** One item the 2D map drew, in canvas pixels. */
+export interface DrawnItem {
+  id: string
+  x: number
+  y: number
+}
+
 export interface DebugHandle {
   mode: SceneModeId
   frame: number
@@ -45,7 +52,7 @@ export interface DebugHandle {
    * from a screenshot has cost this project whole sessions; reading the real
    * transform takes one call.
    */
-  inspect?: () => InspectedObject[]
+  inspect?: () => InspectedObject[] | DrawnItem[]
   /**
    * Supplied by a 3D host (wireDebugHandle.ts). Every light in the active scene, with the angle each makes to the camera.
    * The number that says whether a body seen from orbit should read as lit.
