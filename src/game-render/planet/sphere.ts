@@ -1,9 +1,10 @@
 // src/game-render/planet/sphere.ts
 // PURE spherical geometry helpers for the planet view.
 //
-// Arrakis is a world, not a sand pit. Everything here maps between the flat
-// canvas coordinates the engine already uses and positions on a globe, so the
-// simulation never has to know it is being drawn on a sphere.
+// Arrakis is a world, not a sand pit. Everything here works in latitude,
+// longitude and 3D positions on a globe; the flat-canvas projection lives in
+// game-engine/position/canvasToLatLon, so the simulation never has to know it
+// is being drawn on a sphere.
 
 export interface LatLon {
   /** Degrees, -90 (south) to +90 (north). */
