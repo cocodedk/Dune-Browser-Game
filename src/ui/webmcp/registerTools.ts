@@ -1,0 +1,73 @@
+// src/ui/webmcp/registerTools.ts
+// Declares the game page's WebMCP read tools (document.modelContext), so an
+// agent in the visitor's browser can read the map, the location and the
+// conversation without scraping the canvas. Silent where the API is missing.
+// Reads the live world and the scene mode only; never changes either.
+
+import { EventBus } from '../../EventBus'
+import { world } from '../../game-engine/GameState'
+import { currentNode } from '../../game-engine/DialogueSystem'
+import { INITIAL_MODE_2D } from '../map2d/modeState'
+import type { SceneModeId } from '../../types'
+import { TOOL_NAMES, describePage, listHotspots, listOptions, listPlaces } from './tools'
+
+interface ToolDef {
+  name: string
+  description: string
+  inputSchema: object
+  annotations: { readOnlyHint: boolean }
+  execute: () => Promise<unknown>
+}
+
+interface ModelContext {
+  registerTool(tool: ToolDef, options: { signal: AbortSignal }): Promise<void>
+}
+
+const NO_INPUT = { type: 'object', properties: {} }
+const READ_ONLY = { readOnlyHint: true }
+
+function readTool(name: string, description: string, answer: () => unknown): ToolDef {
+  return { name, description, inputSchema: NO_INPUT, annotations: READ_ONLY, execute: async () => answer() }
+}
+
+/**
+ * Registers every tool; the returned function withdraws them. A no-op where
+ * the page has no document.modelContext (nearly every visitor today).
+ */
+export function registerWebMcpTools(): () => void {
+  const registry = (globalThis.document as { modelContext?: ModelContext } | undefined)?.modelContext
+  if (!registry) return () => {}
+
+  let mode: SceneModeId = INITIAL_MODE_2D.current
+  const onMode = (event: { mode: SceneModeId }): void => { mode = event.mode }
+  EventBus.on('scene:mode', onMode)
+  const controller = new AbortController()
+
+  const defs = [
+    readTool(TOOL_NAMES.describe,
+      'Says what the game page shows: the scene mode, where the player is, whether they are travelling, and the tool names.',
+      () => describePage(world, mode)),
+    readTool(TOOL_NAMES.places,
+      'Lists the discovered places on the map with id, name, kind and whether the player is there, plus how many are still undiscovered.',
+      () => listPlaces(world)),
+    readTool(TOOL_NAMES.hotspots,
+      'In location mode, lists the spots the player can use where they stand; in any other mode answers available false with an empty list.',
+      () => listHotspots(world, mode)),
+    readTool(TOOL_NAMES.options,
+      'In conversation mode, gives the speaker, their line and the replies the player can pick; in any other mode answers available false.',
+      () => listOptions(currentNode(), mode)),
+  ]
+  for (const def of defs) {
+    // One refusal must not stop the rest, and must never reach the page.
+    try {
+      registry.registerTool(def, { signal: controller.signal }).catch(() => {})
+    } catch {
+      // ignored: see above
+    }
+  }
+
+  return () => {
+    controller.abort()
+    EventBus.off('scene:mode', onMode)
+  }
+}
