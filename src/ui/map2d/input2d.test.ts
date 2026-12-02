@@ -68,6 +68,7 @@ describe('attachInput2D', () => {
     EventBus.emit('scene:mode', { mode: 'location' })
     h.detach()
     expect(h.attached()).toBe(false)
+    h.press(SKIP_KEY)
     EventBus.emit('player:skip_travel', {})
     expect(h.applied).toEqual([])
   })

@@ -1,10 +1,10 @@
 // src/ui/map2d/input2d.ts
-// Escape and the visible Skip control for the 2D host, the twin of
-// ui/sceneInput.ts's keyboard half. Escape skips a flight once the
-// three-second gate (runtime/travelSkipGate.ts) has passed, and backs out of
-// a location; FlightSkipButton's 'player:skip_travel' goes through the same
-// gate. Skipping is view-only, as in 3D: the engine still lands the trip.
-// The current mode and the flight's start time come from 'scene:mode'.
+// Escape and the visible Skip control for the 2D host. Escape skips a
+// flight once the three-second gate (runtime/travelSkipGate.ts) has passed,
+// and backs out of a location: one press, one step (ui/sceneInput.ts can do
+// both on one press). FlightSkipButton's 'player:skip_travel' goes through
+// the same gate. Skipping is view-only, as in 3D: the engine still lands the
+// trip. The current mode and the flight's start time come from 'scene:mode'.
 
 import { EventBus } from '../../EventBus'
 import { canSkipFlight } from '../../runtime/travelSkipGate'
