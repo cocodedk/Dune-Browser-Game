@@ -9,8 +9,9 @@
 import { Vector3 } from 'three'
 import type { WorldState } from '../../types'
 import type { PlanetMesh } from './PlanetMesh'
-import { latLonToVec3, canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { latLonToVec3 } from './sphere'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 /**
  * Angular radius of a region's influence, in radians.

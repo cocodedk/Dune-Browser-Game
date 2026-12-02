@@ -11,8 +11,8 @@
 // degrees, positioned by its bearing and distance from you.
 
 import type { MarkerPlacement } from './markerLayout'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from './markerLayout'
-import { canvasToLatLon } from '../../planet/sphere'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../../data/mapSize'
+import { canvasToLatLon } from '../../../game-engine/position/canvasToLatLon'
 
 export interface LatLon {
   lat: number

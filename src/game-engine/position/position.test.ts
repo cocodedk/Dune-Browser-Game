@@ -4,8 +4,8 @@ import { describe, it, expect } from 'vitest'
 import { playerAnchor, anchorPoint, interpolate, longitudeDelta } from './playerAnchor'
 import { describePosition, regionDescriptor } from './whereami'
 import { world as liveWorld } from '../GameState'
-import { canvasToLatLon } from '../../game-render/planet/sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../game-render/modes/strategic/markerLayout'
+import { canvasToLatLon } from './canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 import type { WorldState } from '../../types'
 
 const toLatLon = (p: { x: number; y: number }) =>

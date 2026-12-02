@@ -4,8 +4,8 @@ import { describe, it, expect } from 'vitest'
 import { massifsForSettlements, massifUplift, hashId } from './massifs'
 import type { MassifSource } from './massifs'
 import { biomeAt } from './biomes'
-import { canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 const project = (p: { x: number; y: number }) =>
   canvasToLatLon(p, SOURCE_WIDTH, SOURCE_HEIGHT)

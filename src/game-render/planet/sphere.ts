@@ -1,9 +1,10 @@
 // src/game-render/planet/sphere.ts
 // PURE spherical geometry helpers for the planet view.
 //
-// Arrakis is a world, not a sand pit. Everything here maps between the flat
-// canvas coordinates the engine already uses and positions on a globe, so the
-// simulation never has to know it is being drawn on a sphere.
+// Arrakis is a world, not a sand pit. Everything here works in latitude,
+// longitude and 3D positions on a globe; the flat-canvas projection lives in
+// game-engine/position/canvasToLatLon, so the simulation never has to know it
+// is being drawn on a sphere.
 
 export interface LatLon {
   /** Degrees, -90 (south) to +90 (north). */
@@ -38,26 +39,6 @@ export function vec3ToLatLon(v: Vec3): LatLon {
   const lat = 90 - Math.acos(Math.max(-1, Math.min(1, v.y / r))) / DEG
   const lon = Math.atan2(v.z, -v.x) / DEG - 180
   return { lat, lon: ((lon + 540) % 360) - 180 }
-}
-
-/**
- * Map the engine's flat canvas coordinates onto a band of the globe.
- *
- * Deliberately not the whole sphere: the playable region occupies a
- * recognisable continent rather than being smeared pole to pole, which would
- * make the far sietches unreachable-looking and distort the map badly at the
- * poles.
- */
-export function canvasToLatLon(
-  point: { x: number; y: number },
-  sourceWidth: number,
-  sourceHeight: number,
-  spanLonDeg = 110,
-  spanLatDeg = 64,
-): LatLon {
-  const u = point.x / sourceWidth - 0.5
-  const v = point.y / sourceHeight - 0.5
-  return { lat: -v * spanLatDeg, lon: u * spanLonDeg }
 }
 
 /** Great-circle angle between two points, in radians. */

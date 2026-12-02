@@ -6,10 +6,10 @@
 
 import { Group, Mesh, ConeGeometry, SphereGeometry, MeshBasicMaterial } from 'three'
 import type { WorldState } from '../../../types'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from './markerLayout'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../../data/mapSize'
 import { angularDistance } from './localMap'
 import type { LatLon } from './localMap'
-import { canvasToLatLon } from '../../planet/sphere'
+import { canvasToLatLon } from '../../../game-engine/position/canvasToLatLon'
 import { playerAnchor, anchorPoint, longitudeDelta } from '../../../game-engine/position/playerAnchor'
 
 const HOVER_HEIGHT = 46

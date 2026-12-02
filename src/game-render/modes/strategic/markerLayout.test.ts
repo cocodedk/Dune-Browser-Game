@@ -1,9 +1,8 @@
 // src/game-render/modes/strategic/markerLayout.test.ts
 
 import { describe, it, expect } from 'vitest'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../../data/mapSize'
 import {
-  SOURCE_WIDTH,
-  SOURCE_HEIGHT,
   projectToWorld,
   layoutMarkers,
   worldToSource,

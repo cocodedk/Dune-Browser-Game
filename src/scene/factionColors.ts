@@ -1,3 +1,6 @@
+// src/scene/factionColors.ts
+// Faction colours shared by the React UI and the three.js renderer (no three, no React).
+
 import type { FactionId } from '../types'
 
 /** CSS color strings — for React UI components */

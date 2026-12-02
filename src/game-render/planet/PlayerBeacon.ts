@@ -17,8 +17,9 @@ import {
 import type { PerspectiveCamera } from 'three'
 import type { WorldState } from '../../types'
 import { playerAnchor, anchorPoint } from '../../game-engine/position/playerAnchor'
-import { latLonToVec3, canvasToLatLon } from './sphere'
-import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../modes/strategic/markerLayout'
+import { latLonToVec3 } from './sphere'
+import { canvasToLatLon } from '../../game-engine/position/canvasToLatLon'
+import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 
 /**
  * Warm off-white, deliberately desaturated.

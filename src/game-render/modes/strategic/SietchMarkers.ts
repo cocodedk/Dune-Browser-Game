@@ -15,7 +15,7 @@ import {
   DoubleSide,
 } from 'three'
 import type { WorldState, FactionId } from '../../../types'
-import { FACTION_HEX_COLORS } from '../../factionColors'
+import { FACTION_HEX_COLORS } from '../../../scene/factionColors'
 import { layoutMarkers, nearestMarker } from './markerLayout'
 import type { MarkerPlacement } from './markerLayout'
 
