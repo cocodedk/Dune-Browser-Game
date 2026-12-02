@@ -32,8 +32,8 @@ export interface DebugHandle {
   mode: SceneModeId
   frame: number
   worldTime: number
-  /** Supplied by a host that renders; updated each frame. */
-  renderInfo?: { calls: number; triangles: number }
+  /** Supplied by a host that renders: draw calls in 3D, sprites drawn in 2D. */
+  renderInfo?: { calls: number; triangles: number } | { sprites: number }
   pick(id: string): void
   /** Populated by ThreeContainer; audio state for diagnosis. */
   audio?: () => Record<string, unknown>
