@@ -1,0 +1,14 @@
+{
+  "skillOverrides": {
+    "webmcp": "on",
+    "llms-txt": "on",
+    "split-200": "on",
+    "img2threejs": "on",
+    "jev-browser": "on",
+    "project-skill-trim": "off"
+  },
+  "enabledPlugins": {
+    "playwright@claude-plugins-official": true,
+    "chrome-devtools-mcp@chrome-devtools-plugins": true
+  }
+}
