@@ -19,6 +19,7 @@ import { INITIAL_MODE_2D, stepMode } from './map2d/modeState'
 import { COMMAND_COLUMN_WIDTH } from './theme'
 import { positionToCanvas } from './map2d/positionToCanvas'
 import { drawMap } from './map2d/drawMap'
+import { wireDebugExtras2d } from './map2d/debugExtras2d'
 import type { Village } from '../types'
 
 /** A click this close to a marker's centre picks it. */
@@ -43,10 +44,11 @@ export default function Map2DContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   // Game lifecycle, the 2D twin of ThreeContainer's: commands, engine loop,
-  // scene mode and the base debug handle (no host extras).
+  // scene mode and the debug handle with the 2D extras (renderInfo, inspect).
   useEffect(() => {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
+    wireDebugExtras2d(debug, () => canvasRef.current, () => world.villages)
     initLoop()
     let modeState = INITIAL_MODE_STATE
     let mode = INITIAL_MODE_2D
