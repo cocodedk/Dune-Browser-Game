@@ -55,8 +55,8 @@ npm run build                # production build → dist/, with bundle budgets
 npm run preview              # serves dist/ → http://localhost:4173
 ```
 
-**The full verification gate** (the pre-commit hook runs all of this, plus a
-200-line-per-file check, before any commit is accepted):
+**The full verification gate** (the pre-commit hook runs the parts the staged files
+need, plus a 200-line-per-file check, before any commit is accepted):
 
 ```bash
 npm run lint

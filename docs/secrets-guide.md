@@ -30,7 +30,6 @@ After the first publish, the package may be private by default. To make it publi
 3. Set visibility to **Public**
 
 ### 3. Run Branch Protection Setup
-After the first CI run completes successfully on GitHub:
 ```bash
 ./scripts/setup-repo.sh
 ```
