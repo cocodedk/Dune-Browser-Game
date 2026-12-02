@@ -7,7 +7,9 @@ import { useEffect, useRef } from 'react'
 import { world } from '../game-engine/GameState'
 import { DAY_SECONDS } from '../game-engine/TimeSystem'
 import { paletteForTime } from '../game-render/materials/Atmosphere'
-import { initLoop, tick } from '../runtime/GameDriver'
+import { initLoop } from '../runtime/GameDriver'
+import { startFrameLoop } from '../runtime/frameLoop'
+import { INITIAL_MODE_STATE, modeSignals, readModeState } from '../runtime/modeSignals'
 import { wireCommands } from '../runtime/CommandWiring'
 import { dispatchPick } from '../runtime/pickDispatch'
 import { resolveQuality } from '../game-render/core/Quality'
@@ -46,34 +48,15 @@ export default function ThreeContainer() {
     wireDebugSources(debug, handle, modes, canvas, audio)
     initLoop()
 
-    let raf = 0
-    let last = performance.now()
-    let wasTraveling = false
-    let wasInDialogue = false
+    let modeState = INITIAL_MODE_STATE
 
-    function frame(now: number): void {
-      const deltaMs = Math.min(now - last, 100) // clamp after a tab-switch stall
-      last = now
-
-      tick(deltaMs)
-
-      // Travel start/complete drive the cinematic. Read from world state
-      // rather than a local timer so the two can never diverge.
-      const traveling = world.player.state === 'traveling'
-      if (traveling !== wasTraveling) {
-        modes.handleSignal({ kind: traveling ? 'travel_start' : 'travel_complete' })
-        wasTraveling = traveling
-      }
+    const loop = startFrameLoop((deltaMs) => {
+      // Travel drives the cinematic and dialogue the conversation view.
+      const next = readModeState(world)
+      for (const signal of modeSignals(modeState, next)) modes.handleSignal(signal)
+      modeState = next
       // Timestamps the flight skip gate in real time — see sceneInput's own doc.
-      sceneInput.noteTravelState(traveling)
-
-      // Dialogue drives the conversation view from world state for the same
-      // reason travel does: the view can never disagree with the engine.
-      const inDialogue = world.dialogue !== null
-      if (inDialogue !== wasInDialogue) {
-        modes.handleSignal({ kind: inDialogue ? 'dialogue_start' : 'dialogue_end' })
-        wasInDialogue = inDialogue
-      }
+      sceneInput.noteTravelState(next.traveling)
 
       modes.update(deltaMs, world)
 
@@ -110,12 +93,10 @@ export default function ThreeContainer() {
         debug.worldTime = world.time
         debug.renderInfo = handle.info()
       }
-      raf = requestAnimationFrame(frame)
-    }
-    raf = requestAnimationFrame(frame)
+    })
 
     return () => {
-      cancelAnimationFrame(raf)
+      loop.stop()
       sceneInput.dispose()
       unwire()
       audio.dispose()
