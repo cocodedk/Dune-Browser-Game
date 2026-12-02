@@ -66,20 +66,24 @@ describe('registerWebMcpTools', () => {
     expect(() => registerWebMcpTools()()).not.toThrow()
   })
 
-  it('registers every tool read-only even when one is refused, and withdraws them', async () => {
+  it('registers every tool read-only even when some are refused, and withdraws them', async () => {
     type Tool = { name: string; annotations: { readOnlyHint: boolean }; execute: () => Promise<unknown> }
     const tools: Tool[] = []
     const signals: AbortSignal[] = []
-    const registerTool = vi.fn(async (tool: Tool, options: { signal: AbortSignal }) => {
+    // One refusal throws synchronously, one rejects; neither may stop the rest or escape.
+    const registerTool = vi.fn((tool: Tool, options: { signal: AbortSignal }): Promise<void> => {
+      if (tool.name === TOOL_NAMES.describe) throw new Error('refused')
+      if (tool.name === TOOL_NAMES.places) return Promise.reject(new Error('refused'))
       tools.push(tool)
       signals.push(options.signal)
-      if (tool.name === TOOL_NAMES.places) throw new Error('refused')
+      return Promise.resolve()
     })
     vi.stubGlobal('document', { modelContext: { registerTool } })
     const withdraw = registerWebMcpTools()
     await Promise.resolve()
-    expect(tools.map(t => t.name)).toEqual(Object.values(TOOL_NAMES))
-    for (const tool of tools) {
+    expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length)
+    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options])
+    for (const [tool] of registerTool.mock.calls) {
       expect(tool.annotations.readOnlyHint).toBe(true)
       expect(await tool.execute()).toBeTypeOf('object')
     }
