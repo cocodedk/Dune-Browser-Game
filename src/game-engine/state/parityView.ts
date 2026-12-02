@@ -38,7 +38,7 @@
 //   (`{ fieldId, atTime: world.time }` on a worm attack, then pruned by
 //   world.time/DAY_SECONDS every day). Its only READERS on the whole tree are
 //   game-render/planet/WormSign.ts (a pure fading-ring visual — planet-view
-//   render state) and game-render/core/debugSources.ts's read-only `worms`
+//   render state) and runtime/debug/debugSources.ts's read-only `worms`
 //   debug query. worms/wormsign.ts's own `fieldIsDangerous` is a pure
 //   function that COULD gate a rule on sighting history, but has ZERO
 //   production callers (grep confirms — only its own test file imports it):

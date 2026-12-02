@@ -1,21 +1,17 @@
-// src/game-render/core/DebugHandle.ts
-// window.__DUNE__ — the observation surface for Playwright.
+// src/runtime/debug/debugHandleTypes.ts
+// The shape of window.__DUNE__ — the observation surface for Playwright.
 //
 // E2E must never assert on pixels: headless WebGL runs through SwiftShader and
 // pixel comparison is both slow and flaky. Instead we expose the facts a test
 // actually cares about — is it rendering, which mode, how many draw calls —
 // and let assertions run against those.
 //
-// This is the TYPE surface only (the DebugHandle interface + attach/detach).
-// The `DebugSources`/`wireDebugHandle` assignment wiring lives in
-// wireDebugHandle.ts (WP04 chunk W4b split — this file was at exactly
-// 200/200 with no room for the parity affordances below).
+// This is the TYPE surface only. DebugHandle.ts attaches and detaches the
+// handle; debugSources.ts fills in the engine affordances; the render host
+// supplies the 3D-only extras (inspect, lights, renderInfo).
 
 import type { SceneModeId, Difficulty } from '../../types'
-import { inspectScene } from './inspectScene'
-import type { InspectedLight } from './inspectLights'
-
-export { inspectScene }
+import type { InspectedLight } from '../../game-render/core/inspectLights'
 
 /** One object in the live scene, with where it actually lands on screen. */
 export interface InspectedObject {
@@ -36,12 +32,13 @@ export interface DebugHandle {
   mode: SceneModeId
   frame: number
   worldTime: number
-  renderInfo: { calls: number; triangles: number }
+  /** Supplied by a host that renders; updated each frame. */
+  renderInfo?: { calls: number; triangles: number }
   pick(id: string): void
   /** Populated by ThreeContainer; audio state for diagnosis. */
   audio?: () => Record<string, unknown>
   /**
-   * Populated by ThreeContainer. Walks the live scene and reports where every
+   * Supplied by a 3D host (wireDebugHandle.ts). Walks the live scene and reports where every
    * mesh actually lands on screen.
    *
    * This exists because "that object looks wrong" is not a diagnosis. Guessing
@@ -50,7 +47,7 @@ export interface DebugHandle {
    */
   inspect?: () => InspectedObject[]
   /**
-   * Every light in the active scene, with the angle each makes to the camera.
+   * Supplied by a 3D host (wireDebugHandle.ts). Every light in the active scene, with the angle each makes to the camera.
    * The number that says whether a body seen from orbit should read as lit.
    */
   lights?: () => InspectedLight[]
@@ -164,36 +161,5 @@ export interface DebugHandle {
   replay?: (entry: [string, unknown]) => string
 }
 
-declare global {
-  interface Window {
-    __DUNE__?: DebugHandle
-  }
-}
-
-/**
- * Attach the handle. Enabled in dev, or in any build with `?debug=1`, so a
- * production bundle stays clean unless explicitly asked.
- */
-export function shouldAttachDebug(): boolean {
-  if (typeof window === 'undefined') return false
-  if (import.meta.env?.DEV) return true
-  return new URLSearchParams(window.location.search).has('debug')
-}
-
-export function attachDebugHandle(pick: (id: string) => void): DebugHandle | null {
-  if (!shouldAttachDebug()) return null
-
-  const handle: DebugHandle = {
-    mode: 'strategic',
-    frame: 0,
-    worldTime: 0,
-    renderInfo: { calls: 0, triangles: 0 },
-    pick,
-  }
-  window.__DUNE__ = handle
-  return handle
-}
-
-export function detachDebugHandle(): void {
-  if (typeof window !== 'undefined') delete window.__DUNE__
-}
+/** The 3D-only fields a rendering host passes to attachDebugHandle. */
+export type DebugExtras = Pick<DebugHandle, 'inspect' | 'lights' | 'renderInfo'>

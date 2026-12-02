@@ -4,7 +4,7 @@
 // simulator": "Advance to the next decision or a bounded number of days").
 // Every function here calls runtimeTick.ts's shared sequence — the same one
 // GameDriver.tick() runs — never GameLoop.update() alone and never a raw
-// `world.time` write of its own. (game-render/core/debugSources.ts's own
+// `world.time` write of its own. (runtime/debug/debugSources.ts's own
 // `setTime: seconds => { world.time = seconds }` is the production
 // precedent that a direct write is a legitimate debug/scrub operation, not a
 // rule; this module still prefers ticking BY an exact delta over jumping TO
