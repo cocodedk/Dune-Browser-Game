@@ -21,7 +21,98 @@ grows and where the old springs sleep.
 You are **Ren Orrin**, the youngest heir of House Orrin, a small and honest trading house. The
 Company grants your house the failing saltglass concession at Port Lumen. It looks like a reward.
 It is a trap: the rival House Malvane, who held the concession before you, expects you to miss
-the Company's tithe so they can take it back.
+the Company's tithe so they can take it back. And your own father has sent you for a reason he
+has not told you (see Ren's arc).
+
+## Ren's arc
+
+### The secret Ren does not know
+
+Three hundred years ago the Inner Sea was fed by one great river, the Saar. **Tobin Orrin**, a
+clever engineer with debts, built the **Great Weir** across its gorge and sold the river, gallon by
+gallon, to the thirsty coast cities. He meant to open the sluices again once he was rich. He never
+did. The sea sank a hand's width a year, the ships ran aground one by one, and their crews stayed
+on board because there was nowhere else to go. Those crews became the wreck clans.
+
+House Orrin's fortune, its seat, its good name: all of it was bought with the sea.
+
+The clans never forgot. The ships' logbooks, kept by Old Wenna, record the falling water year by
+year, and one entry, in the log of *Saint Ebba*, names the man who closed the Weir. The clans do not
+know that the Orrins of Port Lumen are his blood; the name has changed spelling twice.
+
+Surveyor Marr has found the Weir's old construction ledgers in the Company archive. House Malvane
+has bought a copy. Lord Aurel knows that if the logbooks and the ledgers are ever read side by side,
+House Orrin is finished.
+
+So Ren is not sent as a reward, and not only as bait. **He is sent because he is honest.** The
+clans would never show their logs to a schemer, but they might show them to a young lord who
+keeps his word. Castellan Brannock travels with Ren carrying a sealed order in Aurel's hand:
+*"When the boy has been shown the logs, burn them. Do not tell him. He must be able to swear he
+knew nothing."*
+
+### The journey, stage by stage
+
+1. **The obedient son.** Ren arrives with his father's letters in his coat and his father's voice
+   in his head. He keeps the tithe by the book and calls the clans "the labour". Every quarter a
+   letter comes from Aurel, warm and short, sealed in green wax. Ren reads each one twice.
+2. **The steward.** Kit Sorrel takes him into *The Tern's Keel*. Ren sleeps in a hammock under
+   rotted deck beams, learns that the clans measure wealth in water and debts in songs, and sees
+   children drawing waves they have never seen. He starts paying crews fairly out of his own share.
+   Brannock notes it in his little book and says nothing.
+3. **The beloved.** Isra teaches him to read the wind with a wet finger and a strip of sailcloth.
+   On a storm watch she tells him she is Wenna's granddaughter and will one day keep the logs.
+   He does not understand why Brannock goes pale when he hears it.
+4. **The pilgrim.** Marr leads Ren up the dry gorge to the Great Weir: a wall of black stone as
+   tall as a city, its sluices rusted shut, and buried in the silt at its foot, a strange winged
+   machine with Tobin Orrin's mark on the cockpit (the **Dragonfly**). Ren repairs it, not knowing
+   whose it was, and learns to fly over the white floor of the dead sea.
+5. **The legend.** He keeps a clan alive through the Grey; he stands between Gorse Malvane's riders
+   and a rake crew with nothing but a lantern; he flies. Songs begin. Children call him *the Lantern*.
+   At the clan gathering Wenna opens the logs for the first time to an outsider and begins to write
+   him in.
+6. **The reveal.** As she writes, Wenna turns back to the oldest log to find the right page, and
+   reads aloud the entry from *Saint Ebba*: the name of the man who closed the Weir. Ren hears his
+   own family's mark. That night Brannock, who has come to love the boy, gives him the sealed order
+   instead of carrying it out. Ren understands at once what his honesty was used for, and that to
+   Isra and the clans his whole friendship will now look like a con.
+7. **The judge of his own blood.** Malvane's riders are coming for the logs. The Company is coming
+   for the tithe. His father's next letter is already on its way. Ren has to decide who he is.
+
+### What he becomes
+
+- **The Glass ending: the lie.** Ren burns the logs himself, at night, in the galley of *Saint
+  Ebba*. He breaks Malvane, keeps the concession, and returns to Port Lumen as its lord. The clans
+  still sing about the Lantern; the songs grow grander every year and less true. In the last scene
+  Ren, older, seals a short warm letter in green wax to a son of his own. The sea floor stays white.
+  He has become his father. (*Lord Jim*, *Ozymandias*.)
+- **The Sea ending: the confession.** Ren stands up at the gathering and reads his father's order
+  aloud, then the Weir ledgers beside the logs. He asks for nothing. He flies the Dragonfly to the
+  Weir with Marr and the clans and opens the sluices, which have not moved in three hundred years.
+  The Company strips House Orrin of the concession; Aurel disowns him by letter. Ren gives up the
+  name Orrin, and Wenna writes him into the logs not as a hero but as *the one who gave it back*.
+  He refuses to be the Lantern. Mercy, not power, lifts the curse. (*The Rime of the Ancient
+  Mariner*.)
+
+### What happens to the romance
+
+- **If he takes the Company match** in act 3, Isra leaves before the reveal and never hears it from
+  him. In either ending he sees her once more, from far away, and she does not wave.
+- **The Glass ending with Isra:** he refused the match, but he burned the logs she was born to keep.
+  Wenna tells her. Isra does not shout; she gives him back the strip of sailcloth and leaves. The
+  lie costs him the love. In the last scene the strip hangs framed in his study in Port Lumen.
+- **The Sea ending with Isra:** no wedding at court, no fairytale. She is angry for a long time after
+  the reveal, and the game lets her be. She comes back only after he opens the Weir. She stays with
+  her clan; he stays as one of them. The last scene: the first thin sheet of real water over the
+  Deeps, and the two of them taking the skiff out on it, a land yacht sailing as a boat for the
+  first time in three hundred years.
+
+### Recurring images
+
+- **The green wax** of Aurel's letters: love and control in one seal.
+- **The strip of sailcloth** Isra gives him: reading the wind, then reading people.
+- **The logbooks**, drawn in ASCII: the clans' memory, which no fire fully erases.
+- **The lantern**: his legend, which he either carries or sets down.
+- **The Weir**: the wall between what his family took and what he can give back.
 
 ## Places
 
@@ -59,8 +150,8 @@ the Company's tithe so they can take it back.
 - **Lady Hesper Malvane**: head of House Malvane. Never raises her voice.
 - **Gorse Malvane**: her nephew and enforcer. Raids, burns, collects.
 - **Harrow**: captain-elder of *The Tern's Keel*, the first clan to deal with you.
-- **Isra**: a young skiff pilot of *The Tern's Keel*. Sharp, sceptical, and the romance of the
-  story (see Romance).
+- **Isra**: a young skiff pilot of *The Tern's Keel*, Old Wenna's granddaughter and heir to the
+  logbooks. Sharp, sceptical, and the romance of the story (see Romance and Ren's arc).
 - **Old Wenna**: keeper of the logbooks. The clans keep their history in the old ships' logs, and
   she reads them like scripture.
 - **Joss**: a clan scout who knows every storm track.
@@ -143,7 +234,8 @@ The psychological shape:
 
 ## The Dragonfly (relic)
 
-A flying machine from before the sea died, shaped like a dragonfly, found buried under a wreck.
+A flying machine from before the sea died, shaped like a dragonfly: Tobin Orrin's own, found
+buried in the silt at the foot of the Great Weir (see Ren's arc).
 It is the ornithopter already built in this repo, kept as an in-game artifact: its 3D model is
 rendered once into pixel-art sprite frames, so no 3D runs in the game.
 
