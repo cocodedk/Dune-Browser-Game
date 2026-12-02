@@ -17,6 +17,8 @@ export const MARKER_RADIUS_PX = 7
 export const PICK_RADIUS_PX = 18
 
 const SAND_COLOR = '#c9a56a'
+/** Undiscovered places show a marker but not who holds them, as on the 3D map. */
+const UNDISCOVERED_COLOR = '#8a7a5c'
 
 function draw(canvas: HTMLCanvasElement, villages: Village[]): void {
   const ctx = canvas.getContext('2d')
@@ -27,7 +29,7 @@ function draw(canvas: HTMLCanvasElement, villages: Village[]): void {
     const p = positionToCanvas(village.position, canvas.width, canvas.height)
     ctx.beginPath()
     ctx.arc(p.x, p.y, MARKER_RADIUS_PX, 0, Math.PI * 2)
-    ctx.fillStyle = FACTION_CSS_COLORS[village.owner]
+    ctx.fillStyle = village.discovered ? FACTION_CSS_COLORS[village.owner] : UNDISCOVERED_COLOR
     ctx.fill()
     ctx.strokeStyle = palette.ink
     ctx.stroke()
