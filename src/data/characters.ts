@@ -75,7 +75,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'maren',
     name: 'Odile Orrin',
-    role: 'Your mother, and a better politician than your father',
+    role: 'Your older sister, and captain of the house guard',
     locationId: 'arrakeen',
     recruited: true,
   },
@@ -83,7 +83,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'varn',
     name: 'Gorse Malvane',
-    role: 'Harkonnen field commander, and proud of the work',
+    role: 'Malvane field commander, and proud of the work',
     locationId: 'carthag',
     recruited: false,
   },
@@ -145,7 +145,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'hallock',
     name: 'Sergeant Brask',
-    role: 'Harkonnen garrison, and tired enough to be bought',
+    role: 'Malvane garrison, and tired enough to be bought',
     locationId: 'carthag',
     recruited: false,
   },
