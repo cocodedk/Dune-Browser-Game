@@ -40,7 +40,7 @@ npx tsc --noEmit     # Type-check without emitting
 npm run preview      # Preview production build
 ```
 
-Smoke check (runs in CI and pre-commit hook):
+Smoke check (the pre-commit hook runs it for code changes):
 ```bash
 npm run lint && npx tsc --noEmit && npm run build
 ```

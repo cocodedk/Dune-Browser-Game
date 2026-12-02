@@ -8,7 +8,6 @@ All workflows use GitHub's automatically-provided tokens:
 
 | Workflow | Token used | Auto-provided? |
 |----------|-----------|----------------|
-| CI (`ci.yml`) | `GITHUB_TOKEN` | ✅ Yes |
 | Release (`release.yml`) | `GITHUB_TOKEN` | ✅ Yes |
 | GitHub Pages (`deploy-pages.yml`) | OIDC `id-token` | ✅ Yes |
 | Container Registry (`publish-container.yml`) | `GITHUB_TOKEN` | ✅ Yes |
@@ -31,7 +30,6 @@ After the first publish, the package may be private by default. To make it publi
 3. Set visibility to **Public**
 
 ### 3. Run Branch Protection Setup
-After the first CI run completes successfully on GitHub:
 ```bash
 ./scripts/setup-repo.sh
 ```

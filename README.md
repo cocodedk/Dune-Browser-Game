@@ -1,6 +1,5 @@
 # Dune Browser Game
 
-![CI](https://github.com/cocodedk/Dune-Browser-Game/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 
 A browser-based strategy and adventure game set in Frank Herbert's Dune universe. Players control House Atreides, navigate the treacherous politics of Arrakis, harvest the precious spice Melange, forge Fremen alliances, and outmanoeuvre rival Houses in a battle for survival and supremacy.
@@ -56,8 +55,8 @@ npm run build                # production build → dist/, with bundle budgets
 npm run preview              # serves dist/ → http://localhost:4173
 ```
 
-**The full verification gate** (the pre-commit hook runs all of this, plus a
-200-line-per-file check, before any commit is accepted):
+**The full verification gate** (the pre-commit hook runs the parts the staged files
+need, plus a 200-line-per-file check, before any commit is accepted):
 
 ```bash
 npm run lint

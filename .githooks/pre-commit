@@ -15,7 +15,7 @@ all=$(git diff --cached --name-only --diff-filter=ACMRD)
 present=$(git diff --cached --name-only --diff-filter=ACMR)
 
 # Run only the checks the staged files need (scripts/check-tier.sh).
-# CI runs lint, types, build, Vitest and Playwright on every pull request.
+# This hook is the only gate; GitHub runs no checks on pull requests.
 needs=$(printf '%s\n' "$all" | scripts/check-tier.sh)
 code=$(printf '%s\n' "$present" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
 related=$(printf '%s\n' "$present" | grep -E '^(src/|[a-z]+-shop/)' || true)
