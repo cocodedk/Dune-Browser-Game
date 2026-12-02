@@ -51,7 +51,7 @@ export interface OptionsAnswer {
 
 /** One line on what the page is, for the describe tool. */
 export const PAGE_SUMMARY =
-  'DUNE strategy game drawn as a plain 2D map of Arrakis; the scene mode says what the player is looking at.'
+  'Dune Browser Game: a strategy game drawn as a plain 2D map of Arrakis; the scene mode says what the player is looking at.'
 
 function playerPlace(world: WorldState): PlaceRef | null {
   const here = world.villages.find(v => v.id === world.player.location)
