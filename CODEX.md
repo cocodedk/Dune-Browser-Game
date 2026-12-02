@@ -100,6 +100,20 @@ npm test
 npm run shop:new -- <name>
 ```
 
+### What the pre-commit hook runs
+
+The hook picks checks from the staged files (`scripts/check-tier.sh`); CI runs everything on
+every pull request.
+
+- **Docs only** (`*.md`, `docs/**`): the file-length check.
+- **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
+  `tsc --noEmit`, `vitest related` on staged files (the whole unit suite when only deletions
+  are staged).
+- **Shops** (`*-shop/**`): the engine checks plus `shop:check`.
+- **Anything else**: all of the above plus `npm run build` and `npm test` (Playwright).
+
+CI does not run `shop:check`; the hook is its only gate.
+
 ### What They Mean
 
 - `npm run build` runs TypeScript, Vite production build, and bundle-budget enforcement
@@ -119,14 +133,8 @@ npm run shop:new -- <name>
 - `npm run land:new -- <name>` scaffolds a `landscape-shop/<name>/` with the static
   scenery seed instead: footprint spec, a massing/skirt/entrance placeholder, and a seam
   test already guarding footprint-within-1%, front-toward-−Z, and base-at-zero
-- The pre-commit hook runs:
-  1. file-length enforcement
-  2. lint
-  3. type-check
-  4. shop type-check
-  5. build
-  6. Vitest unit tests
-  7. Playwright E2E tests
+- The pre-commit hook runs the checks the staged files need; see "What the pre-commit hook
+  runs" above
 
 ## Enforced Safeguards
 
@@ -134,8 +142,8 @@ npm run shop:new -- <name>
 
 - `.githooks/pre-commit` is intentionally stricter than the old docs implied
 - It blocks commits if staged source-like files exceed `200` lines
-- It also blocks commits on lint, type, shop type-check, build, Vitest, or Playwright
-  failures
+- It also blocks commits on whichever of lint, type, shop type-check, build, Vitest or
+  Playwright the staged files' tier runs (`scripts/check-tier.sh`)
 
 ### Bundle Budgets
 
@@ -179,6 +187,7 @@ If you touch any of these, update docs in the same change:
 
 - `package.json` scripts
 - `.githooks/pre-commit`
+- `scripts/check-tier.sh`
 - `scripts/check-file-length.sh`
 - `scripts/check-bundle-size.mjs`
 - `vite.config.ts`
