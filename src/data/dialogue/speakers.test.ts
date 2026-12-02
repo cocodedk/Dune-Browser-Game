@@ -35,7 +35,9 @@ describe('dialogue speakers', () => {
   })
 
   it('fails when a character name changes alone', () => {
+    const line: DialogueNode = { id: 'probe', speaker: NAMES[0], text: '', choices: [] }
     const renamed = NAMES.map((n) => (n === NAMES[0] ? `${n} (renamed)` : n))
-    expect(unknownSpeakers(ALL_NODES, renamed, SPEAKER_ARCHETYPES)).toEqual([NAMES[0]])
+    expect(unknownSpeakers([line], NAMES, SPEAKER_ARCHETYPES)).toEqual([])
+    expect(unknownSpeakers([line], renamed, SPEAKER_ARCHETYPES)).toEqual([NAMES[0]])
   })
 })
