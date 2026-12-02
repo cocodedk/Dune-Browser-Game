@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react'
 import { world } from '../game-engine/GameState'
 import { DAY_SECONDS } from '../game-engine/TimeSystem'
-import { paletteForTime } from '../game-render/materials/Atmosphere'
+import { paletteForTime } from '../scene/atmosphere'
 import { initLoop } from '../runtime/GameDriver'
 import { startFrameLoop } from '../runtime/frameLoop'
 import { INITIAL_MODE_STATE, modeSignals, readModeState } from '../runtime/modeSignals'

@@ -1,4 +1,4 @@
-// src/game-render/materials/Atmosphere.ts
+// src/scene/atmosphere.ts
 // PURE day/night palette. No three.js — returns plain colour triples the
 // renderer feeds into materials, fog and lights.
 //

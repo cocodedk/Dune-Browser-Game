@@ -9,7 +9,7 @@
 // file's job; the shadow map and normal map do nothing on their own.
 
 import { DirectionalLight, HemisphereLight, Color, type Scene } from 'three'
-import type { AtmospherePalette } from '../materials/Atmosphere'
+import type { AtmospherePalette } from '../../scene/atmosphere'
 import { keyAltitude, keyAzimuth, keyColor, keyIntensity } from './nightKey'
 
 // --- Direct/ambient split -----------------------------------------------

@@ -15,7 +15,7 @@ import {
   DataTexture, EquirectangularReflectionMapping, PMREMGenerator, RGBAFormat,
   UnsignedByteType, type Scene, type Texture, type WebGLRenderer, type WebGLRenderTarget,
 } from 'three'
-import type { AtmospherePalette } from '../materials/Atmosphere'
+import type { AtmospherePalette } from '../../scene/atmosphere'
 import {
   DEFAULT_EQUIRECT_SIZE, paintSkyEquirect, shouldRebakeEnvironment, type EquirectSize,
 } from '../materials/skyEquirect'

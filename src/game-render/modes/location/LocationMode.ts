@@ -23,7 +23,7 @@ import { paintHeightFor, paintWidthFor } from './paintResolution'
 import { createPointerRouter } from './pointerRouter'
 import { createSietchGate } from './sietchGate'
 import { INITIAL_CHARACTERS } from '../../../data/characters'
-import { paletteForTime } from '../../materials/Atmosphere'
+import { paletteForTime } from '../../../scene/atmosphere'
 
 const DAY_SECONDS = 60
 

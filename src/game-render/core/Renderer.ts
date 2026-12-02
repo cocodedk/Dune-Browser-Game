@@ -16,7 +16,7 @@ import type { QualitySettings } from './Quality'
 import { createPostPipeline, type PostPipeline } from '../post/PostPipeline'
 import { enableShadows, shadowSettingsFor } from '../env/shadowRig'
 import { createSkyEnvironment } from '../env/skyEnvironment'
-import type { AtmospherePalette } from '../materials/Atmosphere'
+import type { AtmospherePalette } from '../../scene/atmosphere'
 
 export interface RendererHandle {
   readonly renderer: WebGLRenderer

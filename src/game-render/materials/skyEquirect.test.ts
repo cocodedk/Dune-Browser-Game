@@ -7,7 +7,7 @@ import {
   skyColorAt, paintSkyEquirect, paletteDistance, shouldRebakeEnvironment,
   DEFAULT_EQUIRECT_SIZE, REBAKE_THRESHOLD,
 } from './skyEquirect'
-import { paletteForTime } from './Atmosphere'
+import { paletteForTime } from '../../scene/atmosphere'
 
 const DAY_SECONDS = 60
 const FRAME_DT = 1 / 60
