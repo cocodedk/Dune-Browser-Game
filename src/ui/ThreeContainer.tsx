@@ -16,8 +16,9 @@ import { resolveQuality } from '../game-render/core/Quality'
 import { createRenderer } from '../game-render/core/Renderer'
 import { createModeManager } from '../game-render/core/modeFactories'
 import { COMMAND_COLUMN_WIDTH } from './theme'
-import { attachDebugHandle, detachDebugHandle } from '../game-render/core/DebugHandle'
-import { wireDebugSources } from '../game-render/core/debugSources'
+import { attachDebugHandle, detachDebugHandle } from '../runtime/debug/DebugHandle'
+import { wireDebugSources } from '../runtime/debug/debugSources'
+import { sceneDebugExtras } from '../game-render/core/wireDebugHandle'
 import { AudioManager } from '../game-render/audio/AudioManager'
 import { attachSceneInput } from './sceneInput'
 
@@ -44,8 +45,15 @@ export default function ThreeContainer() {
     const unwire = wireCommands()
     const audio = new AudioManager()
     audio.playAmbient('ambient_desert')
-    const debug = attachDebugHandle(dispatchPick)
-    wireDebugSources(debug, handle, modes, canvas, audio)
+    const debug = attachDebugHandle(dispatchPick, {
+      renderInfo: handle.info(),
+      ...sceneDebugExtras({
+        scene: () => modes.scene,
+        camera: () => modes.active?.camera ?? handle.camera,
+        size: () => ({ width: canvas.clientWidth, height: canvas.clientHeight }),
+      }),
+    })
+    wireDebugSources(debug, audio)
     initLoop()
 
     let modeState = INITIAL_MODE_STATE

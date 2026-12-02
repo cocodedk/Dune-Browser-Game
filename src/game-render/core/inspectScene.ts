@@ -7,7 +7,7 @@
 
 import type { Camera, Object3D } from 'three'
 import { Quaternion, Vector3 } from 'three'
-import type { InspectedObject } from './DebugHandle'
+import type { InspectedObject } from '../../runtime/debug/DebugHandle'
 
 /**
  * Project every object in a scene to screen space.
