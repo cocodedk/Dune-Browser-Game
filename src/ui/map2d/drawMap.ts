@@ -1,7 +1,8 @@
 // src/ui/map2d/drawMap.ts
 // Draws the 2D map: a salt-flat backdrop, a time-of-day tint, one marker per
 // place coloured by owner, and the names of discovered places.
-// The backdrop is drawn once to an offscreen canvas and reused each frame.
+// The backdrop is drawn once, at a fixed size, to an offscreen canvas and
+// scaled onto the map each frame, so a window resize never redraws it.
 
 import { FACTION_CSS_COLORS } from '../../scene/factionColors'
 import { paletteForTime, type Rgb } from '../../scene/atmosphere'
@@ -43,6 +44,11 @@ const LCG_MODULUS = 4294967296
 /** Half the grain specks are teal, half rust. */
 const TEAL_GRAIN_SHARE = 0.5
 
+const MARKER_OUTLINE_PX = 1
+/** The offscreen backdrop's fixed size, scaled to fit any canvas. */
+const BACKDROP_WIDTH = 1600
+const BACKDROP_HEIGHT = 1000
+
 const LABEL_FONT = '600 13px system-ui, sans-serif'
 const LABEL_GAP_PX = 4
 const LABEL_OUTLINE_PX = 3
@@ -58,19 +64,20 @@ function seededRandom(seed: number): () => number {
   }
 }
 
+function waveY(band: number, x: number, width: number, height: number): number {
+  const phase = (x / width) * Math.PI * 2 * DUNE_WAVE_TURNS + band
+  return (band * height) / DUNE_BAND_COUNT + Math.sin(phase) * height * DUNE_WAVE_AMPLITUDE
+}
+
+/** Soft dune bands: each fills the strip between its wave and the next, so none overlap. */
 function drawDuneBands(ctx: CanvasRenderingContext2D, width: number, height: number): void {
-  const bandHeight = height / DUNE_BAND_COUNT
   ctx.globalAlpha = DUNE_BAND_ALPHA
   for (let band = 0; band < DUNE_BAND_COUNT; band++) {
-    ctx.fillStyle = band % 2 === 0 ? AMBER : RUST
-    const top = band * bandHeight
+    if (band % 2 === 1) continue
+    ctx.fillStyle = band % 4 === 0 ? AMBER : RUST
     ctx.beginPath()
-    ctx.moveTo(0, top + bandHeight)
-    for (let x = 0; x <= width; x += DUNE_WAVE_STEP_PX) {
-      const phase = (x / width) * Math.PI * 2 * DUNE_WAVE_TURNS + band
-      ctx.lineTo(x, top + Math.sin(phase) * height * DUNE_WAVE_AMPLITUDE)
-    }
-    ctx.lineTo(width, top + bandHeight)
+    for (let x = 0; x <= width; x += DUNE_WAVE_STEP_PX) ctx.lineTo(x, waveY(band, x, width, height))
+    for (let x = width; x >= 0; x -= DUNE_WAVE_STEP_PX) ctx.lineTo(x, waveY(band + 1, x, width, height))
     ctx.closePath()
     ctx.fill()
   }
@@ -88,9 +95,11 @@ function drawGrain(ctx: CanvasRenderingContext2D, width: number, height: number)
   ctx.globalAlpha = 1
 }
 
-/** The salt-flat backdrop for this size, drawn once and reused until the size changes. */
-function backdropFor(width: number, height: number): HTMLCanvasElement {
-  if (backdrop && backdrop.width === width && backdrop.height === height) return backdrop
+/** The salt-flat backdrop, drawn on first use and reused after that. */
+function getBackdrop(): HTMLCanvasElement {
+  if (backdrop) return backdrop
+  const width = BACKDROP_WIDTH
+  const height = BACKDROP_HEIGHT
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -125,6 +134,7 @@ function drawMarker(ctx: CanvasRenderingContext2D, village: Village, x: number, 
   ctx.arc(x, y, MARKER_RADIUS_PX, 0, Math.PI * 2)
   ctx.fillStyle = village.discovered ? FACTION_CSS_COLORS[village.owner] : UNDISCOVERED_COLOR
   ctx.fill()
+  ctx.lineWidth = MARKER_OUTLINE_PX
   ctx.strokeStyle = palette.ink
   ctx.stroke()
 }
@@ -146,7 +156,8 @@ export function drawMap(canvas: HTMLCanvasElement, villages: Village[], time: nu
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const { width, height } = canvas
-  ctx.drawImage(backdropFor(width, height), 0, 0)
+  if (width === 0 || height === 0) return
+  ctx.drawImage(getBackdrop(), 0, 0, width, height)
   drawTint(ctx, width, height, time)
   for (const village of villages) {
     const p = positionToCanvas(village.position, width, height)

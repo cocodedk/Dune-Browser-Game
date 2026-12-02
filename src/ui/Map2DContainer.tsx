@@ -31,22 +31,28 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 
 export default function Map2DContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const villages = useGameStore(s => s.world.villages)
-  const time = useGameStore(s => s.world.time)
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
 
+    // The engine mutates villages in place, so redraw on every store change
+    // rather than on a selected value that may keep the same reference.
+    function redraw(): void {
+      if (!canvas) return
+      const { world } = useGameStore.getState()
+      drawMap(canvas, world.villages, world.time)
+    }
     function resize(): void {
       if (!canvas) return
       canvas.width = canvas.clientWidth
       canvas.height = canvas.clientHeight
-      drawMap(canvas, villages, time)
+      redraw()
     }
     function onPointerDown(event: PointerEvent): void {
       if (!canvas) return
       const rect = canvas.getBoundingClientRect()
+      const { villages } = useGameStore.getState().world
       const id = pickNearest(canvas, villages, event.clientX - rect.left, event.clientY - rect.top)
       if (id) dispatchPick(id)
     }
@@ -55,11 +61,13 @@ export default function Map2DContainer() {
     observer.observe(canvas)
     resize()
     canvas.addEventListener('pointerdown', onPointerDown)
+    const unsubscribe = useGameStore.subscribe(redraw)
     return () => {
+      unsubscribe()
       observer.disconnect()
       canvas.removeEventListener('pointerdown', onPointerDown)
     }
-  }, [villages, time])
+  }, [])
 
   return (
     <div id="scene-container" style={styles.container}>
