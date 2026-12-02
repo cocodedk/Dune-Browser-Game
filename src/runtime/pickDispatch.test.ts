@@ -10,6 +10,7 @@ import { startDialogue } from '../game-engine/DialogueSystem'
 import { pushEvent } from '../game-engine/EventSystem'
 import { EventBus } from '../EventBus'
 import { dispatchPick } from './pickDispatch'
+import { decideVisit } from './VisitPolicy'
 
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -40,9 +41,10 @@ describe('dispatchPick', () => {
 
   it('opens a dialogue at the current village', () => {
     const here = world.player.location
+    const decided = decideVisit(world, here)
+    if (decided.kind !== 'dialogue') throw new Error(`expected a dialogue, got ${decided.kind}`)
     dispatchPick(here)
-    expect(startDialogue).toHaveBeenCalledTimes(1)
-    expect(vi.mocked(startDialogue).mock.calls[0][1]).toBe(here)
+    expect(startDialogue).toHaveBeenCalledWith(decided.treeId, here, decided.nodeId)
     expect(startTravel).not.toHaveBeenCalled()
     expect(EventBus.emit).toHaveBeenCalledWith(SELECTED, { villageId: here })
   })
@@ -56,6 +58,8 @@ describe('dispatchPick', () => {
     expect(EventBus.emit).toHaveBeenCalledWith(SELECTED, { villageId: here.id })
   })
 
+  // A refused map click stays quiet on purpose: it is an idle click on the
+  // globe, not a request (see onSpeakTo in commandHandlers.ts).
   it('does nothing and announces nothing when the pick is refused', () => {
     world.player.state = 'traveling'
     dispatchPick(otherVillageId())
