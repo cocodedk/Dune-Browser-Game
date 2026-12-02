@@ -27,7 +27,14 @@ import { marketDisclosed } from './game-engine/acts/openingDisclosure'
 
 // three.js is now the only renderer; Phaser is gone. Kept lazy so the 3D
 // chunk stays out of the initial payload.
-const GameContainer = lazy(() => import('./ui/ThreeContainer'))
+const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
+const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
+
+/** ?view=2d swaps the 3D renderer for the plain 2D map. */
+const VIEW_PARAM = 'view'
+const VIEW_2D = '2d'
+const GameContainer =
+  new URLSearchParams(window.location.search).get(VIEW_PARAM) === VIEW_2D ? Map2DContainer : ThreeContainer
 
 /**
  * The map IS the screen.
