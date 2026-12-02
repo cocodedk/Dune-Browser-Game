@@ -100,6 +100,17 @@ npm test
 npm run shop:new -- <name>
 ```
 
+### What the pre-commit hook runs
+
+The hook picks checks from the staged files (`scripts/check-tier.sh`); CI runs everything on
+every pull request.
+
+- **Docs only** (`*.md`, `docs/**`): the file-length check.
+- **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
+  `tsc --noEmit`, `vitest related` on staged files.
+- **Shops** (`*-shop/**`): length, eslint, `shop:check`, `vitest related`.
+- **Anything else**: all of the above plus `npm run build` and `npm test` (Playwright).
+
 ### What They Mean
 
 - `npm run build` runs TypeScript, Vite production build, and bundle-budget enforcement

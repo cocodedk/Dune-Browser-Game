@@ -4,10 +4,18 @@ set -eu
 # Enforce repository file-size rule before slower checks.
 scripts/check-file-length.sh
 
-# Fast smoke check: lint + type-check + build
-SMOKE_CMD="npm run lint && npx tsc --noEmit && npm run shop:check && npm run build"
-TEST_CMD="npm test"
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
 
-eval "$SMOKE_CMD"
-npm run test:unit
-eval "$TEST_CMD"
+# Run only the checks the staged files need (scripts/check-tier.sh).
+# CI still runs the full suite on every pull request.
+needs=$(printf '%s\n' "$staged" | scripts/check-tier.sh)
+code=$(printf '%s\n' "$staged" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
+has() { printf '%s\n' "$needs" | grep -qx "$1"; }
+
+if has lint && [ -n "$code" ]; then npx eslint $code; fi
+if has types; then npx tsc --noEmit; fi
+if has shop; then npm run shop:check; fi
+if has unit && [ -n "$code" ]; then npx vitest related --run --passWithNoTests $code; fi
+if has build; then npm run build; fi
+if has e2e; then npm test; fi
