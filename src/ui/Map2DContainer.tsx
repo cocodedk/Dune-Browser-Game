@@ -23,6 +23,8 @@ import { wireDebugExtras2d } from './map2d/debugExtras2d'
 import { startAmbientAudio } from './map2d/ambientAudio'
 import { attachInput2D } from './map2d/input2d'
 import type { EngineSignal } from '../game-render/core/SceneModes'
+import { drawPlayerMarker } from './map2d/drawPlayerMarker'
+import { wireDebugSources } from '../runtime/debug/debugSources'
 import type { Village } from '../types'
 
 /** A click this close to a marker's centre picks it. */
@@ -52,6 +54,7 @@ export default function Map2DContainer() {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
     wireDebugExtras2d(debug, () => canvasRef.current, () => world.villages)
+    wireDebugSources(debug)
     initLoop()
     const audio = startAmbientAudio()
     let modeState = INITIAL_MODE_STATE
@@ -68,6 +71,7 @@ export default function Map2DContainer() {
       // The engine changes villages in place, so repaint every frame.
       if (canvasRef.current) drawMap(canvasRef.current, world.villages, world.time)
       audio.update(world.time)
+      if (canvasRef.current) drawPlayerMarker(canvasRef.current, world)
       const next = readModeState(world)
       for (const signal of modeSignals(modeState, next)) apply(signal)
       modeState = next
@@ -97,6 +101,7 @@ export default function Map2DContainer() {
       if (!canvas) return
       const { world } = useGameStore.getState()
       drawMap(canvas, world.villages, world.time)
+      drawPlayerMarker(canvas, world)
     }
     function resize(): void {
       if (!canvas) return

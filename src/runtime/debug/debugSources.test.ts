@@ -25,4 +25,11 @@ describe('wireDebugSources', () => {
     expect(debug.lights).toBeUndefined()
     expect(debug.renderInfo).toBeUndefined()
   })
+
+  it('wires the engine affordances without an audio engine (the 2D host)', () => {
+    const debug = bareHandle()
+    wireDebugSources(debug)
+    expect(debug.audio).toBeUndefined()
+    expect(debug.player?.().location).toBe(world.player.location)
+  })
 })
