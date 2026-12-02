@@ -26,11 +26,11 @@ beforeEach(() => {
 
 describe('speaking to a named resident', () => {
   it('opens that person, not whoever the location lists first', () => {
-    // vell is Thufir Hawat; duke_armand (Duke Leto) is listed before him at
+    // vell is Castellan Brannock; duke_armand (Duke Leto) is listed before him at
     // Arrakeen, which is exactly the confusion this path exists to avoid.
     onSpeakTo({ characterId: 'vell' })
     expect(world.dialogue).not.toBeNull()
-    expect(currentNode()?.speaker).toBe('Thufir Hawat')
+    expect(currentNode()?.speaker).toBe('Castellan Brannock')
   })
 
   it('refuses with a reason while a conversation is open, never in silence', () => {

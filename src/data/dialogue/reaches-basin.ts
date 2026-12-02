@@ -9,10 +9,10 @@
 import type { DialogueNode } from '../../types'
 
 export const REACHES_BASIN_NODES: DialogueNode[] = [
-  // --- Overseer Krail — the Basin ------------------------------------------
+  // --- Overseer Dunmore — the Basin ------------------------------------------
   {
     id: 'krail_root',
-    speaker: 'Overseer Krail',
+    speaker: 'Overseer Dunmore',
     text:
       'Atreides. You are a long way from your father’s roof. The Basin runs ' +
       'eleven crews and loses two a season, which the ledger calls wastage and ' +
@@ -27,7 +27,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
   },
   {
     id: 'krail_wastage',
-    speaker: 'Overseer Krail',
+    speaker: 'Overseer Dunmore',
     text:
       'Makers, mostly. We work without thopter cover because cover costs more ' +
       'than crews do. You are welcome to think that says something about us. ' +
@@ -41,7 +41,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
   },
   {
     id: 'krail_relief',
-    speaker: 'Overseer Krail',
+    speaker: 'Overseer Dunmore',
     text:
       'Giedi Prime, when the Baron remembers we exist. A heighliner every ' +
       'seventy days, and every one of them arrives full of men who have never ' +
@@ -123,10 +123,10 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     choices: [{ id: 'zur_t1', text: 'I will remember that.', nextId: null }],
   },
 
-  // --- Sergeant Hallock — tired enough to be bought ------------------------
+  // --- Sergeant Brask — tired enough to be bought ------------------------
   {
     id: 'hallock_root',
-    speaker: 'Sergeant Hallock',
+    speaker: 'Sergeant Brask',
     text:
       'Do not stand where the tower can see you. I am eleven years in this ' +
       'garrison and I have been paid for four of them. I am not going to shoot ' +
@@ -141,7 +141,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
   },
   {
     id: 'hallock_price',
-    speaker: 'Sergeant Hallock',
+    speaker: 'Sergeant Brask',
     text:
       'Water for my section. Not spice — spice buys me a knife in the ration ' +
       'queue. Water, quietly, and I will tell you when the garrison is thin ' +
@@ -154,7 +154,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
   },
   {
     id: 'hallock_why',
-    speaker: 'Sergeant Hallock',
+    speaker: 'Sergeant Brask',
     text:
       'Because the Baron will not come to Arrakis and I will not leave it. ' +
       'Whatever happens here happens to me. It has never once happened to him.',

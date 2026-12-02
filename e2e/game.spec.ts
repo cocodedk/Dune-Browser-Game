@@ -191,9 +191,9 @@ test('a production pick action emits a logged event', async ({ page }) => {
 test('briefing dialogue is visible immediately after entering a new campaign, naming Duke Leto', async ({ page }) => {
   await enterGame(page)
 
-  await expect(page.locator('text=Duke Leto Atreides').first()).toBeVisible()
-  // Stilgar is Beat 4 content (W3d), never named this early.
-  await expect(page.locator('text=Stilgar')).not.toBeVisible()
+  await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()
+  // Harrow is Beat 4 content (W3d), never named this early.
+  await expect(page.locator('text=Harrow')).not.toBeVisible()
 })
 
 // Test 9 — completing both opening beats — lives in opening.spec.ts, split

@@ -54,8 +54,8 @@ describe.each([
   it('Fenring speaks at the root, Thufir at the second node, and the branch terminates', () => {
     const root = byId.get(rootId)!
     const thufir = byId.get(thufirId)!
-    expect(root.speaker).toBe('Count Fenring')
-    expect(thufir.speaker).toBe('Thufir Hawat')
+    expect(root.speaker).toBe('Auditor Sable Venn')
+    expect(thufir.speaker).toBe('Castellan Brannock')
     expect(root.choices[0].nextId).toBe(thufirId)
     expect(thufir.choices[0].nextId).toBeNull()
   })

@@ -21,7 +21,7 @@ test('travel is refused while a mandatory dialogue is open, with a visible reaso
   // Beat 2 (Thufir's ledger) auto-chained open; Beat 1 already unlocked the
   // destination list (destinationsDisclosed keys on BRIEFING_COMPLETE_FLAG)
   // — exactly the "Hagg enabled, still mid-Thufir" state the re-check found.
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await expect(page.locator('text=Known destinations')).toBeVisible()
 
   // 0x — the verifier's exact repro step.
@@ -63,7 +63,7 @@ test('mid-session New (StatusBar) starts a fresh campaign, auto-opens the briefi
   await enterGame(page)
   await chooseReply(page, /understand the numbers first/i)
   await chooseReply(page, /hear him out/i)
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
 
   page.on('dialog', dialog => dialog.accept())
   await page.getByRole('button', { name: 'New', exact: true }).click()
@@ -75,7 +75,7 @@ test('mid-session New (StatusBar) starts a fresh campaign, auto-opens the briefi
   // Arrakeen resident list whenever the dialogue auto-select lands, so a
   // page-wide name count raced real UI and flipped on scheduler luck
   // (measured: same tree, same fresh server — pass then fail).
-  await expect(page.locator('text=Duke Leto Atreides').first()).toBeVisible()
+  await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()
   await expect(page.locator('text=Show me the rest.')).toHaveCount(0)
 
   // The StatusBar spacebar fix: it must read the FRESH campaign's paused

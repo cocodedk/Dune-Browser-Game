@@ -4,10 +4,10 @@
 // speakers.test.ts enforces it, so a rename cannot leave a line orphaned.
 
 export const SPEAKER_ARCHETYPES: readonly string[] = [
-  'Atreides Envoy',
-  'Fremen Naib',
-  'Harkonnen Overseer',
-  'Imperial Legate',
-  'Smuggler Baron',
+  'Orrin Envoy',
+  'Clan Elder',
+  'Malvane Overseer',
+  'Company Agent',
+  'Runner Chief',
   'Village Elder',
 ]

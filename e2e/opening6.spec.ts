@@ -32,9 +32,9 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
   // Beat 7's debrief opens, whichever band the reserve line lands in —
   // walked past rather than asserted on: opening-q1-debrief.ts's reply text
   // ("Go on." / "Understood.") is identical across all three bands.
-  await expect(page.locator('text=Count Fenring').first()).toBeVisible()
+  await expect(page.locator('text=Auditor Sable Venn').first()).toBeVisible()
   await chooseReply(page, /Go on/i)
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
   await expect(page.locator('text=/Act 1 continues: strengthen your position/')).toBeVisible()

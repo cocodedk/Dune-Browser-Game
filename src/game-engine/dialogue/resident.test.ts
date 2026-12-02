@@ -7,7 +7,7 @@ import { INITIAL_CHARACTERS } from '../../data/characters'
 describe('isGenericSpeaker', () => {
   it('recognises the location-agnostic placeholders', () => {
     expect(isGenericSpeaker('Village Elder')).toBe(true)
-    expect(isGenericSpeaker('Harkonnen Overseer')).toBe(true)
+    expect(isGenericSpeaker('Malvane Overseer')).toBe(true)
   })
 
   it('does not treat a real character as a placeholder', () => {
@@ -25,7 +25,7 @@ describe('isGenericSpeaker', () => {
 
 describe('displaySpeaker', () => {
   it('names the resident when the line is generic', () => {
-    expect(displaySpeaker('Village Elder', 'Overseer Krail')).toBe('Overseer Krail')
+    expect(displaySpeaker('Village Elder', 'Overseer Dunmore')).toBe('Overseer Dunmore')
   })
 
   it('keeps a scripted speaker even when someone else lives there', () => {

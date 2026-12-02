@@ -3,7 +3,7 @@ import type { DialogueNode } from '../types';
 export const smugglerOutpost: DialogueNode[] = [
   {
     id: 'smug_greet',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'Well, well. Fresh dust on your boots and a strange look in your eyes. I deal in spice, off-worlder -- not sentiment. What do you want?',
     choices: [
       {
@@ -27,7 +27,7 @@ export const smugglerOutpost: DialogueNode[] = [
   },
   {
     id: 'smug_deal',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'A deal. Now that is a word I like. I move spice where the Harkonnen cannot reach. My terms: I keep seventy percent. You get reliability.',
     choices: [
       {
@@ -46,7 +46,7 @@ export const smugglerOutpost: DialogueNode[] = [
   },
   {
     id: 'smug_negotiated',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'Fifty-fifty? Bold. But you have nerve, and nerve counts out here. All right -- we split evenly. Betray me and the desert buries you.',
     choices: [
       {
@@ -59,7 +59,7 @@ export const smugglerOutpost: DialogueNode[] = [
   },
   {
     id: 'smug_threaten',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'Threats? In my own outpost? The Harkonnen pay well for people like you -- as examples. Last chance: trade or leave.',
     choices: [
       {
@@ -78,7 +78,7 @@ export const smugglerOutpost: DialogueNode[] = [
   },
   {
     id: 'smug_info',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'Information costs spice, off-worlder. The Guild ships it, the Harkonnen hoard it, and I move it past them both. There is opportunity for anyone smart enough to see it.',
     choices: [
       {
@@ -96,7 +96,7 @@ export const smugglerOutpost: DialogueNode[] = [
   },
   {
     id: 'smug_settled',
-    speaker: 'Smuggler Baron',
+    speaker: 'Runner Chief',
     text: 'Pleasure doing business. Spice flows, credits follow, and the desert stays silent about our arrangement.',
     choices: [
       {

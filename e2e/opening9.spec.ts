@@ -63,5 +63,5 @@ test('arriving at Hagg selects it in the panel with a DOM Speak/resident path, n
 
   await expect(page.getByRole('heading', { name: 'Hagg', exact: true })).toBeVisible()
   await expect(page.locator('text=PEOPLE HERE')).toBeVisible()
-  await expect(page.getByRole('button', { name: /Shishakli/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Joss/ })).toBeVisible()
 })

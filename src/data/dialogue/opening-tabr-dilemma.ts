@@ -2,7 +2,7 @@
 // Beat 6 — the Tabr gift dilemma (docs/PRD/game-completion/
 // 03-opening-experience.md "Teaching sequence" Beat 6: "The Tabr route
 // teaches that relationships can cost the same resource used for tribute.
-// Chani and Ramallo provide the context; a gift has a previewed cost and
+// Isra and Ramallo provide the context; a gift has a previewed cost and
 // loyalty gain... The opening must not script the decision."). Its own
 // dedicated tree (TABR_DILEMMA_TREE_ID), for the same cross-location
 // reward-budget reason opening-briefing.ts's header states.
@@ -23,7 +23,7 @@ import type { DialogueNode } from '../../types'
 export const TABR_DILEMMA_NODES: DialogueNode[] = [
   {
     id: 'tabr_dilemma_root',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text:
       'Tabr is not Red Wall. We do not know your name here, and trust is ' +
       'not a thing you win in one conversation. But there is a road open to ' +
@@ -35,7 +35,7 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
   },
   {
     id: 'tabr_dilemma_ramallo',
-    speaker: 'Reverend Mother Ramallo',
+    speaker: 'Old Wenna',
     text:
       'A gift of spice earns trust here, the way it earns trust anywhere — ' +
       'twenty measures spent for eight measures of loyalty gained, each ' +
@@ -48,7 +48,7 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
   },
   {
     id: 'tabr_dilemma_close',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text:
       'Then you keep what you have, and Tabr stays a place you have ' +
       'visited, not a place that answers to you. Neither road fails you ' +

@@ -36,7 +36,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await advanceUntilArrived(page, 'sietch_tabr')
 
   // Beat 6: story/tabr_dilemma auto-opens once, unprompted, on arrival.
-  await expect(page.locator('text=Chani').first()).toBeVisible()
+  await expect(page.locator('text=Isra').first()).toBeVisible()
 
   // Decline path: close it early — legal per 03 ("must not script the
   // decision"), unlike Beat 4's mandatory trust exchange.
@@ -104,9 +104,9 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await expect(page.locator('text=Your house falls')).toHaveCount(0)
 
   // Beat 7's debrief: Fenring's state-specific line, then Thufir's summary.
-  await expect(page.locator('text=Count Fenring').first()).toBeVisible()
+  await expect(page.locator('text=Auditor Sable Venn').first()).toBeVisible()
   await chooseReply(page, /Go on/i)
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
   // The objective surface moves past the opening chain.

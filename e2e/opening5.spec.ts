@@ -69,7 +69,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   const tabrAtRedWall = page.getByRole('button', { name: /Sietch Tabr/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'sietch_tabr')
-  await expect(page.locator('text=Chani').first()).toBeVisible()
+  await expect(page.locator('text=Isra').first()).toBeVisible()
   await clickButton(page, '×') // decline the dilemma dialogue itself — legal
 
   // Each gift awaited to visible loyalty text before the next click
@@ -91,9 +91,9 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await clickButton(page, 'Full (', false)
   await clickButton(page, 'Settle')
 
-  await expect(page.locator('text=Count Fenring').first()).toBeVisible()
+  await expect(page.locator('text=Auditor Sable Venn').first()).toBeVisible()
   await chooseReply(page, /Go on/i)
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
   await expect(page.locator('text=/Act 1 continues: strengthen your position/')).toBeVisible()

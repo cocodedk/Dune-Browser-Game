@@ -3,7 +3,7 @@ import type { DialogueNode } from '../types';
 export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_arrive',
-    speaker: 'Atreides Envoy',
+    speaker: 'Orrin Envoy',
     text: 'Welcome. House Atreides remembers its oaths -- even on Arrakis, where oaths are cheap and blood is dear. What brings you to our embassy?',
     choices: [
       {
@@ -27,7 +27,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   },
   {
     id: 'atk_pledge',
-    speaker: 'Atreides Envoy',
+    speaker: 'Orrin Envoy',
     text: 'Duke Leto placed his trust in Arrakis and its people. If you share that conviction, we will stand by you. But beware -- loyalty to Atreides carries a price.',
     choices: [
       {
@@ -46,7 +46,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   },
   {
     id: 'atk_caution',
-    speaker: 'Atreides Envoy',
+    speaker: 'Orrin Envoy',
     text: 'Prudence is wise. The Harkonnen ravage the south, the Emperor watches from above, and the Fremen wait beneath the sand. We offer partnership -- not subjugation.',
     choices: [
       {
@@ -65,7 +65,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   },
   {
     id: 'atk_refuse',
-    speaker: 'Atreides Envoy',
+    speaker: 'Orrin Envoy',
     text: 'A pity. House Atreides does not compel -- we persuade. But remember: on Arrakis, those without allies are easily buried.',
     choices: [
       {
@@ -84,7 +84,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   },
   {
     id: 'atk_aligned',
-    speaker: 'Atreides Envoy',
+    speaker: 'Orrin Envoy',
     text: 'Then it is settled. House Atreides does not abandon its own. Walk with honor, and we walk with you.',
     choices: [
       {

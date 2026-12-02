@@ -11,10 +11,10 @@ import type { DialogueNode } from '../../types'
 import { ACT2_NODES_B } from './act2-b'
 
 export const ACT2_NODES: DialogueNode[] = [
-  // --- Gurney Halleck --------------------------------------------------
+  // --- Tamsin Rook --------------------------------------------------
   {
     id: 'voss_arrival_root',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'I have seen your crews. They are excellent at digging and they will die ' +
       'in the first hour of anything else. That is not an insult to them — ' +
@@ -29,7 +29,7 @@ export const ACT2_NODES: DialogueNode[] = [
   },
   {
     id: 'voss_teach',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'Give me crews and time and I will give you soldiers. Without me they ' +
       'will get competent and stop. With me they get past that. It is a slower ' +
@@ -38,7 +38,7 @@ export const ACT2_NODES: DialogueNode[] = [
   },
   {
     id: 'voss_cost',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'Correct. And every hand earning is a hand that cannot hold a sietch when ' +
       'the raiders come. I am not telling you which to choose. I am telling you ' +
@@ -51,7 +51,7 @@ export const ACT2_NODES: DialogueNode[] = [
   },
   {
     id: 'voss_yet',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'No. They have been busy elsewhere and you have been useful to them ' +
       'quiet. Both of those things expire.',
@@ -60,7 +60,7 @@ export const ACT2_NODES: DialogueNode[] = [
   },
   {
     id: 'voss_drilling_root',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'They held. That is worth saying plainly, because it will not always be ' +
       'true and you should know what it sounds like when it is.',
@@ -71,7 +71,7 @@ export const ACT2_NODES: DialogueNode[] = [
   },
   {
     id: 'voss_cost_of',
-    speaker: 'Gurney Halleck',
+    speaker: 'Tamsin Rook',
     text:
       'Fewer than it should have. Sand favours whoever is already lying down in ' +
       'it, and they were. That was training, not luck.',

@@ -9,10 +9,10 @@ import type { DialogueNode } from '../../types'
 import { DESERT_NODES_B } from './act1-desert-b'
 
 export const DESERT_NODES: DialogueNode[] = [
-  // --- Stilgar ---------------------------------------------------------
+  // --- Harrow ---------------------------------------------------------
   {
     id: 'shadir_wary_root',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Offworlders come to Red Wall twice. Once to count us, once to ask for ' +
       'something. You have not counted yet, so you are early.',
@@ -27,7 +27,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_need',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Water. Always water. After that, to be left to work without a Harkonnen ' +
       'standing over the harvest counting what he has not earned.',
@@ -40,7 +40,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_blunt',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'At least you said it plainly. The last one spent an hour arriving at it ' +
       'and thought we had not noticed where he was going.',
@@ -49,7 +49,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_considering_root',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'The sietch has been talking about you. Not warmly — but they have been ' +
       'talking, and last season they would not have bothered.',
@@ -60,7 +60,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_settle',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Come back when you have nothing to ask for. That is the visit that ' +
       'counts.',
@@ -68,7 +68,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_pledged_root',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Our people are yours to send. Understand what that means: if you spend ' +
       'them badly, I will not be able to give you more, and I will not want to.',
@@ -80,17 +80,17 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'shadir_work',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'The shallows south of here still give. The deep pans give more and take ' +
       'more. Choose by what the Emperor is asking this month.',
     choices: [{ id: 'shadir_wk1', text: 'Understood.', nextId: null }],
   },
 
-  // --- Chani, the scout ----------------------------------------------------
+  // --- Isra, the scout ----------------------------------------------------
   {
     id: 'ysane_first_meeting_root',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text:
       'You walked here from the thopter in the open. In daylight. I watched, ' +
       'in case I had to explain to someone what happened to you.',
@@ -102,7 +102,7 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'ysane_show',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text:
       'There is always a line where the rock holds the sand still. Walk it and ' +
       'the desert does not notice you. Ignore it and it does.',
@@ -111,14 +111,14 @@ export const DESERT_NODES: DialogueNode[] = [
   },
   {
     id: 'ysane_made',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text: 'So did the last one. Twice.',
     choices: [{ id: 'ysane_m1', text: 'Point taken.', nextId: null,
       effect: { loyaltyDelta: 2 } }],
   },
   {
     id: 'ysane_recruited_root',
-    speaker: 'Chani',
+    speaker: 'Isra',
     text:
       'I know six ways off this ridge and four of them are not on any map you ' +
       'own. Tell me where you are going and I will shorten it.',
