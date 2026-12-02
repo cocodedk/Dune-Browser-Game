@@ -14,7 +14,6 @@ Built with React 18, TypeScript 5, and Vite. Runs entirely in the browser — no
 
 ## Automation
 
-- [CI workflow](.github/workflows/ci.yml): Lint + type-check + build on every PR
 - [Release workflow](.github/workflows/release.yml): Semver bump, build, GitHub Release
 - [Pages deployment](.github/workflows/deploy-pages.yml): Bilingual marketing site deploy
 - [Container publish](.github/workflows/publish-container.yml): Docker image → GHCR

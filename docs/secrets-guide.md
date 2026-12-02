@@ -8,7 +8,6 @@ All workflows use GitHub's automatically-provided tokens:
 
 | Workflow | Token used | Auto-provided? |
 |----------|-----------|----------------|
-| CI (`ci.yml`) | `GITHUB_TOKEN` | ✅ Yes |
 | Release (`release.yml`) | `GITHUB_TOKEN` | ✅ Yes |
 | GitHub Pages (`deploy-pages.yml`) | OIDC `id-token` | ✅ Yes |
 | Container Registry (`publish-container.yml`) | `GITHUB_TOKEN` | ✅ Yes |

@@ -102,8 +102,9 @@ npm run shop:new -- <name>
 
 ### What the pre-commit hook runs
 
-The hook picks checks from the staged files (`scripts/check-tier.sh`); CI runs everything on
-every pull request.
+The hook picks checks from the staged files (`scripts/check-tier.sh`). It is the only gate:
+GitHub runs no lint, build or test job on pull requests. Screen-tier commits ("anything else"
+below) run the Playwright suite, and the WebMCP play scripts once they land (S115).
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
 - **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
@@ -111,8 +112,6 @@ every pull request.
   are staged).
 - **Shops** (`*-shop/**`): the engine checks plus `shop:check`.
 - **Anything else**: all of the above plus `npm run build` and `npm test` (Playwright).
-
-CI does not run `shop:check`; the hook is its only gate.
 
 ### What They Mean
 

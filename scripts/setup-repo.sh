@@ -2,7 +2,6 @@
 # scripts/setup-repo.sh
 # Applies repository settings and branch protection.
 # Prerequisites: gh CLI authenticated with admin rights on the repo.
-# Run AFTER the first CI workflow run so the status check name is registered.
 set -eu
 
 REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
@@ -23,16 +22,13 @@ gh repo edit "$REPO" \
 echo "✓ Merge strategy: squash + rebase only, auto-delete head branches"
 
 # ── Branch protection ─────────────────────────────────────────────────────────
-# "contexts" matches the CI job name defined in .github/workflows/ci.yml ("verify")
+# No required status checks: the local pre-commit hook is the only gate.
 gh api \
   --method PUT \
   "/repos/$REPO/branches/$DEFAULT_BRANCH/protection" \
   --input - <<'PROTECTION_EOF'
 {
-  "required_status_checks": {
-    "strict": true,
-    "contexts": ["verify"]
-  },
+  "required_status_checks": null,
   "enforce_admins": true,
   "required_pull_request_reviews": {
     "dismiss_stale_reviews": true,
@@ -56,7 +52,6 @@ printf '# All files — repo owner review required on every PR.\n* @%s\n' "$OWNE
 echo "✓ .github/CODEOWNERS written"
 echo ""
 echo "Active on $DEFAULT_BRANCH:"
-echo "  - CI job 'verify' must pass before merge"
 echo "  - 1 PR review required (stale reviews dismissed on new commits)"
 echo "  - No force pushes · No branch deletion · Linear history"
 echo "  - Applies to admins"
