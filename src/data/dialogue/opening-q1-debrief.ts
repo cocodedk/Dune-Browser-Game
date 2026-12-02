@@ -1,7 +1,7 @@
 // src/data/dialogue/opening-q1-debrief.ts
 // Beat 7's post-settlement debrief (docs/PRD/game-completion/
 // 03-opening-experience.md "Teaching sequence" Beat 7: "The player confirms
-// once. Count Fenring delivers a state-specific response; Thufir gives a
+// once. Auditor Sable Venn delivers a state-specific response; Thufir gives a
 // one-paragraph operational summary."). Own dedicated tree
 // (Q1_DEBRIEF_TREE_ID) for the usual cross-location reward-budget reason.
 //
@@ -33,7 +33,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   // --- full ------------------------------------------------------------
   {
     id: 'q1_debrief_full',
-    speaker: 'Count Fenring',
+    speaker: 'Auditor Sable Venn',
     text:
       'Full to the measure, and early enough that I need invent no kind ' +
       'words to cover a shortfall. The Emperor collects what he is owed, ' +
@@ -42,7 +42,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   },
   {
     id: 'q1_debrief_full_thufir',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'The ledger’s clean: the first tribute is closed with nothing ' +
       'carried forward, and the Emperor’s patience stands at its full ' +
@@ -54,7 +54,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   // --- partial (two variants — W3h: magnitude, qualitatively, no digits) --
   {
     id: 'q1_debrief_partial_near',
-    speaker: 'Count Fenring',
+    speaker: 'Auditor Sable Venn',
     text:
       'Not the full sum, but close enough that I will not trouble the ' +
       'Emperor with the difference — this time. The balance is noted, ' +
@@ -64,7 +64,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   },
   {
     id: 'q1_debrief_partial_bare',
-    speaker: 'Count Fenring',
+    speaker: 'Auditor Sable Venn',
     text:
       'The bare minimum, my lord, and not a measure more. The Emperor ' +
       'accepts it — this time — but a habit of scraping the floor is not ' +
@@ -73,7 +73,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   },
   {
     id: 'q1_debrief_partial_thufir',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'The first tribute is closed, but not cleanly — what we didn’t pay ' +
       'is carried forward as arrears, with the usual surcharge added on ' +
@@ -85,7 +85,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   // --- short ---------------------------------------------------------------
   {
     id: 'q1_debrief_short',
-    speaker: 'Count Fenring',
+    speaker: 'Auditor Sable Venn',
     text:
       'Considerably short, my lord, and the Emperor’s patience is not an ' +
       'account you may draw against indefinitely. I have recorded what ' +
@@ -95,7 +95,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   },
   {
     id: 'q1_debrief_short_thufir',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'The first tribute is closed the hard way — the Emperor’s patience ' +
       'took a real loss, and the shortfall carries forward in full, no ' +

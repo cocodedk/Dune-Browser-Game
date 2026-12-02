@@ -14,7 +14,7 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   await enterGame(page)
 
   // Beat 1 is open and named — the auto-open (runtime/openingBriefing.ts).
-  await expect(page.locator('text=Duke Leto Atreides').first()).toBeVisible()
+  await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()
   // Progressive disclosure: the tribute ledger has not appeared yet — gated
   // on ledger.read, which Beat 2 has not set.
   await expect(page.locator('text=Imperial Tribute')).toHaveCount(0)
@@ -31,7 +31,7 @@ test('entering a new campaign and completing both opening beats reveals the ledg
 
   // Beat 2 (Thufir) auto-chained in the instant Beat 1 closed
   // (DialogueSystem.ts's endDialogue) — an intermediate checkpoint.
-  await expect(page.locator('text=Thufir Hawat').first()).toBeVisible()
+  await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await expect(page.locator('text=Travel to Red Wall Sietch')).toHaveCount(0) // not yet — Beat 2 still open
 
   // Beat 2, walked to its end.

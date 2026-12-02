@@ -10,7 +10,7 @@ import { REACHES_STATES } from './dialogueStates.reaches'
 import { LATER_ACT_STATES } from './dialogueStates.later'
 
 export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
-  // --- Duke Leto Atreides -------------------------------------------------------
+  // --- Lord Aurel Orrin -------------------------------------------------------
   {
     id: 'duke.after_revelation',
     characterId: 'duke_armand',
@@ -30,7 +30,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'duke_briefing_root',
   },
 
-  // --- Thufir Hawat, the ledger ------------------------------------------
+  // --- Castellan Brannock, the ledger ------------------------------------------
   {
     id: 'vell.in_arrears',
     characterId: 'vell',
@@ -44,7 +44,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'vell_ledger_root',
   },
 
-  // --- Count Fenring, the Emperor's patience ----------------------------
+  // --- Auditor Sable Venn, the Emperor's patience ----------------------------
   {
     id: 'corvin.final_demand',
     characterId: 'corvin',
@@ -70,7 +70,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'corvin_formal_root',
   },
 
-  // --- Stilgar, the first pledge ------------------------------------
+  // --- Harrow, the first pledge ------------------------------------
   {
     id: 'shadir.pledged',
     characterId: 'shadir',
@@ -90,7 +90,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'shadir_wary_root',
   },
 
-  // --- Chani, the scout --------------------------------------------------
+  // --- Isra, the scout --------------------------------------------------
   {
     id: 'ysane.recruited',
     characterId: 'ysane',
@@ -104,7 +104,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'ysane_first_meeting_root',
   },
 
-  // --- Reverend Mother Ramallo, the rituals -----------------------------------------
+  // --- Old Wenna, the rituals -----------------------------------------
   {
     id: 'sova.ritual_available',
     characterId: 'sova',
@@ -124,7 +124,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'sova_greeting_root',
   },
 
-  // --- Shishakli, prospecting tutor ------------------------------------------
+  // --- Joss, prospecting tutor ------------------------------------------
   {
     id: 'pell.taught',
     characterId: 'pell',

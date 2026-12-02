@@ -51,7 +51,7 @@ test('keyboard-only traversal reaches every required opening control with no mou
   await tabToButtonAndActivate(page, /Red Wall Sietch/)
   await advanceUntilArrived(page, 'red_wall_sietch')
 
-  // Beat 4's auto-opened Stilgar dialogue (transaction branch).
+  // Beat 4's auto-opened Harrow dialogue (transaction branch).
   await tabToButtonAndActivate(page, /fair exchange/i)
   await tabToButtonAndActivate(page, /Agreed/i)
 

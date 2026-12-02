@@ -1,5 +1,5 @@
 // src/data/dialogue/opening-redwall-trust.ts
-// Beat 4 — Stilgar tests the newcomer, then extends trust (docs/PRD/
+// Beat 4 — Harrow tests the newcomer, then extends trust (docs/PRD/
 // game-completion/03-opening-experience.md "Teaching sequence" Beat 4). Its
 // own dedicated tree (REDWALL_TRUST_TREE_ID), for the same cross-location
 // reward-budget reason opening-briefing.ts's header states, and because
@@ -38,7 +38,7 @@ import type { DialogueNode } from '../../types'
 export const REDWALL_TRUST_NODES: DialogueNode[] = [
   {
     id: 'redwall_trust_root',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'You crossed two hops of open sand to stand in my sietch, son of ' +
       'Atreides. Tell me plainly — why should Red Wall put its water and ' +
@@ -60,7 +60,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
   },
   {
     id: 'redwall_trust_ack_solidarity',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Then we are already speaking one language — Fremen have said as ' +
       'much to each other longer than your house has held this planet. ' +
@@ -76,7 +76,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
   },
   {
     id: 'redwall_trust_ack_transaction',
-    speaker: 'Stilgar',
+    speaker: 'Harrow',
     text:
       'Fair. That word carries weight here — the desert punishes anyone ' +
       'who breaks a bargain, us included. Keep to it, and Red Wall keeps ' +

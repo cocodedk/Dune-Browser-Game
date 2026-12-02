@@ -3,7 +3,7 @@ import type { DialogueNode } from '../types';
 export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_summon',
-    speaker: 'Imperial Legate',
+    speaker: 'Company Agent',
     text: 'By order of the Padishah Emperor, this territory is subject to Imperial oversight. You will present your spice tribute. Am I understood?',
     choices: [
       {
@@ -28,7 +28,7 @@ export const emperorDelegation: DialogueNode[] = [
   },
   {
     id: 'emp_paid',
-    speaker: 'Imperial Legate',
+    speaker: 'Company Agent',
     text: 'Wise. The Emperor appreciates compliance. Your contribution will be noted in the Imperial record. Continue your operations -- under our watchful eye.',
     choices: [
       {
@@ -47,7 +47,7 @@ export const emperorDelegation: DialogueNode[] = [
   },
   {
     id: 'emp_negotiate',
-    speaker: 'Imperial Legate',
+    speaker: 'Company Agent',
     text: 'Negotiate? With the Imperial delegation? There is a protocol for this. You may petition for a reduced rate -- if you offer something of equal value in return.',
     choices: [
       {
@@ -66,7 +66,7 @@ export const emperorDelegation: DialogueNode[] = [
   },
   {
     id: 'emp_concede',
-    speaker: 'Imperial Legate',
+    speaker: 'Company Agent',
     text: 'Acceptable -- this time. The Emperor is patient, but his patience has a price. Do not test it again.',
     choices: [
       {
@@ -79,7 +79,7 @@ export const emperorDelegation: DialogueNode[] = [
   },
   {
     id: 'emp_defy',
-    speaker: 'Imperial Legate',
+    speaker: 'Company Agent',
     text: 'Defiance. The Sardaukar have broken greater men than you. Consider this a formal warning -- the next delegation will not be diplomats.',
     choices: [
       {

@@ -98,7 +98,7 @@ export const villageLeader: DialogueNode[] = [
 export const harkonnenStronghold: DialogueNode[] = [
   {
     id: 'hk_start',
-    speaker: 'Harkonnen Overseer',
+    speaker: 'Malvane Overseer',
     text: 'Halt. This settlement answers to House Harkonnen. State your business -- and choose your words carefully, off-worlder.',
     choices: [
       {
@@ -122,7 +122,7 @@ export const harkonnenStronghold: DialogueNode[] = [
   },
   {
     id: 'hk_suspicious',
-    speaker: 'Harkonnen Overseer',
+    speaker: 'Malvane Overseer',
     text: 'Curious, are you? Curiosity is expensive out here. The Baron does not appreciate spies in his settlements. Make yourself useful or make yourself scarce.',
     choices: [
       {
@@ -140,7 +140,7 @@ export const harkonnenStronghold: DialogueNode[] = [
   },
   {
     id: 'hk_bribed',
-    speaker: 'Harkonnen Overseer',
+    speaker: 'Malvane Overseer',
     text: 'Sensible. You may pass -- this time. Cross us again and the desert will be the least of your concerns. We are watching.',
     choices: [
       {
@@ -153,7 +153,7 @@ export const harkonnenStronghold: DialogueNode[] = [
   },
   {
     id: 'hk_dismissed',
-    speaker: 'Harkonnen Overseer',
+    speaker: 'Malvane Overseer',
     text: 'Bold words for a dead man walking. Leave now -- before I change my mind about letting you walk at all.',
     choices: [
       {

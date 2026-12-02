@@ -5,10 +5,10 @@
 import type { DialogueNode } from '../../types'
 
 export const ACT2_NODES_B: DialogueNode[] = [
-  // --- Liet-Kynes -----------------------------------------------------
+  // --- Surveyor Elio Marr -----------------------------------------------------
   {
     id: 'vast_proposal_root',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'I can make part of this planet hold water. Not quickly — decades, ' +
       'properly done, and I will not see the end of it. What I need is people, ' +
@@ -21,7 +21,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'vast_cost',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'Everything they would have dug, and it never comes back as spice. Worse: ' +
       'where the green takes properly, the sand stops giving at all. No blows, ' +
@@ -34,7 +34,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'vast_gives',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'Ground that holds people. Sietches that stop losing a tenth of their ' +
       'young to the crossing. The Fremen have been told what this planet is for ' +
@@ -48,7 +48,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'vast_gardens',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'You are owed spice by a man who will be owed spice by someone else long ' +
       'after you are recalled. I am proposing the only thing here that outlasts ' +
@@ -60,7 +60,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'vast_planting_root',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'The first plantings have taken. They will not look like anything for a ' +
       'long while — that is normal, and it is the part that makes people stop.',
@@ -71,17 +71,17 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'vast_long',
-    speaker: 'Liet-Kynes',
+    speaker: 'Surveyor Elio Marr',
     text:
       'Long enough that you will be tempted to pull the crews twice before it ' +
       'does. Both times it will look like the sensible decision.',
     choices: [{ id: 'vast_l1', text: 'Noted.', nextId: null }],
   },
 
-  // --- Lady Jessica ----------------------------------------------------------
+  // --- Odile Orrin ----------------------------------------------------------
   {
     id: 'maren_counsel_root',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'Your father governs as though the ledger were the whole of it. He is not ' +
       'wrong, only incomplete. Every name you learn out there is worth a column ' +
@@ -94,7 +94,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'maren_names',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'No. They pay everything after the tribute. The Harkonnens held this ' +
       'planet for eighty years and could not raise a single sietch to fight for ' +
@@ -104,7 +104,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'maren_next',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'The naibs first — they decide what their people believe about you before ' +
       'you have said anything. And the smuggler, because he tells the truth for ' +
@@ -113,7 +113,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'maren_alone_root',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'They have taken him as surety and called it a summons. So it is you now, ' +
       'and everyone downstairs is waiting to find out whether that is different.',
@@ -125,7 +125,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'maren_different',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'Then let it be different in the desert first. Whatever you build out ' +
       'there is the only part of this they cannot summon.',
@@ -133,7 +133,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
   },
   {
     id: 'maren_take',
-    speaker: 'Lady Jessica',
+    speaker: 'Odile Orrin',
     text:
       'Not while you are producing. That is the whole of your protection, and ' +
       'it is worth knowing precisely how thin it is.',

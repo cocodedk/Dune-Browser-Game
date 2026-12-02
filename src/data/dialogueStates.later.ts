@@ -36,7 +36,7 @@ export const LATER_ACT_STATES: DialogueStateDef[] = [
     rootNodeId: 'vast_proposal_root',
   },
 
-  // --- Lady Jessica --------------------------------------------------------
+  // --- Odile Orrin --------------------------------------------------------
   {
     id: 'maren.alone',
     characterId: 'maren',
@@ -50,7 +50,7 @@ export const LATER_ACT_STATES: DialogueStateDef[] = [
     rootNodeId: 'maren_counsel_root',
   },
 
-  // --- Glossu Rabban, the field commander ----------------------------------
+  // --- Gorse Malvane, the field commander ----------------------------------
   {
     id: 'varn.losing',
     characterId: 'varn',
@@ -78,7 +78,7 @@ export const LATER_ACT_STATES: DialogueStateDef[] = [
     rootNodeId: 'baron_truce_root',
   },
 
-  // --- Esmar Tuek, the market --------------------------------------------
+  // --- Pell Varga, the market --------------------------------------------
   {
     id: 'meko.regular',
     characterId: 'meko',

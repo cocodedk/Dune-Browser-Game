@@ -22,7 +22,7 @@ import type { DialogueNode } from '../../types'
 export const BRIEFING_NODES: DialogueNode[] = [
   {
     id: 'briefing_root',
-    speaker: 'Duke Leto Atreides',
+    speaker: 'Lord Aurel Orrin',
     text:
       'Arrakis is not a gift, whatever the Emperor calls it. He has placed us ' +
       'here to fail where he can watch it happen, and the price of failing ' +
@@ -38,7 +38,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
   },
   {
     id: 'briefing_ack_practical',
-    speaker: 'Duke Leto Atreides',
+    speaker: 'Lord Aurel Orrin',
     text:
       'Good. Thufir has the figures exactly, to the measure — hear him out ' +
       'before you go anywhere near the desert.',
@@ -49,7 +49,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
   },
   {
     id: 'briefing_ack_skeptical',
-    speaker: 'Duke Leto Atreides',
+    speaker: 'Lord Aurel Orrin',
     text:
       'No one is asking them to hand over anything. Trust is earned at ' +
       'walking distance from here, not demanded by a title none of them ' +
@@ -61,7 +61,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
   },
   {
     id: 'briefing_ack_personal',
-    speaker: 'Duke Leto Atreides',
+    speaker: 'Lord Aurel Orrin',
     text: 'Then don’t. Go carefully, and go informed — Thufir first.',
     choices: [
       { id: 'briefing_ack_personal_1', text: 'I will.', nextId: null,

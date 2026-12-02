@@ -3,7 +3,7 @@
 //
 // The location-agnostic conversation trees — village_leader,
 // harkonnen_stronghold and the rest — name their speaker "Village Elder" or
-// "Harkonnen Overseer", because they are written to work anywhere. The 3D
+// "Malvane Overseer", because they are written to work anywhere. The 3D
 // character card, meanwhile, resolves the person who actually lives there.
 //
 // So a player at the Imperial Basin was shown a portrait captioned "Overseer
@@ -19,9 +19,9 @@
  */
 const GENERIC_SPEAKERS = new Set([
   'Village Elder',
-  'Harkonnen Overseer',
-  'Fremen Naib',
-  'Atreides Envoy',
+  'Malvane Overseer',
+  'Clan Elder',
+  'Orrin Envoy',
   'Imperial Delegate',
   'Settlement Leader',
   'A voice',

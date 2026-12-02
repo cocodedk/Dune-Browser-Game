@@ -3,7 +3,7 @@ import type { DialogueNode } from '../types';
 export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_start',
-    speaker: 'Fremen Naib',
+    speaker: 'Clan Elder',
     text: 'The Maker\'s path brought you here -- or was it desperation? Our sietch has sheltered many who could not shelter themselves. Speak.',
     choices: [
       {
@@ -27,7 +27,7 @@ export const fremenSietch: DialogueNode[] = [
   },
   {
     id: 'fremen_alliance',
-    speaker: 'Fremen Naib',
+    speaker: 'Clan Elder',
     text: 'You speak of fighting. Every Fremen child learns to fight before they learn to read. But trust is earned in the deep desert, not with words.',
     choices: [
       {
@@ -46,7 +46,7 @@ export const fremenSietch: DialogueNode[] = [
   },
   {
     id: 'fremen_spice_wisdom',
-    speaker: 'Fremen Naib',
+    speaker: 'Clan Elder',
     text: 'The spice flows. It gives life, bends time, and poisons those who hoard it without respect. The cycle of Shai-Hulud is sacred. Do you understand?',
     choices: [
       {
@@ -71,7 +71,7 @@ export const fremenSietch: DialogueNode[] = [
   },
   {
     id: 'fremen_reject',
-    speaker: 'Fremen Naib',
+    speaker: 'Clan Elder',
     text: 'You carry the stench of those who take without giving. The desert culls such men. Leave this sietch before the sands take you.',
     choices: [
       {
@@ -90,7 +90,7 @@ export const fremenSietch: DialogueNode[] = [
   },
   {
     id: 'fremen_bond',
-    speaker: 'Fremen Naib',
+    speaker: 'Clan Elder',
     text: 'Usul. You have a name among us now. The sietch remembers its friends. Walk with care -- the desert knows its enemies too.',
     choices: [
       {

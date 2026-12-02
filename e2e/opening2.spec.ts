@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { chooseReply, clickButton, enterGameFromTitle, completeOpeningBriefing, advanceUntilArrived } from './helpers'
 
 // Chunk W3d's browser scenario (03-opening-experience.md "Browser
-// scenarios" #1, the remaining legs: "...Red Wall flight -> Stilgar
+// scenarios" #1, the remaining legs: "...Red Wall flight -> Harrow
 // dialogue -> pledge -> crew order -> projection change"). Split from
 // opening.spec.ts (W3c), which the 200-line cap left no room for this in.
 //
@@ -12,7 +12,7 @@ import { chooseReply, clickButton, enterGameFromTitle, completeOpeningBriefing, 
 // every confirm-modal button uses chooseReply's dispatchEvent path, never
 // bare click() — both hazards are the same one chooseReply's own doc names:
 // a click that synchronously unmounts its own button.
-test('destinations, Stilgar trust, pledge confirm, crew order, and the ledger projection all move through production UI', async ({ page }) => {
+test('destinations, Harrow trust, pledge confirm, crew order, and the ledger projection all move through production UI', async ({ page }) => {
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
 
@@ -31,7 +31,7 @@ test('destinations, Stilgar trust, pledge confirm, crew order, and the ledger pr
   // W3h: the old "Too far without a long-range ornithopter" copy read as an
   // equipment gate; the real rule is region adjacency on foot (rules.ts).
   await expect(redWallAtArrakeen).toContainText(/Out of walking range/)
-  await expect(redWallAtArrakeen).toContainText('Stilgar') // "who is known there"
+  await expect(redWallAtArrakeen).toContainText('Harrow') // "who is known there"
 
   // First leg: Arrakeen -> Hagg, the required waypoint.
   await chooseReply(page, /Hagg/)
@@ -45,7 +45,7 @@ test('destinations, Stilgar trust, pledge confirm, crew order, and the ledger pr
   await advanceUntilArrived(page, 'red_wall_sietch')
 
   // Beat 4: story/redwall_trust auto-opens once, unprompted, on arrival.
-  await expect(page.locator('text=Stilgar').first()).toBeVisible()
+  await expect(page.locator('text=Harrow').first()).toBeVisible()
   await chooseReply(page, /fair exchange/i) // the transaction branch
   await chooseReply(page, /Agreed/i)
 

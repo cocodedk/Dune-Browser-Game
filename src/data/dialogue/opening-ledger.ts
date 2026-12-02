@@ -25,7 +25,7 @@ import type { DialogueNode } from '../../types'
 export const LEDGER_NODES: DialogueNode[] = [
   {
     id: 'ledger_root',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'The first demand is entered already — what is owed, and the day it ' +
       'falls: the twelfth day from now. I do not round either number in the ' +
@@ -34,7 +34,7 @@ export const LEDGER_NODES: DialogueNode[] = [
   },
   {
     id: 'ledger_stock',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'What is actually in the stores is a smaller number than you would ' +
       'like it to be. That is not pessimism. That is the count.',
@@ -42,7 +42,7 @@ export const LEDGER_NODES: DialogueNode[] = [
   },
   {
     id: 'ledger_projection',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'By the deadline, the ledger will show you what your crews are likely ' +
       'to add — today, that is nothing, because you have no crews. It reads ' +
@@ -51,7 +51,7 @@ export const LEDGER_NODES: DialogueNode[] = [
   },
   {
     id: 'ledger_shortfall',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'Short, yes, and it will say so plainly — not "no income" dressed up ' +
       'as bad news, but the honest gap between what is held and what is ' +
@@ -60,7 +60,7 @@ export const LEDGER_NODES: DialogueNode[] = [
   },
   {
     id: 'ledger_patience',
-    speaker: 'Thufir Hawat',
+    speaker: 'Castellan Brannock',
     text:
       'A crew — and a crew needs a sietch that has pledged to you first. Pay ' +
       'the tribute in full and the Emperor’s patience holds. Pay part of it ' +

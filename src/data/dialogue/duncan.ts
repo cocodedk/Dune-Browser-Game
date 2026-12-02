@@ -1,5 +1,5 @@
 // src/data/dialogue/duncan.ts
-// Duncan Idaho at Wind Pass. Writing original to this project.
+// Kit Sorrel at Wind Pass. Writing original to this project.
 //
 // He is the one Atreides the Fremen let inside, which makes him the bridge
 // between the two halves of the cast — and the person who can tell the player
@@ -10,7 +10,7 @@ import type { DialogueNode } from '../../types'
 export const DUNCAN_NODES: DialogueNode[] = [
   {
     id: 'duncan_root',
-    speaker: 'Duncan Idaho',
+    speaker: 'Kit Sorrel',
     text:
       'You found me. Good — I was starting to think the household had forgotten ' +
       'where they sent me. I have been three months in the sietches and I have ' +
@@ -25,7 +25,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
   },
   {
     id: 'duncan_wrong',
-    speaker: 'Duncan Idaho',
+    speaker: 'Kit Sorrel',
     text:
       'The numbers. The Imperium counts maybe a few hundred thousand Fremen ' +
       'because that is how many it can see. I have walked through sietches that ' +
@@ -39,7 +39,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
   },
   {
     id: 'duncan_fremen',
-    speaker: 'Duncan Idaho',
+    speaker: 'Kit Sorrel',
     text:
       'Brought? No. They are not a resource to be moved. They will decide about ' +
       'you the way they decide about weather — by watching for a long time and ' +
@@ -53,7 +53,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
   },
   {
     id: 'duncan_slow',
-    speaker: 'Duncan Idaho',
+    speaker: 'Kit Sorrel',
     text:
       'It is the only one. The Harkonnens tried the fast one for eighty years ' +
       'and left with less than they arrived with.',
@@ -61,7 +61,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
   },
   {
     id: 'duncan_stay',
-    speaker: 'Duncan Idaho',
+    speaker: 'Kit Sorrel',
     text:
       'I am more use here than standing behind your chair. Send for me when ' +
       'there is something worth a sword, and I will come at a run. Until then ' +

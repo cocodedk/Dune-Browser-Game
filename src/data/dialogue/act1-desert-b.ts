@@ -5,10 +5,10 @@
 import type { DialogueNode } from '../../types'
 
 export const DESERT_NODES_B: DialogueNode[] = [
-  // --- Reverend Mother Ramallo, the rituals --------------------------------------------
+  // --- Old Wenna, the rituals --------------------------------------------
   {
     id: 'sova_greeting_root',
-    speaker: 'Reverend Mother Ramallo',
+    speaker: 'Old Wenna',
     text:
       'You are loud. Not your voice — the rest of you. Come back when fewer ' +
       'people are waiting on your decisions.',
@@ -16,7 +16,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'sova_ritual_root',
-    speaker: 'Reverend Mother Ramallo',
+    speaker: 'Old Wenna',
     text:
       'There is a thing we do with spice that is not commerce. It shows you the ' +
       'shape of what you already know, which is worse than a surprise. It costs ' +
@@ -29,16 +29,16 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'sova_after',
-    speaker: 'Reverend Mother Ramallo',
+    speaker: 'Old Wenna',
     text:
       'There. You are wider than you were. Do not mistake that for being right.',
     choices: [{ id: 'sova_a1', text: 'I will try not to.', nextId: null }],
   },
 
-  // --- Shishakli, the prospector ------------------------------------------------
+  // --- Joss, the prospector ------------------------------------------------
   {
     id: 'pell_offer_root',
-    speaker: 'Shishakli',
+    speaker: 'Joss',
     text:
       'You have two fields and you are working both flat. That is fine until ' +
       'they are empty, and they will be empty sooner than you think. I can find ' +
@@ -51,7 +51,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'pell_teach',
-    speaker: 'Shishakli',
+    speaker: 'Joss',
     text:
       'Good. They need a thopter — you cannot read the dunes from the ground, ' +
       'you can only read the one you are standing on.',
@@ -59,7 +59,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'pell_cannot',
-    speaker: 'Shishakli',
+    speaker: 'Joss',
     text:
       'Then you will dig the same two fields until they give out, and find out ' +
       'about the third one from whoever got there first.',
@@ -67,17 +67,17 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'pell_taught_root',
-    speaker: 'Shishakli',
+    speaker: 'Joss',
     text:
       'Your crew is reading ground properly now. Send them somewhere you have ' +
       'not looked — a region gives up three finds and then it is finished.',
     choices: [{ id: 'pell_tt1', text: 'Understood.', nextId: null }],
   },
 
-  // --- Esmar Tuek, the smuggler ---------------------------------------------
+  // --- Pell Varga, the smuggler ---------------------------------------------
   {
     id: 'meko_first_root',
-    speaker: 'Esmar Tuek',
+    speaker: 'Pell Varga',
     text:
       'You are the new administration. I sell to administrations, and I sell to ' +
       'the people they are administering. Prices are the same. That is the only ' +
@@ -89,7 +89,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'meko_stock',
-    speaker: 'Esmar Tuek',
+    speaker: 'Pell Varga',
     text:
       'A harvester, if you have a hundred. A thopter for eighty — worth more ' +
       'than the harvester if you cannot find sand to put it on. Blades, cheap.',
@@ -97,7 +97,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'meko_harkonnen',
-    speaker: 'Esmar Tuek',
+    speaker: 'Pell Varga',
     text:
       'I did. They stopped paying and started taking. You will find that is the ' +
       'whole of my politics.',
@@ -105,7 +105,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
   },
   {
     id: 'meko_regular_root',
-    speaker: 'Esmar Tuek',
+    speaker: 'Pell Varga',
     text:
       'Back again. Good. Regular buyers get told things first — that is not ' +
       'generosity, it is what keeps them regular.',
