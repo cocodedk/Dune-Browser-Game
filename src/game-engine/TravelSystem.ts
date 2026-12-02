@@ -4,7 +4,7 @@ import { pushEvent } from './EventSystem';
 import { visitVillage } from './VillageSystem';
 import { visitPlayerSietch } from './SietchVisitSystem';
 import type { VillageId, WorldState } from '../types';
-import { checkTravel, rejectionMessage } from './travel/rules';
+import { checkTravel, rejectionMessage, travelDurationFor } from './travel/rules';
 import type { TravelMode } from './travel/rules';
 import { REGION_ADJACENCY } from '../data/regionAdjacency';
 import { TRAVEL_RED_WALL_FLAG, REDWALL_TRUST_ACKNOWLEDGED_FLAG } from './acts/openingObjectives';
@@ -27,21 +27,24 @@ export function travelDuration(fromId: VillageId, toId: VillageId): number {
 
 /**
  * 0..1 progress of the player's current trip, or 0 when not traveling.
- * Derives the trip duration from the same distance formula as
- * travelDuration, so the marker lerps correctly for trips of any length
- * (previously hardcoded to a 10-second trip regardless of actual distance).
+ * Derives the trip duration from `w` with the same rule startTravel used
+ * (travelDurationFor at the player's travel mode), so a thopter trip does
+ * not jump two-thirds of the way on its first frame.
  */
 export function currentTravelProgress(w: WorldState): number {
   const { player } = w;
   if (player.state !== 'traveling' || player.travelTarget === null) return 0;
 
-  const duration = travelDuration(player.location, player.travelTarget);
+  const from = w.villages.find(v => v.id === player.location);
+  const to = w.villages.find(v => v.id === player.travelTarget);
+  if (!from || !to) return 0;
+  const duration = travelDurationFor(from, to, currentTravelMode(w));
   const elapsed = duration - (player.arrivalTime - w.time);
   return Math.min(1, Math.max(0, elapsed / duration));
 }
 
 /** Travel mode currently available to the player. */
-export function currentTravelMode(): TravelMode {
+export function currentTravelMode(w: WorldState = world): TravelMode {
   // Read from what the player actually owns.
   //
   // This returned the constant 'foot' with a note saying ornithopters would
@@ -50,7 +53,7 @@ export function currentTravelMode(): TravelMode {
   // one changed nothing about where you could go — and the far side of the
   // planet, which is deliberately reachable only by long-range thopter, was
   // visible and permanently unreachable.
-  const kinds = new Set(world.equipment.map(e => e.kind));
+  const kinds = new Set(w.equipment.map(e => e.kind));
   if (kinds.has('lr_thopter')) return 'lr_thopter';
   if (kinds.has('thopter')) return 'thopter';
   return 'foot';
