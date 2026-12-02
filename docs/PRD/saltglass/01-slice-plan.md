@@ -64,13 +64,13 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 
 ### S02 — Saltglass stage board and live gate check
 
-- **Goal**: The pre-commit hook is confirmed to run in this clone before any code lands, and docs/PRD/saltglass/01-stage-index.md lists every slice of this plan with a status.
+- **Goal**: The pre-commit hook is confirmed to run in this clone before any code lands, and docs/PRD/saltglass/02-stage-index.md lists every slice of this plan with a status.
 - **Builder**: session · **Gate**: simplicity 0.8 · **Depends on**: —
 - **Steps**:
   1. Run git config core.hooksPath; if it is not .githooks, run scripts/install-hooks.sh and record the result on the board.
-  2. Write docs/PRD/saltglass/01-stage-index.md from this plan: id, title, status, decision needed, using the dune92 board protocol (max two parallel agents, never two on types.ts, GameLoop.ts or ui/store.ts), plus the house rule that every slice that changes saved state raises SCHEMA_VERSION.
+  2. Write docs/PRD/saltglass/02-stage-index.md from this plan: id, title, status, decision needed, using the dune92 board protocol (max two parallel agents, never two on types.ts, GameLoop.ts or ui/store.ts), plus the house rule that every slice that changes saved state raises SCHEMA_VERSION.
   3. Link the board from CLAUDE.md "Where the work is tracked".
-- **Files**: `docs/PRD/saltglass/01-stage-index.md`, `CLAUDE.md`
+- **Files**: `docs/PRD/saltglass/02-stage-index.md`, `CLAUDE.md`
 - **Tests**: git config core.hooksPath prints .githooks. · sh .githooks/pre-commit runs all seven checks.
 - **Out of scope**: Any code change.
 
@@ -82,7 +82,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Steps**:
   1. Narrow the push paths in .github/workflows/deploy-pages.yml to website/** and the workflow file itself; keep workflow_dispatch for a manual game deploy.
   2. Record the policy and how to deploy by hand on the board.
-- **Files**: `.github/workflows/deploy-pages.yml`, `docs/PRD/saltglass/01-stage-index.md`
+- **Files**: `.github/workflows/deploy-pages.yml`, `docs/PRD/saltglass/02-stage-index.md`
 - **Tests**: A push touching only src/** starts no Pages run (checked on the next merge).
 - **Out of scope**: Changing what the deploy builds.
 
@@ -375,7 +375,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
   1. Tell Babak up front: the 3D figure-card portraits do not exist in 2D; DialoguePortrait's label box (or a PNG dropped in public/assets/portraits) stands in until the camp-scene slice.
   2. Babak plays ?view=2d from title through the first tithe.
   3. Record findings on the board; each defect becomes a slice.
-- **Files**: `docs/PRD/saltglass/01-stage-index.md`
+- **Files**: `docs/PRD/saltglass/02-stage-index.md`
 - **Tests**: 
 - **Out of scope**: Story.
 
@@ -1273,7 +1273,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - ❓ **Decision**: Rename the repo to Saltglass and move the site to saltglass.cocode.dk with a redirect from dune.cocode.dk (recommended), yes?
 - **Steps**:
   1. Present options: keep the repo and dune.cocode.dk, or rename to Saltglass with a new subdomain and a redirect; note that the container image follows the repo name in publish-container.yml.
-- **Files**: `docs/PRD/saltglass/01-stage-index.md`
+- **Files**: `docs/PRD/saltglass/02-stage-index.md`
 - **Tests**: 
 - **Out of scope**: Doing the rename.
 
@@ -1390,7 +1390,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Builder**: babak · **Gate**: simplicity 0.9 · **Depends on**: S98, S109, S23, S24, S25, S92, S94, S96, S97, S40, S85, S86
 - **Steps**:
   1. Play four runs (glass and sea, with and without Isra) and one loss; note findings on the board.
-- **Files**: `docs/PRD/saltglass/01-stage-index.md`
+- **Files**: `docs/PRD/saltglass/02-stage-index.md`
 - **Tests**: 
 - **Out of scope**: Fixes.
 

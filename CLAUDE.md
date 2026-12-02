@@ -25,5 +25,9 @@ everyday words, explain unfamiliar terms, main point findable at a glance.
 
 ## Where the work is tracked
 
-[`docs/PRD/dune92/03-stage-index.md`](./docs/PRD/dune92/03-stage-index.md) is the live
-status board; per-stage specs sit in `docs/PRD/dune92/stages/`.
+**Saltglass (current):** [`docs/PRD/saltglass/02-stage-index.md`](./docs/PRD/saltglass/02-stage-index.md)
+is the live status board; the world bible and the slice plan sit beside it. The dune92 board
+below is history.
+
+The old 3D build: [`docs/PRD/dune92/03-stage-index.md`](./docs/PRD/dune92/03-stage-index.md);
+per-stage specs sit in `docs/PRD/dune92/stages/`.
