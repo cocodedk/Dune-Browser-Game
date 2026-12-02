@@ -1,8 +1,10 @@
 # Saltglass — slice plan
 
-Status: DRAFT (2026-12-02). 114 slices in 12 phases; every slice passed the plan gate (simplicity ≥ 0.8). Id order is not always run order: follow **Depends on**. ❓ marks a decision only Babak can make before that slice starts.
+Status: DRAFT (2026-12-02). 117 slices in 12 phases; every slice passed the plan gate (simplicity ≥ 0.8). Id order is not always run order: follow **Depends on**. ❓ marks a decision only Babak can make before that slice starts.
 
 Builders: **oc-agent** for small mechanical code, **session** for judgment and story writing, **babak** for his decisions, art and play.
+
+Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) and local play scripts that drive the game through its WebMCP tools (S10, S114, S115) are the gate.
 
 ## Phases
 
@@ -33,6 +35,17 @@ Builders: **oc-agent** for small mechanical code, **session** for judgment and s
 - **Files**: `scripts/check-tier.sh`, `.githooks/pre-commit`, `CODEX.md`
 - **Tests**: Stage a docs-only change: the hook runs only the length check. · Stage a src/game-engine change: no build or Playwright run. · Stage a src/ui change: build and Playwright run.
 - **Out of scope**: Changing CI or the tests themselves.
+
+### S116 — Retire the CI verify job
+
+- **Goal**: GitHub no longer runs lint, build and tests on pull requests; the local tiered hook and the WebMCP play scripts are the gate (Babak, 2026-12-02).
+- **Builder**: session · **Gate**: simplicity 0.9 · **Depends on**: S00
+- **Steps**:
+  1. Delete .github/workflows/ci.yml (gio trash in the worktree, then commit the deletion).
+  2. Change the CODEX.md lines that say CI runs the full suite: the hook is the only gate, and screen-tier commits run the play scripts.
+- **Files**: `.github/workflows/ci.yml`, `CODEX.md`, `.githooks/pre-commit`
+- **Tests**: A new PR shows no verify check.
+- **Out of scope**: Deploy, release and container workflows.
 
 ## P1 2D renderer behind ?view=2d
 
@@ -142,7 +155,7 @@ Builders: **oc-agent** for small mechanical code, **session** for judgment and s
 - **Tests**: Unit: debugExtras2d inspect lists every drawn marker.
 - **Out of scope**: New debug fields.
 
-### S10 — First WebMCP tools on the game page
+### S10 — First WebMCP read tools on the game page
 
 - **Goal**: The game page declares a describe tool and one read tool per mode (map: places, location: hotspots, conversation: current options), proved by Playwright.
 - **Builder**: session · **Gate**: simplicity 0.8 · **Depends on**: S08
@@ -151,7 +164,7 @@ Builders: **oc-agent** for small mechanical code, **session** for judgment and s
   2. Call it once from Map2DContainer.
 - **Files**: `src/ui/webmcp/registerTools.ts`, `src/ui/webmcp/tools.ts`, `src/ui/webmcp/tools.test.ts`, `src/ui/Map2DContainer.tsx`, `e2e/webmcp.spec.ts`
 - **Tests**: Unit: each tool's answer matches its closed shape for a sample world. · Playwright: getTools() lists every tool and each call is proved; a tool not listed is reported not-proved.
-- **Out of scope**: Action tools (travel, choose option).
+- **Out of scope**: Action tools (S114).
 
 ### S11 — 2D keyboard and skip input
 
@@ -223,14 +236,37 @@ Builders: **oc-agent** for small mechanical code, **session** for judgment and s
 ### S17 — Whole e2e suite on 2D
 
 - **Goal**: A second Playwright project runs every spec with view=2d and passes.
-- **Builder**: session · **Gate**: simplicity 0.8 · **Depends on**: S11, S12, S15, S16, S09, S10
+- **Builder**: session · **Gate**: simplicity 0.8 · **Depends on**: S11, S12, S15, S16, S09, S10, S115
 - **Steps**:
   1. Add a view-2d project in playwright.config.ts that appends view=2d through helpers.enterGameFromTitle and parityDriver.
-  2. Fix selector or wait gaps only; a real missing feature becomes a new board slice before this one closes.
+  2. Where a spec clicks the canvas, drive it through the WebMCP tools (S114) instead; fix selector or wait gaps only; a real missing feature becomes a new board slice before this one closes.
   3. Update CODEX.md test commands.
 - **Files**: `playwright.config.ts`, `e2e/helpers.ts`, `e2e/parityDriver.ts`, `CODEX.md`
 - **Tests**: npm test runs both projects green; assert the per-project test count.
 - **Out of scope**: Text changes in specs.
+
+### S114 — WebMCP action tools for play scripts
+
+- **Goal**: The game page declares action tools (select place, travel, speak, choose dialogue option, advance time, pause) so a script can play the game without clicking the canvas.
+- **Builder**: session · **Gate**: simplicity 0.9 · **Depends on**: S10
+- **Steps**:
+  1. Add src/ui/webmcp/actionTools.ts: each tool calls the same runtime command the buttons use (CommandWiring / pickDispatch), with a one-sentence description and a closed answer shape (ok, or refused with the player-facing reason).
+  2. Register them in registerTools.ts next to the read tools.
+- **Files**: `src/ui/webmcp/actionTools.ts`, `src/ui/webmcp/actionTools.test.ts`, `src/ui/webmcp/registerTools.ts`
+- **Tests**: Unit: each action tool maps to its runtime command and returns its closed shape, including a refusal.
+- **Out of scope**: New game rules; tools only call existing commands.
+
+### S115 — Play scripts test the game through WebMCP
+
+- **Goal**: Local play scripts open the game in Chromium, call its WebMCP tools (Chrome's modelContext testing API), and prove the opening loop end to end; this is the main e2e proof from now on.
+- **Builder**: session · **Gate**: simplicity 0.8 · **Depends on**: S114
+- **Steps**:
+  1. Add e2e/play/playThroughTools.ts: a helper that lists the page's tools and calls one by name, reporting any tool not listed as not-proved.
+  2. Add e2e/play/opening.play.spec.ts: title → new campaign → briefing → travel to the first clan → speak → first trust, all by tool calls; Playwright only opens the page and takes screenshots.
+  3. Add an npm script test:play and name it in CODEX.md as the screen-tier proof.
+- **Files**: `e2e/play/playThroughTools.ts`, `e2e/play/opening.play.spec.ts`, `package.json`, `CODEX.md`
+- **Tests**: npm run test:play passes locally; assert the tool count and the spec count.
+- **Out of scope**: Rewriting the existing click-based specs (S17 decides which stay).
 
 ## P2 Pixel-art pipeline
 
