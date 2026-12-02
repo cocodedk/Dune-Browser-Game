@@ -9,8 +9,7 @@ import { DAY_SECONDS } from '../game-engine/TimeSystem'
 import { paletteForTime } from '../game-render/materials/Atmosphere'
 import { initLoop, tick } from '../runtime/GameDriver'
 import { wireCommands } from '../runtime/CommandWiring'
-import { decideVisit } from '../runtime/VisitPolicy'
-import { EventBus } from '../EventBus'
+import { dispatchPick } from '../runtime/pickDispatch'
 import { resolveQuality } from '../game-render/core/Quality'
 import { createRenderer } from '../game-render/core/Renderer'
 import { createModeManager } from '../game-render/core/modeFactories'
@@ -18,19 +17,7 @@ import { COMMAND_COLUMN_WIDTH } from './theme'
 import { attachDebugHandle, detachDebugHandle } from '../game-render/core/DebugHandle'
 import { wireDebugSources } from '../game-render/core/debugSources'
 import { AudioManager } from '../game-render/audio/AudioManager'
-import { startTravel } from '../game-engine/TravelSystem'
-import { startDialogue } from '../game-engine/DialogueSystem'
-import { pushEvent } from '../game-engine/EventSystem'
 import { attachSceneInput } from './sceneInput'
-
-/** Dispatch a logical pick — the same path a raycast hit will take in Stage 03. */
-function dispatchPick(id: string): void {
-  const action = decideVisit(world, id)
-  if (action.kind === 'travel') startTravel(action.targetId)
-  else if (action.kind === 'dialogue') startDialogue(action.treeId, action.villageId, action.nodeId)
-  else if (action.kind === 'event') pushEvent('village_selected', action.message)
-  if (action.kind !== 'none') EventBus.emit('village:selected', { villageId: id })
-}
 
 export default function ThreeContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
