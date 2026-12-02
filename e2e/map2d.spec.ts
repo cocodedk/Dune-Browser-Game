@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { enterGameFromTitle } from './helpers'
+import { completeOpeningBriefing, enterGameFromTitle } from './helpers'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 
@@ -11,6 +11,9 @@ const TARGET_ID = 'tsimpo'
 test('?view=2d shows the 2D map and a marker click selects that village', async ({ page }) => {
   await page.goto('/?view=2d')
   await enterGameFromTitle(page)
+  // The game loop runs under ?view=2d (S08), so the opening briefing opens
+  // over the map; finish it before clicking a marker.
+  await completeOpeningBriefing(page)
 
   const canvas = page.locator('#scene-container canvas')
   await expect(canvas).toBeVisible()

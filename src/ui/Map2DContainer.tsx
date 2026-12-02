@@ -1,11 +1,21 @@
 // src/ui/Map2DContainer.tsx
 // The plain 2D map shown for ?view=2d: one canvas, one marker per village at
 // its engine position, drawn over a salt-flat backdrop by drawMap. A click
-// picks the nearest marker and goes through the same dispatchPick as the 3D scene. No game loop runs here yet.
+// picks the nearest marker and goes through the same dispatchPick as the 3D scene.
+// It also runs the game: the engine loop, the scene mode (strategic and surface
+// draw as the same map) and __DUNE__.
 
 import { useEffect, useRef } from 'react'
 import { useGameStore } from './store'
 import { dispatchPick } from '../runtime/pickDispatch'
+import { EventBus } from '../EventBus'
+import { world } from '../game-engine/GameState'
+import { initLoop } from '../runtime/GameDriver'
+import { startFrameLoop } from '../runtime/frameLoop'
+import { INITIAL_MODE_STATE, modeSignals, readModeState } from '../runtime/modeSignals'
+import { wireCommands } from '../runtime/CommandWiring'
+import { attachDebugHandle, detachDebugHandle } from '../runtime/debug/DebugHandle'
+import { INITIAL_MODE_2D, stepMode } from './map2d/modeState'
 import { COMMAND_COLUMN_WIDTH } from './theme'
 import { positionToCanvas } from './map2d/positionToCanvas'
 import { drawMap } from './map2d/drawMap'
@@ -31,6 +41,40 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 
 export default function Map2DContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+
+  // Game lifecycle, the 2D twin of ThreeContainer's: commands, engine loop,
+  // scene mode and the base debug handle (no host extras).
+  useEffect(() => {
+    const unwire = wireCommands()
+    const debug = attachDebugHandle(dispatchPick)
+    initLoop()
+    let modeState = INITIAL_MODE_STATE
+    let mode = INITIAL_MODE_2D
+    EventBus.emit('scene:mode', { mode: mode.current })
+
+    const loop = startFrameLoop(() => {
+      // The engine changes villages in place, so repaint every frame.
+      if (canvasRef.current) drawMap(canvasRef.current, world.villages, world.time)
+      const next = readModeState(world)
+      for (const signal of modeSignals(modeState, next)) {
+        const stepped = stepMode(mode, signal)
+        if (stepped !== mode) EventBus.emit('scene:mode', { mode: stepped.current })
+        mode = stepped
+      }
+      modeState = next
+      if (debug) {
+        debug.frame += 1
+        debug.mode = mode.current
+        debug.worldTime = world.time
+      }
+    })
+
+    return () => {
+      loop.stop()
+      unwire()
+      detachDebugHandle()
+    }
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
