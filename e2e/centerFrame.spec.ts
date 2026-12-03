@@ -4,6 +4,7 @@ import { hotspotsFor, LEAVE_SPOT, TALK_SPOT } from '../src/scene/location/locati
 import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { CENTER_FRAME_MAX_WIDTH_PX } from '../src/ui/CenterFrame'
+import { COMMAND_COLUMN_WIDTH } from '../src/ui/theme'
 import { canvasBox, settleFrames } from './screens2dHelpers'
 
 // Saltglass S132: every text box the player reads sits dead centre in one
@@ -13,6 +14,8 @@ import { canvasBox, settleFrames } from './screens2dHelpers'
 
 /** How far, in px, a box's centre may sit from the viewport's centre. */
 const CENTRE_TOLERANCE_PX = 2
+/** A window narrow enough that a full-width box would reach the command column. */
+const NARROW_VIEWPORT = { width: 1024, height: 720 }
 
 /** Every centred box on screen: its centre's offset from the viewport centre, and its width. */
 async function frames(page: Page): Promise<{ dx: number; dy: number; width: number }[]> {
@@ -53,6 +56,12 @@ test('every text box sits dead centre; Depart and Speak stay clickable with none
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await expectCentred(page, 1) // the opening briefing
+  // On a narrow window the box shrinks and still stops short of the column.
+  const wide = page.viewportSize()
+  await page.setViewportSize(NARROW_VIEWPORT)
+  const right = await page.locator('[data-center-frame]').evaluate(f => f.getBoundingClientRect().right)
+  expect(right).toBeLessThan(NARROW_VIEWPORT.width - COMMAND_COLUMN_WIDTH)
+  if (wide) await page.setViewportSize(wide)
   await completeOpeningBriefing(page)
   await page.waitForFunction(() => window.__DUNE__?.mode !== 'conversation')
   await chooseReply(page, /The Morrow/)

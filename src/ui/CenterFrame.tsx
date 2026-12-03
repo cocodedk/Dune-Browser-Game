@@ -24,12 +24,16 @@ import { COMMAND_COLUMN_WIDTH, palette } from './theme'
 
 /** The widest any centred box draws. */
 export const CENTER_FRAME_MAX_WIDTH_PX = 560
-/** On a narrow screen the box takes this share of the viewport width instead. */
-export const CENTER_FRAME_MAX_VW = 90
 /** Inner padding, the same on every box. */
 export const CENTER_FRAME_PADDING_PX = 20
-/** Space kept above and below a box taller than the screen; it scrolls inside. */
+/** Space kept between a box and the screen's edges or the command column. */
 export const CENTER_FRAME_MARGIN_PX = 16
+/**
+ * On a narrow screen the box shrinks so that, centred on the viewport, it
+ * still stops short of the command column: half its width may reach no
+ * further right than the column's left edge less the margin.
+ */
+const NARROW_WIDTH = `calc(100vw - ${2 * (COMMAND_COLUMN_WIDTH + CENTER_FRAME_MARGIN_PX)}px)`
 
 /** Stacking order: a later step always covers an earlier one. */
 export const CENTER_LAYER = {
@@ -86,7 +90,7 @@ const styles = {
     top: '50%',
     transform: 'translate(-50%, -50%)',
     boxSizing: 'border-box' as const,
-    width: `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${CENTER_FRAME_MAX_VW}vw)`,
+    width: `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${NARROW_WIDTH})`,
     maxHeight: `calc(100vh - ${CENTER_FRAME_MARGIN_PX * 2}px)`,
     overflowY: 'auto' as const,
     padding: CENTER_FRAME_PADDING_PX,
