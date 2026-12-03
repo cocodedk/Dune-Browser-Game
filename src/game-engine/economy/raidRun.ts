@@ -9,10 +9,17 @@ import {
   raidInterval, raidPower, resolveCombat, weaponTier,
 } from '../combat/resolve'
 import { applyCasualty } from '../troops/casualty'
-import { raidWarningDays } from '../prescience/prescience'
 import { carriedKinds } from './carried'
 import { CHARISMA_PER_RAID } from '../sietch/loyalty'
 import type { RngService } from '../rng/rng'
+
+/**
+ * Days of warning before a raid. Derived, not chosen: the old prescience
+ * rule warned only at level 3, which act 3 grants, but raids begin in act 2
+ * and act 3 needs two repelled raids, so at the first raid the old rule
+ * always gave 0. Set a different number here to give a fixed warning.
+ */
+export const RAID_WARNING_DAYS = 0
 
 /**
  * The Harkonnen raid clock.
@@ -35,7 +42,7 @@ export function runRaidCheck(rng: RngService): void {
 
   if (day < nextRaid) {
     world.flags['raids.nextDay'] = nextRaid
-    const warning = raidWarningDays(world.player.prescience)
+    const warning = RAID_WARNING_DAYS
     if (warning > 0 && nextRaid - day === warning && !world.flags[`warned.${nextRaid}`]) {
       world.flags[`warned.${nextRaid}`] = true
       pushEvent('attack', `You see it before it forms: raiders in ${warning} days.`)

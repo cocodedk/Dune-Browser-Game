@@ -34,7 +34,6 @@ export function visibleState(): VisibleState {
       location: world.player.location,
       state: world.player.state,
       spice: world.player.spice,
-      prescience: world.player.prescience,
       charisma: world.charisma,
     },
     activeObjective: activeOpeningObjective(world),
