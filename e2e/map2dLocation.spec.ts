@@ -1,16 +1,29 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { advanceUntilArrived, completeOpeningBriefing, enterGameFromTitle } from './helpers'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { TALK_SPOT, hotspotsFor } from '../src/scene/location/locationDefs'
+import { INITIAL_CHARACTERS } from '../src/data/characters'
 
 // Saltglass S14: under ?view=2d, arriving somewhere shows the location scene
 // with its hotspots, and the talk hotspot opens the dialogue panel.
+// S15: in conversation the scene stays behind the panel, dimmed, and the
+// panel shows its portrait (label box or PNG).
 // `?debug=1` attaches __DUNE__.
 
 /** Hagg is in walking range of Arrakeen at the start, and someone lives there. */
 const TARGET_ID = 'hagg'
+
+/** Sum of the RGB channels of the canvas's top-left pixel. */
+async function cornerBrightness(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#scene-container canvas')
+    const data = canvas?.getContext('2d')?.getImageData(1, 1, 1, 1).data
+    if (!data) throw new Error('2D canvas has no pixels')
+    return data[0] + data[1] + data[2]
+  })
+}
 
 test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue opens', async ({ page }) => {
   await page.goto('/?view=2d&debug=1')
@@ -30,8 +43,17 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
   // Someone lives at Hagg, so it offers a talk spot; placed as the page draws it.
   const talk = hotspotsFor(target.kind, true).find(s => s.id === TALK_SPOT)
   if (!talk) throw new Error(`no talk hotspot at ${TARGET_ID}`)
+  const litBrightness = await cornerBrightness(page)
   await canvas.click({ position: hotspotToCanvas(talk, box.width, box.height) })
 
   await page.waitForFunction(() => window.__DUNE__?.mode === 'conversation')
   await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeVisible()
+
+  // The portrait slot shows a resident's name box (or their PNG, alt = name).
+  const names = INITIAL_CHARACTERS.filter(c => c.locationId === TARGET_ID).map(c => c.name.toUpperCase())
+  const portrait = page.getByText(new RegExp(`^(${names.join('|')})$`))
+    .or(page.getByRole('img', { name: new RegExp(names.join('|')) }))
+  await expect(portrait.first()).toBeVisible()
+  // The location scene is still drawn behind the panel, only darker.
+  await expect.poll(() => cornerBrightness(page)).toBeLessThan(litBrightness)
 })
