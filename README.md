@@ -31,10 +31,7 @@ The game is still being built. Some pictures are placeholders until the final pi
 
 ## Run your own copy
 
-Download the latest release:
-[**Dune-Browser-Game.zip**](https://github.com/cocodedk/Dune-Browser-Game/releases/latest/download/Dune-Browser-Game.zip)
-
-Or run it with Docker:
+Run it with Docker:
 
 ```bash
 docker pull ghcr.io/cocodedk/dune-browser-game:latest
@@ -83,9 +80,10 @@ npm run sweep                # writes docs/PRD/game-completion/baseline/wp04-swe
 
 ## Debug and test tools
 
-- `?debug=1` attaches a read-only debug handle to `window` (see
-  `src/runtime/debug/DebugHandle.ts`): inspection (`inspect`, `hashState`, `parityHash`,
-  `player`) plus labelled test helpers (`setTime`, `teleport`, `replay`). Without the query
+- `?debug=1` attaches a debug handle to `window` (see
+  `src/runtime/debug/DebugHandle.ts`): read-only inspection (`inspect`, `hashState`,
+  `parityHash`, `player`) plus test helpers that change the game (`setTime`, `teleport`,
+  `replay`). Without the query
   parameter, production builds never attach it.
 - `?seed=N` starts a new campaign from a fixed random seed. Without it, the normal seed is used.
 

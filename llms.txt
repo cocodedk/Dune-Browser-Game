@@ -11,7 +11,7 @@ Built with React 18, TypeScript 5, Vite 6 and a 2D canvas. Runs entirely in the 
 
 ## WebMCP tools on the game page
 
-The game page (https://dune.cocode.dk/app/) declares WebMCP tools with `document.modelContext.registerTool`, so an agent in the visitor's browser can read and play the game without scraping the screen. Call `describe` first.
+The game page (https://dune.cocode.dk/app/) declares WebMCP tools with `document.modelContext.registerTool`, so an agent in the visitor's browser can read and play the game without scraping the screen. The tools appear once a campaign has started: the page opens on the title screen, which has none. To start, click **New Campaign**, pick a difficulty, click **Start Campaign**, then **Skip** to skip the opening scene. Then call `describe` first.
 
 Read tools:
 
@@ -46,7 +46,7 @@ Action tools:
 
 ## Automation
 
-- [Release workflow](.github/workflows/release.yml): version bump, build, GitHub Release
+- [Release workflow](.github/workflows/release.yml): version bump, git tag, GitHub Release with generated notes
 - [Pages deployment](.github/workflows/deploy-pages.yml): builds the game and deploys it with the website
 - [Container publish](.github/workflows/publish-container.yml): Docker image to GHCR
 
