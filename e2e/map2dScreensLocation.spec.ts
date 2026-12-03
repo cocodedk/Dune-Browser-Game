@@ -7,7 +7,8 @@ import { INITIAL_VILLAGES } from '../src/data/villages'
 import { POST_OPENING_PLACEHOLDER } from '../src/ui/objectiveCopy'
 import { canvasBox, markerBoxes, overlaps, settleFrames } from './screens2dHelpers'
 
-// Saltglass S120: in a 2D location the pledge card keeps clear of Depart, the
+// Saltglass S120: in a 2D location the pledge card keeps clear of Depart (now
+// by sitting dead centre above it, S132), the
 // conversation view draws no Speak target for the dialogue box to cover,
 // Escape under the tribute decision keeps the scene, and on the map no marker
 // sits under the completed-step list or the objective banner.
@@ -82,14 +83,14 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
 
   // The pledge card, found by its "Not yet" button, against the Depart circle.
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.mode)).toBe('location')
-  const cardRight = () => page.getByRole('button', { name: DEFER_LABEL, exact: true })
-    .evaluate(b => b.parentElement?.parentElement?.getBoundingClientRect().right ?? Infinity)
+  const cardBottom = () => page.getByRole('button', { name: DEFER_LABEL, exact: true })
+    .evaluate(b => b.closest('[data-center-frame]')?.getBoundingClientRect().bottom ?? Infinity)
   const wreck = INITIAL_VILLAGES.find(v => v.id === 'terns_keel')
   const leave = wreck && hotspotsFor(wreck.kind, true).find(s => s.id === LEAVE_SPOT)
   if (!leave) throw new Error('no Depart hotspot')
   const box = await canvasBox(page)
   const depart = hotspotToCanvas(leave, box.width, box.height)
-  await expect.poll(async () => box.x + depart.x - HOTSPOT_RADIUS_PX - await cardRight())
+  await expect.poll(async () => box.y + depart.y - HOTSPOT_RADIUS_PX - await cardBottom())
     .toBeGreaterThanOrEqual(MIN_DEPART_GAP_PX)
 
   await clickButton(page, 'Pledge the clan', false)

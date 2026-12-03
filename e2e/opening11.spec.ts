@@ -56,8 +56,8 @@ test('the objective line and both decision cards sit over the scene, and the ope
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 
-  // The pledge card, bottom of the scene band — the same place the dialogue
-  // box just was, deliberately: that is the habit the opening trained.
+  // The pledge card, dead centre — the same place and frame the dialogue
+  // box just used (S132).
   const pledgeFromCentre = page.getByRole('button', { name: "Pledge The Tern's Keel", exact: true })
   await expect(pledgeFromCentre).toBeVisible()
   const cardBox = await pledgeFromCentre.boundingBox()

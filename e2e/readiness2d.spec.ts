@@ -50,7 +50,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   await chooseReply(page, /Agreed/i)
   await expect(page.getByRole('button', { name: 'Not yet' })).toBeVisible()
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
-  // Wait two frames so the card has taken its location layout.
+  // Wait two frames so the card has drawn.
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
 
   const canvas = page.locator('#scene-container canvas')
