@@ -53,7 +53,6 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
       travelTarget: null,
       arrivalTime: 0,
       spice: 60,
-      prescience: 0,
     },
     dialogue: null,
     events: [],

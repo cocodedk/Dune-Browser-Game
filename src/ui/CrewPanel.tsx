@@ -14,7 +14,7 @@ import { type as typo, space, panelShell } from './theme'
 
 export default function CrewPanel() {
   const { world } = useGameStore()
-  const { troopGroups, spiceFields, equipment, villages, player } = world
+  const { troopGroups, spiceFields, equipment, villages } = world
 
   if (troopGroups.length === 0) {
     return (
@@ -35,7 +35,6 @@ export default function CrewPanel() {
           spiceFields={spiceFields}
           equipment={equipment}
           villages={villages}
-          prescienceLevel={player.prescience}
         />
       ))}
     </div>

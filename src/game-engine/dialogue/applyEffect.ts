@@ -14,7 +14,6 @@ import type { VillageId, DialogueEffect } from '../../types';
 import { checkOwnershipTransition } from '../VillageSystem';
 import { adjustLoyalty } from '../sietch/loyalty';
 import { readLoyaltyState, writeLoyaltyState } from '../sietch/loyaltyState';
-import { attemptRitual } from '../economy/endgameOps';
 
 /**
  * The once-only reward guard (docs/PRD/game-completion/
@@ -72,11 +71,8 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   // behavior (02 migration step 5 is a documented no-op for this reason).
   // A positive spiceDelta/charismaDelta/loyaltyDelta is a reward for
   // reaching this node — gated to fire once per (treeId, node.id) ever, see
-  // rewardKey above. A NEGATIVE spiceDelta (a cost — e.g. sova_ritual_root's
-  // Water-of-Life attempt) is not a reward and is never gated:
-  // DialogueSystem.test.ts's ritual suite depends on that cost re-applying
-  // on every repeat attempt, independent of whether attemptRitual's own gate
-  // accepts or refuses it.
+  // rewardKey above. A NEGATIVE spiceDelta (a cost — e.g. smug_info's buy-in)
+  // is not a reward and is never gated: it re-applies on every repeat visit.
   if (effect.spiceDelta && !(effect.spiceDelta > 0 && rewardAlreadyPaid)) {
     world.player.spice = Math.max(0, world.player.spice + effect.spiceDelta);
     // Typed and logged distinct from harvest income (02 "Crew lifecycle":
@@ -107,11 +103,4 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   // simulation it fed was cut in S34. The field stays on DialogueEffect and
   // every authored reputationAction stays in src/data/ untouched, for the
   // same smaller-diff reason as influenceDelta above.
-  // attemptRitual re-checks its own gate (act, charisma, forts, uses-left)
-  // and refuses silently-to-the-caller (it pushes its own event) rather than
-  // trusting the choice was only offered when eligible — the same defence
-  // every other engine entry point takes against a stale UI.
-  if (effect.ritual) {
-    attemptRitual();
-  }
 }

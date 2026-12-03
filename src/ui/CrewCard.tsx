@@ -13,14 +13,12 @@
 
 import { useState } from 'react'
 import { EventBus } from '../EventBus'
-import { effectiveDensity } from '../game-engine/troops/types'
 import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { carriedKinds } from '../game-engine/economy/carried'
 import { assignRefusalMessage } from '../game-engine/troops/assign'
 import type { TroopGroup, SpiceField, Equipment } from '../game-engine/troops/types'
-import type { PrescienceLevel } from '../game-engine/prescience/prescience'
 import type { Village } from '../types'
-import { rateFor, densityKnown, rangeFor } from './crewCardHelpers'
+import { rangeFor } from './crewCardHelpers'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
 import ConfirmModal from './ConfirmModal'
 import { orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
@@ -31,7 +29,6 @@ interface Props {
   spiceFields: SpiceField[]
   equipment: Equipment[]
   villages: Village[]
-  prescienceLevel: PrescienceLevel
 }
 
 type PendingOrder = {
@@ -41,10 +38,10 @@ type PendingOrder = {
   rangeText: string | null
 }
 
-function statusText(group: TroopGroup, field: SpiceField | undefined, rate: number, rateKnown: boolean): string {
+function statusText(group: TroopGroup, field: SpiceField | undefined): string {
   if (group.changeoverDaysLeft > 0) return 'Moving to new orders…'
   if (group.task === 'harvest' && field) {
-    return `Cutting glass at ${fieldDisplayName(field.id)} · ${rateKnown ? `${rate.toFixed(1)}/day` : 'yield unclear'}`
+    return `Cutting glass at ${fieldDisplayName(field.id)}`
   }
   if (group.task === 'prospect') return 'Scouting for new glass fields'
   if (group.task === 'train') return `Drilling · skill ${group.skills.military}`
@@ -52,7 +49,7 @@ function statusText(group: TroopGroup, field: SpiceField | undefined, rate: numb
   return 'Idle'
 }
 
-export default function CrewCard({ group, spiceFields, equipment, villages, prescienceLevel }: Props) {
+export default function CrewCard({ group, spiceFields, equipment, villages }: Props) {
   const [pending, setPending] = useState<PendingOrder | null>(null)
   // 03-opening-experience.md "Recovery and refusal behavior": "Orders
   // prospecting without a thopter | Refuse before confirmation." An inline
@@ -62,8 +59,6 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
   const [refusal, setRefusal] = useState<string | null>(null)
 
   const field = spiceFields.find(f => f.id === group.taskTargetId)
-  const rate = rateFor(group, field, equipment)
-  const rateKnown = field ? densityKnown(field, prescienceLevel, villages) : false
 
   const home = villages.find(v => v.id === group.homeSietchId)
   const current = villages.find(v => v.id === group.locationId)
@@ -104,7 +99,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
         home {home?.name ?? group.homeSietchId} · at {current?.name ?? group.locationId} · morale {group.morale.toFixed(0)}
       </div>
 
-      <div style={styles.status}>{statusText(group, field, rate, rateKnown)}</div>
+      <div style={styles.status}>{statusText(group, field)}</div>
 
       {best && bestRange && (
         <div style={styles.recommend}>
@@ -114,8 +109,6 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
 
       <div style={styles.actions}>
         {availableFields.map(f => {
-          const known = densityKnown(f, prescienceLevel, villages)
-          const density = known ? effectiveDensity(f).toFixed(0) : '—'
           const range = rangeFor(group, f, equipment)
           return (
             <button
@@ -126,7 +119,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
                 ...(f.id === best?.id ? styles.btnRecommended : {}),
               }}
               onClick={() => order('harvest', f.id, harvestOrderLabel(fieldDisplayName(f.id)), yieldRangeText(range))}
-              title={`Density ${density}, ${f.remaining.toFixed(0)} left`}
+              title={`${f.remaining.toFixed(0)} glass left in this field`}
             >
               {fieldDisplayName(f.id)}{f.id === best?.id ? ' ★' : ''}
             </button>

@@ -84,14 +84,10 @@ describe('roster gating', () => {
       .toBe('harrow.pledged')
   })
 
-  it('offers Sova a ritual only after a pledge and below the use cap', () => {
+  it('gives Wenna only her greeting', () => {
     const states = statesFor('wenna')
-    expect(selectFirstMatch(states, {})?.id).toBe('wenna.greeting')
-    expect(selectFirstMatch(states, { 'pledged.count': 1, 'ritual.count': 0 })?.id)
-      .toBe('wenna.ritual_available')
-    // Three rituals used — the offer withdraws rather than silently failing.
-    expect(selectFirstMatch(states, { 'pledged.count': 2, 'ritual.count': 3 })?.id)
-      .toBe('wenna.greeting')
+    expect(states.map(s => s.id)).toEqual(['wenna.greeting'])
+    expect(selectFirstMatch(states, { 'pledged.count': 1 })?.id).toBe('wenna.greeting')
   })
 
   it('advances the Duke through the story', () => {

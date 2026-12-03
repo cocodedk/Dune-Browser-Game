@@ -1,8 +1,8 @@
 // src/game-engine/dragonfly/canUseDragonfly.ts
 // The one gate for everything the repaired Dragonfly opens: orders to a crew
 // the player is not standing with.
-// That used to wait on prescience; the Saltglass plan replaces prescience
-// with the Dragonfly (slice S36).
+// That used to wait on a mind-sight ladder the Saltglass plan cut; the
+// Dragonfly replaces it (slice S36).
 
 import type { WorldState } from '../../types'
 

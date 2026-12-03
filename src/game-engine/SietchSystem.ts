@@ -33,8 +33,8 @@ export type PledgeRefusal =
  * first failure: step 1 (presence) is checked before step 2 even asks
  * whether a sietch record exists at villageId, so a villageId that fails
  * both reports 'not-present' — you cannot be "present" somewhere with no
- * sietch either. Prescience is never consulted: no level of it permits a
- * remote pledge (02's step 1, "never a remote pledge").
+ * sietch either. Nothing permits a remote pledge (02's step 1, "never a
+ * remote pledge").
  */
 export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', PledgeRefusal> {
   // Step 1: physically present.
@@ -94,9 +94,8 @@ export function pledgePlayerSietch(villageId: VillageId): void {
   )
 
   world.charisma += CHARISMA_PER_PLEDGE
-  // Derived from the list rather than incremented — wenna.ritual_available
-  // gates on this flag, and a loaded save must report the true number
-  // pledged, not how many pledge calls happened in this session.
+  // Derived from the list rather than incremented — a loaded save must
+  // report the true number pledged, not how many pledge calls happened in this session.
   world.flags['pledged.count'] = pledgedCount(world.sietches)
   pushEvent(
     'sietch_pledged',

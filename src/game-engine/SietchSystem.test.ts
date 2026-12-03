@@ -1,6 +1,6 @@
 // src/game-engine/SietchSystem.test.ts
-// Unit tests for pledgePlayerSietch, focused on pledged.count: the flag
-// wenna.ritual_available gates on, written by nothing until this fix.
+// Unit tests for pledgePlayerSietch, focused on pledged.count, a flag
+// written by nothing until this fix.
 //
 // W2b update: pledgePlayerSietch now runs the atomic five-step chain
 // (checkPledgeChain), so a sietch also needs enough loyalty and charisma

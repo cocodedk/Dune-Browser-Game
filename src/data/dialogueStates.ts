@@ -104,19 +104,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'ysane_first_meeting_root',
   },
 
-  // --- Old Wenna, the rituals -----------------------------------------
-  {
-    id: 'wenna.ritual_available',
-    characterId: 'wenna',
-    condition: {
-      op: 'and',
-      terms: [
-        { op: 'gte', key: 'pledged.count', value: 1 },
-        { op: 'lte', key: 'ritual.count', value: 2 },
-      ],
-    },
-    rootNodeId: 'sova_ritual_root',
-  },
+  // --- Old Wenna -------------------------------------------------------
   {
     id: 'wenna.greeting',
     characterId: 'wenna',

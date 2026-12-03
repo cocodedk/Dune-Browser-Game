@@ -10,7 +10,6 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { startDialogue, chooseDialogue } from './DialogueSystem'
 import { world, setWorld, createInitialState } from './GameState'
 import { serializeWorld, deserializeWorld } from './persistence'
-import { STORY_TREE_ID } from '../data/dialogue'
 
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -81,16 +80,16 @@ describe('dialogue reward-once guard: smuggler_outpost trade', () => {
     expect(world.player.spice).toBe(spiceAfterFirst)
   })
 
-  it('does not gate a negative spiceDelta — the Water-of-Life ritual cost stays repeatable', () => {
-    // Regression guard for DialogueSystem.test.ts's ritual suite: a debit at
-    // a node must re-apply every time that node is reached, unlike a credit.
-    startDialogue(STORY_TREE_ID, world.villages[0].id, 'sova_ritual_root')
+  it('does not gate a negative spiceDelta — the smuggler buy-in cost stays repeatable', () => {
+    // A debit at a node must re-apply every time that node is reached,
+    // unlike a credit.
+    startDialogue('smuggler_outpost', 'brine_well', 'smug_info')
     world.player.spice = 100
-    chooseDialogue('sova_r1') // -20, ritual granted (act1, prescience 0 -> 1)
-    expect(world.player.spice).toBe(80)
+    chooseDialogue('smug_buy_in') // -5
+    expect(world.player.spice).toBe(95)
 
-    startDialogue(STORY_TREE_ID, world.villages[0].id, 'sova_ritual_root')
-    chooseDialogue('sova_r1') // refused internally (wrong-act), cost still applies
-    expect(world.player.spice).toBe(60)
+    startDialogue('smuggler_outpost', 'brine_well', 'smug_info')
+    chooseDialogue('smug_buy_in') // -5 again
+    expect(world.player.spice).toBe(90)
   })
 })

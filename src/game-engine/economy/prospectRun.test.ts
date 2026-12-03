@@ -1,7 +1,7 @@
 // src/game-engine/economy/prospectRun.test.ts
 //
 // Focused on the sietch-find outcome (S36): a hidden village can always be
-// found by prospecting, with no Dragonfly and no prescience. runProspectDay now takes an injected
+// found by prospecting, with no Dragonfly. runProspectDay now takes an injected
 // RngService (docs/PRD/game-completion/02-runtime-consolidation.md
 // "Randomness") instead of calling Math.random() directly, so rolls are
 // rigged with a fake service that returns a fixed queue of values rather
@@ -61,7 +61,6 @@ describe('runProspectDay: hidden sietch finds', () => {
 
   it('a prospecting crew discovers a hidden pledgeable place while canUseDragonfly is false', () => {
     expect(canUseDragonfly(world)).toBe(false)
-    expect(world.player.prescience).toBe(0)
     const firstHidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
     expect(firstHidden).toBeDefined()
 

@@ -9,8 +9,8 @@ import type { SpiceField, ExtractionTier } from './types'
 /**
  * The two ends of `SpiceField.density`'s own authored bound (types.ts:
  * "Initial richness, 10-95"). previewYieldRange uses these — never a
- * field's real density — so the range can never leak the exact number the
- * knowledge gate (canSeeDensity, prescience/prescience.ts) is hiding.
+ * field's real density — so the range never leaks the exact number, which
+ * the game keeps hidden.
  */
 export const MIN_AUTHORED_DENSITY = 10
 export const MAX_AUTHORED_DENSITY = 95

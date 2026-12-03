@@ -1,6 +1,6 @@
 // src/game-engine/dragonfly/gates.test.ts
-// S36: the gates that used to read prescience. Each test sets prescience to
-// its top level and proves the gate no longer opens because of it.
+// S36: the gates that replaced the cut mind-sight ladder, and the rule each
+// one now follows.
 
 import { describe, it, expect, beforeEach } from 'vitest'
 import { world, setWorld, createInitialState } from '../GameState'
@@ -8,18 +8,14 @@ import { canUseDragonfly } from './canUseDragonfly'
 import { canOrderCrewRemotely } from '../EconomySystem'
 import { runRaidCheck, RAID_NOTICE_DAYS } from '../economy/raidRun'
 import { currentDay } from '../TimeSystem'
-import { visibleState } from '../sim/visibleState'
 import { createRng } from '../rng/rng'
 
-/** The highest prescience level, which used to open every gate here. */
-const TOP_PRESCIENCE = 3
-/** The old Foresight warning, in days. */
+/** The warning the old top level gave, in days. */
 const OLD_WARNING_DAYS = 3
 const CREW_ID = 'group_test_1'
 
 beforeEach(() => {
   setWorld(createInitialState())
-  world.player.prescience = TOP_PRESCIENCE
 })
 
 describe('canUseDragonfly', () => {
@@ -37,7 +33,7 @@ describe('remote orders', () => {
     }]
   })
 
-  it('refuses a crew the player is not standing with, even at top prescience', () => {
+  it('refuses a crew the player is not standing with', () => {
     world.player.location = 'hagg'
     expect(canOrderCrewRemotely(CREW_ID)).toBe(false)
   })
@@ -49,19 +45,12 @@ describe('remote orders', () => {
 })
 
 describe('raid warning', () => {
-  it('uses the fixed constant, whatever the prescience', () => {
+  it('uses the fixed constant', () => {
     expect(RAID_NOTICE_DAYS).toBe(OLD_WARNING_DAYS)
-    world.player.prescience = 0
     world.act = 'act2'
     world.flags['raids.nextDay'] = currentDay() + RAID_NOTICE_DAYS
     runRaidCheck(createRng(world.rng))
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('3 days')
-  })
-})
-
-describe('visible state', () => {
-  it('no longer shows prescience', () => {
-    expect(visibleState().player).not.toHaveProperty('prescience')
   })
 })
