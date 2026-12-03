@@ -16,8 +16,13 @@ export interface FrameMap {
   frames: Record<string, AtlasFrame[] | undefined>
 }
 
-/** The frame for sprite `id` at `index`, or null when the atlas has none. */
+function isDrawable(f: AtlasFrame): boolean {
+  return [f.x, f.y].every(Number.isFinite) && [f.w, f.h].every(n => Number.isFinite(n) && n > 0)
+}
+
+/** The frame for sprite `id` at `index`, or null when the atlas has no drawable one. */
 export function frameLookup(map: FrameMap | null, id: string, index: number): AtlasFrame | null {
   if (!map || !Object.prototype.hasOwnProperty.call(map.frames, id)) return null
-  return map.frames[id]?.[index] ?? null
+  const frame = map.frames[id]?.[index]
+  return frame && isDrawable(frame) ? frame : null
 }

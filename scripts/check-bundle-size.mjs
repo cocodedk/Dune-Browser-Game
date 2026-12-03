@@ -38,10 +38,11 @@ for (const file of files) {
   }
 }
 
-const spriteFiles = await readdir(spritesDir).catch(() => [])
+const spriteEntries = await readdir(spritesDir, { recursive: true, withFileTypes: true })
+  .catch(() => [])
 let spriteBytes = 0
-for (const file of spriteFiles) {
-  spriteBytes += (await stat(path.join(spritesDir, file))).size
+for (const entry of spriteEntries) {
+  if (entry.isFile()) spriteBytes += (await stat(path.join(entry.parentPath, entry.name))).size
 }
 if (spriteBytes > SPRITES_MAX_BYTES) {
   failures.push(

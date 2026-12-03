@@ -23,6 +23,11 @@ describe('frameLookup', () => {
     expect(frameLookup(MAP, 'toString', 0)).toBeNull()
   })
 
+  it('returns null for a frame with no area, so drawImage never throws', () => {
+    const flat: FrameMap = { frames: { wreck: [{ x: 0, y: 0, w: 0, h: 32 }] } }
+    expect(frameLookup(flat, 'wreck', 0)).toBeNull()
+  })
+
   it('returns null when no atlas is loaded', () => {
     expect(frameLookup(null, 'wreck', 0)).toBeNull()
   })
