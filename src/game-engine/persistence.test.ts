@@ -103,13 +103,9 @@ describe('persistence serialization', () => {
   });
 });
 
-// The headless persistence-boundary guard (WP04 chunk W4a): vitest's own
-// 'node' test environment (vite.config.ts) has no `indexedDB` global, same
-// as game-engine/sim/runner.ts's environment — so this exercises the exact
-// no-op branch the runner relies on to call the REAL commandHandlers.ts
-// functions (onTravel, onSettle) with no headless fork.
 // S33: no migration. Any version but the current one is no save.
 describe('fromEnvelope version check', () => {
+  const OLD_DUNE_SCHEMA_VERSION = 5;
   const envelopeWith = (version: number | undefined): StoredSave => {
     const raw = JSON.parse(serializeWorld(createInitialState())) as StoredSave;
     raw.version = version;
@@ -123,7 +119,7 @@ describe('fromEnvelope version check', () => {
   it.each([
     ['older', SCHEMA_VERSION - 1],
     ['newer', SCHEMA_VERSION + 1],
-    ['an old Dune', 5],
+    ['an old Dune', OLD_DUNE_SCHEMA_VERSION],
     ['missing', undefined],
   ])('a save with %s version loads as no save', (_label, version) => {
     expect(fromEnvelope(envelopeWith(version))).toBeNull();
@@ -135,6 +131,11 @@ describe('fromEnvelope version check', () => {
   });
 });
 
+// The headless persistence-boundary guard (WP04 chunk W4a): vitest's own
+// 'node' test environment (vite.config.ts) has no `indexedDB` global, same
+// as game-engine/sim/runner.ts's environment — so this exercises the exact
+// no-op branch the runner relies on to call the REAL commandHandlers.ts
+// functions (onTravel, onSettle) with no headless fork.
 describe('saveGame headless no-op', () => {
   it('resolves without throwing when indexedDB is unavailable', async () => {
     expect(typeof indexedDB).toBe('undefined');
