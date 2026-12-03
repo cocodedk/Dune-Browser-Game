@@ -10,7 +10,7 @@ import { runAgentCampaign } from '../agents/harness'
 import { distressedCampaign } from '../agents/distressedCampaign'
 import { SECOND_DEADLINE_DAY } from '../reserveLine'
 import { CYCLE_DAYS } from '../../quota/quota'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 import { dominantCommandShare } from './metrics'
 import type { SweepConfigDef, SweepRunSummary } from './types'
 

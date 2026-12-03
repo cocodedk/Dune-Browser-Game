@@ -14,7 +14,7 @@ import {
   bestPledgeTarget,
 } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 
 /** The agent's own chosen floor — never spend a gift that would drop stock
  * below one further gift's worth. A policy choice, not an engine number

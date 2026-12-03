@@ -9,7 +9,7 @@
 import { checkPledge, GIFT_SPICE_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../sietch/loyalty'
 import { defaultSettleAmount } from '../../quota/settlement'
 import { REGION_ADJACENCY } from '../../../data/regionAdjacency'
-import type { VisibleState, VisibleSietch, VisibleCrew } from '../visibleState'
+import type { VisibleState, VisibleSietch, VisibleCrew } from '../visibleTypes'
 import type { PendingSettlement } from '../../quota/quota'
 import type { AgentAction } from './types'
 

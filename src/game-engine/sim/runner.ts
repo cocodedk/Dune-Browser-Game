@@ -45,7 +45,8 @@ import {
   onAssignCrew, onBuy, onIssue, onAssault, onSettle, onAutoShip, onPause,
 } from '../../runtime/commandHandlers'
 import { advanceSeconds, advanceUntilArrival, advanceToDay, isBlocked } from './advance'
-import { visibleState, type VisibleState } from './visibleState'
+import { visibleState } from './visibleState'
+import type { VisibleState } from './visibleTypes'
 import type { RunnerCommandName, TraceEntry, HashStep } from './trace'
 
 export type { VisibleState, TraceEntry, HashStep, RunnerCommandName }

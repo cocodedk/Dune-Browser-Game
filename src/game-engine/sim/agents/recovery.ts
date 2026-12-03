@@ -12,7 +12,7 @@
 
 import { canGiftNow, threatenedPledges, travelToward } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
-import type { VisibleState, VisibleCrew } from '../visibleState'
+import type { VisibleState, VisibleCrew } from '../visibleTypes'
 
 /** "Threatened" for this agent's own protective-gift trigger — recovery's
  * own fixture starts a pledge already this close to UNPLEDGE_THRESHOLD

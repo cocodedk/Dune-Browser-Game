@@ -15,7 +15,7 @@
 import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
 import { canPledgeNow, canGiftNow, idleCrewsHere, fullAvailable, travelToward } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 
 const RED_WALL = 'red_wall_sietch'
 const SECOND_TARGET = 'sietch_tabr'
