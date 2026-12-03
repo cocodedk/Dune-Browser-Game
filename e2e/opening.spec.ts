@@ -17,7 +17,7 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()
   // Progressive disclosure: the tribute ledger has not appeared yet — gated
   // on ledger.read, which Beat 2 has not set.
-  await expect(page.locator('text=Imperial Tribute')).toHaveCount(0)
+  await expect(page.getByText('Tithe Ledger', { exact: true })).toHaveCount(0)
 
   // ViewHint fix owed from W3c: Beat 1 is mandatory (canCloseDialogue false
   // — DialogueSystem.ts), so the conversation hint must not offer an Escape
@@ -45,5 +45,5 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   // ledger panel (QuotaLedger.tsx) is now mounted (App.tsx gates it on
   // ledger.read).
   await expect(page.locator("text=Travel to The Tern's Keel")).toBeVisible()
-  await expect(page.locator('text=Imperial Tribute')).toBeVisible()
+  await expect(page.getByText('Tithe Ledger', { exact: true })).toBeVisible()
 })

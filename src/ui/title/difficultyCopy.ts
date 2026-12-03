@@ -54,8 +54,8 @@ export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'normal', 'hard'
 export const MULTIPLIER_LABELS: readonly (readonly [keyof DifficultyConfig, string])[] = [
   ['playerSpiceMultiplier', 'rake crew saltglass yield'],
   ['quotaMultiplier', "Company's tithe demand"],
-  ['aiAggressionMultiplier', 'raid strength (not reachable in the opening)'],
-  ['aiActionChanceMultiplier', 'AI action frequency (unused today)'],
-  ['unrestMultiplier', 'territory unrest (unused today)'],
-  ['reputationDecayMultiplier', 'faction reputation decay (unused today)'],
+  ['aiAggressionMultiplier', 'raid strength (after the opening)'],
+  ['aiActionChanceMultiplier', 'how often rival houses act (no effect yet)'],
+  ['unrestMultiplier', 'unrest in your lands (no effect yet)'],
+  ['reputationDecayMultiplier', 'how fast your standing fades (no effect yet)'],
 ]

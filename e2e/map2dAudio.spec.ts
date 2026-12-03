@@ -7,8 +7,8 @@ import { enterGameFromTitle } from './helpers'
 test('?view=2d mute toggle updates the StatusBar', async ({ page }) => {
   await page.goto('/?view=2d')
   await enterGameFromTitle(page)
-  const toggle = page.getByRole('button', { name: /^🔊 On$/ })
+  const toggle = page.getByRole('button', { name: /^🔊 Sound on$/ })
   await expect(toggle).toBeVisible()
   await toggle.click()
-  await expect(page.getByRole('button', { name: /^🔇 Off$/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^🔇 Sound off$/ })).toBeVisible()
 })

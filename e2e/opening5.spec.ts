@@ -22,14 +22,14 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // Checkpoint 1: act1.travel_red_wall is active — with guidance on this is
   // exactly when the Red Wall row gets a ★ and a "Travel here" mark. The row
   // itself (name, travel time, residents) must still be there and clickable.
-  const redWallAtArrakeen = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtArrakeen = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(redWallAtArrakeen).toBeVisible()
   await expect(redWallAtArrakeen).not.toContainText('★')
   await expect(page.locator('text=Travel here')).toHaveCount(0)
 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
 
@@ -66,7 +66,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await clickButton(page, 'Issue order')
 
   // Investment line through to Q1, same balance shape as opening3.spec.ts.
-  const tabrAtRedWall = page.getByRole('button', { name: /Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'sietch_tabr')
   await expect(page.locator('text=Isra').first()).toBeVisible()
@@ -88,7 +88,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)
   await expect(page.getByRole('button', { name: 'Settle' })).toBeVisible()
-  await clickButton(page, 'Full (', false)
+  await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
 
   await expect(page.locator('text=Auditor Sable Venn').first()).toBeVisible()

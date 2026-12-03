@@ -3,7 +3,7 @@
 // file to 211/200 lines) — no JSX, no store access, so these need no DOM to
 // test and no reason to live inside the component module itself.
 
-import type { PaymentOutcome, PendingSettlement } from '../game-engine/quota/quota'
+import { MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/quota/quota'
 import { defaultSettleAmount } from '../game-engine/quota/settlement'
 
 /**
@@ -13,9 +13,10 @@ import { defaultSettleAmount } from '../game-engine/quota/settlement'
  * own PaymentOutcome each time, never a second estimate of the band rule.
  */
 export function bandMessage(outcome: PaymentOutcome): string {
-  if (outcome.band === 'full') return 'Patience restored, arrears cleared.'
-  if (outcome.band === 'partial') return `Patience held, ${outcome.quota.arrears.toFixed(0)} carried as arrears.`
-  return `Patience falls to ${outcome.quota.patience} of 3, ${outcome.quota.arrears.toFixed(0)} carried.`
+  const owed = outcome.quota.arrears.toFixed(0)
+  if (outcome.band === 'full') return "The Company's patience is restored and nothing is left owing."
+  if (outcome.band === 'partial') return `The Company's patience holds; ${owed} is added to the next tithe.`
+  return `The Company's patience falls to ${outcome.quota.patience} of ${MAX_PATIENCE}; ${owed} is added to the next tithe.`
 }
 
 /**

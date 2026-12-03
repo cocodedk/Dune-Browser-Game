@@ -24,9 +24,9 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
 
   // Reserve line lands FULL (WP04 chunk W4e's yield-lever retune — stock
   // now clears the 90 due by day 12; pre-retune this was PARTIAL and used
-  // "Pay all available", not "Full" — see W3h finding 3b/F3 for that label
+  // "Pay all you hold", not "Pay in full" — see W3h finding 3b/F3 for that label
   // rule, still correct, just landing on the other branch now).
-  await clickButton(page, 'Full (', false)
+  await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
 
   // Beat 7's debrief opens, whichever band the reserve line lands in —

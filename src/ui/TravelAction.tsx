@@ -30,7 +30,7 @@ export default function TravelAction({ id, name, isTraveling, onTravel }: Travel
   if (check.ok) {
     return (
       <button onClick={onTravel} style={styles.btn}>
-        🐪 Travel to {name} · {check.durationSeconds}s
+        🐪 Travel to {name} · {check.durationSeconds} sec away
       </button>
     )
   }

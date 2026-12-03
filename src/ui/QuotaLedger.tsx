@@ -5,31 +5,16 @@
 // still time to change it.
 
 import { useGameStore } from './store'
-import { totalDue, daysRemaining } from '../game-engine/quota/quota'
+import { totalDue, daysRemaining, MAX_PATIENCE } from '../game-engine/quota/quota'
 import { projectIncome } from '../game-engine/quota/projection'
 import { currentDay } from '../game-engine/TimeSystem'
 import { AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG } from '../game-engine/quota/settlement'
 import { palette, type, space, panelShell, row } from './theme'
 import { EventBus } from '../EventBus'
 
-/** Patience shown as pips rather than a number — state read at a glance. */
-function PatiencePips({ value }: { value: number }) {
-  return (
-    <span style={{ letterSpacing: 2 }}>
-      {[0, 1, 2].map(i => (
-        <span
-          key={i}
-          style={{
-            color: i < value ? palette.amberGlass : palette.lineSoft,
-            fontSize: 13,
-          }}
-        >
-          ●
-        </span>
-      ))}
-    </span>
-  )
-}
+/** One line under the auto-pay checkbox: what it does when the tithe falls due. */
+const AUTO_PAY_NOTE = 'When a tithe falls due, the full amount is paid without asking. ' +
+  "If you hold less, all your saltglass is paid, and paying too little costs the Company's patience."
 
 export default function QuotaLedger() {
   const { world } = useGameStore()
@@ -72,59 +57,65 @@ export default function QuotaLedger() {
 
   return (
     <div style={panelShell} data-coach="quota-ledger">
-      <div style={{ ...row, marginBottom: space.sm }}>
-        <span style={type.heading}>Imperial Tribute</span>
-        <PatiencePips value={quota.patience} />
+      <div style={{ ...type.heading, marginBottom: space.sm }}>Tithe Ledger</div>
+      <div style={row}>
+        <span style={type.label}>Company's patience</span>
+        <span style={{ ...type.value, color: quota.patience < MAX_PATIENCE ? palette.danger : palette.text }}>
+          {quota.patience} of {MAX_PATIENCE}
+        </span>
       </div>
 
       <div style={styles.headline}>
         <span style={{ ...type.figure, fontSize: 22, color: accent }}>
           {due.toFixed(0)}
         </span>
-        <span style={{ ...type.label, marginLeft: 5 }}>spice due</span>
+        <span style={{ ...type.label, marginLeft: 5 }}>saltglass due</span>
         <span style={{ flex: 1 }} />
         <span style={{ ...type.figure, color: urgent ? palette.danger : palette.text }}>
           {days}
         </span>
         <span style={{ ...type.label, marginLeft: 4 }}>
-          {days === 1 ? 'day' : 'days'}
+          {days === 1 ? 'day left' : 'days left'}
         </span>
       </div>
 
       {quota.arrears > 0 && (
         <div style={row}>
-          <span style={type.label}>carried arrears</span>
+          <span style={type.label}>still owed from last tithe</span>
           <span style={{ ...type.value, color: palette.danger }}>
             {quota.arrears.toFixed(0)}
           </span>
         </div>
       )}
       <div style={row}>
-        <span style={type.label}>in stock</span>
+        <span style={type.label}>your saltglass</span>
         <span style={type.value}>{player.spice.toFixed(1)}</span>
       </div>
       <div style={row}>
-        <span style={type.label}>projected by deadline</span>
+        <span style={type.label}>expected by the due day</span>
         <span style={type.value}>{projection.projectedTotal.toFixed(0)}</span>
       </div>
 
       <div style={{ ...styles.verdict, borderColor: accent, color: accent }}>
         {short
           ? `short by ${Math.abs(projection.surplus).toFixed(0)}`
-          : `surplus ${projection.surplus.toFixed(0)}`}
+          : `${projection.surplus.toFixed(0)} to spare`}
       </div>
 
       <div style={{ ...type.note, textAlign: 'center', marginTop: space.xs }}>
         {anyHarvesting
-          ? `${projection.dailyRate.toFixed(1)} spice per day at current orders`
-          : 'no crews are harvesting'}
+          ? `${projection.dailyRate.toFixed(1)} saltglass a day from your crews' orders`
+          : 'No rake crew is cutting glass yet'}
       </div>
 
       {autoShipUnlocked && (
-        <label style={{ ...row, marginTop: space.xs, cursor: 'pointer' }}>
-          <span style={type.label}>auto-ship in full</span>
-          <input type="checkbox" checked={autoShipEnabled} onChange={toggleAutoShip} />
-        </label>
+        <>
+          <label style={{ ...row, marginTop: space.xs, cursor: 'pointer' }}>
+            <span style={type.label}>pay each tithe automatically</span>
+            <input type="checkbox" checked={autoShipEnabled} onChange={toggleAutoShip} />
+          </label>
+          <div style={type.note}>{AUTO_PAY_NOTE}</div>
+        </>
       )}
     </div>
   )
