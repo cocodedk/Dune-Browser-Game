@@ -50,12 +50,15 @@ describe('WebMCP tool answers', () => {
   it('map_places lists discovered places only and counts the rest', () => {
     const world = createInitialState()
     const answer = listPlaces(world)
-    expect(keys(answer)).toEqual(['places', 'undiscovered'])
+    expect(keys(answer)).toEqual(['places', 'routes', 'undiscovered'])
     const discovered = world.villages.filter(v => v.discovered).length
     expect(answer.places).toHaveLength(discovered)
     expect(answer.undiscovered).toBe(world.villages.length - discovered)
     for (const place of answer.places) expect(keys(place)).toEqual(['here', 'id', 'kind', 'name'])
     expect(answer.places.filter(p => p.here).map(p => p.id)).toEqual([world.player.location])
+    const known = new Set(answer.places.map(p => p.id))
+    expect(answer.routes.length).toBeGreaterThan(0)
+    for (const route of answer.routes) expect(known.has(route.from) && known.has(route.to)).toBe(true)
   })
 
   it('location_hotspots answers the spots in location mode and nothing elsewhere', () => {

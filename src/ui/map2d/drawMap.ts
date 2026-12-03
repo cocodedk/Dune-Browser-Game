@@ -13,8 +13,9 @@ import { mapLabel } from './mapLabels'
 import { LABEL_FILL, LABEL_HALO, MARKER_RADIUS_PX, SALT_WHITE } from './mapStyle'
 import { drawSprite } from '../sprites/drawSprite'
 import { SPRITE_FOR_KIND } from '../sprites/spriteIds'
-import type { Village } from '../../types'
+import type { Village, WorldState } from '../../types'
 import type { Storm } from '../../game-engine/grey/storms'
+import { drawFieldsAndCrews, drawRoutes } from './drawWorld'
 import { seededRandom } from './seededRandom'
 import { STORM_BLANK, STORM_FONT_FAMILY, stormCellPx, stormCells, stormPatches, stormSeed, type StormPatch } from './asciiStorm'
 
@@ -169,10 +170,11 @@ function drawStorms(ctx: CanvasRenderingContext2D, storms: readonly Storm[], wid
 }
 
 /**
- * Draw the whole 2D map for engine time `time` (game-seconds). Storms go
+ * Draw the whole 2D map for the world's engine time. Storms and routes go
  * under the markers and labels, so place names stay readable.
  */
-export function drawMap(canvas: HTMLCanvasElement, villages: Village[], storms: readonly Storm[], time: number): void {
+export function drawMap(canvas: HTMLCanvasElement, world: WorldState): void {
+  const { villages, storms, time } = world
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const { width, height } = canvas
@@ -180,10 +182,12 @@ export function drawMap(canvas: HTMLCanvasElement, villages: Village[], storms: 
   ctx.drawImage(getBackdrop(), 0, 0, width, height)
   drawStorms(ctx, storms, width, height, time)
   drawTint(ctx, width, height, time)
+  drawRoutes(ctx, world, width, height)
   for (const village of villages) {
     const p = positionToCanvas(village.position, width, height)
     drawMarker(ctx, village, p.x, p.y)
     const label = mapLabel(village)
     if (label) drawLabel(ctx, label, p.x, p.y + MARKER_RADIUS_PX + LABEL_GAP_PX)
   }
+  drawFieldsAndCrews(ctx, world, width, height)
 }

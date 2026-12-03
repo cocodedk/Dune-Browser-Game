@@ -8,6 +8,7 @@ import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId, Village, WorldState } from '../../types'
 import { positionToCanvas } from './positionToCanvas'
 import { drawMap } from './drawMap'
+import { UNKNOWN_PLACE_HINT } from './mapLabels'
 import { drawPlayerMarker } from './drawPlayerMarker'
 import { activateHotspot, drawLocationScene, showsLocationScene, spotsAt } from '../scene2d/locationScene'
 import { hotspotAtPoint } from '../scene2d/hotspotHit'
@@ -41,7 +42,7 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 const VIEWS: Record<ViewId, ModeView> = {
   map: {
     draw(canvas, world) {
-      drawMap(canvas, world.villages, world.storms, world.time)
+      drawMap(canvas, world)
       drawPlayerMarker(canvas, world)
     },
     pick(canvas, world, x, y) {
@@ -78,6 +79,14 @@ export function mapHidden(world: WorldState, mode: SceneModeId): boolean {
 /** Draws the view the world and mode call for. */
 export function paint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId): void {
   VIEWS[viewFor(world, mode)].draw(canvas, world)
+}
+
+/** The line shown while the pointer is over an undiscovered place on the map, else null. */
+export function hoverHint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId, x: number, y: number): string | null {
+  if (mapHidden(world, mode)) return null
+  const id = pickNearest(canvas, world.villages, x, y)
+  const place = world.villages.find(v => v.id === id)
+  return place && !place.discovered ? UNKNOWN_PLACE_HINT : null
 }
 
 /** Routes a click at canvas point (x, y) to the current view's pick. */

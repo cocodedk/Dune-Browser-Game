@@ -4,6 +4,9 @@
 
 import type { Village } from '../../types'
 
+/** The line shown when the pointer is over an undiscovered place. */
+export const UNKNOWN_PLACE_HINT = 'Unknown place. Send a crew prospecting to find it.'
+
 /** The label to draw under a place, or null while it is undiscovered. */
 export function mapLabel(village: Pick<Village, 'name' | 'discovered'>): string | null {
   return village.discovered ? village.name : null
