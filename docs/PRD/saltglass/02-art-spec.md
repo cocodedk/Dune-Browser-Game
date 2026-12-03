@@ -82,8 +82,9 @@ size on screen and draws at 1:1.
 ## Map backdrop (proposed)
 
 - **Id:** `mapBackdrop` (proposed; not a sprite id yet).
-- **Size:** 400×250, drawn at 4× over the map's 1600×1000 backdrop (code: `BACKDROP_WIDTH`,
-  `BACKDROP_HEIGHT` in `drawMap.ts`). 1 frame.
+- **Size:** 400×250, a quarter of the map's 1600×1000 backdrop (code: `BACKDROP_WIDTH`,
+  `BACKDROP_HEIGHT` in `drawMap.ts`). 1 frame. The map stretches its backdrop to the live canvas,
+  so the on-screen scale depends on the window.
 - **Content:** the dead sea floor from above: salt flats, dune bands, old channels. No place
   markers or names (the game draws those).
 
@@ -97,29 +98,32 @@ size on screen and draws at 1:1.
   salt background. (The portraits README suggests 512×512 for any art; for pixel art 128×128
   shrinks to the 64×64 slot at an exact 2:1.)
 - **Frames:** 1 (code: a still image).
+- **Look:** each character's headgear, hair, beard, age, skin tone and rim colour are already set
+  per id in `portraits.cast.ts` and `portraits.fremen.ts` (code: the procedural fallback, types in
+  `src/data/portraits.ts`). Art follows those shapes, or those files change with it.
 
-| Id today | Name | Where | File |
-|---|---|---|---|
-| `duke_armand` | Lord Aurel Orrin | Port Lumen | `public/assets/portraits/duke_armand.png` |
-| `vell` | Castellan Brannock | Port Lumen | `public/assets/portraits/vell.png` |
-| `corvin` | Auditor Sable Venn | Port Lumen | `public/assets/portraits/corvin.png` |
-| `shadir` | Harrow | The Tern's Keel | `public/assets/portraits/shadir.png` |
-| `ysane` | Isra | Saint Ebba | `public/assets/portraits/ysane.png` |
-| `sova` | Old Wenna | Saint Ebba | `public/assets/portraits/sova.png` |
-| `pell` | Joss | The Morrow | `public/assets/portraits/pell.png` |
-| `voss` | Tamsin Rook | Port Lumen | `public/assets/portraits/voss.png` |
-| `vast` | Surveyor Elio Marr | The Morrow | `public/assets/portraits/vast.png` |
-| `maren` | Odile Orrin | Port Lumen | `public/assets/portraits/maren.png` |
-| `varn` | Gorse Malvane | Cinderhold | `public/assets/portraits/varn.png` |
-| `baron` | Lady Hesper Malvane | Cinderhold | `public/assets/portraits/baron.png` |
-| `meko` | Pell Varga | Ninefathom | `public/assets/portraits/meko.png` |
-| `sabiha` | Nima | Rakehold | `public/assets/portraits/sabiha.png` |
-| `orrin` | Ober | Rakehold | `public/assets/portraits/orrin.png` |
-| `krail` | Overseer Dunmore | Pale Cistern | `public/assets/portraits/krail.png` |
-| `dessin` | Factor Dessin | Pale Cistern | `public/assets/portraits/dessin.png` |
-| `zurrah` | Zurrah | Ninefathom | `public/assets/portraits/zurrah.png` |
-| `hallock` | Sergeant Brask | Cinderhold | `public/assets/portraits/hallock.png` |
-| `duncan` | Kit Sorrel | Sixth Bell | `public/assets/portraits/duncan.png` |
+| Id today | Name | File |
+|---|---|---|
+| `duke_armand` | Lord Aurel Orrin | `public/assets/portraits/duke_armand.png` |
+| `vell` | Castellan Brannock | `public/assets/portraits/vell.png` |
+| `corvin` | Auditor Sable Venn | `public/assets/portraits/corvin.png` |
+| `shadir` | Harrow | `public/assets/portraits/shadir.png` |
+| `ysane` | Isra | `public/assets/portraits/ysane.png` |
+| `sova` | Old Wenna | `public/assets/portraits/sova.png` |
+| `pell` | Joss | `public/assets/portraits/pell.png` |
+| `voss` | Tamsin Rook | `public/assets/portraits/voss.png` |
+| `vast` | Surveyor Elio Marr | `public/assets/portraits/vast.png` |
+| `maren` | Odile Orrin | `public/assets/portraits/maren.png` |
+| `varn` | Gorse Malvane | `public/assets/portraits/varn.png` |
+| `baron` | Lady Hesper Malvane | `public/assets/portraits/baron.png` |
+| `meko` | Pell Varga | `public/assets/portraits/meko.png` |
+| `sabiha` | Nima | `public/assets/portraits/sabiha.png` |
+| `orrin` | Ober | `public/assets/portraits/orrin.png` |
+| `krail` | Overseer Dunmore | `public/assets/portraits/krail.png` |
+| `dessin` | Factor Dessin | `public/assets/portraits/dessin.png` |
+| `zurrah` | Zurrah | `public/assets/portraits/zurrah.png` |
+| `hallock` | Sergeant Brask | `public/assets/portraits/hallock.png` |
+| `duncan` | Kit Sorrel | `public/assets/portraits/duncan.png` |
 
 The seven faction archetype portraits (`src/data/portraitConfig.ts`) are out of scope here: they
 stand for "whoever leads here" and have no fixed face.
@@ -139,7 +143,8 @@ So the spec asks for one backdrop per kind.
 | `camp_smuggler_den` | Ninefathom | a covered market under hulls |
 | `camp_field_camp` | Rakehold | salt rakes, tents, open flats |
 
-- **Size:** 480×270 (16:9), drawn scaled to fill the canvas. 1 frame each.
+- **Size:** 480×270 (16:9). 1 frame each. The scene canvas takes the window's size, so the
+  backdrop is stretched to it.
 - Leave the lower third quiet: the dialogue panel and hotspots sit there.
 
 ## Parallax layers (proposed)
@@ -155,6 +160,9 @@ listed back to front; 1 frame each.
   - `ending_glass_isra`: as above, with the strip of sailcloth framed in a window of Port Lumen.
   - `ending_sea`: the first thin sheet of real water over the Deeps.
   - `ending_sea_isra`: the same water, with two figures taking the skiff out on it.
+- **Losses:** the game also has three losing endings (code: `loss_patience`, `loss_palace`,
+  `loss_abandoned` in `EndingId`). They reuse the opening layers with no new art; S91 and S98
+  may add a foreground each later.
 
 ## ASCII font
 
@@ -174,15 +182,16 @@ Rough PNG sizes for pixel art in a 32-colour palette:
 | map and scene sprites | 9 | up to 64×64 | 20 KB |
 | Dragonfly frames (S22) | about 32 | 32×32 | 60 KB |
 | map backdrop | 1 | 400×250 | 60 KB |
-| camp backdrops | 6 | 480×270 | 300 KB |
-| parallax layers | 8 | 960×270 | 400 KB |
-| **Total under `public/assets/sprites/`** | | | **about 840 KB of 1,000 KB** |
+| camp backdrops | 6 | 480×270 | 180 KB |
+| parallax layers | 8 | 960×270 | 480 KB |
+| **Total under `public/assets/sprites/`** | | | **about 800 KB of 1,000 KB** |
 
 Portraits (20 × 128×128, about 300 KB) sit outside the sprite budget.
 
 ## Open items for code slices (not solved here)
 
-- The loader reads one atlas only; S22–S25 name separate files it does not read.
+- The loader reads one atlas only; S22–S25 name separate files it does not read. Settle this
+  before S23: either a code slice loads more sheets, or S23–S25 deliver into `atlas.png`.
 - `drawSprite` stretches every frame into a square, so non-square art (backdrops, parallax)
   distorts if drawn through it as is.
 - Atlas art ignores the `colour` argument, so `wreck`, `pantown` and `city` lose their owner
@@ -190,4 +199,6 @@ Portraits (20 × 128×128, about 300 KB) sit outside the sprite budget.
 - `SpriteId` is a closed list: `mapBackdrop`, `camp_*`, `parallax_*` and `ending_*` are
   proposals, not ids the game knows.
 - Nothing turns off image smoothing, so pixel art scaled up will blur.
+- The map and scene canvases take the window's size and stretch their backdrops to it, so
+  backdrops and parallax layers distort on windows of another shape.
 - `public/assets/portraits/` has no size budget.
