@@ -10,7 +10,7 @@
  * PNG data URLs, plus each frame's opaque-pixel count and pixels for checks.
  */
 export async function bakeInPage(opts) {
-  const { headings, wingFrames, frame, supersample, margin, elevationDeg, tokens, contact } = opts
+  const { headings, wingFrames, frame, supersample, margin, elevationDeg, tokens, contact, coverage } = opts
   const deps = performance.getEntriesByType('resource').map(e => e.name)
   const threeUrl = deps.find(n => /\/deps\/three\.js/.test(n))
   if (!threeUrl) throw new Error('the shop page has not loaded three')
@@ -57,6 +57,30 @@ export async function bakeInPage(opts) {
     return rgb[best]
   }
   const outline = rgb[opts.outlineToken]
+  const accent = [1, 3, 5].map(i => parseInt(opts.accent.slice(i, i + 2), 16))
+  // The canopy glazing (see the shop's main.ts) marks the nose, so a heading reads which way it flies.
+  const glass = []
+  root.traverse(o => {
+    const mats = [o.material].flat().filter(Boolean)
+    if (o.isMesh && mats.some(m => m.transparent && (m.opacity ?? 1) < opts.glassOpacity)) glass.push(o)
+  })
+  if (!glass.length) throw new Error('the craft has no canopy glazing to mark the nose')
+  const solidMask = new THREE.MeshBasicMaterial({ color: 0xffffff })
+  const shoot = () => {
+    renderer.render(scene, camera)
+    grabCtx.clearRect(0, 0, big, big)
+    grabCtx.drawImage(renderer.domElement, 0, 0)
+    return grabCtx.getImageData(0, 0, big, big).data
+  }
+  const glassOnly = () => {
+    const shown = []
+    root.traverse(o => { if (o.isMesh && o.visible && !glass.includes(o)) { o.visible = false; shown.push(o) } })
+    scene.overrideMaterial = solidMask
+    const data = shoot()
+    scene.overrideMaterial = null
+    for (const o of shown) o.visible = true
+    return data
+  }
 
   const grab = document.createElement('canvas')
   grab.width = grab.height = big
@@ -72,22 +96,21 @@ export async function bakeInPage(opts) {
     for (let col = 0; col < wingFrames; col++) {
       craft.update({ beatPhase: (col / wingFrames) * Math.PI * 2, beatAmplitude: 1, foldProgress: 0 })
       root.updateMatrixWorld(true)
-      renderer.render(scene, camera)
-      grabCtx.clearRect(0, 0, big, big)
-      grabCtx.drawImage(renderer.domElement, 0, 0)
-      const src = grabCtx.getImageData(0, 0, big, big).data
+      const src = shoot()
+      const mask = glassOnly()
       const out = new ImageData(frame, frame)
       const solid = new Uint8Array(frame * frame)
       // Box-filter each supersample block; a pixel is solid when the block is at least half covered.
       for (let y = 0; y < frame; y++) for (let x = 0; x < frame; x++) {
-        let a = 0, r = 0, g = 0, b = 0
+        let a = 0, r = 0, g = 0, b = 0, m = 0
         for (let sy = 0; sy < supersample; sy++) for (let sx = 0; sx < supersample; sx++) {
           const i = ((y * supersample + sy) * big + x * supersample + sx) * 4
           const w = src[i + 3]
-          a += w; r += src[i] * w; g += src[i + 1] * w; b += src[i + 2] * w
+          a += w; r += src[i] * w; g += src[i + 1] * w; b += src[i + 2] * w; m += mask[i + 3]
         }
-        if (a / (supersample * supersample) < 128) continue
-        const [qr, qg, qb] = nearest(r / a, g / a, b / a)
+        const samples = supersample * supersample
+        if (a / samples < coverage) continue
+        const [qr, qg, qb] = m / samples >= coverage ? accent : nearest(r / a, g / a, b / a)
         const o = (y * frame + x) * 4
         out.data.set([qr, qg, qb, 255], o)
         solid[y * frame + x] = 1

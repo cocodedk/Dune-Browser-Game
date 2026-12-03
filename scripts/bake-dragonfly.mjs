@@ -39,8 +39,15 @@ const ELEVATION_DEG = 60
 /** Art-spec palette tokens the craft may use. It is bone-coloured, so only the
  *  salt-to-ink ramp: amber, rust and teal stay free for accents and places. */
 const TOKEN_NAMES = ['saltWhite', 'textFaint', 'line', 'ink']
+/** The one accent: the canopy glazing, painted so the nose shows the heading. */
+const ACCENT_TOKEN = 'amberGlass'
+/** Materials more see-through than this are canopy glazing (the shop's main.ts uses the same cut). */
+const GLASS_OPACITY = 0.95
+/** Mean alpha (0-255) a supersample block needs to become a solid pixel; under half keeps thin wings whole. */
+const COVERAGE = 96
 const OUTLINE_TOKEN = 'ink'
-// The shop's own light (vehicle-shop/ornihopter/src/stage/scene.ts), sun from the front left.
+// The shop's light (vehicle-shop/ornihopter/src/stage/scene.ts), sun from the front left; exposure
+// raised from the shop's 1.05 so lit wings reach saltWhite instead of all falling to textFaint.
 const LIGHT = {
   exposure: 1.6, sunColor: 0xffe8c4, sunIntensity: 3.1, sunDirection: [-190, 560, 330],
   skyColor: 0xd9b98a, groundColor: 0xa07845, hemiIntensity: 1.15,
@@ -54,10 +61,11 @@ const token = name => {
   return hex
 }
 const CONTACT = { scale: 6, gap: 6, backdrop: token('tealDusk') }
-/** Fewer solid pixels than this means the craft missed the frame (edge-on wings from behind give about 40). */
+/** Fewer solid pixels than this means the craft missed the frame (edge-on wings seen from behind give the fewest). */
 const MIN_OPAQUE = 20
 
 const tokens = TOKEN_NAMES.map(token)
+const accent = token(ACCENT_TOKEN)
 
 // Vite's own entry under this node, not npx: killing an npx wrapper leaves its Vite child running.
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', SHOP, '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], {
@@ -85,9 +93,9 @@ try {
 
   const baked = await page.evaluate(bakeInPage, {
     headings: HEADINGS, wingFrames: WING_FRAMES, frame: FRAME, supersample: SUPERSAMPLE, margin: MARGIN,
-    elevationDeg: ELEVATION_DEG, tokens, outlineToken: TOKEN_NAMES.indexOf(OUTLINE_TOKEN), contact: CONTACT, ...LIGHT,
+    elevationDeg: ELEVATION_DEG, tokens, accent, glassOpacity: GLASS_OPACITY, coverage: COVERAGE, outlineToken: TOKEN_NAMES.indexOf(OUTLINE_TOKEN), contact: CONTACT, ...LIGHT,
   })
-  const check = await page.evaluate(verifyInPage, { dataUrl: baked.sheet, tokens, frame: FRAME, wingFrames: WING_FRAMES })
+  const check = await page.evaluate(verifyInPage, { dataUrl: baked.sheet, tokens: [...tokens, accent], frame: FRAME, wingFrames: WING_FRAMES })
   const thin = baked.frames.filter(f => f.opaque < MIN_OPAQUE)
   const problems = [
     ...errors,
