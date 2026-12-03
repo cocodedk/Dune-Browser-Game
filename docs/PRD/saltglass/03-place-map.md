@@ -1,6 +1,6 @@
 # Saltglass — place map (S43)
 
-Status: DRAFT for Babak's approval (2026-12-03).
+Status: APPROVED (2026-12-03: Babak delegated the choice, "just do it").
 
 This table renames the 19 places. It changes **names only**: every place stays reachable exactly as
 it is today (same act, same story gate, same travel rules). So the first clan you meet is still the
