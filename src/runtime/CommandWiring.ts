@@ -1,8 +1,8 @@
 // src/runtime/CommandWiring.ts
 // Renderer-agnostic wiring: every EventBus command a UI panel (or the
 // renderer's own view) can issue is translated here into an engine call.
-// This is the one place allowed to write world.speed — no file under
-// src/game-render/ may assign to `world`.
+// This is the one place allowed to write world.speed — no renderer file
+// may assign to `world`.
 //
 // A thin registration table (chunk W3b split it from a 192-line file that
 // mixed wiring with handler logic) — every handler's actual body, and the

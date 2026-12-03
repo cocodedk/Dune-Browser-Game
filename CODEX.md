@@ -33,16 +33,17 @@ src/
 ├── types.ts                # shared types and bus contracts
 ├── data/                   # static game data
 ├── game-engine/            # game state and simulation rules
-├── game-render/            # three.js scene modes and rendering
-├── ui/                     # React UI panels and store
-└── shims/                  # browser/build compatibility shims
+├── runtime/                # command wiring, game driver, debug handle
+├── scene/                  # render-neutral scene modes, atmosphere, location defs
+├── audio/                  # render-neutral audio
+└── ui/                     # React UI panels, store, and the 2D renderer (map2d/, scene2d/)
 ```
 
 ### Ownership Boundaries
 
 - `src/game-engine/`: simulation and rules, no React imports
-- `src/game-render/`: three.js scene modes, rendering, input wiring, emits bus events
-- `src/ui/`: React panels and Zustand store, no scene creation logic
+- `src/scene/`, `src/audio/`: render-neutral, no React and no three
+- `src/ui/`: React panels and Zustand store; `src/ui/map2d/` and `src/ui/scene2d/` draw the 2D canvas and never mutate world state
 - `src/EventBus.ts`: the contract boundary between the renderer and React
 - `src/data/`: static authored content only
 - `vehicle-shop/<name>/`: standalone asset-workshop sub-apps — vehicles today, but the
@@ -71,7 +72,7 @@ src/
 - Preserve the current event-driven architecture
 - Prefer extending the existing `EventBus` flow over introducing a second coordination mechanism
 - Keep state transitions in `game-engine`, not in React components
-- Keep render concerns in three.js scene modes and visual components
+- Keep render concerns in the 2D canvas renderer (`src/ui/map2d/`, `src/ui/scene2d/`)
 
 ### Style
 
@@ -182,7 +183,7 @@ Prefer code-splitting, reducing eager imports, or changing chunk boundaries firs
 
 - The game build ships no three.js chunk; `npm run build` would budget any stray one under the fallback
 - Import three narrowly (`import { Scene } from 'three'`) so tree shaking works; never `import * as THREE`
-- The map is lazy-loaded via `Map2DContainer`, keeping its chunk out of the title screen's payload; only `src/game-render` may import three (lint, S28)
+- The map is lazy-loaded via `Map2DContainer`, keeping its chunk out of the title screen's payload; nothing under `src` may import three (lint, S28/S31)
 
 ## Testing Notes
 

@@ -27,7 +27,7 @@ export interface InspectedObject {
   screenRadius: number | null
 }
 
-/** One light in the live scene (game-render/core/inspectLights.ts fills it). */
+/** One light in the live scene. */
 export interface InspectedLight {
   type: string
   intensity: number

@@ -51,25 +51,19 @@ export default tseslint.config(
       },
     },
   },
+  // Saltglass S28/S31: the game is 2D; no file under src may import three.
   {
     files: ['src/**/*.{ts,tsx}'],
-    rules: { 'no-restricted-imports': ['error', { patterns: SRC_SHOP_FENCE }] },
-  },
-  // Saltglass S28: the game is 2D; only src/game-render (deleted in S31) may
-  // reach three or the 3D renderer.
-  {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/game-render/**'],
     rules: { 'no-restricted-imports': ['error', { patterns: [...SRC_SHOP_FENCE,
-      { group: ['three', 'three/**', '**/game-render', '**/game-render/**'],
-        message: 'The game is 2D: only src/game-render may import three or game-render.' },
+      { group: ['three', 'three/**'],
+        message: 'The game is 2D: nothing under src may import three.' },
     ] }] },
   },
   {
     files: ['vehicle-shop/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [
-        { group: ['**/src/game-engine/**', '**/src/game-render/**', '**/src/ui/**',
+        { group: ['**/src/game-engine/**', '**/src/ui/**',
             '**/src/EventBus*', '@shop/**',
             '**/character-shop/**', '@cast/**',
             '**/landscape-shop/**', '@land/**'],
@@ -81,7 +75,7 @@ export default tseslint.config(
     files: ['character-shop/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [
-        { group: ['**/src/game-engine/**', '**/src/game-render/**', '**/src/ui/**',
+        { group: ['**/src/game-engine/**', '**/src/ui/**',
             '**/src/EventBus*', '**/vehicle-shop/**', '@shop/**', '@cast/**',
             '**/landscape-shop/**', '@land/**'],
           message: 'Characters are standalone: no imports from game src, the vehicle-shop or landscape-shop roots, or other characters.' },
@@ -92,7 +86,7 @@ export default tseslint.config(
     files: ['landscape-shop/**/*.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [
-        { group: ['**/src/game-engine/**', '**/src/game-render/**', '**/src/ui/**',
+        { group: ['**/src/game-engine/**', '**/src/ui/**',
             '**/src/EventBus*', '**/vehicle-shop/**', '@shop/**',
             '**/character-shop/**', '@cast/**', '@land/**'],
           message: 'Landscape sets are standalone: no imports from game src, the vehicle-shop or character-shop roots, or other landscape sets.' },
