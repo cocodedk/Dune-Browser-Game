@@ -13,14 +13,16 @@
 // Every rule here is REUSED, never re-derived:
 //   - pledge legality is `checkPledgeChain` (game-engine/WreckSystem.ts),
 //     the same read-only check PledgePanel.tsx and the command itself run;
+//   - order legality is `checkAssignCrew` (commands/assignCrewCommand.ts),
+//     the check the harvest order itself runs;
 //   - the field is `recommendedField` (troops/harvestRecommendation.ts),
 //     the same helper behind CrewCard.tsx's ★, called with the SAME origin
 //     (the crew's current village position) so the two can never disagree;
 //   - "Not yet" is per crew, not a campaign flag: ActionPrompt.tsx passes
 //     the dismissed map in as `isDismissed` — this module stays storage-free.
 //
-// NOTE ON `checkPledgeChain`: it reads game-engine/GameState.ts's live
-// `world` singleton rather than an argument. Callers must therefore pass
+// NOTE ON `checkPledgeChain` AND `checkAssignCrew`: both read
+// game-engine/GameState.ts's live `world` singleton, not an argument. Callers must therefore pass
 // THAT world — production always does (ui/store.ts holds the singleton, and
 // GameDriver re-broadcasts the same mutable object), and tests do it with
 // `setWorld`. Everything else here reads only the passed `world`.

@@ -53,6 +53,13 @@ describe('the harvest card, for every crew', () => {
     expect(livePrompt(state)).toBeNull()
   })
 
+  it('passes over a crew too far away and offers the next one that can hear', () => {
+    const state = afterSecondPledge(groupsForPledgedWreck('terns_keel', 0))
+    state.troopGroups = state.troopGroups.map(g => (g.id === FIRST ? { ...g, locationId: 'terns_keel' } : g))
+    setWorld(state)
+    expect(crewOf(livePrompt(state))).toBe(SECOND)
+  })
+
   it('stays silent when every idle crew has been put away', () => {
     const state = afterSecondPledge()
     expect(livePrompt(state, key => key === harvestPromptKey(SECOND))).toBeNull()
