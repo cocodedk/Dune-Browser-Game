@@ -1568,6 +1568,19 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: e2e: no 404 responses on load; the objective text contrast is at least 4.5:1.
 - **Out of scope**: New art or audio.
 
+### S129 — Small screen defects from the second replay
+
+- **Goal**: The low defects the second independent replay found on the side panel and hints are gone.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S128
+- **Steps**:
+  1. The objective banner moves on once its goal is met (trust 60 reached).
+  2. The side panel shows no "People here" while travelling.
+  3. Known Destinations rows do not wrap into their neighbours.
+  4. Coach-mark tags stay inside the window (no cut-off "Assign this crew"); "Check the ledger" does not cover the difficulty label.
+- **Files**: `src/ui/ObjectiveBanner.tsx`, `src/ui/PeopleHere.tsx`, `src/ui/DestinationList.tsx`, `src/ui/coachMarkPlacement.ts`
+- **Tests**: e2e checks for each; both Playwright suites green.
+- **Out of scope**: Story text; art.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.

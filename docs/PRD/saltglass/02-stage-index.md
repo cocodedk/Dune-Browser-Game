@@ -44,13 +44,13 @@ tests) live in the plan; this board holds only status.
 | S19 | Sprite registry with procedural placeholders | P2 | S13, S14, S18 | session |  | **BUILT** |
 | S20 | PNG atlas overrides placeholders | P2 | S19 | session |  | **BUILT** |
 | S21 | Art spec for Babak | P2 | S20 | session | ❓ | **BUILT** |
-| S22 | Bake the Dragonfly sprite frames | P2 | S20, S18 | session | ❓ | TODO |
+| S22 | Bake the Dragonfly sprite frames | P2 | S20, S18 | session | ❓ | **BUILT** |
 | S23 | Art batch 1: map and places | P2 | S21 | babak |  | TODO |
 | S24 | Art batch 2: portraits and camp backdrops | P2 | S21, S51 | babak |  | TODO |
 | S25 | Art batch 3: parallax layers | P2 | S21 | babak |  | TODO |
 | S26 | Babak plays the 2D path | P3 | S17, S19 | babak | ❓ | **BUILT** |
 | S27 | Make 2D the default | P3 | S26 | oc-agent |  | **BUILT** |
-| S28 | Remove the 3D runtime path | P3 | S27 | session |  | TODO |
+| S28 | Remove the 3D runtime path | P3 | S27 | session |  | IN PROGRESS |
 | S29 | Bundle without three | P3 | S28 | session |  | TODO |
 | S30 | CI and Playwright without GPU | P3 | S28 | session |  | TODO |
 | S31 | Delete dead 3D render code | P3 | S29, S30 | session | ❓ | TODO |
@@ -58,9 +58,9 @@ tests) live in the plan; this board holds only status.
 | S33 | Fresh Saltglass save store | P4 | S02 | session | ❓ | **BUILT** |
 | S34 | Cut the faction sandbox | P4 | S33 | session |  | **BUILT** |
 | S35 | Prepare the prescience cut | P4 | S33 | oc-agent |  | **BUILT** |
-| S36 | Replace the four prescience gates | P4 | S35, S34 | session | ❓ | IN PROGRESS |
+| S36 | Replace the four prescience gates | P4 | S35, S34 | session | ❓ | **BUILT** |
 | S37 | Delete prescience | P4 | S36 | session |  | TODO |
-| S38 | Grey storm state | P4 | S33 | session | ❓ | TODO |
+| S38 | Grey storm state | P4 | S33 | session | ❓ | IN PROGRESS |
 | S39 | Grey storm effects | P4 | S38 | session | ❓ | TODO |
 | S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | TODO |
 | S41 | Speaker guard test | P5 | S02 | oc-agent |  | **BUILT** |
@@ -145,9 +145,10 @@ tests) live in the plan; this board holds only status.
 | S120 | 2D-only screen defects from the S118 play | P1 | S118 | session |  | **BUILT** |
 | S121 | Coach marks never cover controls | P1 | S118 | session |  | **BUILT** |
 | S122 | Tithe modal input and arithmetic shown | P1 | S118 | session |  | **BUILT** |
-| S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | IN PROGRESS |
+| S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | **BUILT** |
 | S124 | No duplicate 2D runs in the view-3d project | P1 | S27 | session |  | **BUILT** |
 | S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | TODO |
 | S126 | Reduced motion for the opening | P9 | S94 | session |  | **BUILT** |
-| S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | IN PROGRESS |
-| S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | IN PROGRESS |
+| S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | **BUILT** |
+| S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | **BUILT** |
+| S129 | Small screen defects from the second replay | P1 | S128 | session |  | IN PROGRESS |

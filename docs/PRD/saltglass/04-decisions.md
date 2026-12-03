@@ -68,3 +68,9 @@ The "Waits for Babak" line above is replaced by:
 - **Raid warning:** `RAID_NOTICE_DAYS` equals what the old formula gave at the top prescience level, the
   only warning length the game has shown. Noted for S111.
 - **Holds on S28 now also include S127** (the place scene not opening when a trip starts as a dialogue closes).
+
+## Update (advisor, 2026-12-03, afternoon)
+
+- **S22:** the Dragonfly frames are baked (`docs/PRD/saltglass/dragonfly-contact-sheet.png`). Read by the session: an insect-like craft with no rear rotor and distinct headings, body short against the wings. **Look not signed off by Babak.**
+- **S28 holds met:** S22, S120 and S127 landed; the second replay (`06-replay-2-report.md`) found no medium-or-worse 2D defect; tag `saltglass-pre-3d-removal` pushed. S28 started.
+- The replay's story mismatches (Joss talks of crews before any exist; the Auditor speaks away from Port Lumen) go to the P8 story slices; its small screen defects are S129.
