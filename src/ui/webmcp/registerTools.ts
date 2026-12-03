@@ -11,7 +11,7 @@ import { currentNode } from '../../game-engine/DialogueSystem'
 import { INITIAL_MODE_2D } from '../map2d/modeState'
 import type { SceneModeId } from '../../types'
 import type { EngineSignal } from '../../scene/SceneModes'
-import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces } from './tools'
+import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces, listStorms } from './tools'
 import { actionToolDefs } from './actionTools'
 import { openingToolDefs } from './openingTools'
 
@@ -29,6 +29,8 @@ interface ModelContext {
 
 const NO_INPUT = { type: 'object', properties: {} }
 const READ_ONLY = { readOnlyHint: true }
+const STORMS_DESCRIPTION =
+  'Lists the storms on the map, each with its id, position and heading. Position is in map units: x runs from 0 (west edge) to 800 (east edge), y from 0 (top) to 500 (bottom). Heading is the direction of travel in radians from due east; a positive value points south. Storms move east once a day; the list is empty when no storm is on the map.'
 
 function readTool(name: string, description: string, answer: () => unknown): ToolDef {
   return { name, description, inputSchema: NO_INPUT, annotations: READ_ONLY, execute: async () => answer() }
@@ -64,6 +66,9 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
     readTool(TOOL_NAMES.people,
       'Lists the people at the place where the player stands, with the id speak takes and their name; empty while travelling.',
       () => listPeople(world)),
+    readTool(TOOL_NAMES.storms,
+      STORMS_DESCRIPTION,
+      () => listStorms(world)),
     ...actionToolDefs(),
     ...openingToolDefs({ mode: () => mode, apply }),
   ]

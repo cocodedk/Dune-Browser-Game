@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './helpers'
+import { FIRST_DEADLINE_DAY } from '../src/game-engine/quota/quota'
+import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 
 // Saltglass S10: the 2D game page declares its WebMCP read tools. Playwright's
 // bundled Chromium has no WebMCP, so this spec runs the installed Chrome with
@@ -9,8 +11,15 @@ import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './help
 
 const TOOLS = [
   'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
-  'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'travel',
+  'map_storms', 'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'travel',
 ]
+
+/** A seed whose quiet opening brings a storm before the first tribute (day 8 headless). */
+const STORM_SEED = 1
+/** Game seconds in a day (TimeSystem.ts's DAY_SECONDS). */
+const DAY_SECONDS = 60
+/** Canvas pixels a drawn patch may sit from the tool's position, for float rounding. */
+const PIXEL_DIGITS = 3
 
 /** Long enough for the real-time trip from Port Lumen to The Morrow. */
 const TRIP_TIMEOUT_MS = 30000
@@ -78,4 +87,41 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   const people = await callTool(page, 'people_here')
   expect((people.location as { id: string }).id).toBe('morrow')
   expect(Array.isArray(people.people)).toBe(true)
+})
+
+interface StormRef { id: string; x: number; y: number }
+
+/** Runs the paused clock to the start of `day` through the engine's own advance path. */
+async function stormsOnDay(page: Page, day: number): Promise<StormRef[]> {
+  await page.evaluate(seconds => window.__DUNE__?.advanceTo?.(seconds), day * DAY_SECONDS)
+  return (await callTool(page, 'map_storms')).storms as StormRef[]
+}
+
+test('map_storms reports each storm at the spot the map draws its patch', async ({ page }) => {
+  await page.goto(`/?view=2d&debug=1&seed=${STORM_SEED}`)
+  await enterGameFromTitle(page)
+  await completeOpeningBriefing(page)
+  await page.waitForFunction(() => window.__DUNE__?.mode === 'strategic')
+  expect(await listedTools(page)).toContain('map_storms')
+  await page.evaluate(() => window.__DUNE__?.pauseForParity?.())
+
+  let storms: StormRef[] = []
+  let day = 0
+  while (storms.length === 0 && day < FIRST_DEADLINE_DAY - 1) storms = await stormsOnDay(page, ++day)
+  expect(storms.length, 'no storm before the first tribute').toBeGreaterThan(0)
+  // One more day carries the new storm off the west edge, into open map.
+  storms = await stormsOnDay(page, day + 1)
+  expect(storms.length).toBeGreaterThan(0)
+
+  const seen = await page.evaluate(() => {
+    const canvas = document.querySelector('#scene-container canvas') as HTMLCanvasElement
+    return { drawn: window.__DUNE__?.inspect?.() ?? [], width: canvas.width, height: canvas.height }
+  })
+  for (const storm of storms) {
+    const at = positionToCanvas(storm, seen.width, seen.height)
+    const patch = (seen.drawn as StormRef[]).find(item => item.id === storm.id)
+    expect(patch, `storm ${storm.id} not drawn`).toBeDefined()
+    expect(patch!.x).toBeCloseTo(at.x, PIXEL_DIGITS)
+    expect(patch!.y).toBeCloseTo(at.y, PIXEL_DIGITS)
+  }
 })

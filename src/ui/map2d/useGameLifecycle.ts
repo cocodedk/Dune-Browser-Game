@@ -30,9 +30,10 @@ export function useGameLifecycle(
   useEffect(() => {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
-    // No map markers are drawn while a location or conversation scene shows.
+    // No map markers or storms are drawn while a location or conversation scene shows.
+    const onMap = (): boolean => !mapHidden(world, modeRef.current)
     wireDebugExtras2d(debug, () => canvasRef.current,
-      () => (mapHidden(world, modeRef.current) ? [] : world.villages))
+      () => (onMap() ? world.villages : []), () => (onMap() ? world.storms : []))
     wireDebugSources(debug)
     initLoop()
     const audio = startAmbientAudio()
