@@ -25,12 +25,13 @@
 // 'node'` has no access to — and prompt state must never reach WorldState,
 // whose `flags` are hashed by parityView.ts.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { livePrompt, promptKey, type LivePrompt } from './centreGuidance'
 import { promptCopy, DEFER_LABEL } from './centreGuidanceCopy'
 import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/localSettings'
+import { markOrderedCrews } from './crewOrderMarks'
 import { pledgeConfirmCopy, orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
 import { rangeFor } from './crewCardHelpers'
 import ConfirmModal from './ConfirmModal'
@@ -73,13 +74,18 @@ export default function ActionPrompt() {
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
 
-  const prompt = livePrompt(world)
+  // Every render, before any early return: a crew seen working is no longer
+  // new, so its card never comes back (crewOrderMarks.ts).
+  useEffect(() => { markOrderedCrews(world.troopGroups) })
+
+  // isMarkDismissed is the durable answer, read fresh every render (no cache
+  // to invalidate); passing it in lets a put-away crew yield to the next one.
+  const prompt = livePrompt(world, isMarkDismissed)
   if (!prompt) return null
   if (!getGuidanceEnabled()) return null
 
   const key = promptKey(prompt)
-  // deferredKey hides the card on the same tick as the click; isMarkDismissed
-  // is the durable answer, read fresh every render (no cache to invalidate).
+  // deferredKey hides the card on the same tick as the click.
   if (deferredKey === key || isMarkDismissed(key)) return null
 
   const copy = promptCopy(prompt)

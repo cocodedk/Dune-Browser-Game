@@ -16,8 +16,9 @@
 //   - the field is `recommendedField` (troops/harvestRecommendation.ts),
 //     the same helper behind CrewCard.tsx's ★, called with the SAME origin
 //     (the crew's current village position) so the two can never disagree;
-//   - "already assigned" is FIRST_HARVEST_FLAG, read from openingObjectives
-//     .ts (that file sits at exactly 200/200 — imported, never edited).
+//   - "already given orders" is per crew, not a campaign flag: the UI marks
+//     every crew it has seen working (crewOrderMarks.ts), and passes that
+//     answer in as `isDismissed` — this module stays storage-free.
 //
 // NOTE ON `checkPledgeChain`: it reads game-engine/GameState.ts's live
 // `world` singleton rather than an argument. Callers must therefore pass
@@ -36,7 +37,7 @@ import type { WorldState } from '../types'
 import { checkPledgeChain } from '../game-engine/WreckSystem'
 import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
-import { FIRST_HARVEST_FLAG, type ObjectiveId } from '../game-engine/acts/openingObjectives'
+import type { ObjectiveId } from '../game-engine/acts/openingObjectives'
 
 export type LivePrompt =
   | { kind: 'pledge'; villageId: string; name: string }
@@ -44,12 +45,25 @@ export type LivePrompt =
 
 export type PromptKind = LivePrompt['kind']
 
+/** Whether a prompt key has been put away for good (localSettings.ts's
+ * dismissed map, read by the caller). */
+export type IsDismissed = (key: string) => boolean
+
+const NEVER_DISMISSED: IsDismissed = () => false
+
+const HARVEST_KEY_PREFIX = 'prompt.first-harvest.'
+
+/** The harvest card's key for one crew: one card per crew, never per kind. */
+export function harvestPromptKey(groupId: string): string {
+  return HARVEST_KEY_PREFIX + groupId
+}
+
 interface PromptEntry {
   /** The opening objective this prompt serves. Documentation and the WP05
    * append point — never consulted as a precondition (see header). */
   objectiveId: ObjectiveId
   kind: PromptKind
-  detect: (world: WorldState) => LivePrompt | null
+  detect: (world: WorldState, isDismissed: IsDismissed) => LivePrompt | null
 }
 
 /**
@@ -70,18 +84,15 @@ function pledgePrompt(world: WorldState): LivePrompt | null {
 }
 
 /**
- * A crew standing idle with somewhere worth sending it, before the opening's
- * first harvest order has ever been given. `changeoverDaysLeft === 0` keeps
- * the card away from a crew that is already moving to new orders — it reads
- * as idle in the data but the player has just given it a job.
- *
- * Retired for the whole campaign once FIRST_HARVEST_FLAG is set: this is a
- * teaching prompt for the one order a player has never given, not a standing
- * nag at every idle crew afterwards.
+ * A new crew standing idle with somewhere worth sending it. Each crew gets
+ * the card once: its key is put away when the player says "Not yet" or once
+ * the crew has had orders (crewOrderMarks.ts), so a crew that goes idle again
+ * later is not nagged. `changeoverDaysLeft === 0` keeps the card away from a
+ * crew that is already moving to new orders.
  */
-function harvestPrompt(world: WorldState): LivePrompt | null {
-  if (world.flags[FIRST_HARVEST_FLAG] === true) return null
-  const crew = world.troopGroups.find(g => g.task === 'idle' && g.changeoverDaysLeft === 0)
+function harvestPrompt(world: WorldState, isDismissed: IsDismissed): LivePrompt | null {
+  const crew = world.troopGroups.find(g =>
+    g.task === 'idle' && g.changeoverDaysLeft === 0 && !isDismissed(harvestPromptKey(g.id)))
   if (!crew) return null
   // CrewCard.tsx's own origin, character for character — the ★ and this
   // prompt must always name the same field.
@@ -109,11 +120,13 @@ export const PROMPT_REGISTRY: readonly PromptEntry[] = [
  * sits at z-index 100, above this card's 90) and a pending tribute settlement
  * (SettlementModal, 150 — "one decision at a time", 02 "Tribute").
  */
-export function livePrompt(world: WorldState): LivePrompt | null {
+export function livePrompt(
+  world: WorldState, isDismissed: IsDismissed = NEVER_DISMISSED,
+): LivePrompt | null {
   if (world.dialogue !== null) return null
   if (world.pendingSettlement !== null) return null
   for (const entry of PROMPT_REGISTRY) {
-    const prompt = entry.detect(world)
+    const prompt = entry.detect(world, isDismissed)
     if (prompt) return prompt
   }
   return null
@@ -130,5 +143,5 @@ export function livePrompt(world: WorldState): LivePrompt | null {
 export function promptKey(prompt: LivePrompt): string {
   return prompt.kind === 'pledge'
     ? `prompt.pledge.${prompt.villageId}`
-    : 'prompt.first-harvest'
+    : harvestPromptKey(prompt.groupId)
 }
