@@ -72,6 +72,15 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
   },
 }
 
+/** Saltglass S129: act1.earn_trust once the clan's trust has reached the
+ * pledge threshold. The step itself stays open until the pledge is taken
+ * (EARNED_TRUST_FLAG), so the banner names that next action instead. */
+export const TRUST_MET_COPY: ObjectiveCopy = {
+  title: 'Ask Harrow’s clan to pledge to you',
+  substeps: ['Harrow trusts you enough now. Press Pledge the clan in the side panel.'],
+  why: OBJECTIVE_COPY['act1.earn_trust'].why,
+}
+
 /** Friendly labels for the panel-key half of ObjectiveTargetHint. */
 export const PANEL_LABELS: Record<string, string> = {
   'quota-ledger': 'Tithe Ledger',

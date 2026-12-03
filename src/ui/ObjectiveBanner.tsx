@@ -23,7 +23,8 @@
 //  - ACTIVE step only, never a preview — game.spec.ts:196 asserts `Stilgar`
 //    is not visible during the briefing, and act1.earn_trust's title names
 //    him. `activeOpeningObjective` already returns only the first incomplete
-//    step; no look-ahead is added here.
+//    step; no look-ahead is added here. (S129's bannerCopy only rewords that
+//    active step once its trust goal is met; it never shows a later step.)
 //  - No raw ids — opening6.spec.ts:20 asserts `saint_ebba` count 0, hence
 //    the `replace(/_/g, ' ')` treatment on a location target's label.
 
@@ -32,7 +33,8 @@ import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
 import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
-import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
+import { PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
+import { bannerCopy } from './objectiveBannerCopy'
 import { findCoachAnchor } from './coachAnchor'
 import { COMMAND_COLUMN_WIDTH, palette, type as typo } from './theme'
 import { BANNER_TOP_CSS, BANNER_MAX_HEIGHT_PX } from './centreBand'
@@ -83,7 +85,7 @@ export default function ObjectiveBanner() {
 
   if (!displayActive && !pastOpening) return null
 
-  const copy = displayActive ? OBJECTIVE_COPY[displayActive.id] : undefined
+  const copy = displayActive ? bannerCopy(displayActive, world) : undefined
 
   return (
     <div style={styles.layer}>
