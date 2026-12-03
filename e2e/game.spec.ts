@@ -100,7 +100,7 @@ test('village panel shows the auto-selected Port Lumen on a fresh campaign', asy
 
   await expect(page.getByRole('heading', { name: 'Port Lumen', exact: true })).toBeVisible()
   await expect(
-    page.locator('text=Click a village on the map to inspect it.')
+    page.locator('text=Click a place on the map to see its details.')
   ).not.toBeVisible()
 })
 

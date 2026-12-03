@@ -44,9 +44,9 @@ type PendingOrder = {
 function statusText(group: TroopGroup, field: SpiceField | undefined, rate: number, rateKnown: boolean): string {
   if (group.changeoverDaysLeft > 0) return 'Moving to new orders…'
   if (group.task === 'harvest' && field) {
-    return `Harvesting ${fieldDisplayName(field.id)} · ${rateKnown ? `${rate.toFixed(1)}/day` : 'yield unclear'}`
+    return `Cutting glass at ${fieldDisplayName(field.id)} · ${rateKnown ? `${rate.toFixed(1)}/day` : 'yield unclear'}`
   }
-  if (group.task === 'prospect') return 'Prospecting for new sand'
+  if (group.task === 'prospect') return 'Scouting for new glass fields'
   if (group.task === 'train') return `Drilling · skill ${group.skills.military}`
   if (group.task === 'ecology') return 'Planting'
   return 'Idle'
@@ -135,7 +135,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
         <button
           style={{ ...styles.btn, ...(group.task === 'prospect' ? styles.btnActive : {}) }}
           onClick={() => order('prospect', group.locationId, 'prospect', null)}
-          title="Look for new spice sand. Needs an ornithopter."
+          title="Look for new glass fields. Needs a skiff."
         >
           prospect
         </button>
@@ -149,7 +149,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages, pres
         <button
           style={{ ...styles.btn, ...(group.task === 'ecology' ? styles.btnActive : {}) }}
           onClick={() => order('ecology', group.locationId, 'plant', null)}
-          title="Plant. No spice ever, but the desert holds and the Fremen remember."
+          title="Plant for the Return. It never earns saltglass, but it brings water back, and the clans remember."
         >
           plant
         </button>

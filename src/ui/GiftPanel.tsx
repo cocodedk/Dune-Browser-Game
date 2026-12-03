@@ -37,16 +37,16 @@ export default function GiftPanel({
   return (
     <div style={styles.section}>
       <p style={styles.prose}>
-        Offer spice to the Fremen of {villageName} to earn their trust.
+        Offer saltglass to the clan of {villageName} to earn their trust.
       </p>
       {/* Beat 6 (03-opening-experience.md): "a gift has a previewed cost and
           loyalty gain" — GIFT_SPICE_COST/GIFT_LOYALTY_GAIN, the same
           constants the command itself reads (sietch/loyalty.ts). */}
       <p style={styles.preview}>
-        Costs {GIFT_SPICE_COST} spice · +{GIFT_LOYALTY_GAIN} loyalty
+        Costs {GIFT_SPICE_COST} saltglass · +{GIFT_LOYALTY_GAIN} trust
       </p>
       <button onClick={gift} style={styles.btn}>
-        Gift spice ({GIFT_SPICE_COST})
+        Gift saltglass ({GIFT_SPICE_COST})
       </button>
     </div>
   )

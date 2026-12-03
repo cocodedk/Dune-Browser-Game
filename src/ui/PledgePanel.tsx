@@ -39,7 +39,7 @@ interface Props {
 function recoveryHint(reason: PledgeRefusal, charisma: number): string {
   switch (reason) {
     case 'not-loyal-enough':
-      return 'Speak with them again, or offer a gift, to raise loyalty.'
+      return 'Speak with them again, or offer a gift, to raise their trust.'
     case 'charisma-cap': {
       // 03 "Recovery and refusal behavior": "Explain cap, current charisma,
       // next known source, and that existing pledges remain safe." Sources
@@ -47,9 +47,9 @@ function recoveryHint(reason: PledgeRefusal, charisma: number): string {
       // CHARISMA_PER_PLEDGE, CHARISMA_PER_QUOTA, CHARISMA_PER_RAID — no
       // invented mechanism.
       const cap = maxPledged(charisma)
-      return `Your cap is ${cap} pledged sietch${cap === 1 ? '' : 'es'} at charisma ${charisma}. ` +
-        'Pledging and story events raise charisma — a sietch pledged, a tribute paid in ' +
-        'full, or a raid survived. Existing pledges remain safe.'
+      return `You can hold ${cap} pledged clan${cap === 1 ? '' : 's'} at charisma ${charisma}. ` +
+        'Charisma rises when a clan pledges to you, when a tithe is paid in full, ' +
+        'or when you survive a raid. Your existing pledges stay safe.'
     }
     case 'already-pledged':
     case 'not-present':
@@ -87,12 +87,12 @@ export default function PledgePanel({
 
   return (
     <div style={styles.section}>
-      <div style={styles.header}>SIETCH</div>
+      <div style={styles.header}>CLAN</div>
       <p style={styles.prose}>
-        The Fremen of {villageName} watch you. They have not yet sworn to your cause.
+        The clan of {villageName} is watching you. They have not sworn to you yet.
       </p>
       <div style={styles.row}>
-        <span>Loyalty {sietch.loyalty} / need {PLEDGE_THRESHOLD}</span>
+        <span>Trust {sietch.loyalty} / need {PLEDGE_THRESHOLD}</span>
       </div>
       <div style={styles.row}>
         <span>Pledges {pledgedCount(world.sietches)}/{cap}</span>
@@ -103,7 +103,7 @@ export default function PledgePanel({
         data-coach="pledge-button"
         style={{ ...styles.btn, ...(check.ok ? {} : styles.btnDisabled) }}
       >
-        Pledge the Fremen of {villageName}
+        Pledge the clan of {villageName}
       </button>
       {!check.ok && (
         <p style={styles.reason}>

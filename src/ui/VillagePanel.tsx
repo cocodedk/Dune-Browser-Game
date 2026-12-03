@@ -21,7 +21,7 @@ export default function VillagePanel() {
     return (
       <div style={styles.panel}>
         <p style={{ color: '#6b5a2a', fontStyle: 'italic', fontSize: 13 }}>
-          Click a village on the map to inspect it.
+          Click a place on the map to see its details.
         </p>
       </div>
     )
@@ -64,11 +64,11 @@ export default function VillagePanel() {
         <span style={styles.value}>{selectedVillage.population}</span>
       </div>
       <div style={styles.row}>
-        <span style={styles.label}>Spice stockpile</span>
+        <span style={styles.label}>Saltglass stock</span>
         <span style={styles.value}>{selectedVillage.spice.toFixed(1)}</span>
       </div>
       <div style={styles.row}>
-        <span style={styles.label}>Loyalty</span>
+        <span style={styles.label}>Trust</span>
         <LoyaltyBar value={loyalty} />
       </div>
       <div style={styles.row}>
@@ -82,7 +82,7 @@ export default function VillagePanel() {
         <>
           <div style={styles.divider} />
           <div style={styles.row}>
-            <span style={styles.label}>Spice yield</span>
+            <span style={styles.label}>Glass yield</span>
             <span style={styles.value}>{region.spice}</span>
           </div>
           <div style={styles.row}>
