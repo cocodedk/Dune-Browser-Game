@@ -30,7 +30,7 @@ export interface GiftButtonState {
  */
 export function giftButtonVisible(state: GiftButtonState): boolean {
   if (!state.playerIsHere) return false
-  if (state.villageOwner !== 'fremen') return false
+  if (state.villageOwner !== 'clans') return false
   if (!state.sietch) return false
   if (state.playerSpice < GIFT_SPICE_COST) return false
   if ((state.sietch.giftedThisVisit ?? 0) >= GIFT_PER_VISIT_CAP) return false

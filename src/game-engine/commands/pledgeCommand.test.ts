@@ -55,7 +55,7 @@ describe('runPledgeCommand', () => {
   })
 
   it('refuses not-fremen for a village not owned by the Fremen', () => {
-    // hagg is a sietch-kind village but atreides-owned in the shipped
+    // hagg is a sietch-kind village but orrin-owned in the shipped
     // roster (data/villages.ts) — it has a SietchState record, so this
     // proves step 2's ownership check, not step 2's existence check.
     world.player.location = 'hagg'

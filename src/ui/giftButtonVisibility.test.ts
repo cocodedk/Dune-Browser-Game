@@ -28,7 +28,7 @@ function baseSietch(overrides: Partial<SietchState> = {}): SietchState {
 
 function baseState(overrides: Partial<GiftButtonState> = {}): GiftButtonState {
   return {
-    villageOwner: 'fremen',
+    villageOwner: 'clans',
     sietch: baseSietch(),
     playerIsHere: true,
     playerSpice: GIFT_SPICE_COST,
@@ -50,7 +50,7 @@ describe('giftButtonVisible', () => {
   })
 
   it('hides at a place with no wreck clan', () => {
-    expect(giftButtonVisible(baseState({ villageOwner: 'harkonnen' }))).toBe(false)
+    expect(giftButtonVisible(baseState({ villageOwner: 'malvane' }))).toBe(false)
   })
 
   it('hides when there is no sietch record', () => {

@@ -11,7 +11,7 @@ import type { RngState } from './game-engine/rng/rng'
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 export type VillageId = string;
-export type FactionId = 'player' | 'harkonnen' | 'neutral' | 'fremen' | 'atreides' | 'smugglers' | 'emperor';
+export type FactionId = 'player' | 'malvane' | 'pantowns' | 'clans' | 'orrin' | 'runners' | 'company';
 
 export type LocationKind =
   | 'palace' | 'sietch' | 'smuggler_den' | 'fort' | 'field_camp' | 'station';

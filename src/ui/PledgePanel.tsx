@@ -70,7 +70,7 @@ export default function PledgePanel({
   const [confirming, setConfirming] = useState(false)
 
   if (!playerIsHere) return null
-  if (villageOwner !== 'fremen') return null
+  if (villageOwner !== 'clans') return null
   if (!sietch) return null
   if (sietch.pledgedToPlayer) return null
 

@@ -34,7 +34,7 @@ export interface VisibleCrew {
 /** The pledge/loyalty fields DestinationList.tsx and the sietch panels show. */
 export interface VisibleSietch {
   villageId: VillageId
-  /** PledgePanel.tsx's own `villageOwner !== 'fremen'` gate (only a Fremen
+  /** PledgePanel.tsx's own `villageOwner !== 'clans'` gate (only a Fremen
    * sietch shows a pledge/gift panel at all) — WP04 chunk W4c: without this
    * a policy can only tell "not pledged" from "will never be pledgeable"
    * (Harkonnen/Atreides/neutral-owned villages, which world.sietches has an

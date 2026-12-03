@@ -57,9 +57,9 @@ export function travelToward(view: VisibleState, target: string): AgentAction | 
 }
 
 /** Fremen sietches only — the owner check PledgePanel/GiftPanel both gate
- * on (villageOwner !== 'fremen' refuses either panel entirely). */
+ * on (villageOwner !== 'clans' refuses either panel entirely). */
 export function fremenSietches(view: VisibleState): VisibleSietch[] {
-  return view.sietches.filter(s => s.owner === 'fremen')
+  return view.sietches.filter(s => s.owner === 'clans')
 }
 
 /** Whether `villageId` may be pledged right now — checkPledge (loyalty.ts),
@@ -71,7 +71,7 @@ export function fremenSietches(view: VisibleState): VisibleSietch[] {
 export function canPledgeNow(view: VisibleState, villageId: string): boolean {
   if (view.player.location !== villageId) return false
   const s = view.sietches.find(x => x.villageId === villageId)
-  if (!s || s.owner !== 'fremen') return false
+  if (!s || s.owner !== 'clans') return false
   const pledgedCount = view.sietches.filter(x => x.pledgedToPlayer).length
   const check = checkPledge(
     { loyalty: s.loyalty, pledged: s.pledgedToPlayer, lastVisitedDay: 0, giftedThisVisit: s.giftedThisVisit },
@@ -85,7 +85,7 @@ export function canPledgeNow(view: VisibleState, villageId: string): boolean {
  * mirrors giftButtonVisibility.ts's own giftButtonVisible predicate. */
 export function canGiftNow(view: VisibleState, villageId: string): boolean {
   const s = view.sietches.find(x => x.villageId === villageId)
-  if (!s || s.owner !== 'fremen') return false
+  if (!s || s.owner !== 'clans') return false
   if (view.player.location !== villageId) return false
   if (view.player.spice < GIFT_SPICE_COST) return false
   return s.giftedThisVisit < GIFT_PER_VISIT_CAP
@@ -112,7 +112,7 @@ export function threatenedPledges(view: VisibleState, margin: number): VisibleSi
  * expansion targets the same way. */
 export function bestPledgeTarget(view: VisibleState): VisibleSietch | null {
   const candidates = view.sietches.filter(
-    s => s.owner === 'fremen' && !s.pledgedToPlayer && view.discoveredVillageIds.includes(s.villageId),
+    s => s.owner === 'clans' && !s.pledgedToPlayer && view.discoveredVillageIds.includes(s.villageId),
   )
   if (candidates.length === 0) return null
   return candidates.reduce((a, b) => (b.loyalty > a.loyalty ? b : a))

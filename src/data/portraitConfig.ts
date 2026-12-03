@@ -30,13 +30,13 @@ export const PORTRAIT_ASSETS: Record<PortraitKey, string> = {
 };
 
 export const PORTRAIT_FACTION: Record<PortraitKey, FactionId> = {
-  elder: 'neutral',
-  harkonnen: 'harkonnen',
-  fremen_naib: 'fremen',
-  atreides_envoy: 'atreides',
-  smuggler_baron: 'smugglers',
-  imperial_legate: 'emperor',
-  neutral_elder: 'neutral',
+  elder: 'pantowns',
+  harkonnen: 'malvane',
+  fremen_naib: 'clans',
+  atreides_envoy: 'orrin',
+  smuggler_baron: 'runners',
+  imperial_legate: 'company',
+  neutral_elder: 'pantowns',
 };
 
 export function getPortraitKey(treeId: string): PortraitKey | undefined {

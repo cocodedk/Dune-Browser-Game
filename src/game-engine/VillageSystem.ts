@@ -13,11 +13,11 @@ import type { Village } from '../types';
 // Check if a loyalty change should flip village ownership.
 // Called after any loyalty mutation (dialogue effects, visits).
 export function checkOwnershipTransition(village: Village): void {
-  if (village.owner === 'neutral' && village.loyalty >= 60) {
+  if (village.owner === 'pantowns' && village.loyalty >= 60) {
     village.owner = 'player';
     village.status = 'friendly';
     pushEvent('alliance_offer', `🤝 ${village.name} has joined your cause.`);
-  } else if (village.owner === 'harkonnen' && village.loyalty >= 75) {
+  } else if (village.owner === 'malvane' && village.loyalty >= 75) {
     // Village defects from Harkonnen through diplomacy
     village.owner = 'player';
     village.status = 'friendly';

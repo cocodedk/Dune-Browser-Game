@@ -65,7 +65,7 @@ export function visibleState(): VisibleState {
     })),
     sietches: world.sietches.map(s => ({
       villageId: s.villageId,
-      owner: world.villages.find(v => v.id === s.villageId)?.owner ?? 'neutral',
+      owner: world.villages.find(v => v.id === s.villageId)?.owner ?? 'pantowns',
       pledgedToPlayer: s.pledgedToPlayer,
       // sietch/loyaltyState.ts's own default for an unmigrated/fixture
       // SietchState with no loyalty field yet.

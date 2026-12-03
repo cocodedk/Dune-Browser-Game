@@ -44,7 +44,7 @@ export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', Ple
   const sietch = world.sietches.find(s => s.villageId === villageId)
   if (!sietch) return fail('no-sietch')
   const village = world.villages.find(v => v.id === villageId)
-  if (!village || village.owner !== 'fremen') return fail('not-fremen')
+  if (!village || village.owner !== 'clans') return fail('not-fremen')
   if (sietch.pledgedToPlayer) return fail('already-pledged')
 
   // Step 3: loyalty, charisma capacity, current pledge count — the authored

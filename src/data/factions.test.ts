@@ -3,11 +3,11 @@ import { FACTION_NAMES } from './factionNames'
 
 // Saltglass world bible, "Mapping for implementation slices": ids stay, names follow the bible.
 const EXPECTED_NAMES: Record<string, string> = {
-  harkonnen: 'House Malvane',
-  fremen: 'Wreck clans',
-  atreides: 'House Orrin',
-  smugglers: 'Drift Runners',
-  emperor: 'Lumen Charter Company',
+  malvane: 'House Malvane',
+  clans: 'Wreck clans',
+  orrin: 'House Orrin',
+  runners: 'Drift Runners',
+  company: 'Lumen Charter Company',
 }
 
 const OLD_NAME_WORDS = /Harkonnen|Atreides|Fremen|Padishah|Emperor|Smuggler/

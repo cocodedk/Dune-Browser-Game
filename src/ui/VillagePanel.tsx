@@ -10,7 +10,7 @@ import { FACTION_NAMES } from '../data/factionNames'
 // Faction names come from factions.json alone, so the panel cannot drift from it.
 const OWNER_LABEL: Record<string, string> = {
   player:  'Your territory',
-  neutral: 'Neutral',
+  pantowns: 'Neutral',
   ...FACTION_NAMES,
 }
 
