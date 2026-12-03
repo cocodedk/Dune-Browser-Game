@@ -7,6 +7,7 @@
 
 import type { InvariantVerdict } from './invariants'
 import type { SweepRunSummary } from './types'
+import { CAMPAIGN_THROUGH_DAY } from './runOne'
 
 /** The agent name of the one config built to leave act 1 (agents/pathfinder.ts). */
 export const PATHFINDER = 'pathfinder'
@@ -30,6 +31,6 @@ export function invariant3ActExit(runs: SweepRunSummary[]): InvariantVerdict {
     id: 3,
     title: TITLE,
     status: left.length > 0 ? 'HOLDS' : 'VIOLATED',
-    numbers: `${left.length}/${pathfinder.length} pathfinder-normal runs left act 1 by day 44 (seeds: ${seeds}).`,
+    numbers: `${left.length}/${pathfinder.length} pathfinder-normal runs left act 1 by day ${CAMPAIGN_THROUGH_DAY} (seeds: ${seeds}).`,
   }
 }

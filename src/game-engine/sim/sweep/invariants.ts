@@ -141,7 +141,9 @@ function invariant9(): InvariantVerdict {
       'consumers through day 22 are the daily storm draws (runner.determinism.test.ts\'s own proven claim: ' +
       'fixed draw count per day regardless of the roll\'s value). A storm buries only harvester crews on its ' +
       'path, shown on the map a day before it first moves; a burial costs a fifth of one crew and idles it, ' +
-      'which decides no run. Hand crews, the opening\'s, are never buried.',
+      'which decides no run. Hand crews, the opening\'s, are never buried. ' +
+      'Scope: the opening configs only; pathfinder-normal plays on to day 44 with seeded prospecting and, ' +
+      'once in act 2, raid draws, which this verdict does not audit.',
   }
 }
 
