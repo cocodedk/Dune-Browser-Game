@@ -1,6 +1,6 @@
 // src/game-engine/troops/equipmentRefusal.ts
 // PURE prose for the issue-equipment command's refusal codes — no world, no
-// React. Mirrors sietch/pledgeRefusal.ts: commands/outcome.ts's contract
+// React. Mirrors wreck/pledgeRefusal.ts: commands/outcome.ts's contract
 // keeps prose out of the check functions themselves.
 
 import type { IssueRefusal } from './equipment'

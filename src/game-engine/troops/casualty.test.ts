@@ -7,13 +7,13 @@ import { describe, it, expect } from 'vitest'
 import { applyCasualty } from './casualty'
 import { MERGE_HOME_SIZE } from './types'
 import type { TroopGroup, Equipment } from './types'
-import type { WreckState } from '../sietch/types'
+import type { WreckState } from '../wreck/types'
 
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1',
-    homeWreckId: 'sietch_a',
-    locationId: 'sietch_a',
+    homeWreckId: 'wreck_a',
+    locationId: 'wreck_a',
     size: 30,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
@@ -28,13 +28,13 @@ function equip(overrides: Partial<Equipment> = {}): Equipment {
   return { id: 'e1', kind: 'harvester', locationId: null, groupId: 'g1', condition: 100, ...overrides }
 }
 
-function sietch(overrides: Partial<WreckState> = {}): WreckState {
-  return { villageId: 'sietch_a', pledgedToPlayer: true, fremenWorkers: 40, crewIds: ['g1'], ...overrides }
+function wreck(overrides: Partial<WreckState> = {}): WreckState {
+  return { villageId: 'wreck_a', pledgedToPlayer: true, fremenWorkers: 40, crewIds: ['g1'], ...overrides }
 }
 
 describe('casualty-dissolve: a crew driven to 0 is gone, not just empty', () => {
-  it('removes the crew, drops the sietch crewIds entry, and returns its equipment to inventory', () => {
-    const result = applyCasualty([group({ size: 20 })], [equip()], [sietch()], 'g1', 25)
+  it('removes the crew, drops the wreck crewIds entry, and returns its equipment to inventory', () => {
+    const result = applyCasualty([group({ size: 20 })], [equip()], [wreck()], 'g1', 25)
 
     expect(result.outcome).toBe('dissolved')
     expect(result.survivorId).toBeNull()
@@ -43,7 +43,7 @@ describe('casualty-dissolve: a crew driven to 0 is gone, not just empty', () => 
 
     const item = result.equipment.find(e => e.id === 'e1')!
     expect(item.groupId).toBeNull()
-    expect(item.locationId).toBe('sietch_a') // the crew's own location, not lost
+    expect(item.locationId).toBe('wreck_a') // the crew's own location, not lost
 
     expect(result.wrecks[0].crewIds).toEqual([])
   })
@@ -54,13 +54,13 @@ describe('casualty-dissolve: a crew driven to 0 is gone, not just empty', () => 
   })
 })
 
-describe('casualty-merge: a small survivor folds into another crew from the same sietch', () => {
+describe('casualty-merge: a small survivor folds into another crew from the same wreck', () => {
   it('combines size and weights skills/morale by size, and moves equipment to the survivor', () => {
-    const small = group({ id: 'g1', size: 20, homeWreckId: 'sietch_a', skills: { spice: 40, prospect: 40, military: 40, ecology: 40 }, morale: 80 })
-    const big = group({ id: 'g2', size: 30, homeWreckId: 'sietch_a', skills: { spice: 20, prospect: 20, military: 20, ecology: 20 }, morale: 40 })
+    const small = group({ id: 'g1', size: 20, homeWreckId: 'wreck_a', skills: { spice: 40, prospect: 40, military: 40, ecology: 40 }, morale: 80 })
+    const big = group({ id: 'g2', size: 30, homeWreckId: 'wreck_a', skills: { spice: 20, prospect: 20, military: 20, ecology: 20 }, morale: 40 })
     const lost = 20 - (MERGE_HOME_SIZE - 1) // leaves newSize = MERGE_HOME_SIZE - 1, below the merge threshold
 
-    const result = applyCasualty([small, big], [equip({ groupId: 'g1' })], [sietch({ crewIds: ['g1', 'g2'] })], 'g1', lost)
+    const result = applyCasualty([small, big], [equip({ groupId: 'g1' })], [wreck({ crewIds: ['g1', 'g2'] })], 'g1', lost)
 
     expect(result.outcome).toBe('merged')
     expect(result.survivorId).toBe('g2')
@@ -77,8 +77,8 @@ describe('casualty-merge: a small survivor folds into another crew from the same
     expect(result.wrecks[0].crewIds).toEqual(['g2'])
   })
 
-  it('stays a small standalone crew when no same-sietch crew exists to merge into', () => {
-    const lone = group({ id: 'g1', size: 20, homeWreckId: 'sietch_only' })
+  it('stays a small standalone crew when no same-wreck crew exists to merge into', () => {
+    const lone = group({ id: 'g1', size: 20, homeWreckId: 'wreck_only' })
     const lost = 20 - (MERGE_HOME_SIZE - 1)
 
     const result = applyCasualty([lone], [], [], 'g1', lost)
@@ -91,16 +91,16 @@ describe('casualty-merge: a small survivor folds into another crew from the same
 })
 
 describe('casualty-shrunk: a loss that leaves a workable crew just shrinks it', () => {
-  it('reduces size and keeps the same id, unchanged equipment/sietches', () => {
+  it('reduces size and keeps the same id, unchanged equipment/wrecks', () => {
     const equipment = [equip()]
-    const sietches = [sietch()]
-    const result = applyCasualty([group({ size: 30 })], equipment, sietches, 'g1', 5)
+    const wrecks = [wreck()]
+    const result = applyCasualty([group({ size: 30 })], equipment, wrecks, 'g1', 5)
 
     expect(result.outcome).toBe('shrunk')
     expect(result.survivorId).toBe('g1')
     expect(result.groups[0].size).toBe(25)
     expect(result.equipment).toEqual(equipment)
-    expect(result.wrecks).toEqual(sietches)
+    expect(result.wrecks).toEqual(wrecks)
   })
 
   it('preserves object identity for every OTHER group in the roster', () => {
@@ -118,13 +118,13 @@ describe('applyCasualty: an id not present in groups', () => {
   it('returns the inputs unchanged rather than throwing', () => {
     const groups = [group()]
     const equipment = [equip()]
-    const sietches = [sietch()]
-    const result = applyCasualty(groups, equipment, sietches, 'unknown_group', 5)
+    const wrecks = [wreck()]
+    const result = applyCasualty(groups, equipment, wrecks, 'unknown_group', 5)
 
     expect(result.outcome).toBe('shrunk')
     expect(result.survivorId).toBeNull()
     expect(result.groups).toEqual(groups)
     expect(result.equipment).toEqual(equipment)
-    expect(result.wrecks).toEqual(sietches)
+    expect(result.wrecks).toEqual(wrecks)
   })
 })

@@ -26,7 +26,7 @@ export const RECOVERY_THROUGH_DAY = SECOND_DEADLINE_DAY + 2 * CYCLE_DAYS
 
 /** Day 44 — three tithe cycles past the second deadline: the third tithe
  * (day 28) is the earliest act 1 can end, and this leaves two more cycles
- * for a prospecting crew to turn up the third clan sietch (S131). */
+ * for a prospecting crew to turn up the third clan wreck (S131). */
 export const CAMPAIGN_THROUGH_DAY = SECOND_DEADLINE_DAY + 3 * CYCLE_DAYS
 
 export interface RunOneOptions {

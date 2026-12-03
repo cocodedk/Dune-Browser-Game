@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { WorldState, Village, Region, RegionId, Difficulty } from '../types'
-import type { WreckState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/wreck/types'
 import { EventBus } from '../EventBus'
 import { createInitialState, setWorld } from '../game-engine/GameState'
 import { currentNode } from '../game-engine/DialogueSystem'
@@ -172,7 +172,7 @@ export const useGameStore = create<UIState>((set, get) => {
   }
 })
 
-export function selectSietch(world: WorldState, villageId: string | undefined): WreckState | null {
+export function selectWreck(world: WorldState, villageId: string | undefined): WreckState | null {
   if (!villageId) return null
   return world.wrecks.find(s => s.villageId === villageId) ?? null
 }

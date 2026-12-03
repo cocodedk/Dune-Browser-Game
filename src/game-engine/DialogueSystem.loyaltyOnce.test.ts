@@ -5,12 +5,12 @@
 // also caps a positive loyaltyDelta at once per (treeId, node.id) ever, while
 // a negative loyaltyDelta (a rebuke, not a reward) keeps re-applying every
 // time, and the gift command — a wholly separate code path with its own
-// per-visit budget (SietchVisitSystem.ts) — is unaffected either way.
+// per-visit budget (WreckVisitSystem.ts) — is unaffected either way.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { startDialogue, chooseDialogue } from './DialogueSystem'
 import { world, setWorld, createInitialState } from './GameState'
-import { giftPlayerSietch } from './SietchVisitSystem'
+import { giftPlayerWreck } from './WreckVisitSystem'
 import { STORY_TREE_ID } from '../data/dialogue'
 
 vi.mock('../EventBus', () => ({
@@ -59,7 +59,7 @@ describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree
     chooseDialogue('shadir_w1') // consumes the dialogue reward, +6
     const afterDialogue = redWallLoyalty()
 
-    const outcome = giftPlayerSietch('terns_keel')
+    const outcome = giftPlayerWreck('terns_keel')
 
     expect(outcome.ok).toBe(true)
     expect(redWallLoyalty()).toBeGreaterThan(afterDialogue) // GIFT_LOYALTY_GAIN, unrelated to the dialogue flag

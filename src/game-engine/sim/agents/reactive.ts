@@ -10,7 +10,7 @@
 // income at all", so that bootstrap lives inside the shortfall tier rather
 // than as a separate special case.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { STARTING_PATIENCE } from '../../quota/quota'
 import {
   canPledgeNow, canGiftNow, idleCrewsHere, threatenedPledges, fullAvailable, travelToward,
@@ -77,7 +77,7 @@ export const reactiveAgent: Agent = {
     }
 
     // Tier 4: cheapest useful action — a single fixed-cost gift toward the
-    // nearest-to-threshold un-pledged sietch, or the pledge itself once free.
+    // nearest-to-threshold un-pledged wreck, or the pledge itself once free.
     const target = bestPledgeTarget(view)
     if (target) {
       const t = travelToward(view, target.villageId)

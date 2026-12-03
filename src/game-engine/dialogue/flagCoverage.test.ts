@@ -22,7 +22,7 @@ import { STORY_NODES } from '../../data/dialogue'
  * accident.
  *
  *   - 'pledged.terns_keel' / 'loyalty.terns_keel'
- *     (harrow.pledged, harrow.considering): no per-sietch pledge or loyalty
+ *     (harrow.pledged, harrow.considering): no per-wreck pledge or loyalty
  *     flag is ever written.
  *   - 'recruited.isra' (isra.recruited): no Chani dialogue choice sets it.
  *   - 'beat.duke_departed' (odile.alone): nothing sets this beat flag.

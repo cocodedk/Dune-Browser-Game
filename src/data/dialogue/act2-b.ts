@@ -36,7 +36,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
     id: 'vast_gives',
     speaker: 'Surveyor Elio Marr',
     text:
-      'Ground that holds people. Sietches that stop losing a tenth of their ' +
+      'Ground that holds people. Wrecks that stop losing a tenth of their ' +
       'young to the crossing. The clans have been told what this planet is for ' +
       'by everyone who ever landed on it. Nobody has asked them what they want ' +
       'it to be.',
@@ -97,7 +97,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
     speaker: 'Odile Orrin',
     text:
       'No. They pay everything after the tribute. The Malvanes held this ' +
-      'planet for eighty years and could not raise a single sietch to fight for ' +
+      'planet for eighty years and could not raise a single wreck to fight for ' +
       'them. That was not a failure of arms.',
     choices: [{ id: 'maren_n1', text: 'I take the point.', nextId: null,
       effect: { influenceDelta: 2 } }],

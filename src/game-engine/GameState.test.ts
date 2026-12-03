@@ -25,7 +25,7 @@ describe('createInitialState: new-campaign-normal fixture', () => {
     expect(createInitialState().player.spice).toBe(60)
   })
 
-  it('has no pledged sietches', () => {
+  it('has no pledged wrecks', () => {
     const world = createInitialState()
     expect(world.wrecks.length).toBeGreaterThan(0)
     expect(world.wrecks.every(s => s.pledgedToPlayer === false)).toBe(true)

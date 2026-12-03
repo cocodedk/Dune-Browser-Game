@@ -10,7 +10,7 @@ import type { WorldState } from '../../types'
 const toLatLon = (p: { x: number; y: number }) =>
   canvasToLatLon(p, SOURCE_WIDTH, SOURCE_HEIGHT)
 
-/** A world standing at Sietch Tabr, optionally under way. */
+/** A world standing at Saint Ebba, optionally under way. */
 function at(location: string, travelTo?: string, arrivalIn = 0): WorldState {
   return {
     ...liveWorld,

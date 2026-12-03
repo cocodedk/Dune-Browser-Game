@@ -6,7 +6,7 @@
 // .ts) — never a hand-derived reimplementation of "is this legal" (07's
 // may-not list is about formulas, but the same discipline applies to rules).
 
-import { checkPledge, GIFT_SPICE_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../sietch/loyalty'
+import { checkPledge, GIFT_SPICE_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../wreck/loyalty'
 import { defaultSettleAmount } from '../../quota/settlement'
 import { REGION_ADJACENCY } from '../../../data/regionAdjacency'
 import type { VisibleState, VisibleWreck, VisibleCrew } from '../visibleTypes'
@@ -56,9 +56,9 @@ export function travelToward(view: VisibleState, target: string): AgentAction | 
   return { kind: 'travel', targetId: hop }
 }
 
-/** Fremen sietches only — the owner check PledgePanel/GiftPanel both gate
+/** Fremen wrecks only — the owner check PledgePanel/GiftPanel both gate
  * on (villageOwner !== 'clans' refuses either panel entirely). */
-export function fremenSietches(view: VisibleState): VisibleWreck[] {
+export function fremenWrecks(view: VisibleState): VisibleWreck[] {
   return view.wrecks.filter(s => s.owner === 'clans')
 }
 
@@ -91,7 +91,7 @@ export function canGiftNow(view: VisibleState, villageId: string): boolean {
   return s.giftedThisVisit < GIFT_PER_VISIT_CAP
 }
 
-/** A pledged sietch whose loyalty sits close enough to UNPLEDGE_THRESHOLD
+/** A pledged wreck whose loyalty sits close enough to UNPLEDGE_THRESHOLD
  * that neglect could drop it below — recovery's "a threatened pledge"
  * read, capacity's own maintenance trigger. `margin` is the caller's own
  * policy threshold, not a rule constant (how "close" counts as "worth
@@ -102,12 +102,12 @@ export function threatenedPledges(view: VisibleState, margin: number): VisibleWr
   )
 }
 
-/** Nearest-to-pledgeable un-pledged Fremen sietch: highest loyalty among
+/** Nearest-to-pledgeable un-pledged Fremen wreck: highest loyalty among
  * candidates the player has actually DISCOVERED (view.discoveredVillageIds
  * — DestinationList.tsx's own read). Undiscovered villages can carry a
  * higher seed loyalty (e.g. the far-side roster) but are not real targets:
  * neither travelToward nor the production travel/pledge commands can reach
- * one, so ranking by raw loyalty alone would fixate a policy on a sietch it
+ * one, so ranking by raw loyalty alone would fixate a policy on a wreck it
  * can never act on. Shared by `capacity` and `reactive`, which both rank
  * expansion targets the same way. */
 export function bestPledgeTarget(view: VisibleState): VisibleWreck | null {
@@ -119,7 +119,7 @@ export function bestPledgeTarget(view: VisibleState): VisibleWreck | null {
 }
 
 /** Charisma pledge capacity remaining right now (maxPledged minus the
- * sietches already pledged) — 0 means a further pledge attempt is a
+ * wrecks already pledged) — 0 means a further pledge attempt is a
  * guaranteed charisma-cap refusal. */
 export function pledgeCapacityLeft(view: VisibleState): number {
   const pledgedCount = view.wrecks.filter(s => s.pledgedToPlayer).length

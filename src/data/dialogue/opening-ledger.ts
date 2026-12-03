@@ -62,7 +62,7 @@ export const LEDGER_NODES: DialogueNode[] = [
     id: 'ledger_patience',
     speaker: 'Castellan Brannock',
     text:
-      'A crew — and a crew needs a sietch that has pledged to you first. Pay ' +
+      'A crew — and a crew needs a wreck that has pledged to you first. Pay ' +
       'the tribute in full and the Company’s patience holds. Pay part of it ' +
       'and it holds a little longer, at a price. Pay too little, or ' +
       'nothing, and it does not hold at all; watch the pips on the ledger ' +

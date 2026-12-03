@@ -2,7 +2,7 @@
 // Nobility, Imperials, antagonists and outsiders — everyone in the Act 1-4
 // roster who is not Fremen. Split from portraits.ts so that file stays a
 // contract rather than a 500-line table; see portraits.fremen.ts for the
-// sietch cast.
+// wreck cast.
 
 import type { PortraitDef } from './portraits'
 
@@ -98,7 +98,7 @@ export const CAST_PORTRAITS: Record<string, PortraitDef> = {
   },
 
   // Duncan: Atreides colours worn by someone who has been living in a
-  // sietch — a scarf, not a full hood, and not bare-headed either.
+  // wreck — a scarf, not a full hood, and not bare-headed either.
   sorrel: {
     backTop: '#7a6a52', backBottom: '#2a2418',
     rim: '#7fc48a', figure: '#1d1810', framing: 0.88, keyHardness: 0.75,

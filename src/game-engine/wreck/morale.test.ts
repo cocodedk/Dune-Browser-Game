@@ -1,4 +1,4 @@
-// src/game-engine/sietch/morale.test.ts
+// src/game-engine/wreck/morale.test.ts
 
 import { describe, it, expect } from 'vitest'
 import {
@@ -31,7 +31,7 @@ describe('moraleMultiplier', () => {
     expect(moraleMultiplier(50)).toBeCloseTo(0.7, 6)
   })
 
-  it('never returns zero — a demoralised sietch is bad, not useless', () => {
+  it('never returns zero — a demoralised wreck is bad, not useless', () => {
     // Zero output would strand the player: recovery needs the income that the
     // zero is denying them.
     expect(moraleMultiplier(0)).toBeGreaterThan(0)
@@ -54,11 +54,11 @@ describe('moraleMultiplier', () => {
 // ---------------------------------------------------------------------------
 
 describe('driftMorale', () => {
-  it('pulls a miserable sietch up toward neutral', () => {
+  it('pulls a miserable wreck up toward neutral', () => {
     expect(driftMorale(state({ morale: 10 })).morale).toBe(10 + MORALE_DRIFT_PER_DAY)
   })
 
-  it('pulls a euphoric sietch down toward neutral', () => {
+  it('pulls a euphoric wreck down toward neutral', () => {
     // Neither a single triumph nor a single disaster should define the run.
     expect(driftMorale(state({ morale: 90 })).morale).toBe(90 - MORALE_DRIFT_PER_DAY)
   })

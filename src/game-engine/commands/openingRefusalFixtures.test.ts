@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest'
 import { world, setWorld, createInitialState } from '../GameState'
 import { runPledgeCommand } from './pledgeCommand'
-import { PLEDGE_THRESHOLD, CHARISMA_PER_PLEDGE, maxPledged } from '../sietch/loyalty'
+import { PLEDGE_THRESHOLD, CHARISMA_PER_PLEDGE, maxPledged } from '../wreck/loyalty'
 
 describe('opening-low-trust: Red Wall forced to loyalty 59', () => {
   it('refuses not-loyal-enough, exposes the current/required values, and mutates nothing', () => {
@@ -62,8 +62,8 @@ describe('opening-charisma-cap: two real pledges fill the cap, a third is refuse
     expect(maxPledged(world.charisma)).toBe(2)
 
     // Third attempt: grey_heron is Fremen-owned and already loyal enough
-    // (data/sietches.ts seeds it at 62) — this proves the cap refuses even a
-    // sietch that would otherwise qualify, not a loyalty shortfall in disguise.
+    // (data/wrecks.ts seeds it at 62) — this proves the cap refuses even a
+    // wreck that would otherwise qualify, not a loyalty shortfall in disguise.
     world.player.location = 'grey_heron'
     const charismaBeforeThird = world.charisma
     const troopGroupsBeforeThird = world.troopGroups.length

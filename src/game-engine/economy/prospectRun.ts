@@ -53,12 +53,12 @@ export function runProspectDay(rng: RngService): void {
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
     if (outcome.kind === 'nothing') continue
 
-    // A sietch find reveals a hidden place: clan-owned (pledgeable) ones first,
+    // A wreck find reveals a hidden place: clan-owned (pledgeable) ones first,
     // then any other in list order, so every hidden place stays findable.
     // With none left it is no find at all, so no count and no message.
     const hidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
       ?? world.villages.find(v => !v.discovered)
-    if (outcome.kind === 'sietch' && !hidden) continue
+    if (outcome.kind === 'wreck' && !hidden) continue
 
     world.flags[`finds.${regionId}`] = regionFinds(regionId) + 1
 
@@ -75,7 +75,7 @@ export function runProspectDay(rng: RngService): void {
       })
     } else if (outcome.kind === 'skill' && outcome.skillGain) {
       group.skills.prospect += outcome.skillGain
-    } else if (outcome.kind === 'sietch') {
+    } else if (outcome.kind === 'wreck') {
       // The main non-dialogue discovery path.
       hidden!.discovered = true
     }

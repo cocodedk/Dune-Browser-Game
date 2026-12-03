@@ -1,4 +1,4 @@
-// src/game-engine/sietch/morale.ts
+// src/game-engine/wreck/morale.ts
 // PURE morale rules and the output multiplier every task depends on.
 //
 // The multiplier lives here and ONLY here. Harvest, prospect, train and
@@ -29,7 +29,7 @@ function clampMorale(value: number): number {
 /**
  * The single output multiplier for every troop task.
  *
- * Deliberately floored at 0.4 rather than 0: a demoralised sietch should be
+ * Deliberately floored at 0.4 rather than 0: a demoralised wreck should be
  * bad, not useless. Zero output would strand a player with no way to recover,
  * since recovery requires the income the zero is denying them.
  */
@@ -41,7 +41,7 @@ export function moraleMultiplier(morale: number): number {
 /**
  * Daily drift toward neutral.
  *
- * Both a euphoric and a miserable sietch trend back to 50, so neither a single
+ * Both a euphoric and a miserable wreck trend back to 50, so neither a single
  * good day nor a single disaster defines the rest of the run.
  */
 export function driftMorale(state: MoraleState, floor = 0): MoraleState {

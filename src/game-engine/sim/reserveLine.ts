@@ -6,7 +6,7 @@
 // dialogue -> ledger dialogue -> two travel hops -> Beat 4's trust dialogue
 // (transaction branch) -> pledge -> assign -> day-by-day advance. Exactly
 // one crew, no second pledge — "reserve" names the spice never spent on a
-// second sietch's gift.
+// second wreck's gift.
 //
 // Shared by runner.smoke.test.ts and runner.determinism.test.ts so the
 // script is authored once — e2e/helpers.ts's reachFirstCrew is the

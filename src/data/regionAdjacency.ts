@@ -7,7 +7,7 @@
 // player may only reach the current region and its neighbours.
 
 export const REGION_ADJACENCY: Readonly<Record<string, readonly string[]>> = {
-  // Southern sietch country — where the player starts.
+  // Southern wreck country — where the player starts.
   saint_ebba: ['terns_keel', 'rakehold', 'ninefathom', 'old_ballast'],
   terns_keel: ['saint_ebba', 'morrow', 'ninefathom', 'brine_well'],
   rakehold: ['saint_ebba', 'ninefathom', 'cinderhold', 'hollow_mast'],

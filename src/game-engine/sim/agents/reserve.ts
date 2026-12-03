@@ -12,7 +12,7 @@
 // `projection.surplus` rather than always taken, which is the one thing
 // distinguishing this agent from `capacity`.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { canPledgeNow, canGiftNow, idleCrewsHere, fullAvailable, travelToward } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
 import type { VisibleState } from '../visibleTypes'

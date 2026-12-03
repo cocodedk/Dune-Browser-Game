@@ -26,7 +26,7 @@ export { runActCheck } from './economy/actRun'
 export { runEcologyDay, runTrainingDay } from './economy/upkeepRun'
 export { buyEquipment } from './economy/marketOps'
 export { assaultFort } from './economy/endgameOps'
-export { runSietchLoyaltyDay } from './economy/sietchLoyaltyRun'
+export { runWreckLoyaltyDay } from './economy/wreckLoyaltyRun'
 
 /**
  * Step 9: if tribute is due and no ending has occurred, either settle it

@@ -1,16 +1,16 @@
 // src/game-engine/sim/agents/pathfinder.ts
 // The `pathfinder` agent (S131): the one policy built to leave act 1, so the
 // sweep can prove rules that only exist from act 2 on. Act 1 ends on three
-// tithes paid in full and three pledged sietches (acts/transitions.ts); only
-// two clan sietches start on the map, so the third must be found by a
+// tithes paid in full and three pledged wrecks (acts/transitions.ts); only
+// two clan wrecks start on the map, so the third must be found by a
 // prospecting crew, and prospecting needs an ornithopter (troops/assign.ts).
 //
 // Each decision takes the first step that has something to do: pay the
 // tithe in full, put idle crews to work, win and pledge the next clan
-// sietch, visit a pledge that is slipping, and — with no clan sietch left
+// wreck, visit a pledge that is slipping, and — with no clan wreck left
 // to pledge — buy an ornithopter, hand it to a crew and send it prospecting.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { MARKET_STOCK } from '../../market/market'
 import { CYCLE_DAYS } from '../../quota/quota'
 import { MIN_TASK_SIZE } from '../../troops/types'
@@ -24,7 +24,7 @@ import type { VisibleCrew, VisibleState } from '../visibleTypes'
 const SMUGGLER_DEN = 'ninefathom'
 const THOPTER = 'thopter'
 const THOPTER_PRICE = MARKET_STOCK.find(i => i.kind === THOPTER)!.price
-/** Points above the unpledge line at which a pledged sietch gets a visit
+/** Points above the unpledge line at which a pledged wreck gets a visit
  * (arriving resets its neglect clock). A policy choice, not a rule. */
 const THREAT_MARGIN = 10
 /** Buy the ornithopter only with at least half a tithe cycle still to run. */
@@ -55,7 +55,7 @@ function orderCrew(view: VisibleState, crew: VisibleCrew, toProspect: boolean): 
   return fieldId ? { kind: 'assign', groupId: crew.id, task: 'harvest', targetId: fieldId } : null
 }
 
-/** Idle crews harvest; a prospector goes back to harvest once a sietch is found. */
+/** Idle crews harvest; a prospector goes back to harvest once a wreck is found. */
 function workCrews(view: VisibleState): AgentAction | null {
   const found = bestPledgeTarget(view) !== null
   const carrier = crewWithThopter(view)
@@ -67,7 +67,7 @@ function workCrews(view: VisibleState): AgentAction | null {
   return null
 }
 
-/** Travel to the best clan sietch, gift it up to the threshold, pledge it. */
+/** Travel to the best clan wreck, gift it up to the threshold, pledge it. */
 function pledgeTarget(view: VisibleState): AgentAction | null {
   const target = bestPledgeTarget(view)
   if (!target || pledgeCapacityLeft(view) <= 0) return null
@@ -92,7 +92,7 @@ function keepPledges(view: VisibleState): AgentAction | null {
   return canGiftNow(view, weakest.villageId) && affordable ? { kind: 'gift', villageId: weakest.villageId } : null
 }
 
-/** No clan sietch left to pledge: get an ornithopter onto a crew and prospect. */
+/** No clan wreck left to pledge: get an ornithopter onto a crew and prospect. */
 function prospect(view: VisibleState): AgentAction | null {
   if (bestPledgeTarget(view)) return null
   const carrier = crewWithThopter(view)

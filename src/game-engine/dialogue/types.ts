@@ -32,7 +32,7 @@ export interface DialogueStateDef {
  * Every character must own at least one unconditional state.
  *
  * A character with nothing to say is a dead end the player cannot recover
- * from — they walk to a sietch, click the naib, and the game silently does
+ * from — they walk to a wreck, click the naib, and the game silently does
  * nothing. Enforced by a data test over the whole roster rather than at
  * runtime, so it fails in CI instead of in front of a player.
  */

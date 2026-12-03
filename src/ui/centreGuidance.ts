@@ -7,11 +7,11 @@
 // Why it exists: the owner played the M1 build and reported "I have no idea
 // how to harvest or collect spice", having already said "my focus is on the
 // center of the screen and I don't read the sidebar". Both verbs that
-// produce spice income — pledge a sietch, put a crew on a field — existed
+// produce spice income — pledge a wreck, put a crew on a field — existed
 // only as command-column controls.
 //
 // Every rule here is REUSED, never re-derived:
-//   - pledge legality is `checkPledgeChain` (game-engine/SietchSystem.ts),
+//   - pledge legality is `checkPledgeChain` (game-engine/WreckSystem.ts),
 //     the same read-only check PledgePanel.tsx and the command itself run;
 //   - the field is `recommendedField` (troops/harvestRecommendation.ts),
 //     the same helper behind CrewCard.tsx's ★, called with the SAME origin
@@ -28,12 +28,12 @@
 // PROMPT REGISTRY, and how WP05 extends it: `PROMPT_REGISTRY` is an ordered
 // table of objective id -> prompt kind -> detector. The objective id is
 // EXTENSION METADATA, not a gate — the detector alone decides liveness, so
-// a second pledge at Sietch Tabr (Beat 6, while `act1.prepare_q1` is the
+// a second pledge at Saint Ebba (Beat 6, while `act1.prepare_q1` is the
 // active objective) still gets its prompt. WP05 appends Act 2-4 rows here;
 // nothing in the engine changes.
 
 import type { WorldState } from '../types'
-import { checkPledgeChain } from '../game-engine/SietchSystem'
+import { checkPledgeChain } from '../game-engine/WreckSystem'
 import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
 import { FIRST_HARVEST_FLAG, type ObjectiveId } from '../game-engine/acts/openingObjectives'
@@ -53,7 +53,7 @@ interface PromptEntry {
 }
 
 /**
- * Standing at a Fremen sietch that has not sworn to the player yet, with
+ * Standing at a Fremen wreck that has not sworn to the player yet, with
  * every step of the five-step pledge chain already satisfied — loyalty,
  * charisma capacity and pledge count included, because that is exactly what
  * `checkPledgeChain` answers. Presence is part of that chain's step 1, so
@@ -63,8 +63,8 @@ function pledgePrompt(world: WorldState): LivePrompt | null {
   const villageId = world.player.location
   const village = world.villages.find(v => v.id === villageId)
   if (!village || village.owner !== 'clans') return null
-  const sietch = world.wrecks.find(s => s.villageId === villageId)
-  if (!sietch || sietch.pledgedToPlayer) return null
+  const wreck = world.wrecks.find(s => s.villageId === villageId)
+  if (!wreck || wreck.pledgedToPlayer) return null
   if (!checkPledgeChain(villageId).ok) return null
   return { kind: 'pledge', villageId, name: village.name }
 }
@@ -123,7 +123,7 @@ export function livePrompt(world: WorldState): LivePrompt | null {
  * The dismissal key for one prompt, stored in the same localStorage map coach
  * marks use (settings/localSettings.ts) — so "Not yet" is forgotten the
  * moment guidance is re-enabled, free, via setGuidanceEnabled's existing
- * clear. Keyed per TARGET, not per kind: declining at one sietch must not
+ * clear. Keyed per TARGET, not per kind: declining at one wreck must not
  * silently kill the teaching at the next one. Never rendered, so the
  * no-raw-ids-on-screen rule does not reach it.
  */

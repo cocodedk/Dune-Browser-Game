@@ -49,7 +49,7 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   await chooseReply(page, /fair exchange/i) // the transaction branch
   await chooseReply(page, /Agreed/i)
 
-  // Loyalty 55 (data/sietches.ts) + this reply's +5 = 60, exactly
+  // Loyalty 55 (data/wrecks.ts) + this reply's +5 = 60, exactly
   // PLEDGE_THRESHOLD — the pledge control is enabled with no gift needed.
   await expect(page.locator('text=Trust 60 / need 60')).toBeVisible()
   await expect(page.locator('text=Pledges 0/2')).toBeVisible()

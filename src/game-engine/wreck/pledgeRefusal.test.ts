@@ -1,13 +1,13 @@
-// src/game-engine/sietch/pledgeRefusal.test.ts
+// src/game-engine/wreck/pledgeRefusal.test.ts
 
 import { describe, it, expect } from 'vitest'
 import { pledgeChainRefusalMessage } from './pledgeRefusal'
-import type { PledgeRefusal } from '../SietchSystem'
+import type { PledgeRefusal } from '../WreckSystem'
 
 describe('pledgeChainRefusalMessage', () => {
   it('gives a distinct message per refusal code', () => {
     const reasons: PledgeRefusal[] = [
-      'not-present', 'no-sietch', 'not-fremen',
+      'not-present', 'no-wreck', 'not-fremen',
       'already-pledged', 'not-loyal-enough', 'charisma-cap',
     ]
     const messages = reasons.map(pledgeChainRefusalMessage)

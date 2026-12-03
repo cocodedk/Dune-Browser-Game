@@ -35,7 +35,7 @@ function field(overrides: Partial<SpiceField> = {}): SpiceField {
 
 // ---------------------------------------------------------------------------
 // The two calibration references. Every downstream balance number — quota
-// amounts, equipment prices, how many sietches a run needs — is derived from
+// amounts, equipment prices, how many wrecks a run needs — is derived from
 // these, so a change here is a change to the whole economy.
 // ---------------------------------------------------------------------------
 

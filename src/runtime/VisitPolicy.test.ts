@@ -14,10 +14,10 @@ import type { FactionId, WorldState } from '../types'
 
 function stateAt(overrides: Partial<WorldState> = {}): WorldState {
   const base = createInitialState()
-  // The canonical opening now starts the player at Arrakeen, not Sietch
+  // The canonical opening now starts the player at Arrakeen, not Wreck
   // Tabr (docs/PRD/game-completion/00-index.md "Opening state"). These
   // fixtures pin dialogue-routing behavior that is specifically about
-  // Sietch Tabr's residents (Chani/isra, then Sova), so they re-establish
+  // Saint Ebba's residents (Chani/isra, then Sova), so they re-establish
   // that precondition explicitly rather than relying on the old default.
   return { ...base, player: { ...base.player, location: 'saint_ebba' }, ...overrides }
 }
@@ -25,7 +25,7 @@ function stateAt(overrides: Partial<WorldState> = {}): WorldState {
 /**
  * A village with no INITIAL_CHARACTERS resident, so tests below can isolate
  * faction-owner routing from the story-node routing added on top of it —
- * decideVisit checks residency first, and the default start (Sietch Tabr)
+ * decideVisit checks residency first, and the default start (Saint Ebba)
  * has one, which would otherwise mask what these tests mean to assert.
  */
 const UNRESIDED_VILLAGE = 'old_ballast'
@@ -80,7 +80,7 @@ describe('decideVisit', () => {
     expect(action).toEqual({ kind: 'dialogue', treeId: 'harkonnen_stronghold', villageId: here.id })
   })
 
-  // These two previously asserted that a fremen sietch and a neutral
+  // These two previously asserted that a fremen wreck and a neutral
   // settlement both opened `village_leader` — the generic tree — which is
   // exactly the defect. Written as a description of what the code did rather
   // than of what the game should do, they made the bug permanent: any fix
@@ -89,13 +89,13 @@ describe('decideVisit', () => {
     const { state, here } = stateAtUnresidedVillage()
     here.owner = 'clans'
     const action = decideVisit(state, here.id)
-    expect(action).toEqual({ kind: 'dialogue', treeId: 'fremen_sietch', villageId: here.id })
+    expect(action).toEqual({ kind: 'dialogue', treeId: 'fremen_wreck', villageId: here.id })
   })
 
   it('gives every faction its own conversation', () => {
     const expected: [FactionId, string][] = [
       ['malvane', 'harkonnen_stronghold'],
-      ['clans', 'fremen_sietch'],
+      ['clans', 'fremen_wreck'],
       ['orrin', 'atreides_embassy'],
       ['runners', 'smuggler_outpost'],
       ['company', 'emperor_delegation'],
@@ -111,7 +111,7 @@ describe('decideVisit', () => {
 
   // The defect this stage of the module closes: the generic faction trees
   // ran unconditionally even at a location with a named, written character.
-  // Standing at Sietch Tabr (the default player start) puts Chani in front
+  // Standing at Saint Ebba (the default player start) puts Chani in front
   // of the player before Sova, since INITIAL_CHARACTERS lists her first for
   // that location, and with no flags set she opens on her unconditional
   // fallback state.
@@ -127,12 +127,12 @@ describe('decideVisit', () => {
   it('falls back to the faction tree at a location with no written resident', () => {
     const { state, here } = stateAtUnresidedVillage()
     const action = decideVisit(state, here.id)
-    expect(action).toEqual({ kind: 'dialogue', treeId: 'fremen_sietch', villageId: here.id })
+    expect(action).toEqual({ kind: 'dialogue', treeId: 'fremen_wreck', villageId: here.id })
   })
 })
 
 describe('decideSpeakTo', () => {
-  // The defect decideSpeakTo exists to fix: Sietch Tabr is the default start
+  // The defect decideSpeakTo exists to fix: Saint Ebba is the default start
   // and holds two residents, Chani (isra) then Sova. decideVisit's
   // first-resident default can only ever reach Chani; Sova was permanently
   // stranded behind her until a caller could name a resident directly.

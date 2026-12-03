@@ -15,7 +15,7 @@ export const ACT3_NODES: DialogueNode[] = [
     id: 'varn_confident_root',
     speaker: 'Gorse Malvane',
     text:
-      'You are the one raising sietches. I have burned four of them this year ' +
+      'You are the one raising wrecks. I have burned four of them this year ' +
       'and I expect I will burn yours. Nothing personal in it — you are simply ' +
       'the thing in front of me.',
     choices: [
@@ -28,7 +28,7 @@ export const ACT3_NODES: DialogueNode[] = [
     id: 'varn_four',
     speaker: 'Gorse Malvane',
     text:
-      'It is enough. Sietches are not forts — they are people who have decided ' +
+      'It is enough. Wrecks are not forts — they are people who have decided ' +
       'to stay somewhere. You only have to make staying expensive.',
     choices: [{ id: 'varn_f1', text: 'Then I will make leaving expensive.', nextId: null,
       effect: { influenceDelta: 2 } }],
@@ -70,7 +70,7 @@ export const ACT3_NODES: DialogueNode[] = [
     speaker: 'Lady Hesper Malvane',
     text:
       'A proposal, and I will be brief because the shape of it insults us both. ' +
-      'I stop raiding. You keep your sietches. In exchange I take a share of ' +
+      'I stop raiding. You keep your wrecks. In exchange I take a share of ' +
       'your tonnage, and the Company hears from me that you are cooperative.',
     choices: [
       { id: 'baron_t1', text: 'What does its word buy me?', nextId: 'baron_word' },

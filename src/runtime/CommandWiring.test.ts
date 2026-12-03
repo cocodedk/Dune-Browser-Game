@@ -10,8 +10,8 @@ vi.mock('../game-engine/DialogueSystem', () => ({ chooseDialogue: vi.fn() }))
 vi.mock('../game-engine/commands/pledgeCommand', () => ({
   runPledgeCommand: vi.fn(() => ({ ok: true, code: 'pledged' })),
 }))
-vi.mock('../game-engine/SietchVisitSystem', () => ({
-  giftPlayerSietch: vi.fn(() => ({ ok: true, code: 'gifted' })),
+vi.mock('../game-engine/WreckVisitSystem', () => ({
+  giftPlayerWreck: vi.fn(() => ({ ok: true, code: 'gifted' })),
 }))
 vi.mock('../game-engine/commands/autoShipCommand', () => ({
   runSetAutoShipCommand: vi.fn(() => ({ ok: true, code: 'auto-ship-configured' })),
@@ -26,7 +26,7 @@ vi.mock('../game-engine/persistence', () => ({
 import { startTravel } from '../game-engine/TravelSystem'
 import { chooseDialogue } from '../game-engine/DialogueSystem'
 import { runPledgeCommand } from '../game-engine/commands/pledgeCommand'
-import { giftPlayerSietch } from '../game-engine/SietchVisitSystem'
+import { giftPlayerWreck } from '../game-engine/WreckVisitSystem'
 import { runSetAutoShipCommand } from '../game-engine/commands/autoShipCommand'
 import { runSettleCommand } from '../game-engine/commands/settleCommand'
 import { saveGame } from '../game-engine/persistence'
@@ -75,13 +75,13 @@ describe('wireCommands', () => {
     expect(world.events.length).toBe(before + 1) // no second event from this seam
   })
 
-  it('routes player:gift_wreck to giftPlayerSietch', () => {
+  it('routes player:gift_wreck to giftPlayerWreck', () => {
     EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
-    expect(giftPlayerSietch).toHaveBeenCalledWith('saint_ebba')
+    expect(giftPlayerWreck).toHaveBeenCalledWith('saint_ebba')
   })
 
-  it('publishes a refusal event when giftPlayerSietch refuses, and nothing on success (chunk W2g, C3-FAIL)', () => {
-    vi.mocked(giftPlayerSietch).mockReturnValueOnce({ ok: false, reason: 'gift-cap-reached' })
+  it('publishes a refusal event when giftPlayerWreck refuses, and nothing on success (chunk W2g, C3-FAIL)', () => {
+    vi.mocked(giftPlayerWreck).mockReturnValueOnce({ ok: false, reason: 'gift-cap-reached' })
     const before = world.events.length
 
     EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
@@ -133,12 +133,12 @@ describe('wireCommands', () => {
     expect(saveGame).not.toHaveBeenCalled()
   })
 
-  // player:assign_sietch_task, player:stop_sietch_task, player:attack_village
+  // player:assign_wreck_task, player:stop_wreck_task, player:attack_village
   // and player:scout_village routing tests removed in WP02e — those events
-  // and their engine handlers (SietchSystem's assign/stopPlayerSietchTask,
+  // and their engine handlers (WreckSystem's assign/stopPlayerWreckTask,
   // CombatSystem's attackVillage/scoutVillage) are gone (legacy-authority-
   // inventory.md categories 2 and 4). player:assign_crew below is the
-  // production path a pledged sietch's crew now dispatches through.
+  // production path a pledged wreck's crew now dispatches through.
 
   it('game:speed sets world.speed and re-broadcasts world:updated', () => {
     let seen: number | null = null

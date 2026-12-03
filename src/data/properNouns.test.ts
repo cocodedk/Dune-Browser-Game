@@ -24,13 +24,13 @@ import { findMessage, type FindKind } from '../game-engine/troops/prospect'
 import { siteYield, type SiteKind } from '../game-engine/desert/sites'
 import { settleRefusalMessage } from '../game-engine/quota/settlementRefusal'
 import { autoShipRefusalMessage } from '../game-engine/quota/autoShipRefusal'
-import { giftRefusalMessage } from '../game-engine/sietch/giftRefusal'
-import { pledgeChainRefusalMessage } from '../game-engine/sietch/pledgeRefusal'
+import { giftRefusalMessage } from '../game-engine/wreck/giftRefusal'
+import { pledgeChainRefusalMessage } from '../game-engine/wreck/pledgeRefusal'
 import { assignCrewRefusalMessage } from '../game-engine/troops/assignCrewRefusal'
 import { issueRefusalMessage } from '../game-engine/troops/equipmentRefusal'
 import type { SettleRefusal } from '../game-engine/commands/settleCommand'
-import type { GiftRefusal } from '../game-engine/SietchVisitSystem'
-import type { PledgeRefusal } from '../game-engine/SietchSystem'
+import type { GiftRefusal } from '../game-engine/WreckVisitSystem'
+import type { PledgeRefusal } from '../game-engine/WreckSystem'
 import type { AssignCrewRefusal } from '../game-engine/commands/assignCrewCommand'
 import type { IssueRefusal } from '../game-engine/troops/equipment'
 
@@ -86,11 +86,11 @@ const TRAVEL: TravelRejection[] = ['same-location', 'already-traveling', 'unknow
 const ASSAULT: AssaultRefusal[] = ['already-destroyed', 'untrained', 'too-few', 'capital-locked']
 const ASSIGN: AssignRefusal[] = ['too-small', 'no-target', 'target-undiscovered', 'target-exhausted', 'already-assigned', 'needs-thopter']
 const PURCHASE: PurchaseRefusal[] = ['unknown-item', 'cannot-afford', 'tier-locked', 'not-at-market']
-const FINDS: FindKind[] = ['field', 'skill', 'cache', 'sietch']
+const FINDS: FindKind[] = ['field', 'skill', 'cache', 'wreck']
 const SITES: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']
 const SETTLE: SettleRefusal[] = ['no-pending-settlement', 'amount-negative', 'amount-exceeds-available']
-const GIFT: GiftRefusal[] = ['not-present', 'no-sietch', 'gift-cap-reached', 'insufficient-spice']
-const PLEDGE: PledgeRefusal[] = ['not-present', 'no-sietch', 'not-fremen', 'already-pledged', 'not-loyal-enough', 'charisma-cap']
+const GIFT: GiftRefusal[] = ['not-present', 'no-wreck', 'gift-cap-reached', 'insufficient-spice']
+const PLEDGE: PledgeRefusal[] = ['not-present', 'no-wreck', 'not-fremen', 'already-pledged', 'not-loyal-enough', 'charisma-cap']
 const CREW: AssignCrewRefusal[] = ['unknown-crew', 'crew-destroyed', 'too-far']
 const ISSUE: IssueRefusal[] = ['unknown-equipment', 'already-issued', 'no-target', 'unknown-crew', 'crew-destroyed']
 

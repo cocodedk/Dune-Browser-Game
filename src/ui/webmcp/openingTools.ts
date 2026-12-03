@@ -6,8 +6,8 @@
 
 import { EventBus } from '../../EventBus'
 import { world } from '../../game-engine/GameState'
-import { checkPledgeChain } from '../../game-engine/SietchSystem'
-import { pledgeChainRefusalMessage } from '../../game-engine/sietch/pledgeRefusal'
+import { checkPledgeChain } from '../../game-engine/WreckSystem'
+import { pledgeChainRefusalMessage } from '../../game-engine/wreck/pledgeRefusal'
 import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
 import { assignCrewRefusalMessage } from '../../game-engine/troops/assignCrewRefusal'
 import { validateSettleAmount } from '../../game-engine/quota/settlement'

@@ -1,14 +1,14 @@
 // src/runtime/giftTrustBuilding.test.ts
 // Chunk W2g, item 4 — the production trust-building path the opening
-// depends on: sietch/loyalty.ts's own header says "Pledging is something the
+// depends on: wreck/loyalty.ts's own header says "Pledging is something the
 // player earns through visits, gifts and dialogue," but before this chunk no
 // production command could raise loyalty by gift at all (wp02-critic-verdict
 // .md finding 3a; probe 4 had to write `loyalty` by hand). This proves
-// Tabr — the one shipped sietch that opens below PLEDGE_THRESHOLD at loyalty
-// 45 (data/sietches.ts) — can be raised and pledged with nothing but real
+// Tabr — the one shipped wreck that opens below PLEDGE_THRESHOLD at loyalty
+// 45 (data/wrecks.ts) — can be raised and pledged with nothing but real
 // bus commands and the real pledge command function.
 //
-// No vi.mock at all: EventBus, wireCommands, giftPlayerSietch, and
+// No vi.mock at all: EventBus, wireCommands, giftPlayerWreck, and
 // runPledgeCommand are all the genuine production modules.
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
@@ -16,8 +16,8 @@ import { EventBus } from '../EventBus'
 import { wireCommands } from './CommandWiring'
 import { world, setWorld, createInitialState } from '../game-engine/GameState'
 import { runPledgeCommand } from '../game-engine/commands/pledgeCommand'
-import { visitPlayerSietch } from '../game-engine/SietchVisitSystem'
-import { PLEDGE_THRESHOLD, GIFT_SPICE_COST, GIFT_LOYALTY_GAIN, CHARISMA_PER_PLEDGE } from '../game-engine/sietch/loyalty'
+import { visitPlayerWreck } from '../game-engine/WreckVisitSystem'
+import { PLEDGE_THRESHOLD, GIFT_SPICE_COST, GIFT_LOYALTY_GAIN, CHARISMA_PER_PLEDGE } from '../game-engine/wreck/loyalty'
 
 describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gift commands', () => {
   let unwire: () => void
@@ -46,9 +46,9 @@ describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gi
     expect(runPledgeCommand('saint_ebba')).toEqual({ ok: false, reason: 'not-loyal-enough' })
 
     // Depart and return: a real second visit resets the per-visit gift
-    // budget (SietchVisitSystem.visitPlayerSietch, called on travel arrival
+    // budget (WreckVisitSystem.visitPlayerWreck, called on travel arrival
     // in production) without touching loyalty itself.
-    visitPlayerSietch('saint_ebba')
+    visitPlayerWreck('saint_ebba')
     expect(tabr().giftedThisVisit).toBe(0)
     expect(tabr().loyalty).toBe(53)
 

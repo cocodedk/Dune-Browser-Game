@@ -12,7 +12,7 @@ describe('canvasToLatLon', () => {
 
   it('keeps the playable region well away from the poles', () => {
     // Smearing the map pole to pole would distort it badly and make the far
-    // sietches look unreachable.
+    // wrecks look unreachable.
     for (const y of [0, 250, 500]) {
       const p = canvasToLatLon({ x: 400, y }, 800, 500)
       expect(Math.abs(p.lat)).toBeLessThan(40)

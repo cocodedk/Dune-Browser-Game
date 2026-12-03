@@ -10,7 +10,7 @@ import {
 
 const OK = { ok: true, reason: null }
 const RED_WALL = 'terns_keel'
-const CREW_ID = 'group_red_wall_sietch'
+const CREW_ID = 'group_red_wall_wreck'
 
 /** The player at the first clan with its loyalty set (centreGuidance.test.ts's fixture). */
 function atRedWall(loyalty: number): void {

@@ -1,6 +1,6 @@
 // src/game-engine/quota/settlementRefusal.ts
 // PURE prose for the settle command's refusal codes — no world, no React.
-// Mirrors sietch/pledgeRefusal.ts: commands/outcome.ts's contract keeps
+// Mirrors wreck/pledgeRefusal.ts: commands/outcome.ts's contract keeps
 // prose out of the command/rule functions themselves, so this is the one
 // place a stable reason code becomes player-facing text.
 

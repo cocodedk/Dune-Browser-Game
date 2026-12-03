@@ -1,5 +1,5 @@
-import type { WreckState } from '../game-engine/sietch/types'
-import { MORALE_NEUTRAL } from '../game-engine/sietch/morale'
+import type { WreckState } from '../game-engine/wreck/types'
+import { MORALE_NEUTRAL } from '../game-engine/wreck/morale'
 
 /**
  * Seed data for world.wrecks — one entry per village id (see
@@ -7,8 +7,8 @@ import { MORALE_NEUTRAL } from '../game-engine/sietch/morale'
  *
  * `loyalty` is snapshotted from each corresponding village's own `loyalty`
  * value at authoring time: docs/PRD/game-completion/
- * 02-runtime-consolidation.md "Sietches and loyalty" makes WreckState the
- * sole authority for a sietch's loyalty, so this is the one place that
+ * 02-runtime-consolidation.md "Wrecks and loyalty" makes WreckState the
+ * sole authority for a wreck's loyalty, so this is the one place that
  * authority now starts from. `morale`/`lastVisitedDay`/`giftedThisVisit`/
  * `lastMoraleVisitDay`/`crewIds` are new fields this chunk adds to every
  * entry explicitly, so a fresh campaign never depends on the `?? default`
@@ -28,13 +28,13 @@ function seed(villageId: string, fremenWorkers: number, loyalty: number): WreckS
   }
 }
 
-export const INITIAL_SIETCHES: WreckState[] = [
+export const INITIAL_WRECKS: WreckState[] = [
   seed('morrow', 20, 60),
   seed('port_lumen', 30, 35),
   seed('pale_cistern', 40, 55),
   // Canonical-numbers decision (chunk W3d, docs/PRD/game-completion/
   // 03-opening-experience.md Beat 4): dropped from 80 to 55, near enough
-  // PLEDGE_THRESHOLD (60, sietch/loyalty.ts) that either of the two
+  // PLEDGE_THRESHOLD (60, wreck/loyalty.ts) that either of the two
   // substantive story/redwall_trust replies (+5 each — see that tree's own
   // header) closes the gap on its own. 80 let a fresh campaign pledge Red
   // Wall on arrival with no dialogue at all, which is what Beat 4 exists to

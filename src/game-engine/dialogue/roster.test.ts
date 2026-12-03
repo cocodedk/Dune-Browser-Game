@@ -20,7 +20,7 @@ import { INITIAL_DIALOGUE_STATES } from '../../data/dialogueStates'
 describe('roster integrity', () => {
   it('gives every character an unconditional fallback', () => {
     // A character with nothing to say is a dead end the player cannot recover
-    // from: they walk to a sietch, click the naib, and nothing happens.
+    // from: they walk to a wreck, click the naib, and nothing happens.
     expect(findCharactersWithoutFallback(INITIAL_CHARACTERS, INITIAL_DIALOGUE_STATES)).toEqual([])
   })
 

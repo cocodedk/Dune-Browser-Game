@@ -67,9 +67,9 @@ describe('resolveFind', () => {
     expect(outcome.skillGain).toBe(3)
   })
 
-  it('turns up a cache and, rarely, a sietch', () => {
+  it('turns up a cache and, rarely, a wreck', () => {
     expect(resolveFind(0.5, 0.1, 0.9, 50).kind).toBe('cache')
-    expect(resolveFind(0.5, 0.1, 0.99, 50).kind).toBe('sietch')
+    expect(resolveFind(0.5, 0.1, 0.99, 50).kind).toBe('wreck')
   })
 
   it('yields richer sand in a richer region', () => {
@@ -90,7 +90,7 @@ describe('resolveFind', () => {
 
   it('distributes roughly to the design table over the roll space', () => {
     const counts: Record<FindKind, number> = {
-      field: 0, skill: 0, cache: 0, sietch: 0, nothing: 0,
+      field: 0, skill: 0, cache: 0, wreck: 0, nothing: 0,
     }
     for (let t = 0; t < 1; t += 0.001) {
       counts[resolveFind(1, 0, t, 50).kind] += 1
@@ -99,7 +99,7 @@ describe('resolveFind', () => {
     expect(counts.field / total).toBeCloseTo(0.7, 1)
     expect(counts.skill / total).toBeCloseTo(0.15, 1)
     expect(counts.cache / total).toBeCloseTo(0.1, 1)
-    expect(counts.sietch / total).toBeCloseTo(0.05, 1)
+    expect(counts.wreck / total).toBeCloseTo(0.05, 1)
   })
 })
 
@@ -128,7 +128,7 @@ describe('findMessage', () => {
     expect(findMessage({ kind: 'field', density: 55 })).toContain('55')
     expect(findMessage({ kind: 'skill', skillGain: 3 }).length).toBeGreaterThan(0)
     expect(findMessage({ kind: 'cache' }).length).toBeGreaterThan(0)
-    expect(findMessage({ kind: 'sietch' }).length).toBeGreaterThan(0)
+    expect(findMessage({ kind: 'wreck' }).length).toBeGreaterThan(0)
     expect(findMessage({ kind: 'nothing' })).toBe('')
   })
 })

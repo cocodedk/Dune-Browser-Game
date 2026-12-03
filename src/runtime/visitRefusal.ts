@@ -1,7 +1,7 @@
 // src/runtime/visitRefusal.ts
 // Player-facing prose for a VisitRefusal code.
 //
-// Same split the rest of the codebase uses (sietch/pledgeRefusal.ts,
+// Same split the rest of the codebase uses (wreck/pledgeRefusal.ts,
 // quota/autoShipRefusal.ts, travel/rules.ts's rejectionMessage): the decider
 // returns a stable code, this layer turns it into words. 02-runtime-
 // consolidation.md's command contract — "no player-facing prose in pure rule

@@ -24,7 +24,7 @@ vi.mock('../../EventBus', () => ({
 
 function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
-    id: 'g1', homeWreckId: 'sietch_a', locationId: 'sietch_a', size: 30,
+    id: 'g1', homeWreckId: 'wreck_a', locationId: 'wreck_a', size: 30,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
@@ -33,7 +33,7 @@ function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
 
 function field(overrides: Partial<SpiceField> = {}): SpiceField {
   return {
-    id: 'field_1', regionId: 'sietch_a', position: { x: 0, y: 0 },
+    id: 'field_1', regionId: 'wreck_a', position: { x: 0, y: 0 },
     discovered: true, density: 60, capacity: 1000, remaining: 1000,
     ...overrides,
   }
@@ -46,7 +46,7 @@ function freshWithCrew(): void {
   // canOrderCrewRemotely (EconomySystem.ts) requires presence before
   // Farspeech — stand the player with the crew so these fixtures exercise
   // the assignment rules, not the remote-order gate.
-  state.player.location = 'sietch_a'
+  state.player.location = 'wreck_a'
   setWorld(state)
 }
 

@@ -82,7 +82,7 @@ describe('combatPower', () => {
   })
 
   it('weakens an unarmed crew without nullifying it', () => {
-    // A sietch defending with nothing still fights; zero would make an early
+    // A wreck defending with nothing still fights; zero would make an early
     // raid unsurvivable rather than merely costly.
     const unarmed = combatPower(side({ weapon: 'none' }))
     expect(unarmed).toBeGreaterThan(0)

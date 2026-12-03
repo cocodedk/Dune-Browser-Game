@@ -8,12 +8,12 @@
 
 import { describe, it, expect } from 'vitest'
 import { runPledgeCommand } from './pledgeCommand'
-import { runSietchLoyaltyDay } from '../economy/sietchLoyaltyRun'
+import { runWreckLoyaltyDay } from '../economy/wreckLoyaltyRun'
 import { world, setWorld, createInitialState } from '../GameState'
 import { serializeWorld, deserializeWorld } from '../persistence'
 import { startDialogue, chooseDialogue } from '../DialogueSystem'
 import { REDWALL_TRUST_TREE_ID } from '../../data/dialogue'
-import { PLEDGE_THRESHOLD, NEGLECT_DAYS, CHARISMA_PER_PLEDGE } from '../sietch/loyalty'
+import { PLEDGE_THRESHOLD, NEGLECT_DAYS, CHARISMA_PER_PLEDGE } from '../wreck/loyalty'
 import { EARNED_TRUST_FLAG } from '../acts/openingObjectives'
 
 function freshAtTabr(): ReturnType<typeof createInitialState> {
@@ -46,7 +46,7 @@ describe('pledge-at-threshold: loyalty 60', () => {
     const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (sietch/loyalty.ts's own
+    // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (wreck/loyalty.ts's own
     // doc) — 20 + 4 = 24, not the pre-W3g 25.
     expect(world.charisma).toBe(20 + CHARISMA_PER_PLEDGE)
     expect(world.troopGroups).toHaveLength(1)
@@ -94,7 +94,7 @@ describe('crew id determinism across a save/load round-trip', () => {
 })
 
 describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
-  it('never manufactures a second crew for the same sietch', () => {
+  it('never manufactures a second crew for the same wreck', () => {
     const state = freshAtTabr()
     state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
@@ -105,14 +105,14 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
 
     // Neglect past the window (lastVisitedDay is still the seed's 0), one
     // tick under UNPLEDGE_THRESHOLD: 30 decays to 29, which is strictly
-    // below it — mirrors sietch/loyalty.test.ts's own boundary fixture
+    // below it — mirrors wreck/loyalty.test.ts's own boundary fixture
     // (31 would land exactly on 30 and stay pledged).
     world.time = NEGLECT_DAYS * 60 // TimeSystem.DAY_SECONDS=60, inlined to
     // keep this fixture free of a cross-module import for one constant.
     world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 30 } : s,
     )
-    runSietchLoyaltyDay()
+    runWreckLoyaltyDay()
     const afterDecay = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(afterDecay?.pledgedToPlayer).toBe(false)
     expect(afterDecay?.loyalty).toBe(29)
@@ -136,7 +136,7 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
 
 describe('playability: a fresh campaign can still pledge, via the real chain', () => {
   it('pledges Red Wall after walking Beat 4 (story/redwall_trust) for real, no gift needed', () => {
-    // terns_keel seeds at loyalty 55 (data/sietches.ts) as of chunk
+    // terns_keel seeds at loyalty 55 (data/wrecks.ts) as of chunk
     // W3d — near enough PLEDGE_THRESHOLD (60) that Beat 4's dialogue alone
     // (either reply, +5) closes the gap; saint_ebba (45) still needs a
     // gift on top, unlike this one. This fixture sets player.location

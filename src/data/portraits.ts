@@ -12,7 +12,7 @@
 // Duke in his own hall is not hooded, a Fremen in the deep desert is — and
 // `beard`/`hair`/`age`/`jaw`/`eyeTilt`/`mark` layer identity onto the face
 // itself. Entries live in portraits.cast.ts (nobles, Imperials, antagonists,
-// outsiders) and portraits.fremen.ts (the sietch cast) so this file stays a
+// outsiders) and portraits.fremen.ts (the wreck cast) so this file stays a
 // contract, not a 500-line table.
 
 import { CAST_PORTRAITS } from './portraits.cast'

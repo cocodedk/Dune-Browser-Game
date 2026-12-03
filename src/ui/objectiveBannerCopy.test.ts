@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { bannerCopy } from './objectiveBannerCopy'
 import { OBJECTIVE_COPY, TRUST_MET_COPY } from './objectiveCopy'
-import { PLEDGE_THRESHOLD } from '../game-engine/sietch/loyalty'
+import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
 import type { ObjectiveRecord } from '../game-engine/acts/openingObjectives'
 import type { WorldState } from '../types'
 

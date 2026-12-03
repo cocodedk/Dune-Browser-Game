@@ -8,7 +8,7 @@ import { LEAVE_SPOT, hotspotsFor } from '../src/scene/location/locationDefs'
 // row; in a location the decision card leaves the Depart spot clickable.
 
 /** Where the player stands when the pledge card first shows. */
-const PLEDGE_SIETCH = 'terns_keel'
+const PLEDGE_WRECK = 'terns_keel'
 
 test('Load with no save says so in one line', async ({ page }) => {
   await page.goto('/?debug=1')
@@ -45,7 +45,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'morrow')
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
-  await advanceUntilArrived(page, PLEDGE_SIETCH)
+  await advanceUntilArrived(page, PLEDGE_WRECK)
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
   await expect(page.getByRole('button', { name: 'Not yet' })).toBeVisible()
@@ -57,7 +57,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   const box = await canvas.boundingBox()
   if (!box) throw new Error('2D canvas has no layout box')
   const depart = hotspotsFor('wreck', true).find(s => s.id === LEAVE_SPOT)
-  if (!depart) throw new Error('a sietch has no Depart spot')
+  if (!depart) throw new Error('a wreck has no Depart spot')
   const p = hotspotToCanvas(depart, box.width, box.height)
   const tag = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, { x: box.x + p.x, y: box.y + p.y })
   expect(tag).toBe('CANVAS')

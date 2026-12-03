@@ -23,7 +23,7 @@ function arriveAt(from: string, to: string): void {
 }
 
 describe('checkTravelArrival: Beat 6 auto-open trigger (story/tabr_dilemma)', () => {
-  it('opens the tree once arrival at Sietch Tabr resolves', () => {
+  it('opens the tree once arrival at Saint Ebba resolves', () => {
     arriveAt('terns_keel', 'saint_ebba')
 
     expect(world.dialogue?.treeId).toBe(TABR_DILEMMA_TREE_ID)
@@ -32,7 +32,7 @@ describe('checkTravelArrival: Beat 6 auto-open trigger (story/tabr_dilemma)', ()
 
   it('does not open at any other destination', () => {
     // morrow triggers nothing on arrival — a cleaner negative than terns_keel_
-    // sietch, which has its own Beat 4 trigger and would open THAT tree.
+    // wreck, which has its own Beat 4 trigger and would open THAT tree.
     arriveAt('terns_keel', 'morrow')
 
     expect(world.dialogue).toBeNull()

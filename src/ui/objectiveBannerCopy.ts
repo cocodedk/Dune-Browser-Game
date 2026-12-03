@@ -6,7 +6,7 @@
 // met, so the banner moves on to the pledge itself.
 
 import type { ObjectiveRecord } from '../game-engine/acts/openingObjectives'
-import { PLEDGE_THRESHOLD } from '../game-engine/sietch/loyalty'
+import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
 import type { WorldState } from '../types'
 import { OBJECTIVE_COPY, TRUST_MET_COPY, type ObjectiveCopy } from './objectiveCopy'
 

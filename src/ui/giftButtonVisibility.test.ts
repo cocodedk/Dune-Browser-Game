@@ -8,10 +8,10 @@
 
 import { describe, it, expect } from 'vitest'
 import { giftButtonVisible, type GiftButtonState } from './giftButtonVisibility'
-import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/sietch/loyalty'
-import type { WreckState } from '../game-engine/sietch/types'
+import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/wreck/loyalty'
+import type { WreckState } from '../game-engine/wreck/types'
 
-function baseSietch(overrides: Partial<WreckState> = {}): WreckState {
+function baseWreck(overrides: Partial<WreckState> = {}): WreckState {
   return {
     villageId: 'saint_ebba',
     pledgedToPlayer: false,
@@ -29,7 +29,7 @@ function baseSietch(overrides: Partial<WreckState> = {}): WreckState {
 function baseState(overrides: Partial<GiftButtonState> = {}): GiftButtonState {
   return {
     villageOwner: 'clans',
-    sietch: baseSietch(),
+    wreck: baseWreck(),
     playerIsHere: true,
     playerSpice: GIFT_SPICE_COST,
     ...overrides,
@@ -42,7 +42,7 @@ describe('giftButtonVisible', () => {
   })
 
   it('stays visible on an already-pledged wreck — loyalty maintenance', () => {
-    expect(giftButtonVisible(baseState({ sietch: baseSietch({ pledgedToPlayer: true }) }))).toBe(true)
+    expect(giftButtonVisible(baseState({ wreck: baseWreck({ pledgedToPlayer: true }) }))).toBe(true)
   })
 
   it('hides when the player is not present', () => {
@@ -53,8 +53,8 @@ describe('giftButtonVisible', () => {
     expect(giftButtonVisible(baseState({ villageOwner: 'malvane' }))).toBe(false)
   })
 
-  it('hides when there is no sietch record', () => {
-    expect(giftButtonVisible(baseState({ sietch: null }))).toBe(false)
+  it('hides when there is no wreck record', () => {
+    expect(giftButtonVisible(baseState({ wreck: null }))).toBe(false)
   })
 
   it('hides when saltglass is short of GIFT_SPICE_COST', () => {
@@ -62,7 +62,7 @@ describe('giftButtonVisible', () => {
   })
 
   it('hides once the per-visit gift budget is exhausted', () => {
-    const state = baseState({ sietch: baseSietch({ giftedThisVisit: GIFT_PER_VISIT_CAP }) })
+    const state = baseState({ wreck: baseWreck({ giftedThisVisit: GIFT_PER_VISIT_CAP }) })
     expect(giftButtonVisible(state)).toBe(false)
   })
 })

@@ -1,11 +1,11 @@
-// src/game-engine/sietch/loyaltyState.ts
-// Adapts WreckState's field names to sietch/loyalty.ts's LoyaltyState —
-// chunk W2b (docs/PRD/game-completion/02-runtime-consolidation.md "Sietches
+// src/game-engine/wreck/loyaltyState.ts
+// Adapts WreckState's field names to wreck/loyalty.ts's LoyaltyState —
+// chunk W2b (docs/PRD/game-completion/02-runtime-consolidation.md "Wrecks
 // and loyalty"), which asks the pledge chain to adapt "the LoyaltyState.
 // pledged naming mismatch" rather than rename either side.
 //
 // WreckState calls the fact "pledgedToPlayer" — the vocabulary every other
-// engine module (SietchSystem, the EventBus commands) already shares.
+// engine module (WreckSystem, the EventBus commands) already shares.
 // (CombatSystem used to share it too, before its combat-pledge path died in
 // W2b and the file itself was deleted in W2e — legacy-authority-inventory.md
 // category 4.) loyalty.ts's pure rule module calls the exact same fact "pledged",
@@ -16,13 +16,13 @@
 import type { WreckState } from './types'
 import type { LoyaltyState } from './loyalty'
 
-/** Read a sietch's loyalty-relevant fields as a LoyaltyState. */
-export function readLoyaltyState(sietch: WreckState): LoyaltyState {
+/** Read a wreck's loyalty-relevant fields as a LoyaltyState. */
+export function readLoyaltyState(wreck: WreckState): LoyaltyState {
   return {
-    loyalty: sietch.loyalty ?? 0,
-    pledged: sietch.pledgedToPlayer,
-    lastVisitedDay: sietch.lastVisitedDay ?? 0,
-    giftedThisVisit: sietch.giftedThisVisit ?? 0,
+    loyalty: wreck.loyalty ?? 0,
+    pledged: wreck.pledgedToPlayer,
+    lastVisitedDay: wreck.lastVisitedDay ?? 0,
+    giftedThisVisit: wreck.giftedThisVisit ?? 0,
   }
 }
 
@@ -30,9 +30,9 @@ export function readLoyaltyState(sietch: WreckState): LoyaltyState {
  * Fold a LoyaltyState back onto a WreckState, preserving every other field
  * (fremenWorkers, morale, crewIds, ...).
  */
-export function writeLoyaltyState(sietch: WreckState, state: LoyaltyState): WreckState {
+export function writeLoyaltyState(wreck: WreckState, state: LoyaltyState): WreckState {
   return {
-    ...sietch,
+    ...wreck,
     pledgedToPlayer: state.pledged,
     loyalty: state.loyalty,
     lastVisitedDay: state.lastVisitedDay,

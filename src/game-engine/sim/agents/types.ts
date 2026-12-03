@@ -73,7 +73,7 @@ export interface AgentRunResult {
   actionCounts: Record<string, number>
   trace: CommandTrace
   hashLog: HashStep[]
-  /** WP04 chunk W4d: final pledged-sietch count, recruited-crew count, and
+  /** WP04 chunk W4d: final pledged-wreck count, recruited-crew count, and
    * distinct-fields-currently-assigned count — read once from the finished
    * runner's own visibleState() (harness.ts's own citation on why this must
    * happen before the singleton moves on). */

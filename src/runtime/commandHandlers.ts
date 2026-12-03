@@ -15,12 +15,12 @@ import { pushEvent } from '../game-engine/EventSystem'
 import { decideVisit, decideSpeakTo } from './VisitPolicy'
 import { visitRefusalMessage } from './visitRefusal'
 import { runPledgeCommand } from '../game-engine/commands/pledgeCommand'
-import { pledgeChainRefusalMessage } from '../game-engine/sietch/pledgeRefusal'
+import { pledgeChainRefusalMessage } from '../game-engine/wreck/pledgeRefusal'
 import { runSettleCommand } from '../game-engine/commands/settleCommand'
 import { settleRefusalMessage } from '../game-engine/quota/settlementRefusal'
 import { runSetAutoShipCommand } from '../game-engine/commands/autoShipCommand'
-import { giftPlayerSietch } from '../game-engine/SietchVisitSystem'
-import { giftRefusalMessage } from '../game-engine/sietch/giftRefusal'
+import { giftPlayerWreck } from '../game-engine/WreckVisitSystem'
+import { giftRefusalMessage } from '../game-engine/wreck/giftRefusal'
 import { autoShipRefusalMessage } from '../game-engine/quota/autoShipRefusal'
 import { buyEquipment } from '../game-engine/EconomySystem'
 import { runAssignCrewCommand } from '../game-engine/commands/assignCrewCommand'
@@ -37,8 +37,8 @@ import type { BusEvents } from '../types'
 /**
  * Speak to whoever is here.
  *
- * Reuses the same decision the map click uses, so standing in a sietch and
- * clicking "Speak" opens exactly the conversation that clicking the sietch
+ * Reuses the same decision the map click uses, so standing in a wreck and
+ * clicking "Speak" opens exactly the conversation that clicking the wreck
  * from the map would.
  */
 export const onTalk = (): void => {
@@ -102,7 +102,7 @@ export const onSpeed = ({ speed }: BusEvents['game:speed']): void => {
 /**
  * The CommandOutcome dispatch seam (chunk W2a; chain rewritten W2b) —
  * see commands/pledgeCommand.ts. Success already publishes its own event
- * from inside pledgePlayerSietch; a refusal publishes nothing on its own
+ * from inside pledgePlayerWreck; a refusal publishes nothing on its own
  * (checkPledgeChain is read-only), so this is the one place a refusal
  * becomes a player-visible message — the minimal centre-screen mapping
  * the event policy layer (toastPolicy.ts) already displays. Full pledge
@@ -114,12 +114,12 @@ export const onPledge = ({ villageId }: BusEvents['player:pledge_wreck']): void 
 }
 /**
  * Same refusal-mapping shape as onPledge (chunk W2g — closes C3-FAIL,
- * finding 3b): giftPlayerSietch already returns a CommandOutcome; success
+ * finding 3b): giftPlayerWreck already returns a CommandOutcome; success
  * has already pushed its own event from inside it, so a refusal is the one
  * place this becomes player-visible text instead of a silent no-op.
  */
 export const onGift = ({ villageId }: BusEvents['player:gift_wreck']): void => {
-  const outcome = giftPlayerSietch(villageId)
+  const outcome = giftPlayerWreck(villageId)
   if (!outcome.ok) pushEvent('wreck_pledged', giftRefusalMessage(outcome.reason))
 }
 /**

@@ -4,7 +4,7 @@
 // own dedicated tree (REDWALL_TRUST_TREE_ID), for the same cross-location
 // reward-budget reason opening-briefing.ts's header states, and because
 // progress.md Round 11 says it explicitly: "opening beats get their OWN
-// dialogue trees, never the shared fremen_sietch tree whose (tree, node)
+// dialogue trees, never the shared fremen_wreck tree whose (tree, node)
 // budget is cross-location."
 //
 // Unlike Beats 1-2 (opening-briefing.ts, opening-ledger.ts), this tree DOES
@@ -22,9 +22,9 @@
 // applyEffect.ts) keys on the NODE the choice sits on, not the choice id, so
 // putting the award on two DIFFERENT ack nodes would open two independent
 // reward budgets (55 -> 65 on a hypothetical replay) instead of the one
-// budget this beat is meant to have. Seed loyalty 55 (data/sietches.ts) plus
+// budget this beat is meant to have. Seed loyalty 55 (data/wrecks.ts) plus
 // either reply's +5 lands exactly on PLEDGE_THRESHOLD (60,
-// sietch/loyalty.ts) — the canonical-numbers pairing this chunk records.
+// wreck/loyalty.ts) — the canonical-numbers pairing this chunk records.
 //
 // The acknowledgement nodes set `redwall.trust.acknowledged` (the shared
 // completion flag DialogueSystem.ts's canCloseDialogue reads — this tree is
@@ -40,7 +40,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     id: 'redwall_trust_root',
     speaker: 'Harrow',
     text:
-      'You crossed two hops of open sand to stand in my sietch, son of ' +
+      'You crossed two hops of open sand to stand in my wreck, son of ' +
       'Orrin. Tell me plainly — why should the Tern’s Keel put its water and ' +
       'its hands behind your name?',
     choices: [
