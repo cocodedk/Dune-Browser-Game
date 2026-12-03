@@ -2,7 +2,7 @@
 // PURE smuggler-market rules.
 //
 // The market is what turns glass into capability, and therefore what makes the
-// quota a dilemma rather than a treadmill: 100 glass spent on a harvester is
+// tithe a dilemma rather than a treadmill: 100 glass spent on a harvester is
 // 100 glass not paid to the Emperor this cycle, in exchange for roughly 2.9x
 // output next cycle (WP04 chunk W4e round 2: EXTRACTION_RATE.hand 6->7 moved
 // this ratio from 20/6 to 20/7 — see troops/types.ts's own citation). That

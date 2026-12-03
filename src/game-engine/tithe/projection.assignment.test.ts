@@ -1,4 +1,4 @@
-// src/game-engine/quota/projection.assignment.test.ts
+// src/game-engine/tithe/projection.assignment.test.ts
 // Split from projection.test.ts (200-line rule): the assignment-sensitivity
 // describe block. Shared fixture helpers duplicated deliberately — each test
 // file stays self-contained per the house test style.

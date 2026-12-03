@@ -12,7 +12,7 @@
 
 import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { MARKET_STOCK } from '../../market/market'
-import { CYCLE_DAYS } from '../../quota/quota'
+import { CYCLE_DAYS } from '../../tithe/tithe'
 import { MIN_TASK_SIZE } from '../../troops/types'
 import {
   canPledgeNow, canGiftNow, pledgeCapacityLeft, fullAvailable, travelToward, bestPledgeTarget,
@@ -111,8 +111,8 @@ function prospect(view: VisibleState): AgentAction | null {
   // Bought from stock on hand, early in a cycle: the crew that takes it stops
   // harvesting, so the ledger's projection would overstate what is left, and
   // a purchase just before a deadline leaves the next tithe unfunded.
-  const earlyInCycle = view.quota.daysRemaining >= BUY_WINDOW_DAYS
-  if (!earlyInCycle || view.player.glass < THOPTER_PRICE + view.quota.amountDue) return null
+  const earlyInCycle = view.tithe.daysRemaining >= BUY_WINDOW_DAYS
+  if (!earlyInCycle || view.player.glass < THOPTER_PRICE + view.tithe.amountDue) return null
   const travel = travelToward(view, SMUGGLER_DEN)
   if (travel) return travel
   return view.player.location === SMUGGLER_DEN ? { kind: 'buy', equipmentKind: THOPTER } : null

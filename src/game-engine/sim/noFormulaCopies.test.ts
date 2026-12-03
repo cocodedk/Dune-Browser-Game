@@ -9,16 +9,16 @@
 // composed, production query for the same information (visibleState.ts's
 // own `projection` field wraps projectIncome, which itself wraps
 // harvestYield — sim/ calls the wrapper, never the formula underneath).
-// `totalDue` is deliberately NOT in this list: QuotaLedger.tsx calls it
+// `totalDue` is deliberately NOT in this list: TitheLedger.tsx calls it
 // directly too (it is the due-amount READ, not a formula), and visibleState
 // .ts mirrors that same call.
 
 import { describe, it, expect } from 'vitest'
 
 /** Formula-internal calls balance/simulate.ts used to reimplement directly
- * (troops/harvest.ts, troops/types.ts, quota/quota.ts, wreck/morale.ts). */
+ * (troops/harvest.ts, troops/types.ts, tithe/tithe.ts, wreck/morale.ts). */
 const FORBIDDEN_CALLS = [
-  'harvestYield(', 'effectiveDensity(', 'settleQuota(', 'moraleMultiplier(', 'baseAmountForCycle(',
+  'harvestYield(', 'effectiveDensity(', 'settleTithe(', 'moraleMultiplier(', 'baseAmountForCycle(',
 ]
 
 /** Every sim/ source file, as text — import.meta.glob rather than node:fs

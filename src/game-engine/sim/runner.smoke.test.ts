@@ -12,7 +12,7 @@
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from './runner'
 import { walkOpeningBriefing, walkToFirstCrew, walkQ1Debrief } from './reserveLine'
-import { FIRST_DEADLINE_DAY } from '../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../tithe/tithe'
 
 describe('runner smoke: opening-reserve-line end-to-end through the runner API only', () => {
   it('briefing -> travel -> trust -> pledge -> assign -> day 12 -> settle full-available -> debrief -> clock resumes', () => {

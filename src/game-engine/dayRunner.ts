@@ -114,7 +114,7 @@ export function runDay(): void {
  * (02 "Day-boundary order").
  *
  * world.time is temporarily pinned to each intermediate day's start so
- * currentDay()-reading systems (quota, raids, act) see the right day; the
+ * currentDay()-reading systems (tithe, raids, act) see the right day; the
  * real elapsed time is restored for the final (current) day. A non-null
  * `world.ending` stops the loop early — "a non-null ending freezes
  * simulation" (02 "Campaign status") — so a jump that crosses an ending mid-

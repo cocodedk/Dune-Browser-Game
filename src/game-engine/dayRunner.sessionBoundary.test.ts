@@ -32,7 +32,7 @@ vi.mock('../EventBus', () => ({
  * collectPlayerGlass, legacy-authority-inventory.md category 2). A prospect
  * crew alone earns no glass, so it cannot by itself distinguish "day
  * boundaries fire" from "day boundaries are inert". No equipment (hand-tier
- * extraction) keeps storm burials out (a hand crew shelters). Quota
+ * extraction) keeps storm burials out (a hand crew shelters). Tithe
  * pushed out so tribute settlement never interferes with these bookkeeping
  * checks.
  */
@@ -63,7 +63,7 @@ function withProspectingCrewAndVillage(seed: number): WorldState {
     },
   ]
   state.equipment = []
-  state.quota.nextDueDay = 9999
+  state.tithe.nextDueDay = 9999
   return state
 }
 
@@ -84,7 +84,7 @@ describe('production Load: in-session Load does not replay intervening days', ()
     update(1) // mid-day-8 frame; deliberately short of day 9's boundary
     const controlGlass = world.player.glass
     const controlStep = world.rng.step
-    const controlQuota = world.quota.cycleIndex
+    const controlTithe = world.tithe.cycleIndex
 
     // ACTUAL: identical replay to day 5, save via the production save path,
     // keep playing the SAME live session on to day 8 (its bookkeeping now
@@ -114,7 +114,7 @@ describe('production Load: in-session Load does not replay intervening days', ()
     // directly instead.
     expect(world.player.glass).toBe(controlGlass)
     expect(world.rng.step).toBe(controlStep)
-    expect(world.quota.cycleIndex).toBe(controlQuota)
+    expect(world.tithe.cycleIndex).toBe(controlTithe)
   })
 })
 
@@ -131,7 +131,7 @@ describe('production New: a fresh mid-session campaign processes its own day bou
     // setWorld(createInitialState(seed, difficulty)) replaces the engine's
     // world with a brand-new state — no initLoop() call, exactly like
     // loadGame(). resetWorld() stands in for that call here: difficulty
-    // only ever affects world.difficulty/world.quota's multiplier (see
+    // only ever affects world.difficulty/world.tithe's multiplier (see
     // GameState.ts), never lastProcessedDay/rng bookkeeping, so it is an
     // exact stand-in for this test's purposes. IndexedDB's deleteSave() and
     // the React store update are UI-layer concerns outside game-engine's

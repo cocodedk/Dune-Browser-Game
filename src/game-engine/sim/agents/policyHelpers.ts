@@ -7,10 +7,10 @@
 // may-not list is about formulas, but the same discipline applies to rules).
 
 import { checkPledge, GIFT_GLASS_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../wreck/loyalty'
-import { defaultSettleAmount } from '../../quota/settlement'
+import { defaultSettleAmount } from '../../tithe/settlement'
 import { REGION_ADJACENCY } from '../../../data/regionAdjacency'
 import type { VisibleState, VisibleWreck, VisibleCrew } from '../visibleTypes'
-import type { PendingSettlement } from '../../quota/quota'
+import type { PendingSettlement } from '../../tithe/tithe'
 import type { AgentAction } from './types'
 
 /**
@@ -134,7 +134,7 @@ export function idleCrewsHere(view: VisibleState): VisibleCrew[] {
   return view.crews.filter(c => c.task === 'idle' && c.locationId === view.player.location)
 }
 
-/** The full-available settle amount — quota/settlement.ts's own
+/** The full-available settle amount — tithe/settlement.ts's own
  * defaultSettleAmount (== legalRange.max), the Enter-key default every
  * settlement modal already offers. Re-exported here so every agent file
  * that wants "pay everything available" imports the SAME production

@@ -2,15 +2,15 @@
 // The auto-shipment opt-in command — docs/PRD/game-completion/
 // 02-runtime-consolidation.md "Tribute": "Auto-shipment is unavailable
 // before the first settlement tutorial. Once unlocked, it is opt-in and
-// stored in the save." Storage is world.flags (see quota/settlement.ts),
-// same mechanism quota cycle/patience/arrears already use, so it survives
+// stored in the save." Storage is world.flags (see tithe/settlement.ts),
+// same mechanism tithe cycle/patience/arrears already use, so it survives
 // serialization with no schema change.
 
 import { world } from '../GameState'
 import { ok, fail, type CommandOutcome } from './outcome'
 import {
   AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG, AUTO_SHIP_AMOUNT_FLAG,
-} from '../quota/settlement'
+} from '../tithe/settlement'
 
 export type AutoShipCommandCode = 'auto-ship-configured'
 export type AutoShipRefusal = 'auto-ship-locked'

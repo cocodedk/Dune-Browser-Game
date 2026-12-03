@@ -3,8 +3,8 @@
 // builds them; its header explains the boundary they draw.
 
 import type { ObjectiveRecord } from '../acts/openingObjectives'
-import type { PendingSettlement } from '../quota/quota'
-import type { Projection } from '../quota/projection'
+import type { PendingSettlement } from '../tithe/tithe'
+import type { Projection } from '../tithe/projection'
 import type { TravelCheck } from '../travel/rules'
 import type { TroopTask, EquipmentKind } from '../troops/types'
 import type { ActId } from '../acts/transitions'
@@ -59,7 +59,7 @@ export interface VisibleEquipment {
 }
 
 export interface VisibleState {
-  /** QuotaLedger.tsx's own currentDay() read. */
+  /** TitheLedger.tsx's own currentDay() read. */
   day: number
   /** The story's current act — the player sees "The story turns" when it moves. */
   act: ActId
@@ -75,17 +75,17 @@ export interface VisibleState {
   }
   /** ObjectivePanel.tsx's current-step read (acts/openingObjectives.ts). */
   activeObjective: ObjectiveRecord | null
-  /** null outside a due deadline — same shape QuotaLedger/SettleModal render. */
+  /** null outside a due deadline — same shape TitheLedger/SettleModal render. */
   pendingSettlement: PendingSettlement | null
-  /** QuotaLedger.tsx's own projectIncome() call, same inputs. */
+  /** TitheLedger.tsx's own projectIncome() call, same inputs. */
   projection: Projection
-  /** QuotaLedger.tsx's own always-on read (not gated on a pending decision,
+  /** TitheLedger.tsx's own always-on read (not gated on a pending decision,
    * unlike `pendingSettlement` above) — patience pips, the arrears row, and
    * the due/days headline are on screen every day the ledger panel is
    * mounted. WP04 chunk W4c: `reactive`'s "patience loss" warning and
    * `recovery`'s "starts from patience 1" precondition both need a live
    * patience/arrears read that does not wait for a deadline to exist. */
-  quota: {
+  tithe: {
     patience: number
     arrears: number
     amountDue: number

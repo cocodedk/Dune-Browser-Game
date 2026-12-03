@@ -48,15 +48,15 @@ function clampLoyalty(value: number): number {
  * successful pledges. At +5, 20 -> 25 -> 30 opens a third slot after the
  * second pledge alone (maxPledged(30) = 3), making that fixture
  * unwritable. At +4: 20 -> 24 -> 28, capacity stays 2 after two pledges;
- * the third slot arrives only via CHARISMA_PER_QUOTA (28 + 5 = 33 ->
+ * the third slot arrives only via CHARISMA_PER_TITHE (28 + 5 = 33 ->
  * maxPledged 3), i.e. a full tribute payment — which is exactly what
  * PledgePanel.tsx's charisma-cap recovery copy already names as a "next
  * known source", so the copy stays true under the new value with no
- * change of its own. CHARISMA_PER_QUOTA and CHARISMA_PER_RAID are
+ * change of its own. CHARISMA_PER_TITHE and CHARISMA_PER_RAID are
  * untouched — this is the one authored balance change for this chunk.
  */
 export const CHARISMA_PER_PLEDGE = 4
-export const CHARISMA_PER_QUOTA = 5
+export const CHARISMA_PER_TITHE = 5
 export const CHARISMA_PER_RAID = 5
 
 /** How many wrecks the player may hold at a given charisma. */

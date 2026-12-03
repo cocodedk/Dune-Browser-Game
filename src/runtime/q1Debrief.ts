@@ -8,13 +8,13 @@
 // (settleCommand.fixtures.test.ts, settleCommand.playability.test.ts) from
 // ever running this — those tests import from game-engine/ only, never from
 // runtime/, so the flag settleCommand.ts writes sits inert for them exactly
-// as quota/settlement.ts's own doc says it should.
+// as tithe/settlement.ts's own doc says it should.
 
 import { world } from '../game-engine/GameState'
 import { startDialogue } from '../game-engine/DialogueSystem'
 import {
   Q1_DEBRIEF_PENDING_FLAG, Q1_DEBRIEF_BAND_FLAG, Q1_DEBRIEF_NEARLY_FULL_FLAG, decodeSettlementBand,
-} from '../game-engine/quota/settlement'
+} from '../game-engine/tithe/settlement'
 import { Q1_DEBRIEF_TREE_ID, q1DebriefRootId } from '../data/dialogue'
 
 /**

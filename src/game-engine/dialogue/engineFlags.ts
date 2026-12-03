@@ -12,9 +12,9 @@
 export const ENGINE_WRITTEN_FLAGS: Readonly<Record<string, string>> = {
   'act': 'economy/actRun.runActCheck(), seeded in GameState.createInitialState()',
   'forts.destroyed': 'economy/endgameOps.assaultFort()',
-  'quota.cycle': 'EconomySystem (quota settlement)',
-  'quota.patience': 'EconomySystem (quota settlement)',
-  'quota.arrears': 'EconomySystem (quota settlement)',
+  'tithe.cycle': 'EconomySystem (tithe settlement)',
+  'tithe.patience': 'EconomySystem (tithe settlement)',
+  'tithe.arrears': 'EconomySystem (tithe settlement)',
   'raids.repelled': 'economy/raidRun.runRaidCheck()',
   'smuggler.standing': 'economy/marketOps',
 }

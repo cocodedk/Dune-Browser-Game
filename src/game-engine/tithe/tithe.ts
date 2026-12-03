@@ -1,5 +1,5 @@
-// src/game-engine/quota/quota.ts
-// PURE quota rules — the dominant clock.
+// src/game-engine/tithe/tithe.ts
+// PURE tithe rules — the dominant clock.
 //
 // Without this the game is a sandbox with no reason to act; with it, every
 // assignment decision has a deadline behind it. The pressure has to be real
@@ -58,7 +58,7 @@ export const ARREARS_SURCHARGE = 0.25
 export const BASE_AMOUNTS = [90, 100, 30] as const
 export const LATER_CYCLE_GROWTH = 1.5
 
-export interface QuotaState {
+export interface TitheState {
   nextDueDay: number
   amount: number
   cycleIndex: number
@@ -72,7 +72,7 @@ export type PaymentBand = 'full' | 'partial' | 'short'
 
 export interface PaymentOutcome {
   band: PaymentBand
-  quota: QuotaState
+  tithe: TitheState
   /** True when the Emperor's patience has run out — a loss state. */
   gameOver: boolean
   paid: number
@@ -84,14 +84,14 @@ export interface PaymentOutcome {
  * settle command (docs/PRD/game-completion/02-runtime-consolidation.md
  * "Tribute"). Snapshotted at creation so a paused, reloaded campaign shows
  * the exact same numbers the deadline first presented — see
- * quota/settlement.ts's buildPendingSettlement.
+ * tithe/settlement.ts's buildPendingSettlement.
  */
 export interface PendingSettlement {
-  /** quota.cycleIndex at creation — which cycle this decision resolves. */
+  /** tithe.cycleIndex at creation — which cycle this decision resolves. */
   cycleIndex: number
-  /** quota.nextDueDay at creation. */
+  /** tithe.nextDueDay at creation. */
   dueDay: number
-  /** quota.amount + quota.arrears at creation. */
+  /** tithe.amount + tithe.arrears at creation. */
   amountDue: number
   /** player.glass at creation. */
   stock: number
@@ -103,7 +103,7 @@ export interface PendingSettlement {
   legalRange: { min: number; max: number }
 }
 
-export function createQuotaState(difficultyMultiplier = 1): QuotaState {
+export function createTitheState(difficultyMultiplier = 1): TitheState {
   return {
     nextDueDay: FIRST_DEADLINE_DAY,
     amount: Math.round(BASE_AMOUNTS[0] * difficultyMultiplier),
@@ -123,8 +123,8 @@ export function baseAmountForCycle(cycleIndex: number): number {
 }
 
 /** Total owed this cycle: the demand plus any carried arrears. */
-export function totalDue(quota: QuotaState): number {
-  return quota.amount + quota.arrears
+export function totalDue(tithe: TitheState): number {
+  return tithe.amount + tithe.arrears
 }
 
 function classify(paid: number, due: number): PaymentBand {
@@ -143,18 +143,18 @@ function classify(paid: number, due: number): PaymentBand {
  * The once-per-act restriction matters: without it a single strong cycle
  * refills patience permanently and the player never feels pressure again.
  */
-export function settleQuota(
-  quota: QuotaState,
+export function settleTithe(
+  tithe: TitheState,
   paid: number,
   difficultyMultiplier = 1,
 ): PaymentOutcome {
-  const due = totalDue(quota)
+  const due = totalDue(tithe)
   const actuallyPaid = Math.max(0, Math.min(paid, due))
   const band = classify(actuallyPaid, due)
   const shortfall = Math.max(0, due - actuallyPaid)
 
-  let patience = quota.patience
-  let restoredThisAct = quota.restoredThisAct
+  let patience = tithe.patience
+  let restoredThisAct = tithe.restoredThisAct
   let arrears = 0
 
   if (band === 'full') {
@@ -169,14 +169,14 @@ export function settleQuota(
     arrears = shortfall
   }
 
-  const nextCycle = quota.cycleIndex + 1
+  const nextCycle = tithe.cycleIndex + 1
   return {
     band,
     paid: actuallyPaid,
     shortfall,
     gameOver: patience <= 0,
-    quota: {
-      nextDueDay: quota.nextDueDay + CYCLE_DAYS,
+    tithe: {
+      nextDueDay: tithe.nextDueDay + CYCLE_DAYS,
       amount: Math.round(baseAmountForCycle(nextCycle) * difficultyMultiplier),
       cycleIndex: nextCycle,
       patience: Math.max(0, patience),
@@ -187,14 +187,14 @@ export function settleQuota(
 }
 
 /** Clear the once-per-act restoration allowance. Called on act transition. */
-export function onActTransition(quota: QuotaState): QuotaState {
-  return { ...quota, restoredThisAct: false }
+export function onActTransition(tithe: TitheState): TitheState {
+  return { ...tithe, restoredThisAct: false }
 }
 
-export function isDue(quota: QuotaState, currentDay: number): boolean {
-  return currentDay >= quota.nextDueDay
+export function isDue(tithe: TitheState, currentDay: number): boolean {
+  return currentDay >= tithe.nextDueDay
 }
 
-export function daysRemaining(quota: QuotaState, currentDay: number): number {
-  return Math.max(0, quota.nextDueDay - currentDay)
+export function daysRemaining(tithe: TitheState, currentDay: number): number {
+  return Math.max(0, tithe.nextDueDay - currentDay)
 }

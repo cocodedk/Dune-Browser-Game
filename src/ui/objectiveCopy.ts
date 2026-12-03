@@ -83,7 +83,7 @@ export const TRUST_MET_COPY: ObjectiveCopy = {
 
 /** Friendly labels for the panel-key half of ObjectiveTargetHint. */
 export const PANEL_LABELS: Record<string, string> = {
-  'quota-ledger': 'Tithe Ledger',
+  'tithe-ledger': 'Tithe Ledger',
   'crew-panel': 'Crew',
 }
 

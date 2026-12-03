@@ -6,7 +6,7 @@
 //
 // Chunk W2c update (cited per CLAUDE.md/08 operating rule 4): the patience-0
 // fixture used to reach loss_patience inside a single update() call, because
-// the retired runQuotaCheck settled from stock automatically before
+// the retired runTitheCheck settled from stock automatically before
 // runActCheck ran. Tribute settlement is now player-driven (a pending
 // decision, then commands/settleCommand.ts) — the day boundary that creates
 // the decision no longer settles anything itself, so this fixture now
@@ -35,7 +35,7 @@ describe('campaign-goal-authority: full village ownership does not end the run',
     state.flags['act'] = 2
     // Isolate ending authority from tribute settlement — that path is
     // covered by the patience-0 fixture below, not this one.
-    state.quota.nextDueDay = 999
+    state.tithe.nextDueDay = 999
     state.villages = state.villages.map(v => ({ ...v, owner: 'player' as const, status: 'friendly' as const }))
     setWorld(state)
     initLoop()
@@ -53,10 +53,10 @@ describe('patience-0: the settle command is the ending authority for a payment t
   it('creates the pending decision with no ending yet, then lands loss_patience once settled, with exactly one ending event', () => {
     const state = createInitialState(9)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see the fixture above's citation
-    state.quota.patience = 1
-    state.quota.nextDueDay = 0 // due immediately, on day 0
-    state.quota.amount = 100
-    state.quota.arrears = 0
+    state.tithe.patience = 1
+    state.tithe.nextDueDay = 0 // due immediately, on day 0
+    state.tithe.amount = 100
+    state.tithe.arrears = 0
     state.player.glass = 0 // nothing to pay -> 'short' band -> patience 1 -> 0
     setWorld(state)
     initLoop()
@@ -71,7 +71,7 @@ describe('patience-0: the settle command is the ending authority for a payment t
     const outcome = runSettleCommand(0)
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.quota.patience).toBe(0)
+    expect(world.tithe.patience).toBe(0)
     expect(world.ending).toBe('loss_patience')
     expect(world.goalAchieved).toBe(true)
     expect(world.pendingSettlement).toBeNull()

@@ -17,7 +17,7 @@
 
 import { createCampaignRunner, type CampaignRunner } from '../runner'
 import type { Difficulty } from '../../../types'
-import type { PendingSettlement } from '../../quota/quota'
+import type { PendingSettlement } from '../../tithe/tithe'
 import { drainDialogue } from './dialoguePolicy'
 import type { VisibleState } from '../visibleTypes'
 import type { Agent, AgentAction, AgentRunResult, SettlementRecord } from './types'
@@ -85,7 +85,7 @@ export function runAgentCampaign(
       }
       const pending = view.pendingSettlement
       rc.settleTribute(action.amount)
-      settlements.push(recordSettlement(pending, action.amount, rc.visibleState().quota.patience))
+      settlements.push(recordSettlement(pending, action.amount, rc.visibleState().tithe.patience))
       count(actionCounts, 'settle')
       rc.tick(1) // Q1 debrief's next-frame open (q1Debrief.ts); harmless past cycle 0
       drainDialogue(rc, agent)
@@ -133,7 +133,7 @@ export function runAgentCampaign(
 }
 
 /** Band read from PendingSettlement's OWN snapshotted, player-visible
- * numbers (amountDue, minPartialPayment) — never settleQuota's private
+ * numbers (amountDue, minPartialPayment) — never settleTithe's private
  * classify() (sim/noFormulaCopies.test.ts's forbidden-call list). The same
  * comparison the settlement modal's own Full/Partial/Short preview already
  * makes against these exact fields. */

@@ -1,4 +1,4 @@
-// src/game-engine/quota/projection.test.ts
+// src/game-engine/tithe/projection.test.ts
 
 import { describe, it, expect } from 'vitest'
 import { projectIncome } from './projection'

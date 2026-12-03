@@ -1,4 +1,4 @@
-// src/game-engine/quota/settlementRefusal.ts
+// src/game-engine/tithe/settlementRefusal.ts
 // PURE prose for the settle command's refusal codes — no world, no React.
 // Mirrors wreck/pledgeRefusal.ts: commands/outcome.ts's contract keeps
 // prose out of the command/rule functions themselves, so this is the one

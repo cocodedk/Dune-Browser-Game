@@ -78,7 +78,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
 
   // Advance to day 12 — the setTime pattern (progress.md Round 9). Waits on
   // the Settle button specifically, not "Tithe Ledger" text — that
-  // heading also names QuotaLedger's always-mounted panel, which would make
+  // heading also names TitheLedger's always-mounted panel, which would make
   // this resolve immediately, before the day-12 boundary actually runs.
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)
   await expect(page.getByRole('button', { name: 'Settle' })).toBeVisible()

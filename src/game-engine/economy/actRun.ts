@@ -27,11 +27,11 @@ function actView(): ActWorldView {
 
   return {
     act: world.act,
-    quotasPaid: typeof world.flags['quota.paidInFull'] === 'number'
-      ? (world.flags['quota.paidInFull'] as number) : 0,
+    tithesPaid: typeof world.flags['tithe.paidInFull'] === 'number'
+      ? (world.flags['tithe.paidInFull'] as number) : 0,
     pledgedCount: pledged.length,
     charisma: world.charisma,
-    patience: world.quota.patience,
+    patience: world.tithe.patience,
     raidsRepelled: typeof world.flags['raids.repelled'] === 'number'
       ? (world.flags['raids.repelled'] as number) : 0,
     maxRegionVegetation: maxVegetation(world.ecology),
@@ -47,8 +47,8 @@ function actView(): ActWorldView {
 import { world } from '../GameState'
 import { currentDay } from '../TimeSystem'
 import { pushEvent } from '../EventSystem'
-import { evaluateEnding, evaluateActTransition, actQuotaMultiplier, actNumber } from '../acts/transitions'
-import { onActTransition } from '../quota/quota'
+import { evaluateEnding, evaluateActTransition, actTitheMultiplier, actNumber } from '../acts/transitions'
+import { onActTransition } from '../tithe/tithe'
 import type { ActWorldView, EndingId } from '../acts/transitions'
 import type { WreckState } from '../wreck/types'
 import { greenRegionCount, maxVegetation } from '../ecology/ecology'
@@ -82,7 +82,7 @@ export function evaluateEndingAuthority(): boolean {
 
 /**
  * Day-boundary act check (step 8). Ending evaluation is the shared function
- * above; act advancement (escalating the quota, clearing the once-per-act
+ * above; act advancement (escalating the tithe, clearing the once-per-act
  * patience allowance) stays day-boundary-only — it is not called from the
  * settle command, so a mid-cycle full payment that completes act 1's exit
  * condition advances at the NEXT day's step 8, not at settlement time.
@@ -98,10 +98,10 @@ export function runActCheck(): void {
     // actNumber. Written beside world.act so the two cannot fall out of step.
     world.flags['act'] = actNumber(nextAct)
     world.flags['act.startedDay'] = currentDay()
-    world.quota = onActTransition(world.quota)
-    world.quota = {
-      ...world.quota,
-      amount: Math.round(world.quota.amount * actQuotaMultiplier(nextAct)),
+    world.tithe = onActTransition(world.tithe)
+    world.tithe = {
+      ...world.tithe,
+      amount: Math.round(world.tithe.amount * actTitheMultiplier(nextAct)),
     }
     pushEvent('poc_goal_achieved', `The story turns. (${nextAct})`)
   }

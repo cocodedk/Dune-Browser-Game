@@ -6,11 +6,11 @@
 //
 // Of DifficultyConfig's five multipliers, only two are reachable from the
 // production campaign day loop today: `playerGlassMultiplier` scales crew
-// harvest yield (game-engine/economy/harvestRun.ts) and `quotaMultiplier`
+// harvest yield (game-engine/economy/harvestRun.ts) and `titheMultiplier`
 // scales the Company's tithe demand (game-engine/economy/settlementRun.ts
-// and GameState.ts's seeded initial quota — so this is literally true from
+// and GameState.ts's seeded initial tithe — so this is literally true from
 // day one: Q1 is 68 on Easy, 90 on Normal, 117 on Hard —
-// createQuotaState rounds 90 * quotaMultiplier).
+// createTitheState rounds 90 * titheMultiplier).
 // `aiAggressionMultiplier` scales raid strength (economy/raidRun.ts) but
 // raids are blocked in Act 1 (`raidInterval('act1')` returns null —
 // baseline/captures.md), so it is not opening-reachable.
@@ -52,7 +52,7 @@ export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'normal', 'hard'
  * fixed, readable order rather than `Object.entries`'s declaration order. */
 export const MULTIPLIER_LABELS: readonly (readonly [keyof DifficultyConfig, string])[] = [
   ['playerGlassMultiplier', 'rake crew saltglass yield'],
-  ['quotaMultiplier', "Company's tithe demand"],
+  ['titheMultiplier', "Company's tithe demand"],
   ['aiAggressionMultiplier', 'raid strength (after the opening)'],
   ['unrestMultiplier', 'unrest in your lands (no effect yet)'],
   ['reputationDecayMultiplier', 'how fast your standing fades (no effect yet)'],

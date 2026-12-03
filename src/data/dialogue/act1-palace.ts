@@ -39,18 +39,18 @@ export const PALACE_NODES: DialogueNode[] = [
     choices: [{ id: 'duke_bt1', text: 'Understood.', nextId: null }],
   },
   {
-    id: 'duke_first_quota_root',
+    id: 'duke_first_tithe_root',
     speaker: 'Lord Aurel Orrin',
     text:
       'Vell tells me the ledger balanced. He said it the way a physician says ' +
       'a fever has broken — accurately, and without promising anything.',
     choices: [
-      { id: 'duke_q1', text: 'It will be harder next time.', nextId: 'duke_quota_harder' },
+      { id: 'duke_q1', text: 'It will be harder next time.', nextId: 'duke_tithe_harder' },
       { id: 'duke_q2', text: 'We will manage.', nextId: null },
     ],
   },
   {
-    id: 'duke_quota_harder',
+    id: 'duke_tithe_harder',
     speaker: 'Lord Aurel Orrin',
     text: 'It is designed to be. That is not an accident of arithmetic.',
     choices: [{ id: 'duke_qh1', text: 'Say what you mean.', nextId: null }],

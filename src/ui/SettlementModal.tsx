@@ -5,14 +5,14 @@
 // `world.pendingSettlement` is non-null and dispatches through
 // CommandWiring's settle command exactly like DialoguePanel dispatches
 // choices — this component computes no engine rule of its own, only a
-// read-only preview via the pure settleQuota (same pattern QuotaLedger's
+// read-only preview via the pure settleTithe (same pattern TitheLedger's
 // projectIncome use — "UI never constructs a second estimate of an engine
 // rule", 02 "Ownership contract").
 
 import { useEffect, useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
-import { settleQuota } from '../game-engine/quota/quota'
+import { settleTithe } from '../game-engine/tithe/tithe'
 import { getDifficultyConfig } from '../game-engine/difficulty'
 import { palette, type, space, row, panelShell, button } from './theme'
 import { bandMessage, carriedArithmetic, clampAmount, flooredDefault } from './SettlementModal.helpers'
@@ -49,9 +49,9 @@ export default function SettlementModal() {
   // before confirmation" are three different amounts, not three different
   // rules (W2c's recorded pattern: "the modal calls the engine's own
   // function, never a second estimate").
-  const fullPreview = settleQuota(world.quota, pending.legalRange.max, config.quotaMultiplier)
-  const minPreview = settleQuota(world.quota, minAmount, config.quotaMultiplier)
-  const chosenPreview = settleQuota(world.quota, chosen, config.quotaMultiplier)
+  const fullPreview = settleTithe(world.tithe, pending.legalRange.max, config.titheMultiplier)
+  const minPreview = settleTithe(world.tithe, minAmount, config.titheMultiplier)
+  const chosenPreview = settleTithe(world.tithe, chosen, config.titheMultiplier)
   const carriedLine = carriedArithmetic(chosenPreview)
 
   // W3h / evidence finding F3: `legalRange.max` is capped at `stock`, so

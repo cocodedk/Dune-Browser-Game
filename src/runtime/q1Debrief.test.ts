@@ -7,7 +7,7 @@ import { world, setWorld, createInitialState } from '../game-engine/GameState'
 import { maybeOpenQ1Debrief } from './q1Debrief'
 import {
   Q1_DEBRIEF_PENDING_FLAG, Q1_DEBRIEF_BAND_FLAG, Q1_DEBRIEF_NEARLY_FULL_FLAG, encodeSettlementBand,
-} from '../game-engine/quota/settlement'
+} from '../game-engine/tithe/settlement'
 import { Q1_DEBRIEF_TREE_ID } from '../data/dialogue'
 import { q1DebriefRootId } from '../data/dialogue/opening-q1-debrief'
 

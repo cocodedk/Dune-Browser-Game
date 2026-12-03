@@ -14,7 +14,7 @@ import { distressedCampaign } from './distressedCampaign'
 import { runAgentCampaign } from './harness'
 import { recoveryAgent } from './recovery'
 import { SECOND_DEADLINE_DAY } from '../reserveLine'
-import { CYCLE_DAYS } from '../../quota/quota'
+import { CYCLE_DAYS } from '../../tithe/tithe'
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 // Two more deadlines past the fixture's own hand-off day (SECOND_DEADLINE_DAY).

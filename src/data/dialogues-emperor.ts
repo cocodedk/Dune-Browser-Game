@@ -33,7 +33,7 @@ export const emperorDelegation: DialogueNode[] = [
     choices: [
       {
         id: 'emp_accept_oversight',
-        text: 'I understand. We will meet the next quota as well.',
+        text: 'I understand. We will meet the next tithe as well.',
         nextId: null,
         effect: { glassDelta: -5, influenceDelta: 3 },
       },

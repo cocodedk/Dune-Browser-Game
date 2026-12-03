@@ -5,9 +5,9 @@
 // (EconomySystem.ts's runTributeCheck), so a completed settlement behaves
 // identically regardless of which path triggered it.
 //
-// Carries forward every side effect the retired EconomySystem.runQuotaCheck
+// Carries forward every side effect the retired EconomySystem.runTitheCheck
 // used to apply in one place (docs/PRD/game-completion/progress.md Round 7:
-// "runQuotaCheck's auto-settle dies") — the flags mirror actView() reads for
+// "runTitheCheck's auto-settle dies") — the flags mirror actView() reads for
 // act-transition eligibility, the full-band charisma award, and the three
 // band events — plus unlocking auto-shipment on the first completed
 // settlement of any band (02-runtime-consolidation.md "Tribute").
@@ -15,28 +15,28 @@
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { getDifficultyConfig } from '../difficulty'
-import { CHARISMA_PER_QUOTA } from '../wreck/loyalty'
-import { settleQuota } from '../quota/quota'
-import type { PaymentOutcome } from '../quota/quota'
-import { AUTO_SHIP_UNLOCKED_FLAG } from '../quota/settlement'
+import { CHARISMA_PER_TITHE } from '../wreck/loyalty'
+import { settleTithe } from '../tithe/tithe'
+import type { PaymentOutcome } from '../tithe/tithe'
+import { AUTO_SHIP_UNLOCKED_FLAG } from '../tithe/settlement'
 
-/** Apply a settlement payment of `paid` glass against `world.quota`. */
+/** Apply a settlement payment of `paid` glass against `world.tithe`. */
 export function applySettlement(paid: number): PaymentOutcome {
   const config = getDifficultyConfig(world.difficulty)
-  const outcome = settleQuota(world.quota, paid, config.quotaMultiplier)
+  const outcome = settleTithe(world.tithe, paid, config.titheMultiplier)
   world.player.glass -= outcome.paid
-  world.quota = outcome.quota
+  world.tithe = outcome.tithe
 
-  world.flags['quota.cycle'] = outcome.quota.cycleIndex
-  world.flags['quota.patience'] = outcome.quota.patience
-  world.flags['quota.arrears'] = outcome.quota.arrears
+  world.flags['tithe.cycle'] = outcome.tithe.cycleIndex
+  world.flags['tithe.patience'] = outcome.tithe.patience
+  world.flags['tithe.arrears'] = outcome.tithe.arrears
   if (!world.flags[AUTO_SHIP_UNLOCKED_FLAG]) world.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
 
   if (outcome.band === 'full') {
-    const paidCount = typeof world.flags['quota.paidInFull'] === 'number'
-      ? (world.flags['quota.paidInFull'] as number) : 0
-    world.flags['quota.paidInFull'] = paidCount + 1
-    world.charisma += CHARISMA_PER_QUOTA
+    const paidCount = typeof world.flags['tithe.paidInFull'] === 'number'
+      ? (world.flags['tithe.paidInFull'] as number) : 0
+    world.flags['tithe.paidInFull'] = paidCount + 1
+    world.charisma += CHARISMA_PER_TITHE
     pushEvent('tribute_refused', `Tithe paid in full: ${outcome.paid.toFixed(0)} saltglass.`)
   } else if (outcome.band === 'partial') {
     pushEvent(
@@ -46,7 +46,7 @@ export function applySettlement(paid: number): PaymentOutcome {
   } else {
     pushEvent(
       'tribute_refused',
-      `The Company is not paid. Patience ${outcome.quota.patience} of 3 remains.`,
+      `The Company is not paid. Patience ${outcome.tithe.patience} of 3 remains.`,
     )
   }
 

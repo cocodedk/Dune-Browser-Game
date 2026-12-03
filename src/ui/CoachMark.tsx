@@ -57,7 +57,7 @@ export default function CoachMark() {
   // this component past its first mount (measured: a mark froze on a stale
   // step and kept showing after the dialogue it should have been suppressed
   // by had opened). Destructuring the whole store is the pattern every
-  // other panel here already uses (DestinationList.tsx, QuotaLedger.tsx,
+  // other panel here already uses (DestinationList.tsx, TitheLedger.tsx,
   // ObjectivePanel.tsx, ...) for exactly this reason.
   const { world } = useGameStore()
   const [view, setView] = useState<View | null>(null)
