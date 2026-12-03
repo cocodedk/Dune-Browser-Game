@@ -36,10 +36,13 @@ test('the opening steps through every caption, then enters the game on its own',
   await expect(page.locator('#scene-container canvas')).toBeAttached()
 })
 
-/** The parallax canvas pixels after the clock runs on, as a data URL. */
-async function canvasAfter(page: Page, ms: number): Promise<string> {
+/** The parallax canvas after the clock runs on: its pixels as a data URL, and whether any is drawn. */
+async function canvasAfter(page: Page, ms: number): Promise<{ url: string; drawn: boolean }> {
   await page.clock.runFor(ms)
-  return page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL())
+  return page.locator('canvas').evaluate((c: HTMLCanvasElement) => {
+    const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height)
+    return { url: c.toDataURL(), drawn: data.some((v, i) => i % 4 === 3 && v > 0) }
+  })
 }
 
 // Saltglass S126: with reduced motion the layers stay still; captions still show.
@@ -51,11 +54,14 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     await page.getByRole('button', { name: 'New Campaign' }).click()
     await page.getByRole('button', { name: 'Start Campaign' }).click()
     await expect(page.getByText(OPENING_CAPTIONS[0])).toBeVisible()
+    // Let the sprite atlas load (or fail) first, so a sprite swap is not read as drift.
+    await page.waitForLoadState('networkidle')
 
     const before = await canvasAfter(page, DRIFT_SAMPLE_MS)
     const after = await canvasAfter(page, DRIFT_SAMPLE_MS)
-    if (reducedMotion === 'reduce') expect(after).toBe(before)
-    else expect(after).not.toBe(before)
+    expect(before.drawn).toBe(true)
+    if (reducedMotion === 'reduce') expect(after.url).toBe(before.url)
+    else expect(after.url).not.toBe(before.url)
     await expect(page.getByText(OPENING_CAPTIONS[0])).toBeVisible()
   })
 }

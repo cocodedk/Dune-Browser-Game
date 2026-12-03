@@ -42,8 +42,9 @@ export default function ParallaxScene({ layers }: { layers: readonly ParallaxLay
     const byDepth = [...layers].sort((a, b) => a.depth - b.depth)
     let start: number | null = null
     let frame = 0
-    // Reduced motion: the layers stay at offset 0 and never drift.
-    const still = window.matchMedia(REDUCED_MOTION_QUERY).matches
+    // Reduced motion: the layers stay at offset 0 and never drift. Read every
+    // frame, so turning the setting on or off mid-opening takes effect.
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY)
 
     function draw(now: number): void {
       if (!canvas || !ctx) return
@@ -51,7 +52,7 @@ export default function ParallaxScene({ layers }: { layers: readonly ParallaxLay
       if (canvas.width !== canvas.clientWidth) canvas.width = canvas.clientWidth
       if (canvas.height !== canvas.clientHeight) canvas.height = canvas.clientHeight
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const seconds = still ? 0 : (now - start) / MS_PER_SECOND
+      const seconds = reducedMotion.matches ? 0 : (now - start) / MS_PER_SECOND
       for (const layer of byDepth) drawLayer(ctx, layer, seconds)
       frame = requestAnimationFrame(draw)
     }
