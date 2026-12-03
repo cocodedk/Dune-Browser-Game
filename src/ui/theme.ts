@@ -7,10 +7,12 @@
 // the UI shares the renderer's colour story instead of fighting it.
 
 export const palette = {
-  // Sand and shadow, matched to the terrain shader's ramp.
-  sandCrest: '#e3b972',
-  sandMid: '#c08a52',
-  sandShadow: '#7d3a18',
+  // The Saltglass bible palette. Amber glass is for accents, glows and
+  // headings only — never body text on salt white (contrast 1.7).
+  saltWhite: '#EDE6D6',
+  rustRed: '#9A3F28',
+  tealDusk: '#1F4E55',
+  amberGlass: '#E8A53A',
 
   // Panel substrate — deep, warm, never neutral grey.
   ink: '#0d0906',
@@ -24,9 +26,7 @@ export const palette = {
   textDim: '#a3916d',
   textFaint: '#7d6c4d',
 
-  // Accents.
-  gold: '#d4a017',
-  spiceBlue: '#5aa9c8',
+  // Status accents.
   danger: '#c0392b',
   good: '#5a9e52',
 } as const
@@ -34,7 +34,7 @@ export const palette = {
 export const type = {
   // A single display treatment for every panel heading.
   heading: {
-    color: palette.gold,
+    color: palette.amberGlass,
     fontSize: 11,
     fontWeight: 700 as const,
     letterSpacing: '0.18em',
@@ -100,9 +100,9 @@ export const button = {
     transition: 'background 120ms, color 120ms, border-color 120ms',
   },
   active: {
-    background: palette.gold,
+    background: palette.amberGlass,
     color: palette.ink,
-    borderColor: palette.gold,
+    borderColor: palette.amberGlass,
     fontWeight: 700 as const,
   },
   disabled: {

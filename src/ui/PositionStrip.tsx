@@ -63,7 +63,7 @@ const styles = {
     maxWidth: 460,
   },
   place: {
-    color: palette.gold,
+    color: palette.amberGlass,
     fontSize: 13,
     fontWeight: 600 as const,
     letterSpacing: '0.06em',

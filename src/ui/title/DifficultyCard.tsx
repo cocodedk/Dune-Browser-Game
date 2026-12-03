@@ -22,7 +22,7 @@ export default function DifficultyCard({
     <div
       style={{
         ...panelShell,
-        borderTop: `1px solid ${selected ? palette.gold : palette.lineSoft}`,
+        borderTop: `1px solid ${selected ? palette.amberGlass : palette.lineSoft}`,
         marginBottom: space.sm,
       }}
     >

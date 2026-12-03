@@ -50,7 +50,7 @@ const styles = {
     width: '100%',
     padding: '8px 10px',
     background: palette.panelRaised,
-    color: palette.gold,
+    color: palette.amberGlass,
     border: `1px solid ${palette.line}`,
     borderRadius: 3,
     fontSize: 13,

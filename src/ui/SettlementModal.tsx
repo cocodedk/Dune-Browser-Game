@@ -162,7 +162,7 @@ const styles = {
     zIndex: 150,
   },
   box: {
-    border: `1px solid ${palette.gold}`,
+    border: `1px solid ${palette.amberGlass}`,
     borderRadius: 6,
     maxWidth: 380,
     width: '90%',

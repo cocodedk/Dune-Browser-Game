@@ -129,9 +129,9 @@ const styles = {
   outline: {
     position: 'absolute' as const,
     inset: 0,
-    border: `2px solid ${palette.gold}`,
+    border: `2px solid ${palette.amberGlass}`,
     borderRadius: 4,
-    boxShadow: '0 0 0 3px rgba(212,160,23,0.25)',
+    boxShadow: `0 0 0 3px ${palette.amberGlass}40`,
   },
   tag: {
     position: 'absolute' as const,
@@ -144,13 +144,13 @@ const styles = {
   },
   label: {
     background: palette.ink,
-    color: palette.gold,
+    color: palette.amberGlass,
     fontSize: 10,
     fontWeight: 700 as const,
     letterSpacing: '0.04em',
     padding: '2px 6px',
     borderRadius: 2,
-    border: `1px solid ${palette.gold}`,
+    border: `1px solid ${palette.amberGlass}`,
     whiteSpace: 'nowrap' as const,
   },
   dismiss: {

@@ -29,7 +29,7 @@ export const titleStyles: Record<string, CSSProperties> = {
     boxShadow: '0 0 60px rgba(0,0,0,0.5)',
   },
   wordmark: {
-    color: palette.gold,
+    color: palette.amberGlass,
     fontSize: 42,
     fontWeight: 700,
     letterSpacing: '0.5em',
@@ -69,7 +69,7 @@ export const titleStyles: Record<string, CSSProperties> = {
     letterSpacing: '0.06em',
   },
   heading: {
-    color: palette.gold,
+    color: palette.amberGlass,
     fontSize: 13,
     fontWeight: 700,
     letterSpacing: '0.1em',

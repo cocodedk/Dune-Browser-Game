@@ -20,7 +20,7 @@ export function drawPlayerMarker(canvas: HTMLCanvasElement, world: WorldState): 
   const p = positionToCanvas(point, canvas.width, canvas.height)
   ctx.beginPath()
   ctx.arc(p.x, p.y, PLAYER_RADIUS_PX, 0, Math.PI * 2)
-  ctx.fillStyle = palette.gold
+  ctx.fillStyle = palette.amberGlass
   ctx.fill()
   ctx.lineWidth = PLAYER_OUTLINE_PX
   ctx.strokeStyle = palette.ink
