@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useGameStore } from './store'
+import { EventBus } from '../EventBus'
 import { INITIAL_MODE_2D } from './map2d/modeState'
 import { COMMAND_COLUMN_WIDTH } from './theme'
 import type { EngineSignal } from '../scene/SceneModes'
@@ -65,6 +66,7 @@ export default function Map2DContainer() {
       const text = hoverHint(canvas, useGameStore.getState().world, modeRef.current, x, y)
       setHint(text ? { text, x, y, flip: x > rect.width / 2 } : null)
     }
+    // A scene change under a still pointer (a trip, a dialogue) clears the line too.
     function onPointerLeave(): void {
       setHint(null)
     }
@@ -75,6 +77,7 @@ export default function Map2DContainer() {
     canvas.addEventListener('pointerdown', onPointerDown)
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerleave', onPointerLeave)
+    EventBus.on('scene:mode', onPointerLeave)
     const unsubscribe = useGameStore.subscribe(redraw)
     return () => {
       unsubscribe()
@@ -82,6 +85,7 @@ export default function Map2DContainer() {
       canvas.removeEventListener('pointerdown', onPointerDown)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerleave', onPointerLeave)
+      EventBus.off('scene:mode', onPointerLeave)
     }
   }, [])
 

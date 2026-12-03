@@ -16,7 +16,7 @@ The game page (https://dune.cocode.dk/app/) declares WebMCP tools with `document
 Read tools:
 
 - `describe`: says what the page shows: the scene, where the player is, any decision waiting, and the tool names.
-- `map_places`: lists the discovered places on the map, and how many are still undiscovered.
+- `map_places`: lists the discovered places on the map, the routes the map draws between them, and how many are still undiscovered.
 - `location_hotspots`: inside a place, lists the spots the player can use.
 - `conversation_options`: in a conversation, gives the speaker, their line and the replies to pick from.
 - `people_here`: lists the people where the player stands.

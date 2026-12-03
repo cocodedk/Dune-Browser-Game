@@ -23,8 +23,13 @@ import type { RngService } from '../rng/rng'
 import type { FindOutcome } from '../troops/prospect'
 import { SOURCE_HEIGHT, SOURCE_WIDTH } from '../../data/mapSize'
 
-/** A found field lies this far (source units) from its region's place, so its map icon stands clear. */
-const FOUND_FIELD_DISTANCE = 36
+/**
+ * A found field lies this far (source units) from its region's place, so its
+ * map icon stands clear. Beyond the authored opening pans (Saint Ebba's 41,
+ * the Tern's Keel's 63), so the nearest-field recommendation from those
+ * places still names the rich opening pan, as it did before finds had a spot.
+ */
+const FOUND_FIELD_DISTANCE = 80
 /** Each further find in a region turns by the golden angle, so icons never stack. */
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 

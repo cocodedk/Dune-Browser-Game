@@ -5,13 +5,14 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { runProspectDay } from './prospectRun'
 import { world, setWorld, createInitialState } from '../GameState'
 import type { RngService } from '../rng/rng'
+import { recommendedField } from '../troops/harvestRecommendation'
 
 const REGION = 'saint_ebba'
 /** No deep-desert site, a hit, and a table roll that lands on a field. */
 const FIELD_DAY = [0.99, 0.0, 0.1]
 const FINDS = 3
 /** A found field lies within this many source units of its region's place. */
-const NEAR = 50
+const NEAR = 90
 
 function queuedRng(values: number[]): RngService {
   const queue = [...values]
@@ -44,5 +45,12 @@ describe('runProspectDay: found field positions', () => {
     }
     const spots = new Set(found.map(f => `${f.position.x},${f.position.y}`))
     expect(spots.size).toBe(FINDS)
+  })
+
+  it('leaves the opening pan the recommended field from its own place', () => {
+    const before = world.glassFields.find(f => f.discovered && f.regionId === REGION)!
+    for (let i = 0; i < FINDS; i++) runProspectDay(queuedRng(FIELD_DAY))
+    const place = world.villages.find(v => v.regionId === REGION)!
+    expect(recommendedField(place.position, world.glassFields)?.id).toBe(before.id)
   })
 })
