@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { advanceUntilArrived } from './helpers'
+import { advanceUntilArrived, projectUrl } from './helpers'
 import { tabToButtonAndActivate } from './keyboardHelpers'
 
 // Chunk W3g: browser scenario #6 (03-opening-experience.md "Browser
@@ -20,7 +20,7 @@ import { tabToButtonAndActivate } from './keyboardHelpers'
 test('keyboard-only traversal reaches every required opening control with no mouse click', async ({ page }) => {
   test.setTimeout(60000)
 
-  await page.goto('/?debug=1')
+  await page.goto(projectUrl('/?debug=1'))
 
   // Title -> setup: New Campaign, then Normal (autoFocus'd by default, but
   // pressed explicitly to prove the control itself is keyboard-operable),

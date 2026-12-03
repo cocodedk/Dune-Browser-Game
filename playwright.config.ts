@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { VIEW_2D_PROJECT } from './e2e/viewProject'
 
 // Keep the loopback address off any HTTP proxy.
 //
@@ -59,6 +60,12 @@ export default defineConfig({
       // launchOptions inherit from the top-level `use` block above — do not
       // re-spread devices here or the GPU args get clobbered.
       name: 'chromium',
+      use: { headless: true },
+    },
+    {
+      // Saltglass S17: every spec again with ?view=2d, appended by
+      // e2e/helpers.ts's enterGameFromTitle and projectUrl.
+      name: VIEW_2D_PROJECT,
       use: { headless: true },
     },
   ],
