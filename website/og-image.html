@@ -1,303 +1,164 @@
 <!DOCTYPE html>
 <!--
-  OG Image Source — 1200 × 630 px
-  ─────────────────────────────────────────────────────────────
-  This file is the visual source for og.png.
-  To generate og.png, open this file in a Chromium-based browser
-  at exactly 1200 × 630 viewport, then either:
-    • Use Puppeteer:  page.screenshot({ path: 'og.png' })
-    • Use Playwright: page.screenshot({ path: 'og.png' })
-    • Use Chrome DevTools: Device toolbar → 1200×630 → "Capture screenshot"
-  Place the resulting og.png in website/ alongside this file.
-  ─────────────────────────────────────────────────────────────
+  Social card source, 1200 x 630 px. scripts/render-og.mjs renders it to og.png:
+    node scripts/render-og.mjs website/og.png
+  The art is drawn here in CSS and inline SVG with the game's palette (src/ui/theme.ts):
+  a dusk sky over a salt flat, a rusted hull half sunk in the salt, glowing saltglass.
+  Fonts are the site's self-hosted ones; nothing loads from outside this folder.
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1200" />
-  <title>OG Image Source — Dune Browser Game</title>
+  <title>Social card — Saltglass</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <style>
-    /* ── Reset ── */
+    :root {
+      --salt-white: #EDE6D6;
+      --amber-glass: #E8A53A;
+      --ink: #0d0906;
+      --line: #3d2b10;
+      --text-faint: #7d6c4d;
+      --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'EB Garamond', Georgia, serif;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 1200px;
-      height: 630px;
-      overflow: hidden;
-    }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
 
-    body {
-      background-color: #0a0a0f;
-      font-family: Georgia, 'Times New Roman', serif;
-      position: relative;
-    }
+    body { position: relative; background: var(--ink); font-family: var(--font-body); }
 
-    /* ── Deep Space Background ── */
-    .bg-space {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 120% 80% at 50% -10%, #1a1205 0%, transparent 55%),
-        radial-gradient(ellipse 80% 60% at 80% 20%, #1c0d03 0%, transparent 45%),
-        radial-gradient(ellipse 60% 40% at 20% 60%, #0d0a1a 0%, transparent 50%),
-        linear-gradient(180deg, #0a0a0f 0%, #0f0e08 45%, #0a0a0f 100%);
-    }
+    .scene, .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    /* ── Star Field ── */
-    .stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 5%  8%,  rgba(200,168,75,0.7) 0%, transparent 100%),
-        radial-gradient(1px 1px at 12% 18%, rgba(200,168,75,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 20% 5%,  rgba(200,168,75,0.6) 0%, transparent 100%),
-        radial-gradient(1px 1px at 28% 25%, rgba(200,168,75,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 38% 10%, rgba(200,168,75,0.7) 0%, transparent 100%),
-        radial-gradient(1px 1px at 48% 20%, rgba(200,168,75,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 58% 7%,  rgba(200,168,75,0.6) 0%, transparent 100%),
-        radial-gradient(1px 1px at 65% 30%, rgba(200,168,75,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 75% 12%, rgba(200,168,75,0.7) 0%, transparent 100%),
-        radial-gradient(1px 1px at 85% 22%, rgba(200,168,75,0.5) 0%, transparent 100%),
-        radial-gradient(1px 1px at 93% 9%,  rgba(200,168,75,0.6) 0%, transparent 100%),
-        radial-gradient(2px 2px at 8%  35%, rgba(200,168,75,0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 32% 38%, rgba(200,168,75,0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 70% 35%, rgba(200,168,75,0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 90% 40%, rgba(200,168,75,0.3) 0%, transparent 100%);
-    }
-
-    /* ── Twin Moons ── */
-    .moon {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #f0e0a0, #c8a84b 50%, #7a5510);
-    }
-
-    .moon-large {
-      width: 90px;
-      height: 90px;
-      top: 50px;
-      right: 180px;
-      box-shadow: 0 0 40px rgba(200,168,75,0.6), 0 0 100px rgba(200,168,75,0.2);
-    }
-
-    .moon-small {
-      width: 52px;
-      height: 52px;
-      top: 30px;
-      right: 115px;
-      opacity: 0.65;
-      box-shadow: 0 0 25px rgba(200,168,75,0.4), 0 0 70px rgba(200,168,75,0.15);
-    }
-
-    /* ── Sand Dune Silhouette ── */
-    .dunes {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 260px;
-    }
-
-    .dunes svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* ── Horizon Glow ── */
-    .horizon {
-      position: absolute;
-      bottom: 230px;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(212,160,23,0.0) 5%,
-        rgba(212,160,23,0.5) 20%,
-        rgba(212,160,23,0.9) 50%,
-        rgba(212,160,23,0.5) 80%,
-        rgba(212,160,23,0.0) 95%,
-        transparent 100%
-      );
-      box-shadow: 0 0 40px rgba(212,160,23,0.4), 0 0 120px rgba(212,160,23,0.15);
-    }
-
-    /* ── Spice Glow ── */
-    .spice-glow {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 350px;
-      background: radial-gradient(
-        ellipse 100% 60% at 50% 100%,
-        rgba(139,105,20,0.22) 0%,
-        rgba(212,160,23,0.08) 40%,
-        transparent 70%
-      );
-    }
-
-    /* ── Content Layer ── */
     .content {
       position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 80px 200px;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding-top: 70px;
       text-align: center;
     }
 
     .eyebrow {
-      font-family: Georgia, serif;
-      font-size: 14px;
-      font-weight: 400;
+      font-family: var(--font-heading);
+      font-size: 16px;
       letter-spacing: 0.35em;
       text-transform: uppercase;
-      color: #8b6914;
-      margin-bottom: 16px;
+      color: var(--salt-white);
+      opacity: 0.75;
+      margin-bottom: 18px;
     }
 
-    .title-dune {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 120px;
+    .title {
+      font-family: var(--font-display);
+      font-size: 112px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      line-height: 0.9;
-      text-transform: uppercase;
-      background: linear-gradient(160deg, #f4e080 0%, #d4a017 30%, #c8a84b 60%, #f4e080 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 30px rgba(212,160,23,0.5)) drop-shadow(0 0 80px rgba(212,160,23,0.2));
-      margin-bottom: 4px;
-    }
-
-    .title-sub {
-      font-family: Georgia, serif;
-      font-size: 26px;
-      font-weight: 400;
-      letter-spacing: 0.6em;
-      text-transform: uppercase;
-      color: #c8a84b;
-      opacity: 0.85;
-      margin-bottom: 32px;
-    }
-
-    .divider {
-      width: 280px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #d4a017, #c4440a, #d4a017, transparent);
-      margin: 0 auto 28px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--amber-glass);
+      text-shadow: 0 0 24px rgba(232, 165, 58, 0.55), 0 0 70px rgba(232, 165, 58, 0.25), 0 4px 0 var(--ink);
     }
 
     .tagline {
-      font-family: Georgia, serif;
-      font-size: 22px;
+      margin-top: 18px;
+      font-size: 28px;
       font-style: italic;
-      color: #a89880;
-      letter-spacing: 0.03em;
-      line-height: 1.5;
+      color: var(--salt-white);
+      text-shadow: 0 2px 8px var(--ink);
     }
 
-    /* ── Footer Bar ── */
-    .footer-bar {
+    .footer {
       position: absolute;
-      bottom: 0;
       left: 0;
       right: 0;
-      height: 60px;
-      background: rgba(10, 10, 15, 0.85);
-      border-top: 1px solid rgba(212,160,23,0.2);
+      bottom: 0;
+      height: 54px;
+      padding: 0 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 60px;
+      background: rgba(13, 9, 6, 0.8);
+      border-top: 1px solid var(--line);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--text-faint);
     }
 
-    .footer-byline {
-      font-family: Georgia, serif;
-      font-size: 13px;
-      color: #5c5040;
-      letter-spacing: 0.1em;
-    }
-
-    .footer-byline strong {
-      color: #8b6914;
-    }
-
-    .footer-url {
-      font-family: Georgia, serif;
-      font-size: 13px;
-      color: #5c5040;
-      letter-spacing: 0.1em;
-    }
-
-    .footer-badge {
-      font-family: Georgia, serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #3d2e08;
-      background: rgba(212,160,23,0.08);
-      border: 1px solid rgba(212,160,23,0.2);
-      padding: 4px 14px;
-      border-radius: 2px;
-    }
+    .footer strong { color: var(--amber-glass); font-weight: 600; }
   </style>
 </head>
 <body>
-
-  <!-- Layers: back to front -->
-  <div class="bg-space"></div>
-  <div class="stars"></div>
-
-  <!-- Twin moons -->
-  <div class="moon moon-large"></div>
-  <div class="moon moon-small"></div>
-
-  <!-- Atmospheric glow -->
-  <div class="spice-glow"></div>
-
-  <!-- Horizon line -->
-  <div class="horizon"></div>
-
-  <!-- Sand dune silhouette -->
-  <div class="dunes">
-    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Back dune layer (lighter, further) -->
-      <path d="M0 260 L0 200 Q60 160 130 155 Q200 150 260 170 Q320 190 380 185 Q440 178 500 160 Q560 142 620 138 Q680 134 740 148 Q800 162 860 170 Q920 178 980 165 Q1040 152 1100 158 Q1150 163 1200 155 L1200 260 Z"
-            fill="#1a1305" opacity="0.8"/>
-      <!-- Mid dune layer -->
-      <path d="M0 260 L0 220 Q80 175 160 172 Q240 168 300 185 Q360 202 420 195 Q490 187 550 170 Q610 153 680 145 Q750 138 810 155 Q870 172 930 180 Q990 188 1050 172 Q1100 158 1150 165 Q1175 170 1200 162 L1200 260 Z"
-            fill="#1e1608" opacity="0.9"/>
-      <!-- Front dune layer (darker, closer) -->
-      <path d="M0 260 L0 240 Q100 195 180 192 Q260 188 320 205 Q380 222 440 215 Q510 207 570 190 Q630 173 700 163 Q770 154 840 170 Q900 186 960 194 Q1020 202 1080 185 Q1130 170 1200 178 L1200 260 Z"
-            fill="#221904"/>
-      <!-- Foreground ridge -->
-      <path d="M0 260 L0 252 Q150 225 300 238 Q420 248 540 235 Q650 222 780 230 Q900 238 1050 228 Q1130 222 1200 230 L1200 260 Z"
-            fill="#170f03"/>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 630" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b1e22" />
+          <stop offset="0.55" stop-color="#1F4E55" />
+          <stop offset="0.9" stop-color="#9A3F28" />
+          <stop offset="1" stop-color="#E8A53A" />
+        </linearGradient>
+        <linearGradient id="salt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9bfa9" />
+          <stop offset="0.4" stop-color="#EDE6D6" />
+          <stop offset="1" stop-color="#8f8470" />
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#E8A53A" stop-opacity="0.75" />
+          <stop offset="1" stop-color="#E8A53A" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Dusk sky and its two moons -->
+      <rect width="1200" height="420" fill="url(#sky)" />
+      <circle cx="1070" cy="170" r="34" fill="#EDE6D6" opacity="0.85" />
+      <circle cx="1130" cy="134" r="16" fill="#EDE6D6" opacity="0.55" />
+      <!-- Far shore of the dried-up sea -->
+      <path d="M0 405 L120 392 L210 398 L330 380 L420 388 L560 376 L700 386 L820 372 L960 384 L1080 374 L1200 382 L1200 420 L0 420 Z" fill="#3a2a22" />
+      <!-- Salt flat with cracks -->
+      <rect y="410" width="1200" height="220" fill="url(#salt)" />
+      <g stroke="#a8977a" stroke-width="2" fill="none" opacity="0.7">
+        <path d="M0 470 L150 455 L260 480 L420 462 L600 488 L760 466 L930 484 L1200 460" />
+        <path d="M60 560 L210 520 L330 548 L470 515 L640 552 L820 520 L990 548 L1200 515" />
+        <path d="M210 520 L260 480 M470 515 L420 462 M820 520 L760 466 M990 548 L930 484" />
+      </g>
+      <!-- Rusted hull half sunk in the salt -->
+      <g transform="translate(760 330)">
+        <path d="M0 110 L40 40 L250 20 L330 60 L360 110 Z" fill="#9A3F28" />
+        <path d="M40 40 L250 20 L262 38 L52 58 Z" fill="#c2603f" />
+        <path d="M150 28 L160 -40 L178 -40 L186 24 Z" fill="#7a3120" />
+        <path d="M200 24 L206 -10 L218 -10 L222 22 Z" fill="#7a3120" />
+        <g fill="#0d0906" opacity="0.55">
+          <circle cx="90" cy="70" r="7" /><circle cx="130" cy="66" r="7" /><circle cx="170" cy="62" r="7" />
+          <path d="M260 60 L300 70 L290 100 L250 95 Z" />
+        </g>
+        <path d="M-20 110 L380 110 L380 122 L-20 122 Z" fill="#c9bfa9" />
+      </g>
+      <!-- Saltglass crystals glowing in the foreground -->
+      <g transform="translate(0 -40)">
+      <circle cx="230" cy="545" r="140" fill="url(#glow)" />
+      <g stroke="#0d0906" stroke-width="2">
+        <path d="M180 590 L196 500 L214 590 Z" fill="#E8A53A" />
+        <path d="M205 595 L232 470 L258 595 Z" fill="#f4c46a" />
+        <path d="M248 592 L268 520 L286 592 Z" fill="#E8A53A" />
+        <path d="M160 596 L170 548 L184 596 Z" fill="#d18a24" />
+        <path d="M282 596 L294 560 L306 596 Z" fill="#d18a24" />
+      </g>
+      <path d="M232 470 L240 595" stroke="#fff3d6" stroke-width="2" opacity="0.7" />
+      </g>
     </svg>
   </div>
 
-  <!-- Main text content -->
   <div class="content">
-    <p class="eyebrow">Frank Herbert's Universe &nbsp;·&nbsp; Arrakis, Planet of Spice</p>
-    <div class="title-dune">DUNE</div>
-    <p class="title-sub">Browser Game</p>
-    <div class="divider"></div>
-    <p class="tagline">Rule Arrakis. &nbsp;Control the Spice. &nbsp;Survive the Intrigue.</p>
+    <p class="eyebrow">Free &nbsp;·&nbsp; Plays in your browser &nbsp;·&nbsp; Nothing to install</p>
+    <div class="title">Saltglass</div>
+    <p class="tagline">A browser game on a dried-up sea</p>
   </div>
 
-  <!-- Footer -->
-  <div class="footer-bar">
-    <span class="footer-byline">Built by <strong>Babak Bandpey</strong></span>
-    <span class="footer-badge">Free to Play</span>
-    <span class="footer-url">cocode.dk</span>
+  <div class="footer">
+    <span>Play free at <strong>dune.cocode.dk</strong></span>
+    <span>Built by Babak Bandpey</span>
   </div>
-
 </body>
 </html>

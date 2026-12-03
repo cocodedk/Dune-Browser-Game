@@ -6,8 +6,9 @@
 // twitter:image tag on the site pointed at a file that did not exist. This
 // renders it headlessly at exactly the dimensions the meta tags declare
 // (og:image:width / og:image:height = 1200x630), so what ships is provably
-// that size rather than "close enough". The source page has no external
-// fonts or scripts, so this runs fully offline.
+// that size rather than "close enough". The page loads only the site's
+// self-hosted fonts from website/fonts, so this runs fully offline; the
+// screenshot waits for them so the title never shows a fallback face.
 //
 // Usage: node scripts/render-og.mjs <output-path>
 //   e.g. node scripts/render-og.mjs website/og.png
@@ -42,6 +43,7 @@ async function main() {
   })
 
   await page.goto(sourceUrl, { waitUntil: 'load' })
+  await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: resolvedOut, animations: 'disabled' })
 
   await browser.close()
