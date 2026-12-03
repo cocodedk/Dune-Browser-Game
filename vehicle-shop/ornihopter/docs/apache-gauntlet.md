@@ -125,11 +125,11 @@ The interior is one coupled artifact; its files are shared. One builder at a tim
 >   `src/model/` unless the brief names it.
 > - 200-line cap on every source file — the pre-commit hook checks this BEFORE the npm
 >   gates, so a green gate list does not mean a passing commit. Check `wc -l` yourself.
-> - The game's `npx tsc --noEmit` does NOT cover the shop; use `shop:thopter:check`.
+> - The game's `npx tsc --noEmit` does NOT cover the shop; use `shop:check`.
 >
 > PROOF: fail-first — write the round's guard test, run it RED against today's tree,
 > record numbers, fix, GREEN, then full gates:
-> `npm run lint && npm run shop:thopter:check && npm run test:unit && bash scripts/check-file-length.sh`.
+> `npm run lint && npm run shop:check && npm run test:unit && bash scripts/check-file-length.sh`.
 >
 > VISUAL: dev server :5219 (restart OUTSIDE any sandbox: `npx vite vehicle-shop/ornihopter
 > --port 5219 --strictPort`; sandboxed vite dies silently, exit 144). Re-shoot with

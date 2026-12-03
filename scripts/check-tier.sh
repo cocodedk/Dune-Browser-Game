@@ -19,7 +19,7 @@ while IFS= read -r path; do
   [ -z "$path" ] && continue
   case "$path" in
     *.md|docs/*) ;;
-    vehicle-shop/*|character-shop/*|landscape-shop/*) add "$LINT" "$TYPES" "$SHOP" "$UNIT" ;;
+    vehicle-shop/*) add "$LINT" "$TYPES" "$SHOP" "$UNIT" ;;
     src/game-engine/*|src/data/*) add "$LINT" "$TYPES" "$UNIT" ;;
     *) add "$LINT" "$TYPES" "$SHOP" "$UNIT" "$BUILD" "$E2E" ;;
   esac

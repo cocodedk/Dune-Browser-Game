@@ -46,18 +46,13 @@ src/
 - `src/ui/`: React panels and Zustand store; `src/ui/map2d/` and `src/ui/scene2d/` draw the 2D canvas and never mutate world state
 - `src/EventBus.ts`: the contract boundary between the renderer and React
 - `src/data/`: static authored content only
-- `vehicle-shop/<name>/`: standalone asset-workshop sub-apps — vehicles today, but the
-  pattern hosts any asset type. Game code imports only a shop's public surface
+- `vehicle-shop/ornihopter/`: the one remaining asset workshop, a standalone sub-app the
+  Dragonfly sprite bake renders. Game code may import only a shop's public surface
   (`src/model/**`, `contracts.ts`, `spec.ts`) via the `@shop` alias, never a bare path;
-  ESLint enforces the fence. See `docs/PRD/dune92/04-asset-pipeline.md`.
-- `character-shop/<name>/`: the same workshop pattern, second root — one sub-project per
-  named character, imported only via `@cast` under the same public-surface fence.
-  Characters may not import each other, the vehicle root, or game src; loop contract in
-  `character-shop/docs/gauntlet-loop.md`.
-- `landscape-shop/<name>/`: the same workshop pattern, third root — one sub-project per
-  static terrain set (no animation contract), imported only via `@land` under the same
-  public-surface fence. Landscape sets may not import each other, the other two roots, or
-  game src; loop contract in `landscape-shop/docs/gauntlet-loop.md`.
+  ESLint enforces the fence. The character, landscape and harvester workshops were removed
+  in S32. Reverting the S32 commit brings them back with their scripts, aliases and checks;
+  `git checkout saltglass-pre-3d-removal -- character-shop landscape-shop vehicle-shop/harvester`
+  restores the folders alone.
 
 ## Working Rules
 
@@ -98,9 +93,6 @@ npm run test:unit
 npm test
 npm run test:play
 
-# scaffold a new asset workshop — not part of the verification gate above
-npm run shop:new -- <name>
-
 # one-time bake, not part of the gate: re-run only when the ornithopter model changes
 npm run dragonfly:bake
 ```
@@ -122,15 +114,14 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
   `tsc --noEmit`, `vitest related` on staged files (the whole unit suite when only deletions
   are staged).
-- **Shops** (`*-shop/**`): the engine checks plus `shop:check`.
+- **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`.
 - **Anything else**: all of the above plus `npm run build` and `npm test` (Playwright).
 
 ### What They Mean
 
 - `npm run build` runs TypeScript, Vite production build, and bundle-budget enforcement
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
-  includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
-  `landscape-shop/**/*.test.ts`, not just `src/`
+  includes every `vehicle-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
   on the 2D view (the only view since S28). Expected count (S28): 51, counting runtime skips;
   `npx playwright test --list` prints the total, and a different number means a test was
@@ -138,18 +129,8 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too
-- `npm run shop:check` type-checks every shop under `vehicle-shop/`, `character-shop/` AND
-  `landscape-shop/` against its own `tsconfig.json` — separate TS programs the root
-  `tsc -b` never sees
-- `npm run shop:new -- <name>` scaffolds a new `vehicle-shop/<name>/` dev harness (public
-  surface, a passing seam test, registered npm scripts) — see
-  `docs/PRD/dune92/04-asset-pipeline.md`
-- `npm run cast:new -- <name>` scaffolds a `character-shop/<name>/` with the humanoid
-  seed instead: proportion spec, armature group tree, and a seam test already guarding
-  face-toward-−Z, height-within-1%, and the eye line
-- `npm run land:new -- <name>` scaffolds a `landscape-shop/<name>/` with the static
-  scenery seed instead: footprint spec, a massing/skirt/entrance placeholder, and a seam
-  test already guarding footprint-within-1%, front-toward-−Z, and base-at-zero
+- `npm run shop:check` type-checks `vehicle-shop/ornihopter/` against its own
+  `tsconfig.json` — a separate TS program the root `tsc -b` never sees
 - The pre-commit hook runs the checks the staged files need; see "What the pre-commit hook
   runs" above
 
@@ -232,7 +213,6 @@ sh .githooks/pre-commit
 - `scripts/check-file-length.sh`: `200`-line enforcement
 - `scripts/check-bundle-size.mjs`: bundle budget enforcement
 - `scripts/check-shops.mjs`: shop type-check enforcement (`npm run shop:check`)
-- `scripts/new-shop.mjs`: scaffolds a new `vehicle-shop/<name>/` (`npm run shop:new`)
 - `docs/PRD/dune92/04-asset-pipeline.md`: the shop-to-game asset release pipeline
 - `vite.config.ts`: chunking rules
 - `playwright.config.ts`: browser test setup

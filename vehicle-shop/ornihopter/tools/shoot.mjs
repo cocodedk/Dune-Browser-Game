@@ -49,7 +49,7 @@ await mkdir(OUT, { recursive: true })
 // convenient but fragile — a stray server from a previous run holds the port,
 // and spawn/stdio behaviour varies enough between shells and sandboxes that
 // chasing it wastes more time than it saves. Start one yourself with
-// `npm run shop:thopter -- --port 5219` and this just attaches.
+// `npx vite vehicle-shop/ornihopter --port 5219` and this just attaches.
 const alive = await fetch(`http://127.0.0.1:${PORT}/`, { method: 'GET' })
   .then((r) => r.ok)
   .catch(() => false)

@@ -13,10 +13,10 @@ step, renders one craft, and can be thrown at a critic in seconds.
 ## Run it
 
 ```bash
-npm run shop:thopter          # dev server for the test area
-npm run shop:thopter:check    # type-check (see the warning below)
-npm run shop:thopter:shoot    # capture the matched reference views to .shots/thopter-shop/
-npm run shop:thopter:build    # production build of the shop alone
+npx vite vehicle-shop/ornihopter                  # dev server for the test area
+npm run shop:check                                # type-check (see the warning below)
+node vehicle-shop/ornihopter/tools/shoot.mjs      # capture the matched reference views to .shots/thopter-shop/
+npx vite build vehicle-shop/ornihopter            # production build of the shop alone
 ```
 
 Controls: `W`/`S` pitch (W is nose down, the aircraft convention), `A`/`D` roll, `Q`/`E`
@@ -81,14 +81,14 @@ Overall length (22.896 m) and span (51.84 m) come from MENG's licensed 1:72 kit 
 
 ```bash
 npm run lint
-npm run shop:thopter:check
+npm run shop:check
 npm run test:unit
 ```
 
 Two checks those commands do **not** run:
 
 - **`npx tsc --noEmit` does not cover this directory.** The root `tsconfig.json` includes
-  only `src`. `npm run shop:thopter:check` is the only thing type-checking shop code.
+  only `src`. `npm run shop:check` is the only thing type-checking shop code.
 - **The 200-line cap is not checked by any npm script.** `scripts/check-file-length.sh`
   matches `*.ts` anywhere in the tree, including here, and the pre-commit hook runs it
   *before* the npm commands — so lint, types, build and tests can all pass and the commit

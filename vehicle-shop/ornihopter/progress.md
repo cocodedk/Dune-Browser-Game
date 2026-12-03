@@ -1,6 +1,6 @@
 # Ornithopter Gauntlet Loop — the bar, and the live log
 
-Standalone rig at `vehicle-shop/ornihopter/`. Run it with `npm run shop:thopter`.
+Standalone rig at `vehicle-shop/ornihopter/`. Run it with `npx vite vehicle-shop/ornihopter`.
 
 ## STATUS — session handoff, 2026-08-02. Read this first in a fresh session.
 
