@@ -18,12 +18,16 @@ describe('invariant 3, act-1 slice', () => {
     expect(invariant3ActExit([run(PATHFINDER, 'act1'), run(PATHFINDER, 'act1', 2)]).status).toBe('VIOLATED')
   })
 
-  it('holds when one pathfinder run reaches act 2, and names its seed', () => {
-    const runs = [run(PATHFINDER, 'act1'), run(PATHFINDER, 'act2', 23), run('reserve', 'act2', 5)]
+  it('is violated when only half the pathfinder runs reach act 2', () => {
+    expect(invariant3ActExit([run(PATHFINDER, 'act1'), run(PATHFINDER, 'act2', 2)]).status).toBe('VIOLATED')
+  })
+
+  it('holds when most pathfinder runs reach act 2, and names their seeds', () => {
+    const runs = [run(PATHFINDER, 'act1'), run(PATHFINDER, 'act2', 23), run(PATHFINDER, 'act2', 24), run('reserve', 'act2', 5)]
     const verdict = invariant3ActExit(runs)
     expect(verdict.status).toBe('HOLDS')
-    expect(verdict.numbers).toContain('1/2')
+    expect(verdict.numbers).toContain('2/3')
     expect(verdict.numbers).toContain('23')
-    expect(actTwoRuns(runs).map(r => r.seed)).toEqual([23])
+    expect(actTwoRuns(runs).map(r => r.seed)).toEqual([23, 24])
   })
 })

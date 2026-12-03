@@ -100,4 +100,4 @@ export const PANEL_LABELS: Record<string, string> = {
  * by omission).
  */
 export const POST_OPENING_PLACEHOLDER =
-  'Act 1 continues: strengthen your position before the next tithe.'
+  'Act 1 continues: to finish it, pay three tithes in full and win three clan pledges. To find a new clan, give a crew a skiff and press prospect.'

@@ -12,6 +12,7 @@ import { runProspectDay } from './prospectRun'
 import { world, setWorld, createInitialState } from '../GameState'
 import { canUseDragonfly } from '../dragonfly/canUseDragonfly'
 import type { RngService } from '../rng/rng'
+import { CACHE_GLASS, DAYS_WITHOUT_WRECK_FLAG, FINDS_PER_REGION, PROSPECT_DAYS_TO_WRECK } from '../troops/prospect'
 
 /** A fake RngService that returns a fixed queue of next() values in order. */
 function queuedRng(values: number[]): RngService {
@@ -68,7 +69,8 @@ describe('runProspectDay: hidden wreck finds', () => {
 
     expect(firstHidden!.discovered).toBe(true)
     expect(world.wrecks.some(s => s.villageId === firstHidden!.id)).toBe(true)
-    expect(world.flags['finds.saint_ebba']).toBe(1)
+    expect(world.flags['finds.saint_ebba']).toBeUndefined() // wrecks sit outside the region cap
+    expect(world.flags[DAYS_WITHOUT_WRECK_FLAG]).toBe(0)
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('wreck')
   })
@@ -79,12 +81,67 @@ describe('runProspectDay: hidden wreck finds', () => {
     expect(hiddenIds.length).toBeGreaterThan(clanCount)
     const order: string[] = []
     for (let i = 0; i < hiddenIds.length; i++) {
-      world.flags['finds.saint_ebba'] = 0 // past the region's find cap; this test is about reveal order
       const before = new Set(world.villages.filter(v => v.discovered).map(v => v.id))
       runProspectDay(queuedRng([0.99, 0.0, 0.99]))
       order.push(...world.villages.filter(v => v.discovered && !before.has(v.id)).map(v => v.owner))
     }
     expect(world.villages.every(v => v.discovered)).toBe(true)
     expect(order.slice(0, clanCount).every(o => o === 'clans')).toBe(true)
+  })
+})
+
+/** Rolls for one day: no deep-desert site, a hit, and the given table roll. */
+const hitWith = (tableRoll: number) => queuedRng([0.99, 0.0, tableRoll])
+const FIELD_ROLL = 0.1
+const CACHE_ROLL = 0.9
+
+describe('runProspectDay: dry spells and caches (S139)', () => {
+  beforeEach(riggedWreckRoll)
+  const firstHiddenClan = () => world.villages.find(v => !v.discovered && v.owner === 'clans')
+
+  it('counts each prospecting crew-day without a wreck find', () => {
+    runProspectDay(hitWith(FIELD_ROLL))
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(world.flags[DAYS_WITHOUT_WRECK_FLAG]).toBe(2)
+    expect(world.flags['finds.saint_ebba']).toBe(2)
+  })
+
+  it('turns the next find into the first hidden clan place once the dry spell is long enough', () => {
+    const target = firstHiddenClan()!
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 1
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(target.discovered).toBe(true)
+    expect(world.flags[DAYS_WITHOUT_WRECK_FLAG]).toBe(0)
+    expect(world.events[0].message).toContain('wreck')
+  })
+
+  it('still finds the due clan place in a region already closed by its find cap', () => {
+    const target = firstHiddenClan()!
+    world.flags['finds.saint_ebba'] = FINDS_PER_REGION
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 1
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(target.discovered).toBe(true)
+  })
+
+  it('a closed region with no wreck due yields nothing, but the day still counts', () => {
+    world.flags['finds.saint_ebba'] = FINDS_PER_REGION
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(world.events).toHaveLength(0)
+    expect(world.flags[DAYS_WITHOUT_WRECK_FLAG]).toBe(1)
+  })
+
+  it('keeps an ordinary find once no hidden clan place is left', () => {
+    for (const v of world.villages) if (v.owner === 'clans') v.discovered = true
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK
+    const fields = world.glassFields.length
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(world.glassFields.length).toBe(fields + 1)
+  })
+
+  it('a cache find adds the saltglass its message names', () => {
+    const before = world.player.glass
+    runProspectDay(hitWith(CACHE_ROLL))
+    expect(world.player.glass).toBe(before + CACHE_GLASS)
+    expect(world.events[0].message).toContain(`${CACHE_GLASS} saltglass`)
   })
 })
