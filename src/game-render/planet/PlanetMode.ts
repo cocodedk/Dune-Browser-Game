@@ -126,7 +126,7 @@ export function createPlanetMode(
   // Shares markers.anchors rather than re-projecting: that projection has a
   // hand-written inverse elsewhere (sietch-aiming) a second copy could drift from.
   const furniture = createPlanetFurniture(
-    world, RADIUS, d => planet.radiusAt(d), markers.anchors, planet.mesh.geometry, DAY_SECONDS,
+    world, RADIUS, d => planet.radiusAt(d), markers.anchors, planet.mesh.geometry,
   )
   scene.add(furniture.group)
 

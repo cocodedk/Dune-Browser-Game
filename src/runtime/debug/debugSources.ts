@@ -28,10 +28,6 @@ export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): 
     setVegetation: value => {
       for (const region of world.ecology) region.vegetation = value
     },
-    worms: () => world.wormSightings.map(s => ({ ...s })),
-    signWorm: fieldId => {
-      world.wormSightings.push({ fieldId, atTime: world.time })
-    },
     revealSites: () => {
       world.desertSites = world.desertSites.map(s => ({ ...s, discovered: true }))
     },

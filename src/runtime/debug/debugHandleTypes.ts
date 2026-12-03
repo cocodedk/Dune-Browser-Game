@@ -98,6 +98,7 @@ export interface DebugHandle {
    */
   signWorm?: (fieldId: string) => void
   /** Populated by debugSources.ts. Reveals every deep-desert site at once. */
+  /** Populated by ThreeContainer. Reveals every deep-desert site at once. */
   revealSites?: () => void
   /**
    * Populated by debugSources.ts. Puts the player at a location outright.
@@ -147,7 +148,7 @@ export interface DebugHandle {
   /**
    * Populated by debugSources.ts (WP04 W4b). state/parityView.ts's
    * parityHash(world) — the cross-runtime hash e2e/parity.spec.ts compares,
-   * over the view excluding `events`/`wormSightings` (parityView.ts's own
+   * over the view excluding `events` (parityView.ts's own
    * header). Read-only, like hashState.
    */
   parityHash?: () => string
@@ -172,7 +173,7 @@ export interface DebugHandle {
    * `setTime`: that does a raw `world.time =` write with no runtimeTick
    * call, relying on the next ambient frame to notice — exactly the
    * real-frame-timing drift this hash cannot tolerate (parityView.ts's
-   * wormSightings citation). Returns parityHash() from inside the same
+   * events citation). Returns parityHash() from inside the same
    * synchronous call, so no ambient frame can land between the two.
    */
   advanceTo?: (targetSeconds: number) => string

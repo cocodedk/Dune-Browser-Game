@@ -9,7 +9,7 @@
 // seed rather than random at discovery time, so the same game always holds the
 // same secrets and a save can be reloaded without the desert reshuffling.
 
-export type SiteKind = 'spice_blow' | 'wreck' | 'outcrop' | 'wormsign' | 'cache'
+export type SiteKind = 'spice_blow' | 'wreck' | 'outcrop' | 'cache'
 
 export interface DesertSite {
   id: string
@@ -44,8 +44,6 @@ const KIND_YIELD: Record<SiteKind, Omit<SiteYield, 'message'>> = {
   // Bare rock. Worthless and safe, which on Arrakis makes it valuable: a
   // crew can camp here without drumming the sand.
   outcrop: { spice: 0, salvage: null, dangerous: false },
-  // Not a place. A warning, and the desert has plenty.
-  wormsign: { spice: 0, salvage: null, dangerous: true },
   // A Fremen water cache. Taking it is a choice with consequences.
   cache: { spice: 90, salvage: 'stilltent', dangerous: false },
 }
@@ -54,7 +52,6 @@ const MESSAGES: Record<SiteKind, string> = {
   spice_blow: 'A blow, still steaming. Take it fast or not at all.',
   wreck: 'A harvester, half-swallowed. The crew did not get out.',
   outcrop: 'Bare rock in an ocean of sand. A crew can sleep here.',
-  wormsign: 'Drum sand, and a track a hundred metres wide. Turn back.',
   cache: 'A sealed cache. Clan water, and someone will miss it.',
 }
 
@@ -78,9 +75,11 @@ function hash(seed: number, index: number): number {
  * polar caps: there is no spice under ice and no reason to walk there.
  */
 export function generateSites(seed: number, count = 14): DesertSite[] {
+  // The two old wormsign slots are outcrops (S38: no worms in the Grey), kept
+  // in place so every other site keeps its kind. Both yield nothing.
   const kinds: SiteKind[] = [
-    'spice_blow', 'wreck', 'outcrop', 'wormsign', 'cache',
-    'wreck', 'outcrop', 'spice_blow', 'wormsign', 'outcrop',
+    'spice_blow', 'wreck', 'outcrop', 'outcrop', 'cache',
+    'wreck', 'outcrop', 'spice_blow', 'outcrop', 'outcrop',
   ]
 
   const sites: DesertSite[] = []

@@ -63,9 +63,9 @@ describe('briefingPending: a fresh campaign advances nothing until the briefing 
     update(10000) // enormous delta, comfortably past several day boundaries if unfrozen
 
     expect(world.time).toBe(0)
-    expect(world.rng.step).toBe(0) // no prospect/worm/raid roll was ever drawn
+    expect(world.rng.step).toBe(0) // no prospect/worm/raid/storm roll was ever drawn
     expect(world.events).toHaveLength(0)
-    expect(world.wormSightings).toHaveLength(0)
+    expect(world.storms).toHaveLength(0)
     expect(world.flags[BRIEFING_COMPLETE_FLAG]).toBeUndefined()
   })
 

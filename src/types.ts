@@ -8,6 +8,7 @@ import type { FortState } from './game-engine/acts/endgame'
 import type { PrescienceLevel } from './game-engine/prescience/prescience'
 import type { TroopGroup, SpiceField, Equipment } from './game-engine/troops/types'
 import type { RngState } from './game-engine/rng/rng'
+import type { Storm } from './game-engine/grey/storms'
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 export type VillageId = string;
@@ -122,14 +123,8 @@ export interface WorldState {
   ending: EndingId | null;
   ecology: RegionEcology[];
   forts: FortState[];
-  /**
-   * Where and when a worm has recently taken or scattered a crew.
-   *
-   * Kept in world state rather than as a render-side effect so that a worm
-   * attack is a fact about Arrakis: the map can show it, a save can carry it,
-   * and the Fremen can be asked about it.
-   */
-  wormSightings: WormSighting[];
+  /** Grey storms on the map, moved once a day (game-engine/grey/storms.ts). */
+  storms: Storm[];
   /** Deep-desert sites, generated once per game and revealed by prospecting. */
   desertSites: DesertSite[];
   /**
@@ -140,12 +135,6 @@ export interface WorldState {
 }
 
 export type { DesertSite, SiteKind } from './game-engine/desert/sites';
-
-export interface WormSighting {
-  fieldId: string;
-  /** Engine time in seconds. */
-  atTime: number;
-}
 
 // The EventBus contract lives in its own module, re-exported so every
 // existing import keeps working.

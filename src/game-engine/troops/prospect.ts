@@ -12,6 +12,8 @@ export const RICHNESS_FIND_BONUS = 0.001
 export const MAX_FIND_CHANCE = 0.35
 export const TUTOR_MULTIPLIER = 1.5
 export const FINDS_PER_REGION = 3
+/** Share of finds that are a new field (the rest of resolveFind's table). */
+export const FIELD_FIND_SHARE = 0.7
 
 export type FindKind = 'field' | 'skill' | 'cache' | 'sietch' | 'nothing'
 
@@ -57,13 +59,13 @@ export function resolveFind(
 ): FindOutcome {
   if (findRoll >= chance) return { kind: 'nothing' }
 
-  if (tableRoll < 0.7) {
+  if (tableRoll < FIELD_FIND_SHARE) {
     // Density is weighted by the region: a rich region yields richer sand.
     const span = 60
     const floor = 30
     const richnessLift = (Math.max(0, Math.min(100, regionRichness)) / 100) * 30
     const density = Math.round(
-      Math.min(90, floor + richnessLift + (tableRoll / 0.7) * (span - richnessLift)),
+      Math.min(90, floor + richnessLift + (tableRoll / FIELD_FIND_SHARE) * (span - richnessLift)),
     )
     return { kind: 'field', density }
   }

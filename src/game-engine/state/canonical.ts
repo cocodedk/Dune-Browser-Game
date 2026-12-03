@@ -24,7 +24,7 @@ import type { CanonicalCampaignState } from './schema'
  *
  * Exported for state/parityView.ts (WP04 chunk W4b), which needs the exact
  * same key-order-independent serialization over a DIFFERENT field subset
- * (canonical state minus `events`/`wormSightings`) — reusing this function
+ * (canonical state minus `events`) — reusing this function
  * is what keeps the two views byte-comparable instead of one hand-rolling a
  * second sort.
  */

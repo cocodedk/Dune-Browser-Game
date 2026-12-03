@@ -16,6 +16,7 @@
 import { world } from './GameState'
 import { DAY_SECONDS, crossedDays } from './TimeSystem'
 import { createRng } from './rng/rng'
+import { stepStorms } from './grey/storms'
 import {
   runHarvestDay, runProspectDay, runTributeCheck, runActCheck,
   runTrainingDay, runRaidCheck, runEcologyDay, runSietchLoyaltyDay,
@@ -57,6 +58,10 @@ export function runDay(): void {
   // Step 6: Resolve scheduled authored events and raids.
   // Authored random-event selection does not exist yet — no call for it.
   runRaidCheck(rng)
+
+  // The Grey: storms move a day and may spawn (grey/storms.ts). A fixed
+  // number of draws a day, whatever the weather.
+  world.storms = stepStorms(world.storms, rng)
 
   // Step 7: Update loyalty neglect, morale, and persistent location state.
   // Sietch loyalty neglect is authored now (economy/sietchLoyaltyRun.ts,
