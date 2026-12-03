@@ -32,8 +32,7 @@ export function runDay(): void {
   // stockpile straight into world.player.spice, duplicating crew harvest.
   // Both the call and the function are gone — VillageSystem.ts now exports
   // only the pure village-diplomacy functions (checkOwnershipTransition,
-  // visitVillage, harkonnenAttack, harkonnenBribe) that TravelSystem and the
-  // quarantined AISystem still use.
+  // visitVillage) that TravelSystem and DialogueSystem still use.
 
   // Step 1: Finish task changeovers.
   // Step 2: Apply harvest and field depletion.

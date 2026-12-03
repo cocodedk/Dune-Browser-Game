@@ -5,13 +5,13 @@ import PledgePanel from './PledgePanel'
 import GiftPanel from './GiftPanel'
 import PeopleHere from './PeopleHere'
 import TravelAction from './TravelAction'
-import { seedFactionProfiles } from '../data/factionProfiles'
+import { FACTION_NAMES } from '../data/factionNames'
 
 // Faction names come from factions.json alone, so the panel cannot drift from it.
 const OWNER_LABEL: Record<string, string> = {
   player:  'Your territory',
   neutral: 'Neutral',
-  ...Object.fromEntries(seedFactionProfiles().map(f => [f.id, f.name])),
+  ...FACTION_NAMES,
 }
 
 export default function VillagePanel() {

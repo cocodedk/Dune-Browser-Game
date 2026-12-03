@@ -65,7 +65,6 @@ describe('briefingPending: a fresh campaign advances nothing until the briefing 
     expect(world.time).toBe(0)
     expect(world.rng.step).toBe(0) // no prospect/worm/raid roll was ever drawn
     expect(world.events).toHaveLength(0)
-    expect(world.factionProfiles).toEqual(createInitialState(5).factionProfiles)
     expect(world.wormSightings).toHaveLength(0)
     expect(world.flags[BRIEFING_COMPLETE_FLAG]).toBeUndefined()
   })

@@ -2,31 +2,6 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { chooseDialogue, startDialogue } from './DialogueSystem';
 import { world, setWorld, createInitialState } from './GameState';
 import { STORY_TREE_ID } from '../data/dialogue';
-import type { FactionProfile, WorldState } from '../types';
-
-function makeFaction(id: FactionProfile['id'], trust = 0, fear = 0): FactionProfile {
-  return {
-    id,
-    name: id,
-    type: 'house',
-    resources: { spice: 0, solaris: 0, troops: 0, influence: 0 },
-    strategy: { aggression: 50, diplomacy: 50, expansion: 50, greed: 50, loyaltyFocus: 50 },
-    relations: { player: { trust, fear, trade: false, war: false } },
-    goals: [],
-  };
-}
-
-function freshState(): WorldState {
-  const state = createInitialState();
-  state.factionProfiles = [
-    makeFaction('fremen'),
-    makeFaction('harkonnen'),
-    makeFaction('atreides'),
-    makeFaction('smugglers'),
-    makeFaction('emperor'),
-  ];
-  return state;
-}
 
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -44,7 +19,7 @@ vi.mock('../EventBus', () => ({
 
 describe('DialogueSystem: ritual effect', () => {
   beforeEach(() => {
-    setWorld(freshState());
+    setWorld(createInitialState());
   });
 
   it('raises player.prescience and sets ritual.count on a successful ritual', () => {
