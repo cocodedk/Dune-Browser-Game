@@ -184,5 +184,6 @@ const styles = {
     padding: 0,
     textShadow: HALO,
   },
-  why: { ...typo.note, fontSize: 12, margin: 0, maxWidth: 560, textShadow: HALO },
+  // textDim, not the note's textFaint: textFaint falls under 4.5:1 on BACKING.
+  why: { ...typo.note, color: palette.textDim, fontSize: 12, margin: 0, maxWidth: 560, textShadow: HALO },
 }

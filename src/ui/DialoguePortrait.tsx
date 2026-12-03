@@ -55,7 +55,7 @@ function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
 
 export default function DialoguePortrait({ portraitId, color, label }: Props) {
   const [broken, setBroken] = useState(false)
-  const url = portraitId ? userPortraitUrl(portraitId) : null
+  const url = portraitId ? userPortraitUrl(portraitId, __USER_PORTRAITS__) : null
 
   if (url && !broken) {
     return (

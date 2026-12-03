@@ -12,17 +12,18 @@
 //   - square, 512×512 suggested, face centered and filling most of the frame
 //     (DialoguePortrait.tsx renders it at 64×64 with object-fit: cover).
 //
-// Pure characterId -> candidate URL, so the resolution logic is unit-testable
+// Pure (characterId, shipped ids) -> URL or null, so the resolution logic is unit-testable
 // with no DOM. DialoguePanel prefers this image over the drawn
 // portrait frame; onError falls back to it (see ui/DialoguePortrait.tsx). The
 // folder ships with the README and a .gitkeep only — no sample binaries — so this always
-// falls back today. Saltglass S128: only ids the build found a PNG for
-// (__USER_PORTRAITS__, vite.config.ts) get a URL, so a load shows no 404.
+// falls back today. Saltglass S128: only ids in `shipped` (the caller passes
+// __USER_PORTRAITS__, the PNGs vite.config.ts found) get a URL, so a load
+// shows no 404.
 
 // No leading slash — matches audio/AudioManager.ts's own
 // ASSET_BASE convention (a relative URL resolved against the document,
 // not an absolute one), so this keeps working the same way audio assets do
 // if the app is ever served from anything other than the domain root.
-export function userPortraitUrl(characterId: string, shipped: readonly string[] = __USER_PORTRAITS__): string | null {
+export function userPortraitUrl(characterId: string, shipped: readonly string[]): string | null {
   return shipped.includes(characterId) ? `assets/portraits/${characterId}.png` : null
 }
