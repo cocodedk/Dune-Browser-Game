@@ -11,6 +11,8 @@ import type { SweepRunSummary } from './types'
 /** The agent name of the one config built to leave act 1 (agents/pathfinder.ts). */
 export const PATHFINDER = 'pathfinder'
 
+const TITLE = 'Act 1 can be left (some pathfinder runs reach act 2)'
+
 /** The runs that left act 1. */
 export function actTwoRuns(runs: SweepRunSummary[]): SweepRunSummary[] {
   return runs.filter(r => r.agentName === PATHFINDER && r.finalAct !== 'act1')
@@ -19,10 +21,14 @@ export function actTwoRuns(runs: SweepRunSummary[]): SweepRunSummary[] {
 export function invariant3ActExit(runs: SweepRunSummary[]): InvariantVerdict {
   const pathfinder = runs.filter(r => r.agentName === PATHFINDER)
   const left = actTwoRuns(runs)
+  if (pathfinder.length === 0) {
+    // A profiling slice without the pathfinder config has not audited this.
+    return { id: 3, title: TITLE, status: 'DESCRIPTIVE', numbers: 'pathfinder-normal not in this run.' }
+  }
   const seeds = left.map(r => r.seed).join(', ') || 'none'
   return {
     id: 3,
-    title: 'Act 1 can be left (some pathfinder runs reach act 2)',
+    title: TITLE,
     status: left.length > 0 ? 'HOLDS' : 'VIOLATED',
     numbers: `${left.length}/${pathfinder.length} pathfinder-normal runs left act 1 by day 44 (seeds: ${seeds}).`,
   }

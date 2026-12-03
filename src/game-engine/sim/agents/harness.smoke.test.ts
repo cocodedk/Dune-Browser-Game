@@ -12,15 +12,16 @@ import { capacityAgent } from './capacity'
 import { reactiveAgent } from './reactive'
 import { noviceAgent } from './novice'
 import { recoveryAgent } from './recovery'
+import { pathfinderAgent } from './pathfinder'
 import type { Agent } from './types'
 
-const AGENTS: Agent[] = [reserveAgent, capacityAgent, reactiveAgent, noviceAgent, recoveryAgent]
+const AGENTS: Agent[] = [reserveAgent, capacityAgent, reactiveAgent, noviceAgent, recoveryAgent, pathfinderAgent]
 const SEEDS = [1, 2, 3]
 // A day past the second deadline so both cycle-1 and cycle-2 settlements
 // have a chance to resolve within the smoke window.
 const THROUGH_DAY = SECOND_DEADLINE_DAY + 2
 
-describe('agent smoke matrix: 5 agents x 3 seeds x Normal, through cycle 2', () => {
+describe('agent smoke matrix: 6 agents x 3 seeds x Normal, through cycle 2', () => {
   for (const agent of AGENTS) {
     for (const seed of SEEDS) {
       it(`${agent.name} seed ${seed}: no crash, no spin, both cycle settlements resolved`, () => {

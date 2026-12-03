@@ -13,6 +13,7 @@
 import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
 import { MARKET_STOCK } from '../../market/market'
 import { CYCLE_DAYS } from '../../quota/quota'
+import { MIN_TASK_SIZE } from '../../troops/types'
 import {
   canPledgeNow, canGiftNow, pledgeCapacityLeft, fullAvailable, travelToward, bestPledgeTarget,
   threatenedPledges,
@@ -34,6 +35,11 @@ function canSpare(view: VisibleState, cost: number): boolean {
   return view.player.spice >= cost && view.projection.surplus >= cost
 }
 
+/** Crews big enough to take an order (troops/assign.ts refuses smaller ones). */
+function ableCrews(view: VisibleState): VisibleCrew[] {
+  return view.crews.filter(c => c.size >= MIN_TASK_SIZE)
+}
+
 function crewWithThopter(view: VisibleState): VisibleCrew | null {
   const issued = view.equipment.find(e => e.kind === THOPTER && e.groupId !== null)
   return issued ? view.crews.find(c => c.id === issued.groupId) ?? null : null
@@ -53,7 +59,7 @@ function orderCrew(view: VisibleState, crew: VisibleCrew, toProspect: boolean): 
 function workCrews(view: VisibleState): AgentAction | null {
   const found = bestPledgeTarget(view) !== null
   const carrier = crewWithThopter(view)
-  for (const crew of view.crews) {
+  for (const crew of ableCrews(view)) {
     if (crew.task !== 'idle' && !(found && crew.task === 'prospect')) continue
     const order = orderCrew(view, crew, crew === carrier && !found)
     if (order) return order
@@ -90,11 +96,17 @@ function keepPledges(view: VisibleState): AgentAction | null {
 function prospect(view: VisibleState): AgentAction | null {
   if (bestPledgeTarget(view)) return null
   const carrier = crewWithThopter(view)
-  if (carrier) return carrier.task === 'prospect' ? null : orderCrew(view, carrier, true)
+  if (carrier) {
+    const working = carrier.task === 'prospect' || carrier.size < MIN_TASK_SIZE
+    return working ? null : orderCrew(view, carrier, true)
+  }
 
   const stored = view.equipment.find(e => e.kind === THOPTER && e.groupId === null)
-  const crew = view.crews[view.crews.length - 1]
-  if (stored && crew) return { kind: 'issue', equipmentId: stored.id, groupId: crew.id }
+  if (stored) {
+    const able = ableCrews(view)
+    const crew = able[able.length - 1]
+    return crew ? { kind: 'issue', equipmentId: stored.id, groupId: crew.id } : null
+  }
 
   // Bought from stock on hand, early in a cycle: the crew that takes it stops
   // harvesting, so the ledger's projection would overstate what is left, and
