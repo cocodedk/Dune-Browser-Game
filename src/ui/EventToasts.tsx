@@ -6,7 +6,7 @@
 // reads it, so a refused click ("Saint Ebba is out of range on foot") landed
 // somewhere invisible and the game appeared to ignore the input entirely.
 //
-// This layer floats the same messages over the middle of the scene and lets
+// This layer floats the same messages on the screen's centre line and lets
 // them pass on their own. It does not replace EventLog — the log remains the
 // scrollback for anything missed.
 
