@@ -24,12 +24,16 @@ const FULL_TURN = Math.PI * 2
 const STORM_RINGS = [1, 0.66, 0.33]
 const STORM_RING_SWEEP = Math.PI * 1.5
 /** Pan-town huts: [x offset, y offset] as shares of the size, and a hut's half-width share. */
-const HUTS: Array<[number, number]> = [[-0.5, 0.25], [0.5, 0.25], [0, -0.35]]
-const HUT_HALF_SHARE = 0.4
-/** City tower heights (shares of the size), left to right. */
+const HUTS: Array<[number, number]> = [[-0.4, 0.3], [0.4, 0.3], [0, -0.35]]
+const HUT_HALF_SHARE = 0.3
+/** Wreck hull: half its length, half its height, and how far its ends slant (shares of the size). */
+const HULL_HALF_LENGTH = 0.9
+const HULL_HALF_HEIGHT = 0.4
+const HULL_SLANT = 0.5
+/** City tower heights (shares of the tallest), left to right. */
 const TOWERS = [0.6, 1, 0.75]
-/** How far the tallest tower rises above the base line, in sprite sizes. */
-const TOWER_RISE = 1.5
+/** The city's half-width and half-height, as a share of the size. */
+const CITY_HALF = 0.6
 
 function outline(ctx: CanvasRenderingContext2D, width = OUTLINE_PX): void {
   ctx.lineWidth = width
@@ -40,10 +44,13 @@ function outline(ctx: CanvasRenderingContext2D, width = OUTLINE_PX): void {
 /** An old ship's hull, keel up, half sunk in the salt. */
 const wreck: SpriteDrawer = (ctx, x, y, size, colour = palette.rustRed) => {
   ctx.beginPath()
-  ctx.moveTo(x - size, y + size / 2)
-  ctx.lineTo(x - size / 2, y - size / 2)
-  ctx.lineTo(x + size, y - size / 2)
-  ctx.lineTo(x + size / 2, y + size / 2)
+  const length = size * HULL_HALF_LENGTH
+  const height = size * HULL_HALF_HEIGHT
+  const slant = size * HULL_SLANT
+  ctx.moveTo(x - length, y + height)
+  ctx.lineTo(x - length + slant, y - height)
+  ctx.lineTo(x + length, y - height)
+  ctx.lineTo(x + length - slant, y + height)
   ctx.closePath()
   ctx.fillStyle = colour
   ctx.fill()
@@ -64,11 +71,12 @@ const pantown: SpriteDrawer = (ctx, x, y, size, colour = palette.saltWhite) => {
 
 /** Three towers of different heights on one base line. */
 const city: SpriteDrawer = (ctx, x, y, size, colour = palette.tealDusk) => {
-  const width = (size * 2) / TOWERS.length
+  const half = size * CITY_HALF
+  const width = (half * 2) / TOWERS.length
   ctx.beginPath()
   TOWERS.forEach((height, i) => {
-    const rise = height * size * TOWER_RISE
-    ctx.rect(x - size + i * width, y + size / 2 - rise, width, rise)
+    const rise = height * half * 2
+    ctx.rect(x - half + i * width, y + half - rise, width, rise)
   })
   ctx.fillStyle = colour
   ctx.fill()
@@ -83,6 +91,15 @@ const skiff: SpriteDrawer = (ctx, x, y, size, colour = palette.amberGlass) => {
   ctx.lineTo(x, y + size)
   ctx.lineTo(x - size / 2, y)
   ctx.closePath()
+  ctx.fillStyle = colour
+  ctx.fill()
+  outline(ctx)
+}
+
+/** A place not yet discovered: a plain dot, so its shape gives nothing away. */
+const unknown: SpriteDrawer = (ctx, x, y, size, colour = palette.textFaint) => {
+  ctx.beginPath()
+  ctx.arc(x, y, size, 0, FULL_TURN)
   ctx.fillStyle = colour
   ctx.fill()
   outline(ctx)
@@ -127,5 +144,5 @@ const portraitFrame: SpriteDrawer = (ctx, x, y, size, colour = palette.amberGlas
 }
 
 export const PLACEHOLDERS: Record<SpriteId, SpriteDrawer> = {
-  wreck, pantown, city, skiff, player, storm, hotspot, portraitFrame,
+  wreck, pantown, city, unknown, skiff, player, storm, hotspot, portraitFrame,
 }

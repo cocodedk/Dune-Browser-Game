@@ -1,11 +1,12 @@
 // src/ui/sprites/spriteIds.ts
 // Every game object the 2D map and scenes draw, by sprite id. drawSprite
 // draws an id; until art exists (S20), each id has a procedural placeholder.
+// 'unknown' is an undiscovered place: one shape for every kind, as on the 3D map.
 
 import type { LocationKind } from '../../types'
 
 export const SPRITE_IDS = [
-  'wreck', 'pantown', 'city', 'skiff', 'player', 'storm', 'hotspot', 'portraitFrame',
+  'wreck', 'pantown', 'city', 'unknown', 'skiff', 'player', 'storm', 'hotspot', 'portraitFrame',
 ] as const
 
 export type SpriteId = (typeof SPRITE_IDS)[number]

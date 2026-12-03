@@ -131,8 +131,11 @@ function drawTint(ctx: CanvasRenderingContext2D, width: number, height: number, 
 }
 
 function drawMarker(ctx: CanvasRenderingContext2D, village: Village, x: number, y: number): void {
-  const colour = village.discovered ? FACTION_CSS_COLORS[village.owner] : UNDISCOVERED_COLOR
-  drawSprite(ctx, SPRITE_FOR_KIND[village.kind], x, y, MARKER_RADIUS_PX, colour)
+  if (village.discovered) {
+    drawSprite(ctx, SPRITE_FOR_KIND[village.kind], x, y, MARKER_RADIUS_PX, FACTION_CSS_COLORS[village.owner])
+  } else {
+    drawSprite(ctx, 'unknown', x, y, MARKER_RADIUS_PX, UNDISCOVERED_COLOR)
+  }
 }
 
 function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: number): void {
