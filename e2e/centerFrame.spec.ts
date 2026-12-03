@@ -5,15 +5,13 @@ import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { CENTER_FRAME_MAX_WIDTH_PX, CENTER_FRAME_MIN_WIDTH_PX } from '../src/ui/CenterFrame'
 import { COMMAND_COLUMN_WIDTH } from '../src/ui/theme'
-import { canvasBox, settleFrames } from './screens2dHelpers'
+import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers'
 
 // Saltglass S132: every text box the player reads sits dead centre in one
 // shared frame (src/ui/CenterFrame.tsx): the dialogue panel, both decision
 // cards, the confirm step and the tithe decision. With no box open, Depart
 // and Speak stay clickable.
 
-/** How far, in px, a box's centre may sit from the viewport's centre. */
-const CENTRE_TOLERANCE_PX = 2
 /** A window narrow enough that a full-width box would reach the command column. */
 const NARROW_VIEWPORT = { width: 1100, height: 720 }
 

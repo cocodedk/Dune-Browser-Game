@@ -6,13 +6,14 @@
 // reads it, so a refused click ("Saint Ebba is out of range on foot") landed
 // somewhere invisible and the game appeared to ignore the input entirely.
 //
-// This layer floats the same messages over the middle of the scene and lets
+// This layer floats the same messages on the screen's centre line and lets
 // them pass on their own. It does not replace EventLog — the log remains the
 // scrollback for anything missed.
 
 import { useEffect, useState } from 'react'
 import { EventBus } from '../EventBus'
-import { COMMAND_COLUMN_WIDTH, palette } from './theme'
+import { palette } from './theme'
+import { CENTER_FRAME_WIDTH_CSS, CENTER_LAYER } from './CenterFrame'
 import { TOAST_TOP_CSS } from './centreBand'
 import { toastDurationMs, MAX_VISIBLE } from './toastPolicy'
 import type { GameEvent } from '../types'
@@ -67,7 +68,7 @@ export default function EventToasts() {
   return (
     <div style={styles.layer} aria-live="polite">
       {toasts.map(t => (
-        <div key={t.id} style={{ ...styles.toast, opacity: t.leaving ? 0 : 1 }}>
+        <div key={t.id} data-message="" style={{ ...styles.toast, opacity: t.leaving ? 0 : 1 }}>
           {t.message}
         </div>
       ))}
@@ -77,9 +78,9 @@ export default function EventToasts() {
 
 const styles = {
   /**
-   * Centred on the *scene*, not the window — the command column occupies the
-   * right edge, so centring on the viewport would sit the text off to one side
-   * of what the player is watching.
+   * Centred on the VIEWPORT, on the same line as every CenterFrame box, and
+   * no wider than one (Saltglass S140): a message left of the boxes read as
+   * less important. Above every box's layer, so an open box never hides one.
    *
    * Placed in the upper third rather than dead centre: the craft, the globe and
    * the descent all happen mid-frame, and covering them to say "task assigned"
@@ -98,16 +99,17 @@ const styles = {
     position: 'fixed' as const,
     top: TOAST_TOP_CSS,
     left: 0,
-    width: `calc(100% - ${COMMAND_COLUMN_WIDTH}px)`,
+    width: '100%',
     display: 'flex',
     flexDirection: 'column' as const,
     alignItems: 'center',
     gap: 8,
     pointerEvents: 'none' as const,
-    zIndex: 40,
+    zIndex: CENTER_LAYER.message,
   },
   toast: {
-    maxWidth: '52%',
+    boxSizing: 'border-box' as const,
+    maxWidth: CENTER_FRAME_WIDTH_CSS,
     padding: '10px 20px',
     borderRadius: 4,
     background: 'rgba(16, 11, 5, 0.82)',

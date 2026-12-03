@@ -13,11 +13,9 @@
 // the corner and the centre is an instant strict-mode violation in all of
 // them. Net text on screen is unchanged.
 //
-// Scene-centred, not viewport-centred: the command column owns the right
-// edge, so `width: calc(100% - COMMAND_COLUMN_WIDTH)` is what makes
-// this land on the part of the screen he is watching. Same geometry
-// EventToasts.tsx uses; the vertical budget that keeps the two from
-// overlapping is centreBand.ts's, not a literal here.
+// Viewport-centred and capped at CenterFrame's width (Saltglass S140), on
+// the same line as every box and message. The vertical budget that keeps
+// it clear of the messages is centreBand.ts's, not a literal here.
 //
 // Rules this surface must keep (each pinned by an existing spec):
 //  - ACTIVE step only, never a preview — game.spec.ts:196 asserts `Stilgar`
@@ -36,7 +34,8 @@ import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
 import { PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
 import { bannerCopy } from './objectiveBannerCopy'
 import { findCoachAnchor } from './coachAnchor'
-import { COMMAND_COLUMN_WIDTH, palette, type as typo } from './theme'
+import { palette, type as typo } from './theme'
+import { CENTER_FRAME_WIDTH_CSS } from './CenterFrame'
 import { BANNER_TOP_CSS, BANNER_MAX_HEIGHT_PX } from './centreBand'
 
 const FLASH_MS = 900
@@ -89,7 +88,7 @@ export default function ObjectiveBanner() {
 
   return (
     <div style={styles.layer}>
-      <div style={styles.block}>
+      <div style={styles.block} data-objective-banner="">
         {pastOpening && <div data-testid="objective-title" style={styles.title}>{POST_OPENING_PLACEHOLDER}</div>}
         {displayActive && copy && (
           <>
@@ -138,7 +137,7 @@ const styles = {
     position: 'fixed' as const,
     top: BANNER_TOP_CSS,
     left: 0,
-    width: `calc(100% - ${COMMAND_COLUMN_WIDTH}px)`,
+    width: '100%',
     display: 'flex',
     flexDirection: 'column' as const,
     alignItems: 'center',
@@ -152,7 +151,8 @@ const styles = {
     flexDirection: 'column' as const,
     alignItems: 'center',
     gap: 3,
-    maxWidth: 620,
+    boxSizing: 'border-box' as const,
+    maxWidth: CENTER_FRAME_WIDTH_CSS,
     // The budget centreBand.ts hands EventToasts its top from — capped so a
     // long authored title (WP05's Act 2-4 objectives) cannot grow down into
     // the message band on a 720px-tall viewport.

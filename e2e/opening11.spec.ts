@@ -34,7 +34,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   const sceneRight = viewport.width - COMMAND_COLUMN_WIDTH
 
   // The active objective line MOVED out of the top-left corner into the
-  // scene band (src/ui/ObjectiveBanner.tsx). Still exactly one element with
+  // centre of the screen (src/ui/ObjectiveBanner.tsx). Still exactly one element with
   // this text — opening.spec.ts:47 asserts the same string strictly, and a
   // duplicate in the corner would break it.
   const banner = page.locator("text=Travel to The Tern's Keel")
@@ -42,7 +42,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   const bannerBox = await banner.boundingBox()
   if (!bannerBox) throw new Error('the objective banner has no box')
   expect(bannerBox.x + bannerBox.width).toBeLessThan(sceneRight)
-  // ...and centred on the scene, not hugging the left edge the way the old
+  // ...and centred, not hugging the left edge the way the old
   // corner panel did at left:20.
   expect(bannerBox.x).toBeGreaterThan(120)
 

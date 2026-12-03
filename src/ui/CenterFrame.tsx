@@ -17,6 +17,10 @@
 // `position: fixed` descendant, and the frame's own transform does the same
 // for anything nested in it. Escaping to the body makes "fixed" mean the
 // viewport again.
+//
+// Saltglass S140: the pop-up messages (EventToasts.tsx) and the objective
+// banner (ObjectiveBanner.tsx) share this frame's centre line and width, so
+// nothing the player reads sits left of the boxes.
 
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -38,6 +42,8 @@ const NARROW_WIDTH_UNFLOORED = `calc(100vw - ${2 * (COMMAND_COLUMN_WIDTH + CENTE
 /** The narrowest a box gets, so a blocking box never collapses on a small window. */
 export const CENTER_FRAME_MIN_WIDTH_PX = 360
 const NARROW_WIDTH = `max(${CENTER_FRAME_MIN_WIDTH_PX}px, ${NARROW_WIDTH_UNFLOORED})`
+/** The width every centred box draws; the banner and messages use it as their cap. */
+export const CENTER_FRAME_WIDTH_CSS = `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${NARROW_WIDTH})`
 
 /** Stacking order: a later step always covers an earlier one. */
 export const CENTER_LAYER = {
@@ -48,6 +54,10 @@ export const CENTER_LAYER = {
   settlement: 150,
   /** A confirm step is never itself interrupted. */
   confirm: 200,
+  /** Messages: an open box never hides them. They take no clicks. */
+  message: 210,
+  /** The end of a run covers everything, messages included. */
+  ending: 220,
 } as const
 
 /** The dim laid over what sits behind an open box. */
@@ -94,7 +104,7 @@ const styles = {
     top: '50%',
     transform: 'translate(-50%, -50%)',
     boxSizing: 'border-box' as const,
-    width: `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${NARROW_WIDTH})`,
+    width: CENTER_FRAME_WIDTH_CSS,
     maxHeight: `calc(100vh - ${CENTER_FRAME_MARGIN_PX * 2}px)`,
     overflowY: 'auto' as const,
     padding: CENTER_FRAME_PADDING_PX,
