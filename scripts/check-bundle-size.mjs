@@ -7,13 +7,10 @@ const spritesDir = path.resolve('public/assets/sprites')
 const SPRITES_MAX_BYTES = 1_000_000
 // First matching pattern wins, so keep the catch-all last.
 const budgets = [
-  { pattern: /^three-core-.*\.js$/, maxBytes: 700_000 },
-  { pattern: /^three-addons-.*\.js$/, maxBytes: 200_000 },
   { pattern: /^react-vendor-.*\.js$/, maxBytes: 250_000 },
-  { pattern: /^game-.*\.js$/, maxBytes: 200_000 },
-  { pattern: /^vehicle-.*\.js$/, maxBytes: 150_000 },
-  { pattern: /^character-.*\.js$/, maxBytes: 150_000 },
-  { pattern: /^landscape-.*\.js$/, maxBytes: 150_000 },
+  // The lazy-loaded 2D renderer: the map and its canvas drawing (src/ui/Map2DContainer).
+  // Required: a build that stops emitting it (a rename) fails rather than skipping the budget.
+  { pattern: /^Map2DContainer-.*\.js$/, maxBytes: 150_000, required: true },
   { pattern: /\.js$/, maxBytes: 500_000 },
 ]
 
@@ -35,6 +32,12 @@ for (const file of files) {
     failures.push(
       `${file}: ${formatKiB(size)} exceeds budget ${formatKiB(budget.maxBytes)}`
     )
+  }
+}
+
+for (const budget of budgets) {
+  if (budget.required && !files.some(file => budget.pattern.test(file))) {
+    failures.push(`no chunk matches required budget ${budget.pattern}`)
   }
 }
 

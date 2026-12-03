@@ -41,10 +41,8 @@
     "land:sietch:check": "tsc -p landscape-shop/sietch --noEmit"
   },
   "dependencies": {
-    "@types/three": "^0.185.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "^0.185.1",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
@@ -52,9 +50,11 @@
     "@playwright/test": "^1.59.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.185.1",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^10.2.0",
     "globals": "^17.5.0",
+    "three": "^0.185.1",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.58.1",
     "vite": "^6.0.3",
