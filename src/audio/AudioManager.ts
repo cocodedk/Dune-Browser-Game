@@ -1,14 +1,14 @@
 // src/audio/AudioManager.ts
-// Raw WebAudio ambient loop. Replaces the Phaser sound version; the EventBus
-// contract (audio:changed, audio:mute) is unchanged, so StatusBar needs no edit.
+// Raw WebAudio: the ambient loop and the moment tones (momentTones.ts). The
+// EventBus contract (audio:changed, audio:mute) is what StatusBar reads.
 //
-// Browsers refuse to start an AudioContext without a user gesture. Rather than
-// throwing or logging on every load, this stays silent and resumes on the
-// player's first interaction.
+// Browsers refuse to start an AudioContext without a user gesture, so this
+// stays silent and resumes on the player's first interaction.
 
 import { EventBus } from '../EventBus'
 import { createAmbientBed } from './ambient'
 import type { AmbientBed } from './ambient'
+import { playMomentTone, type MomentKind } from './momentTones'
 
 const ASSET_BASE = 'assets/audio'
 
@@ -40,11 +40,7 @@ export class AudioManager {
 
   stopAmbient = (): void => {
     if (this.source) {
-      try {
-        this.source.stop()
-      } catch {
-        // Already stopped — nothing to do.
-      }
+      try { this.source.stop() } catch { /* already stopped */ }
       this.source.disconnect()
       this.source = null
     }
@@ -62,6 +58,13 @@ export class AudioManager {
     this._isMuted = !this._isMuted
     this.applyGain()
     this.emitState()
+  }
+
+  /** A moment's tone; silent while muted, before the first gesture, or without WebAudio. */
+  playMoment = (kind: MomentKind): void => {
+    const context = this.ensureContext()
+    if (!context || !this.gain || this._isMuted || context.state !== 'running') return
+    playMomentTone(context, this.gain, kind)
   }
 
   get isMuted(): boolean {
@@ -84,6 +87,7 @@ export class AudioManager {
 
   private ensureContext(): AudioContext | null {
     if (this.context) return this.context
+    if (typeof window === 'undefined') return null
     const Ctor = window.AudioContext ?? (window as unknown as {
       webkitAudioContext?: typeof AudioContext
     }).webkitAudioContext
@@ -106,8 +110,7 @@ export class AudioManager {
     const context = this.ensureContext()
     if (!context) return
 
-    // Blocked until a gesture; the unlock handler retries.
-    if (context.state === 'suspended') return
+    if (context.state === 'suspended') return // the unlock handler retries
 
     let buffer = this.buffers.get(key)
     if (!buffer) {
@@ -115,17 +118,14 @@ export class AudioManager {
         // A key the build did not ship is never requested, so a load shows no 404.
         const response = __AUDIO_KEYS__.includes(key) ? await fetch(`${ASSET_BASE}/${key}.ogg`) : null
         if (!response?.ok) {
-          // No recorded bed authored — synthesise one instead of going
-          // silent. Filtered noise never repeats, so it has no loop point
-          // for the player to notice.
+          // No recorded bed: synthesise one (filtered noise has no loop point).
           this.startSynthesised(context)
           return
         }
         buffer = await context.decodeAudioData(await response.arrayBuffer())
         this.buffers.set(key, buffer)
       } catch {
-        // Missing or undecodable audio must never break the game.
-        this.startSynthesised(context)
+        this.startSynthesised(context) // missing or undecodable audio never breaks the game
         return
       }
     }

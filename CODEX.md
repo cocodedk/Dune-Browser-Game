@@ -132,7 +132,7 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
   includes every `vehicle-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
-  on the 2D view (the only view since S28). Expected count (S140): 58, counting runtime skips;
+  on the 2D view (the only view since S28). Expected count (S137): 60, counting runtime skips;
   `npx playwright test --list` prints the total, and a different number means a test was
   added, removed or ignored
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in

@@ -5,6 +5,7 @@ import PledgePanel from './PledgePanel'
 import GiftPanel from './GiftPanel'
 import PeopleHere from './PeopleHere'
 import TravelAction from './TravelAction'
+import TrustGain from './TrustGain'
 import { FACTION_NAMES } from '../data/factionNames'
 
 // Faction names come from factions.json alone, so the panel cannot drift from it.
@@ -69,7 +70,10 @@ export default function VillagePanel() {
       </div>
       <div style={styles.row}>
         <span style={styles.label}>Trust</span>
-        <LoyaltyBar value={loyalty} />
+        <span style={styles.trust}>
+          <TrustGain placeId={selectedVillage.id} value={loyalty} />
+          <LoyaltyBar value={loyalty} />
+        </span>
       </div>
       <div style={styles.row}>
         <span style={styles.label}>Status</span>
@@ -148,6 +152,7 @@ const styles = {
   owner: { color: '#8b6914', fontSize: 12, margin: '0 0 12px' },
   row: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   label: { color: '#8b6914', fontSize: 12 },
+  trust: { display: 'flex', alignItems: 'center', gap: 8 },
   value: { color: '#d4a017', fontSize: 13 },
   divider: { borderTop: '1px solid #2a1e0a', margin: '8px 0' },
   btn: {

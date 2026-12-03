@@ -15,7 +15,9 @@ import { EventBus } from '../EventBus'
 import { palette } from './theme'
 import { CENTER_FRAME_MARGIN_PX, CENTER_FRAME_WIDTH_CSS, CENTER_LAYER, useOpenBoxBottom } from './CenterFrame'
 import { BAND_CLEARANCE_PX, TOAST_TOP_CSS } from './centreBand'
-import { toastDurationMs, MAX_VISIBLE } from './toastPolicy'
+import { toastDurationMs, MAX_VISIBLE, MESSAGE_CLEAR_MS } from './toastPolicy'
+import { MOMENT_BANNER, watchMoments } from './moments'
+import type { MomentKind } from '../audio/momentTones'
 import type { GameEvent } from '../types'
 
 interface Toast {
@@ -23,6 +25,8 @@ interface Toast {
   message: string
   /** Drives the fade-out, which starts before the toast is dropped. */
   leaving: boolean
+  /** Set on a moment's banner (Saltglass S137), which draws brighter. */
+  moment?: MomentKind
 }
 
 /** How long the fade takes. Subtracted from the visible time, not added to it. */
@@ -49,23 +53,30 @@ export default function EventToasts() {
       timers.add(t)
     }
 
-    const onEvent = ({ event }: { event: GameEvent }) => {
-      const ms = toastDurationMs(event.type)
-      if (ms <= 0) return
-
-      setToasts(prev =>
-        [...prev, { id: event.id, message: event.message, leaving: false }]
-          .slice(-MAX_VISIBLE))
+    const show = (toast: Toast, ms: number) => {
+      setToasts(prev => [...prev, toast].slice(-MAX_VISIBLE))
 
       later(() => {
-        setToasts(prev => prev.map(t => t.id === event.id ? { ...t, leaving: true } : t))
+        setToasts(prev => prev.map(t => t.id === toast.id ? { ...t, leaving: true } : t))
       }, Math.max(0, ms - FADE_MS))
 
-      later(() => setToasts(prev => prev.filter(t => t.id !== event.id)), ms)
+      later(() => setToasts(prev => prev.filter(t => t.id !== toast.id)), ms)
     }
+
+    const onEvent = ({ event }: { event: GameEvent }) => {
+      const ms = toastDurationMs(event.type)
+      if (ms > 0) show({ id: event.id, message: event.message, leaving: false }, ms)
+    }
+
+    let momentCount = 0
+    const unwatch = watchMoments(kind => {
+      momentCount += 1
+      show({ id: `moment-${momentCount}`, message: MOMENT_BANNER[kind], leaving: false, moment: kind }, MESSAGE_CLEAR_MS)
+    })
 
     EventBus.on('event:fired', onEvent)
     return () => {
+      unwatch()
       EventBus.off('event:fired', onEvent)
       for (const t of timers) clearTimeout(t)
     }
@@ -82,7 +93,12 @@ export default function EventToasts() {
   return (
     <div ref={layerRef} style={{ ...styles.layer, top }} aria-live="polite">
       {toasts.map(t => (
-        <div key={t.id} data-message="" style={{ ...styles.toast, opacity: t.leaving ? 0 : 1 }}>
+        <div
+          key={t.id}
+          data-message=""
+          data-moment={t.moment}
+          style={{ ...styles.toast, ...(t.moment ? styles.moment : {}), opacity: t.leaving ? 0 : 1 }}
+        >
           {t.message}
         </div>
       ))}
@@ -138,5 +154,11 @@ const styles = {
     textShadow: '0 1px 3px rgba(0,0,0,0.9)',
     boxShadow: '0 6px 22px rgba(0,0,0,0.45)',
     transition: `opacity ${FADE_MS}ms ease-out`,
+  },
+  moment: {
+    border: `1px solid ${palette.amberGlass}`,
+    color: palette.amberGlass,
+    fontSize: 18,
+    fontWeight: 600,
   },
 }
