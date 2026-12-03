@@ -36,7 +36,7 @@ export default function DifficultyCard({
       </button>
       <p style={{ ...type.note, marginTop: space.xs }}>{summary.sentence}</p>
       <details>
-        <summary style={{ ...type.label, cursor: 'pointer' }}>Internal multipliers</summary>
+        <summary style={{ ...type.label, cursor: 'pointer' }}>Exact settings</summary>
         <div style={{ marginTop: space.xs }}>
           {MULTIPLIER_LABELS.map(([key, label]) => (
             <div style={row} key={key}>

@@ -14,7 +14,7 @@ import { EventBus } from '../EventBus'
 
 /** One line under the auto-pay checkbox: what it does when the tithe falls due. */
 const AUTO_PAY_NOTE = 'When a tithe falls due, the full amount is paid without asking. ' +
-  'If you hold less, all your saltglass is paid, and paying too little costs the Company patience.'
+  "If you hold less, all your saltglass is paid, and paying too little costs the Company's patience."
 
 export default function QuotaLedger() {
   const { world } = useGameStore()

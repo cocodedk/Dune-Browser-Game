@@ -71,7 +71,7 @@ export default function DestinationList() {
             <div style={styles.rowHead}>
               <span style={styles.name}>{v.name}{isObjective ? ' ★' : ''}</span>
               <span style={styles.reason}>
-                {check.ok ? `${check.durationSeconds}s` : rejectionMessage(check.reason)}
+                {check.ok ? `${check.durationSeconds} sec away` : rejectionMessage(check.reason)}
               </span>
             </div>
             {residents.length > 0 && (
