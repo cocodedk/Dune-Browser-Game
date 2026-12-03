@@ -1,9 +1,9 @@
 // src/ui/PledgePanel.tsx
-// Split from SietchCommandSection.tsx (WP02e — legacy-authority-inventory.md
+// Split from WreckCommandSection.tsx (WP02e — legacy-authority-inventory.md
 // category 2): that file mixed the LIVE pledge trigger with the retired
 // threshold task-assignment UI (currentTask buttons, progress bar). Only the
 // pledge trigger survives — crews (CrewPanel, the assign-crew command) are
-// the sole production authority for a pledged sietch now, so there is
+// the sole production authority for a pledged wreck now, so there is
 // nothing left to show here once pledgedToPlayer is true.
 //
 // Chunk W3d (03-opening-experience.md Beat 4) extends this with the numbers
@@ -13,16 +13,16 @@
 // command fires ("a concise confirmation that a pledge grants
 // responsibility for one crew; it is not an unlabelled ownership button").
 // `checkPledgeChain` is the SAME read-only check the command itself runs
-// (game-engine/SietchSystem.ts) — this panel renders its answer, never a
+// (game-engine/WreckSystem.ts) — this panel renders its answer, never a
 // second guess at the rule.
 
 import { useState } from 'react'
 import { EventBus } from '../EventBus'
-import type { WreckState } from '../game-engine/sietch/types'
-import { checkPledgeChain, type PledgeRefusal } from '../game-engine/SietchSystem'
-import { pledgeChainRefusalMessage } from '../game-engine/sietch/pledgeRefusal'
-import { pledgedCount } from '../game-engine/sietch/assignTask'
-import { PLEDGE_THRESHOLD, maxPledged } from '../game-engine/sietch/loyalty'
+import type { WreckState } from '../game-engine/wreck/types'
+import { checkPledgeChain, type PledgeRefusal } from '../game-engine/WreckSystem'
+import { pledgeChainRefusalMessage } from '../game-engine/wreck/pledgeRefusal'
+import { pledgedCount } from '../game-engine/wreck/assignTask'
+import { PLEDGE_THRESHOLD, maxPledged } from '../game-engine/wreck/loyalty'
 import { useGameStore } from './store'
 import ConfirmModal from './ConfirmModal'
 import { pledgeConfirmCopy } from './confirmCopy'
@@ -31,7 +31,7 @@ interface Props {
   villageId: string
   villageName: string
   villageOwner: string
-  sietch: WreckState | null
+  wreck: WreckState | null
   playerIsHere: boolean
 }
 
@@ -53,7 +53,7 @@ function recoveryHint(reason: PledgeRefusal, charisma: number): string {
     }
     case 'already-pledged':
     case 'not-present':
-    case 'no-sietch':
+    case 'no-wreck':
     case 'not-fremen':
       return ''
   }
@@ -63,7 +63,7 @@ export default function PledgePanel({
   villageId,
   villageName,
   villageOwner,
-  sietch,
+  wreck,
   playerIsHere,
 }: Props) {
   const { world } = useGameStore()
@@ -71,8 +71,8 @@ export default function PledgePanel({
 
   if (!playerIsHere) return null
   if (villageOwner !== 'clans') return null
-  if (!sietch) return null
-  if (sietch.pledgedToPlayer) return null
+  if (!wreck) return null
+  if (wreck.pledgedToPlayer) return null
 
   const check = checkPledgeChain(villageId)
   const cap = maxPledged(world.charisma)
@@ -92,7 +92,7 @@ export default function PledgePanel({
         The clan of {villageName} is watching you. They have not sworn to you yet.
       </p>
       <div style={styles.row}>
-        <span>Trust {sietch.loyalty} / need {PLEDGE_THRESHOLD}</span>
+        <span>Trust {wreck.loyalty} / need {PLEDGE_THRESHOLD}</span>
       </div>
       <div style={styles.row}>
         <span>Pledges {pledgedCount(world.wrecks)}/{cap}</span>

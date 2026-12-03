@@ -125,7 +125,7 @@ test('event log renders with empty state', async ({ page }) => {
 // Rewritten in WP02e (legacy-authority-inventory.md category 2): the
 // original test just ran 5x speed for 15s wall-clock and expected SOME event
 // to appear, which held only because the legacy village-production skim and
-// sietch threshold payout fired unconditionally on every day boundary. With
+// wreck threshold payout fired unconditionally on every day boundary. With
 // both removed, a truly fresh, no-input campaign emits ZERO events for its
 // first several days — day-boundary systems only produce events for a
 // pledged, assigned crew (harvest/prospect/train), a due tribute deadline

@@ -18,7 +18,7 @@ const SPAN_LAT_DEG = 64
  *
  * Deliberately not the whole sphere: the playable region occupies a
  * recognisable continent rather than being smeared pole to pole, which would
- * make the far sietches unreachable-looking and distort the map badly at the
+ * make the far wrecks unreachable-looking and distort the map badly at the
  * poles.
  */
 export function canvasToLatLon(

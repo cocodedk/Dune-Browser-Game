@@ -1,22 +1,22 @@
-// src/game-engine/economy/sietchLoyaltyRun.ts
-// Day-boundary sietch loyalty neglect — docs/PRD/game-completion/
+// src/game-engine/economy/wreckLoyaltyRun.ts
+// Day-boundary wreck loyalty neglect — docs/PRD/game-completion/
 // 02-runtime-consolidation.md "Day-boundary order" step 7 ("update loyalty
 // neglect"). dayRunner.ts named this system as not yet authored; this is
-// it, and the sole production caller of sietch/loyalty.ts's decayLoyalty.
+// it, and the sole production caller of wreck/loyalty.ts's decayLoyalty.
 //
 // Loyalty is deliberately reversible (loyalty.ts's own header): a pledged
-// sietch left unvisited for NEGLECT_DAYS releases its pledge, which is what
-// makes `loss_abandoned` (every sietch un-pledged) reachable in play rather
+// wreck left unvisited for NEGLECT_DAYS releases its pledge, which is what
+// makes `loss_abandoned` (every wreck un-pledged) reachable in play rather
 // than only in theory.
 
 import { world } from '../GameState'
 import { currentDay } from '../TimeSystem'
 import { pushEvent } from '../EventSystem'
-import { decayLoyalty } from '../sietch/loyalty'
-import { readLoyaltyState, writeLoyaltyState } from '../sietch/loyaltyState'
+import { decayLoyalty } from '../wreck/loyalty'
+import { readLoyaltyState, writeLoyaltyState } from '../wreck/loyaltyState'
 
 /**
- * No difficulty lever is authored for sietch neglect specifically —
+ * No difficulty lever is authored for wreck neglect specifically —
  * DifficultyConfig's `reputationDecayMultiplier` scales faction reputation,
  * a different system entirely, and reusing it here would silently couple
  * two unrelated balance dials. Every difficulty decays loyalty at the same
@@ -24,17 +24,17 @@ import { readLoyaltyState, writeLoyaltyState } from '../sietch/loyaltyState'
  */
 const DECAY_MULTIPLIER = 1
 
-export function runSietchLoyaltyDay(): void {
+export function runWreckLoyaltyDay(): void {
   const day = currentDay()
   const releasedNames: string[] = []
 
-  world.wrecks = world.wrecks.map((sietch) => {
-    const result = decayLoyalty(readLoyaltyState(sietch), day, DECAY_MULTIPLIER)
+  world.wrecks = world.wrecks.map((wreck) => {
+    const result = decayLoyalty(readLoyaltyState(wreck), day, DECAY_MULTIPLIER)
     if (result.unpledged) {
-      const village = world.villages.find(v => v.id === sietch.villageId)
-      releasedNames.push(village?.name ?? sietch.villageId)
+      const village = world.villages.find(v => v.id === wreck.villageId)
+      releasedNames.push(village?.name ?? wreck.villageId)
     }
-    return writeLoyaltyState(sietch, result.state)
+    return writeLoyaltyState(wreck, result.state)
   })
 
   if (releasedNames.length > 0) {

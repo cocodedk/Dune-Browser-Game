@@ -13,15 +13,15 @@
 //
 // A crew that reaches 0 is dissolved outright. A crew left standing but
 // below `MERGE_HOME_SIZE` folds into another live crew from the same home
-// sietch, if one exists — survivors regroup with their own people rather
+// wreck, if one exists — survivors regroup with their own people rather
 // than the roster quietly accumulating unworkable four-person crews.
-// Equipment and the owning sietch's `crewIds` move or drop with the crew, so
-// dissolving/merging never leaves a dangling holder or a sietch pointing at
+// Equipment and the owning wreck's `crewIds` move or drop with the crew, so
+// dissolving/merging never leaves a dangling holder or a wreck pointing at
 // a crew id that no longer exists.
 
 import { MERGE_HOME_SIZE } from './types'
 import type { TroopGroup, Equipment } from './types'
-import type { WreckState } from '../sietch/types'
+import type { WreckState } from '../wreck/types'
 
 export type CasualtyOutcome = 'shrunk' | 'merged' | 'dissolved'
 
@@ -34,7 +34,7 @@ export interface CasualtyResult {
   survivorId: string | null
 }
 
-function detachFromSietches(wrecks: readonly WreckState[], groupId: string): WreckState[] {
+function detachFromWrecks(wrecks: readonly WreckState[], groupId: string): WreckState[] {
   return wrecks.map(s =>
     s.crewIds?.includes(groupId)
       ? { ...s, crewIds: s.crewIds.filter(id => id !== groupId) }
@@ -60,7 +60,7 @@ function weightedAverage(a: number, aSize: number, b: number, bSize: number): nu
  *
  * `lost` is clamped to the crew's own size — this never removes people from
  * another crew. Returns the (possibly restructured) `groups`/`equipment`/
- * `sietches` arrays; a group not found in `groups` returns the inputs
+ * `wrecks` arrays; a group not found in `groups` returns the inputs
  * unchanged with `outcome: 'shrunk'` and `survivorId: null` (nothing to do —
  * the caller already resolved to a stale id, most likely a crew this same
  * casualty pass already dissolved).
@@ -85,7 +85,7 @@ export function applyCasualty(
     return {
       groups: nextGroups,
       equipment: transferEquipment(equipment, groupId, null, group.locationId),
-      wrecks: detachFromSietches(wrecks, groupId),
+      wrecks: detachFromWrecks(wrecks, groupId),
       outcome: 'dissolved',
       survivorId: null,
     }
@@ -112,7 +112,7 @@ export function applyCasualty(
       return {
         groups: nextGroups,
         equipment: transferEquipment(equipment, groupId, target.id, group.locationId),
-        wrecks: detachFromSietches(wrecks, groupId),
+        wrecks: detachFromWrecks(wrecks, groupId),
         outcome: 'merged',
         survivorId: target.id,
       }

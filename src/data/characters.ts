@@ -46,7 +46,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'wenna',
     name: 'Old Wenna',
-    role: 'Keeper of the sietch’s older knowledge',
+    role: 'Keeper of the wreck’s older knowledge',
     locationId: 'saint_ebba',
     recruited: false,
   },

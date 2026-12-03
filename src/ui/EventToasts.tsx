@@ -3,7 +3,7 @@
 //
 // Every message in this game went to EventLog, at the bottom of the right-hand
 // command column. A player watching Arrakis in the centre of the screen never
-// reads it, so a refused click ("Sietch Tabr is out of range on foot") landed
+// reads it, so a refused click ("Saint Ebba is out of range on foot") landed
 // somewhere invisible and the game appeared to ignore the input entirely.
 //
 // This layer floats the same messages over the middle of the scene and lets
@@ -92,7 +92,7 @@ const styles = {
    *
    * pointerEvents none is load-bearing. The map is this game's primary control
    * surface and a transparent div over the middle of it would eat clicks on
-   * exactly the sietches the message is usually about.
+   * exactly the wrecks the message is usually about.
    */
   layer: {
     position: 'fixed' as const,

@@ -40,7 +40,7 @@ export const ACT2_NODES: DialogueNode[] = [
     id: 'voss_cost',
     speaker: 'Tamsin Rook',
     text:
-      'Correct. And every hand earning is a hand that cannot hold a sietch when ' +
+      'Correct. And every hand earning is a hand that cannot hold a wreck when ' +
       'the raiders come. I am not telling you which to choose. I am telling you ' +
       'the choice is real and you are already making it by not making it.',
     choices: [

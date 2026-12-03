@@ -19,7 +19,7 @@ import { createRng } from './rng/rng'
 import { stepStorms } from './grey/storms'
 import {
   runHarvestDay, runProspectDay, runTributeCheck, runActCheck,
-  runTrainingDay, runRaidCheck, runEcologyDay, runSietchLoyaltyDay,
+  runTrainingDay, runRaidCheck, runEcologyDay, runWreckLoyaltyDay,
 } from './EconomySystem'
 
 /** Run every campaign day-boundary system for exactly one day, in order. */
@@ -64,7 +64,7 @@ export function runDay(): void {
   world.storms = stepStorms(world.storms, rng)
 
   // Step 7: Update loyalty neglect, morale, and persistent location state.
-  // Sietch loyalty neglect is authored now (economy/sietchLoyaltyRun.ts,
+  // Wreck loyalty neglect is authored now (economy/wreckLoyaltyRun.ts,
   // chunk W2b). Village loyalty neglect/rebellion (VillageSystem's old
   // updateVillages()) had no day-boundary caller left once chunk W2e removed
   // the legacy seam above, so that check no longer runs at all — it was
@@ -72,7 +72,7 @@ export function runDay(): void {
   // because it was bundled inside the same function as the player-crediting
   // code that WAS the target. Morale neglect/drift has no day-boundary
   // writer yet.
-  runSietchLoyaltyDay()
+  runWreckLoyaltyDay()
 
   // Step 8: Evaluate act objectives and endings — the sole ending writer.
   // 02's literal order restored (progress.md Round 7's "settlement-assigns
@@ -85,11 +85,11 @@ export function runDay(): void {
   runActCheck()
 
   // LEGACY PRODUCTION SEAM REMOVED (WP02e — see legacy-authority-inventory.md
-  // category 2). The threshold-based sietch task/payout loop
-  // (sietch/updateSietches.ts, called here every day for every pledged
-  // sietch with a currentTask) used to credit world.player.spice /
+  // category 2). The threshold-based wreck task/payout loop
+  // (wreck/updateWrecks.ts, called here every day for every pledged
+  // wreck with a currentTask) used to credit world.player.spice /
   // world.player.troops directly, duplicating crew harvest/training. Both
-  // the loop and updateSietches.ts itself are deleted — crews (the
+  // the loop and updateWrecks.ts itself are deleted — crews (the
   // assign-crew command) are now the sole production authority (02
   // "Current conflicts to retire"). WreckState.currentTask/outputProgress
   // themselves are removed from the type entirely as of WP02f.

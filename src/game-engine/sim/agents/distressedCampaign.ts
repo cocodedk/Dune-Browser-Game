@@ -16,7 +16,7 @@
 import { createCampaignRunner, type CampaignRunner } from '../runner'
 import { walkOpeningBriefing, walkToFirstCrew, walkQ1Debrief, SECOND_DEADLINE_DAY } from '../reserveLine'
 import { FIRST_DEADLINE_DAY } from '../../quota/quota'
-import { UNPLEDGE_THRESHOLD, NEGLECT_DECAY_PER_DAY } from '../../sietch/loyalty'
+import { UNPLEDGE_THRESHOLD, NEGLECT_DECAY_PER_DAY } from '../../wreck/loyalty'
 import { world } from '../../GameState'
 import type { Difficulty } from '../../../types'
 
@@ -92,7 +92,7 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   const handSet: DistressedReading['handSet'] = []
 
   // Hand-set 1: pledge near decay. Beat 4's dialogue effect plus Red Wall's
-  // seed loyalty (55, data/sietches.ts) lands a fresh pledge at exactly 60
+  // seed loyalty (55, data/wrecks.ts) lands a fresh pledge at exactly 60
   // (opening-redwall-trust.ts's own citation). NEGLECT_DAYS gates any decay
   // at all for the first 10 days after the last visit; even by day 20 (this
   // fixture's own second settlement) only ~11 decay-eligible days have
@@ -102,8 +102,8 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   // NEGLECT_DECAY_PER_DAY (1/day), i.e. past day 39 — outside the ~2-cycle
   // window (day 20 -> day 36) invariant 2's own probe tests recovery
   // inside. Set directly here, on `terns_keel` only.
-  const sietch = world.wrecks.find(s => s.villageId === RED_WALL)!
-  sietch.loyalty = NEAR_DECAY_LOYALTY
+  const wreck = world.wrecks.find(s => s.villageId === RED_WALL)!
+  wreck.loyalty = NEAR_DECAY_LOYALTY
   handSet.push({
     field: 'wrecks[terns_keel].loyalty',
     citation: `played value ~49 at day ${SECOND_DEADLINE_DAY} is ${49 - UNPLEDGE_THRESHOLD} points above ` +

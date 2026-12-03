@@ -15,7 +15,7 @@ export const FINDS_PER_REGION = 3
 /** Share of finds that are a new field (the rest of resolveFind's table). */
 export const FIELD_FIND_SHARE = 0.7
 
-export type FindKind = 'field' | 'skill' | 'cache' | 'sietch' | 'nothing'
+export type FindKind = 'field' | 'skill' | 'cache' | 'wreck' | 'nothing'
 
 export interface FindOutcome {
   kind: FindKind
@@ -49,7 +49,7 @@ export function findChance(
  *
  * `findRoll` decides whether anything was found at all; `tableRoll` picks from
  * the find table: 70% a new field, 15% nothing but experience, 10% an
- * equipment cache, 5% a hidden sietch.
+ * equipment cache, 5% a hidden wreck.
  */
 export function resolveFind(
   chance: number,
@@ -71,7 +71,7 @@ export function resolveFind(
   }
   if (tableRoll < 0.85) return { kind: 'skill', skillGain: 3 }
   if (tableRoll < 0.95) return { kind: 'cache' }
-  return { kind: 'sietch' }
+  return { kind: 'wreck' }
 }
 
 /**
@@ -92,7 +92,7 @@ export function findMessage(outcome: FindOutcome): string {
       return 'No glass, but your crew learns to read the salt better.'
     case 'cache':
       return 'Your crew turns up a buried equipment cache.'
-    case 'sietch':
+    case 'wreck':
       return 'Your prospectors find a wreck no map records.'
     case 'nothing':
       return ''

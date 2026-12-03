@@ -65,7 +65,7 @@ describe('tree routing', () => {
   })
 
   // The guard for the whole class of bug this module was fixed for. Five of
-  // the seven authored trees — fremen_sietch, atreides_embassy,
+  // the seven authored trees — fremen_wreck, atreides_embassy,
   // smuggler_outpost, emperor_delegation, neutral_settlement, 78 dialogue
   // nodes between them — had no runtime reference anywhere, because
   // decideVisit named two tree ids inline and had no third branch. Every

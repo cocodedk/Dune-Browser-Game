@@ -12,8 +12,8 @@ import { applyFlagEffects } from './conditions';
 import { pushEvent } from '../EventSystem';
 import type { VillageId, DialogueEffect } from '../../types';
 import { checkOwnershipTransition } from '../VillageSystem';
-import { adjustLoyalty } from '../sietch/loyalty';
-import { readLoyaltyState, writeLoyaltyState } from '../sietch/loyaltyState';
+import { adjustLoyalty } from '../wreck/loyalty';
+import { readLoyaltyState, writeLoyaltyState } from '../wreck/loyaltyState';
 
 /**
  * The once-only reward guard (docs/PRD/game-completion/
@@ -48,8 +48,8 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   const rewardAlreadyPaid = isReward && world.flags[key] === true;
 
   if (village && effect.loyaltyDelta && !(effect.loyaltyDelta > 0 && rewardAlreadyPaid)) {
-    // WreckState is the sole loyalty authority for sietch-kind locations
-    // (docs/PRD/game-completion/02-runtime-consolidation.md "Sietches and
+    // WreckState is the sole loyalty authority for wreck-kind locations
+    // (docs/PRD/game-completion/02-runtime-consolidation.md "Wrecks and
     // loyalty"); every other kind still owns Village.loyalty, unchanged.
     if (village.kind === 'wreck') {
       const delta = effect.loyaltyDelta;

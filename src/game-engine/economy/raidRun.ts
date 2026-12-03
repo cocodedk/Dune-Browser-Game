@@ -1,5 +1,5 @@
 // src/game-engine/economy/raidRun.ts
-// Harkonnen raids against pledged sietches.
+// Harkonnen raids against pledged wrecks.
 
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
@@ -10,7 +10,7 @@ import {
 } from '../combat/resolve'
 import { applyCasualty } from '../troops/casualty'
 import { carriedKinds } from './carried'
-import { CHARISMA_PER_RAID } from '../sietch/loyalty'
+import { CHARISMA_PER_RAID } from '../wreck/loyalty'
 import type { RngService } from '../rng/rng'
 
 /** Days of warning before a raid: the old top-level (Foresight) warning, to be balanced in S111. */
@@ -19,8 +19,8 @@ export const RAID_NOTICE_DAYS = 3
 /**
  * The Harkonnen raid clock.
  *
- * Raids target a pledged sietch and are resolved against whatever garrison is
- * standing there. A sietch with no crew present still defends — its people
+ * Raids target a pledged wreck and are resolved against whatever garrison is
+ * standing there. A wreck with no crew present still defends — its people
  * fight — but badly, which is the cost of leaving it uncovered.
  *
  * `rng` is the day's one seeded service instance (see dayRunner.ts's
@@ -49,7 +49,7 @@ export function runRaidCheck(rng: RngService): void {
   const pledged = world.wrecks.filter(s => s.pledgedToPlayer)
   if (pledged.length === 0) return
 
-  // Deterministic target choice: the raid falls on the least defended sietch,
+  // Deterministic target choice: the raid falls on the least defended wreck,
   // which rewards the player for spreading cover rather than stacking one.
   const target = pledged.reduce((weakest, s) => {
     const here = world.troopGroups.filter(g => g.locationId === s.villageId)
@@ -100,10 +100,10 @@ export function runRaidCheck(rng: RngService): void {
   }
 
   if (outcome.attackerWins) {
-    const sietchIndex = world.wrecks.findIndex(s => s.villageId === target.villageId)
-    if (sietchIndex >= 0) {
-      const sietch = world.wrecks[sietchIndex]
-      world.wrecks[sietchIndex] = { ...sietch, pledgedToPlayer: sietch.pledgedToPlayer }
+    const wreckIndex = world.wrecks.findIndex(s => s.villageId === target.villageId)
+    if (wreckIndex >= 0) {
+      const wreck = world.wrecks[wreckIndex]
+      world.wrecks[wreckIndex] = { ...wreck, pledgedToPlayer: wreck.pledgedToPlayer }
     }
     pushEvent('attack', `Malvane raiders break ${name}. ${outcome.defenderLosses} clansfolk fall.`)
   } else {

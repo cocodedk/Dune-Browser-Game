@@ -46,7 +46,7 @@ export interface ActWorldView {
 /**
  * Loss states are checked before advancement.
  *
- * A player who has just lost their last sietch has not "completed act 2",
+ * A player who has just lost their last wreck has not "completed act 2",
  * whatever else was true that day.
  */
 export function evaluateEnding(view: ActWorldView): EndingId | null {
@@ -66,7 +66,7 @@ export function evaluateEnding(view: ActWorldView): EndingId | null {
 export function evaluateActTransition(view: ActWorldView): ActId | null {
   switch (view.act) {
     case 'act1':
-      // Three tributes paid and three sietches sworn — the player has proved
+      // Three tributes paid and three wrecks sworn — the player has proved
       // they can run a spice operation before the story widens.
       return view.quotasPaid >= 3 && view.pledgedCount >= 3 ? 'act2' : null
 

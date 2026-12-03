@@ -1,6 +1,6 @@
 import type { WorldState, Village, Region, Difficulty } from '../types';
 import { INITIAL_VILLAGES } from '../data/villages';
-import { INITIAL_SIETCHES } from '../data/sietches';
+import { INITIAL_WRECKS } from '../data/wrecks';
 import regionsData from '../data/regions.json';
 import { createQuotaState } from './quota/quota';
 import { getDifficultyConfig } from './difficulty';
@@ -26,7 +26,7 @@ export let world: WorldState = createInitialState();
  * The canonical campaign opening (docs/PRD/game-completion/00-index.md
  * "Opening state"; 02-runtime-consolidation.md "Crew lifecycle"): Arrakeen,
  * day 0, 60 spice (a deliberate change from the prior 0), no pledged
- * sietches, no operational crew before the first pledge, and Q1 of 90 spice
+ * wrecks, no operational crew before the first pledge, and Q1 of 90 spice
  * due day 12 on Normal. `seed` drives the campaign's single seeded RNG —
  * never Date.now() or Math.random() — so a production caller can pass one
  * from outside once that wiring exists; every call site not yet doing so
@@ -65,9 +65,9 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     // crewIds is copied, not aliased — spreading a plain `{ ...s }` would
     // share one array per seed entry across every createInitialState() call
     // (New Game, a reset, a test fixture), so a future mutation to one run's
-    // sietch.crewIds (W2b's pledge chain) would leak into every other run
+    // wreck.crewIds (W2b's pledge chain) would leak into every other run
     // built from the same seed module.
-    wrecks: INITIAL_SIETCHES.map(s => ({ ...s, crewIds: [...(s.crewIds ?? [])] })),
+    wrecks: INITIAL_WRECKS.map(s => ({ ...s, crewIds: [...(s.crewIds ?? [])] })),
     difficulty,
     scoutedDefense: {},
     paused: false,
@@ -80,7 +80,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     pendingSettlement: null,
     // No operational crew before the first pledge (02-runtime-consolidation.md
     // "Crew lifecycle"; 00-index.md "Opening state"). The first valid pledge
-    // creates exactly one — see SietchSystem's pledge chain.
+    // creates exactly one — see WreckSystem's pledge chain.
     troopGroups: [],
     spiceFields: INITIAL_SPICE_FIELDS.map(f => ({ ...f })),
     equipment: [],

@@ -11,7 +11,7 @@ import {
 // have no idea how to harvest or collect spice or anything useful except
 // flying around and losing the game" — against his standing art direction,
 // "my focus is on the center of the screen and I don't read the sidebar".
-// Pledging a sietch and putting a crew on a field produce ALL spice income
+// Pledging a wreck and putting a crew on a field produce ALL spice income
 // and both existed only as sidebar controls.
 //
 // Geometry is asserted numerically, not by screenshot: every surface here

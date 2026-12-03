@@ -21,7 +21,7 @@
 // for the measured figure.
 
 import type { CampaignRunner } from './runner'
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../sietch/loyalty'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
 
 export { GIFT_SPICE_COST, PLEDGE_THRESHOLD }
 
@@ -30,7 +30,7 @@ export { GIFT_SPICE_COST, PLEDGE_THRESHOLD }
  * (not closed early — every reply at every node here is legal, and walking
  * it deterministically avoids relying on the endDialogue-on-early-close path
  * a runner has no dedicated command for), two gifts (+8 loyalty each,
- * data/sietches.ts's Tabr seed is 45; PLEDGE_THRESHOLD is 60 — two gifts
+ * data/wrecks.ts's Tabr seed is 45; PLEDGE_THRESHOLD is 60 — two gifts
  * clears it at 61), second pledge, second crew assigned to its own
  * recommended field.
  */

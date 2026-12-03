@@ -44,7 +44,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await clickButton(page, '×')
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.player?.().inDialogue)).toBe(false)
 
-  // Tabr seeds at loyalty 45 (data/sietches.ts) — visible before any gift.
+  // Tabr seeds at loyalty 45 (data/wrecks.ts) — visible before any gift.
   await expect(page.locator('text=Trust 45 / need 60')).toBeVisible()
 
   // Recovery row (a): "Attempts pledge below 60 loyalty | Control disabled

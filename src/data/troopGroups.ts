@@ -1,6 +1,6 @@
 // src/data/troopGroups.ts
-// Starting troop groups. Only the player's home sietch fields a crew at the
-// outset; every other group arrives by pledging a sietch, which is what makes
+// Starting troop groups. Only the player's home wreck fields a crew at the
+// outset; every other group arrives by pledging a wreck, which is what makes
 // the pledge loop the engine of the whole economy.
 
 import type { TroopGroup } from '../game-engine/troops/types'
@@ -24,16 +24,16 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
 /**
  * The one crew an ordinary pledge grants (docs/PRD/game-completion/
  * 02-runtime-consolidation.md "Crew lifecycle"). `id` is derived from
- * `sietchId` alone — never a counter — so it is the same id every time this
- * sietch pledges, including after a save/load round-trip: a reload can
- * never desync it from the crew already attached to sietch.crewIds, and
- * SietchSystem.pledgePlayerSietch relies on that to detect a win-back
+ * `wreckId` alone — never a counter — so it is the same id every time this
+ * wreck pledges, including after a save/load round-trip: a reload can
+ * never desync it from the crew already attached to wreck.crewIds, and
+ * WreckSystem.pledgePlayerWreck relies on that to detect a win-back
  * (decay-then-re-pledge) instead of manufacturing a second crew.
  *
- * `fremenWorkers` at every current sietch tops out at 60 (data/sietches.ts),
+ * `fremenWorkers` at every current wreck tops out at 60 (data/wrecks.ts),
  * so `max(MIN_PLEDGE_CREW_SIZE, round(fremenWorkers/6))` ==
  * MIN_PLEDGE_CREW_SIZE for the entire shipped roster today — the formula
- * only diverges from the floor once a sietch's worker count exceeds 6x the
+ * only diverges from the floor once a wreck's worker count exceeds 6x the
  * floor. balance/simulate.ts's headless model used to expand with flat
  * size-28 crews instead — a divergence from this production formula, not a
  * reconciled alternative. Closed at WP04 chunk W4a (progress.md Round 16)
@@ -60,14 +60,14 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
  */
 export const MIN_PLEDGE_CREW_SIZE = 40
 
-export function groupsForPledgedSietch(
-  sietchId: string,
+export function groupsForPledgedWreck(
+  wreckId: string,
   population: number,
 ): TroopGroup {
   return {
-    id: `group_${sietchId}`,
-    homeWreckId: sietchId,
-    locationId: sietchId,
+    id: `group_${wreckId}`,
+    homeWreckId: wreckId,
+    locationId: wreckId,
     size: Math.max(MIN_PLEDGE_CREW_SIZE, Math.round(population / 6)),
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 55,

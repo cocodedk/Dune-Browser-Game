@@ -15,7 +15,7 @@
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { getDifficultyConfig } from '../difficulty'
-import { CHARISMA_PER_QUOTA } from '../sietch/loyalty'
+import { CHARISMA_PER_QUOTA } from '../wreck/loyalty'
 import { settleQuota } from '../quota/quota'
 import type { PaymentOutcome } from '../quota/quota'
 import { AUTO_SHIP_UNLOCKED_FLAG } from '../quota/settlement'

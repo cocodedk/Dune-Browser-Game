@@ -32,11 +32,11 @@ export interface VisibleCrew {
   changeoverDaysLeft: number
 }
 
-/** The pledge/loyalty fields DestinationList.tsx and the sietch panels show. */
+/** The pledge/loyalty fields DestinationList.tsx and the wreck panels show. */
 export interface VisibleWreck {
   villageId: VillageId
   /** PledgePanel.tsx's own `villageOwner !== 'clans'` gate (only a Fremen
-   * sietch shows a pledge/gift panel at all) — WP04 chunk W4c: without this
+   * wreck shows a pledge/gift panel at all) — WP04 chunk W4c: without this
    * a policy can only tell "not pledged" from "will never be pledgeable"
    * (Harkonnen/Atreides/neutral-owned villages, which world.wrecks has an
    * entry for too) by attempting and being refused, forever. */
@@ -95,7 +95,7 @@ export interface VisibleState {
   equipment: VisibleEquipment[]
   /** CrewCard.tsx's per-crew fields, one row per world.troopGroups entry. */
   crews: VisibleCrew[]
-  /** DestinationList.tsx's per-sietch pledge/loyalty fields. */
+  /** DestinationList.tsx's per-wreck pledge/loyalty fields. */
   wrecks: VisibleWreck[]
   /** null when no conversation is open — otherwise DialoguePanel.tsx's own
    * render fields, via the same currentNode() the panel reads. */

@@ -1,7 +1,7 @@
 // Regression: the equipment economy must be enterable, and only in person.
 //
 // User report, 2026-08-16 ("Wind Pass — why can I not travel to it"): the
-// only path that discovers a location is prospecting's sietch find,
+// only path that discovers a location is prospecting's wreck find,
 // prospecting refuses without an ornithopter, the only ornithopter comes
 // from the den's market, and the den was seeded undiscovered — a closed
 // loop that stranded fifteen locations for the whole game.

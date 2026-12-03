@@ -13,7 +13,7 @@ export const SORREL_NODES: DialogueNode[] = [
     speaker: 'Kit Sorrel',
     text:
       'You found me. Good — I was starting to think the household had forgotten ' +
-      'where they sent me. I have been three months in the sietches and I have ' +
+      'where they sent me. I have been three months in the wrecks and I have ' +
       'learned one useful thing, which is that everything we were told about ' +
       'this planet was told to us by people who never left Port Lumen.',
     choices: [
@@ -28,7 +28,7 @@ export const SORREL_NODES: DialogueNode[] = [
     speaker: 'Kit Sorrel',
     text:
       'The numbers. The Company counts maybe a few hundred thousand clansfolk ' +
-      'because that is how many it can see. I have walked through sietches that ' +
+      'because that is how many it can see. I have walked through wrecks that ' +
       'are not on any map holding more than Port Lumen does. If you can hold them ' +
       'you do not need the Company. That is not a strategy yet. It is an ' +
       'arithmetic problem nobody has done.',

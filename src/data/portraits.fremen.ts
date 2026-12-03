@@ -1,5 +1,5 @@
 // src/data/portraits.fremen.ts
-// The sietch cast: desert palette, hard sun, framed close. Every entry here
+// The wreck cast: desert palette, hard sun, framed close. Every entry here
 // carries dress: 'fremen', which is what gates the stillsuit tubing and the
 // blue-in-blue eyes of Ibad in figureDetails.ts — the one detail everybody
 // remembers, so it stays exclusive to this file's roster.

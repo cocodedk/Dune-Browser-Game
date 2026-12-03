@@ -1,7 +1,7 @@
 // src/game-engine/desert/sites.ts
 // PURE deep-desert sites: what is out there past the inhabited band.
 //
-// Measured, the eight sietches occupy 9.9% of the planet's surface. The rest
+// Measured, the eight wrecks occupy 9.9% of the planet's surface. The rest
 // had terrain and nothing else, which is honest to the books — Arrakis really
 // is almost all empty desert — but reads as unfinished rather than as vast.
 //
@@ -18,7 +18,7 @@ export interface DesertSite {
   latitude: number
   /** Degrees. Negative is west of the inhabited meridian. */
   longitude: number
-  /** Days of travel from the nearest sietch — the cost of going. */
+  /** Days of travel from the nearest wreck — the cost of going. */
   distanceDays: number
   discovered: boolean
 }

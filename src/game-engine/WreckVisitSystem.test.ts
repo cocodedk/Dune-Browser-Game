@@ -1,18 +1,18 @@
-// src/game-engine/SietchVisitSystem.test.ts
-// visitPlayerSietch (arrival) and giftPlayerSietch (the giveGift command
+// src/game-engine/WreckVisitSystem.test.ts
+// visitPlayerWreck (arrival) and giftPlayerWreck (the giveGift command
 // seam) — the two live WreckState loyalty writers chunk W2b adds outside
 // the pledge chain itself.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { visitPlayerSietch, giftPlayerSietch } from './SietchVisitSystem'
+import { visitPlayerWreck, giftPlayerWreck } from './WreckVisitSystem'
 import { world, setWorld, createInitialState } from './GameState'
-import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from './sietch/loyalty'
+import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from './wreck/loyalty'
 
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
 }))
 
-describe('visitPlayerSietch', () => {
+describe('visitPlayerWreck', () => {
   beforeEach(() => {
     const state = createInitialState()
     state.time = 5 * 60 // day 5
@@ -24,20 +24,20 @@ describe('visitPlayerSietch', () => {
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 45, giftedThisVisit: 24, lastVisitedDay: 0 } : s,
     )
 
-    visitPlayerSietch('saint_ebba')
+    visitPlayerWreck('saint_ebba')
 
-    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
-    expect(sietch?.loyalty).toBe(45) // unchanged — arrival alone grants nothing
-    expect(sietch?.giftedThisVisit).toBe(0)
-    expect(sietch?.lastVisitedDay).toBe(5)
+    const wreck = world.wrecks.find(s => s.villageId === 'saint_ebba')
+    expect(wreck?.loyalty).toBe(45) // unchanged — arrival alone grants nothing
+    expect(wreck?.giftedThisVisit).toBe(0)
+    expect(wreck?.lastVisitedDay).toBe(5)
   })
 
-  it('does nothing for a location with no sietch record', () => {
-    expect(() => visitPlayerSietch('nowhere')).not.toThrow()
+  it('does nothing for a location with no wreck record', () => {
+    expect(() => visitPlayerWreck('nowhere')).not.toThrow()
   })
 })
 
-describe('giftPlayerSietch', () => {
+describe('giftPlayerWreck', () => {
   beforeEach(() => {
     const state = createInitialState()
     state.player.location = 'saint_ebba'
@@ -48,20 +48,20 @@ describe('giftPlayerSietch', () => {
   it('spends spice for loyalty and reports the gifted code', () => {
     const spiceBefore = world.player.spice
 
-    const outcome = giftPlayerSietch('saint_ebba')
+    const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'gifted' })
     expect(world.player.spice).toBe(spiceBefore - GIFT_SPICE_COST)
-    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
-    expect(sietch?.loyalty).toBeGreaterThan(45)
-    expect(sietch?.giftedThisVisit).toBeGreaterThan(0)
+    const wreck = world.wrecks.find(s => s.villageId === 'saint_ebba')
+    expect(wreck?.loyalty).toBeGreaterThan(45)
+    expect(wreck?.giftedThisVisit).toBeGreaterThan(0)
   })
 
   it('refuses not-present without spending spice', () => {
     world.player.location = 'morrow'
     const spiceBefore = world.player.spice
 
-    const outcome = giftPlayerSietch('saint_ebba')
+    const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-present' })
     expect(world.player.spice).toBe(spiceBefore)
@@ -70,7 +70,7 @@ describe('giftPlayerSietch', () => {
   it('refuses insufficient-spice', () => {
     world.player.spice = GIFT_SPICE_COST - 1
 
-    const outcome = giftPlayerSietch('saint_ebba')
+    const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'insufficient-spice' })
   })
@@ -80,16 +80,16 @@ describe('giftPlayerSietch', () => {
       s.villageId === 'saint_ebba' ? { ...s, giftedThisVisit: GIFT_PER_VISIT_CAP } : s,
     )
 
-    const outcome = giftPlayerSietch('saint_ebba')
+    const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'gift-cap-reached' })
   })
 
-  it('refuses no-sietch for a location with no sietch record', () => {
+  it('refuses no-wreck for a location with no wreck record', () => {
     world.player.location = 'nowhere'
 
-    const outcome = giftPlayerSietch('nowhere')
+    const outcome = giftPlayerWreck('nowhere')
 
-    expect(outcome).toEqual({ ok: false, reason: 'no-sietch' })
+    expect(outcome).toEqual({ ok: false, reason: 'no-wreck' })
   })
 })

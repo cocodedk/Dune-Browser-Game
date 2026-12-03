@@ -1,6 +1,6 @@
 // src/game-engine/economy/prospectRun.test.ts
 //
-// Focused on the sietch-find outcome (S36): a hidden village can always be
+// Focused on the wreck-find outcome (S36): a hidden village can always be
 // found by prospecting, with no Dragonfly. runProspectDay now takes an injected
 // RngService (docs/PRD/game-completion/02-runtime-consolidation.md
 // "Randomness") instead of calling Math.random() directly, so rolls are
@@ -28,11 +28,11 @@ function queuedRng(values: number[]): RngService {
  * Rig one prospecting crew and queue the three rolls runProspectDay draws:
  * one for revealDesertSite's deep-desert check (set above DEEP_DESERT_CHANCE
  * so it exits before drawing further), then findRoll and tableRoll for the
- * crew's own roll. tableRoll >= 0.95 lands on the 'sietch' outcome.
+ * crew's own roll. tableRoll >= 0.95 lands on the 'wreck' outcome.
  */
 let rng: RngService
 
-function riggedSietchRoll(): void {
+function riggedWreckRoll(): void {
   setWorld(createInitialState())
   // The canonical opening starts with no operational crew (00-index.md
   // "Opening state"; 02-runtime-consolidation.md "Crew lifecycle") — a new
@@ -52,12 +52,12 @@ function riggedSietchRoll(): void {
   rng = queuedRng([
     0.99, // revealDesertSite: above DEEP_DESERT_CHANCE, no-op
     0.0, // findRoll: comfortably under any positive chance
-    0.99, // tableRoll: >= 0.95 -> 'sietch'
+    0.99, // tableRoll: >= 0.95 -> 'wreck'
   ])
 }
 
-describe('runProspectDay: hidden sietch finds', () => {
-  beforeEach(riggedSietchRoll)
+describe('runProspectDay: hidden wreck finds', () => {
+  beforeEach(riggedWreckRoll)
 
   it('a prospecting crew discovers a hidden pledgeable place while canUseDragonfly is false', () => {
     expect(canUseDragonfly(world)).toBe(false)

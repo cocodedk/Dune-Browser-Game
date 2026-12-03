@@ -35,7 +35,7 @@ function view(overrides: Partial<ActWorldView> = {}): ActWorldView {
 // ---------------------------------------------------------------------------
 
 describe('act 1 exit', () => {
-  it('requires both three tributes and three sietches', () => {
+  it('requires both three tributes and three wrecks', () => {
     expect(evaluateActTransition(view({ quotasPaid: 3, pledgedCount: 2 }))).toBeNull()
     expect(evaluateActTransition(view({ quotasPaid: 2, pledgedCount: 3 }))).toBeNull()
     expect(evaluateActTransition(view({ quotasPaid: 3, pledgedCount: 3 }))).toBe('act2')
@@ -80,12 +80,12 @@ describe('endings', () => {
     expect(evaluateEnding(view({ palaceHeld: false }))).toBe('loss_palace')
   })
 
-  it('does not call an opening with no sietches abandonment', () => {
+  it('does not call an opening with no wrecks abandonment', () => {
     // A player on day 1 has not been abandoned — they have not started.
     expect(evaluateEnding(view({ pledgedCount: 0, quotasPaid: 0 }))).toBeNull()
   })
 
-  it('ends the run once every sietch is lost after a real start', () => {
+  it('ends the run once every wreck is lost after a real start', () => {
     expect(evaluateEnding(view({ pledgedCount: 0, quotasPaid: 2 }))).toBe('loss_abandoned')
   })
 

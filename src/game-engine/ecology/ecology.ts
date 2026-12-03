@@ -68,12 +68,12 @@ export function windtrapBuildDays(ecologySkill: number): number {
   return ecologySkill >= 50 ? WINDTRAP_DAYS_SKILLED : WINDTRAP_DAYS_BASE
 }
 
-/** Morale floor conferred on sietches in this region. */
+/** Morale floor conferred on wrecks in this region. */
 export function moraleFloorFor(region: RegionEcology): number {
   return region.vegetation >= SETTLED_THRESHOLD ? MORALE_FLOOR_BONUS : 0
 }
 
-/** Loyalty floor conferred on sietches in this region. */
+/** Loyalty floor conferred on wrecks in this region. */
 export function loyaltyFloorFor(region: RegionEcology): number {
   return region.vegetation >= GREEN_THRESHOLD ? LOYALTY_FLOOR_BONUS : 0
 }

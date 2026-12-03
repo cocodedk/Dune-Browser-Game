@@ -13,7 +13,7 @@ export type SpriteId = (typeof SPRITE_IDS)[number]
 
 /**
  * Which sprite stands for each kind of place on the map. Provisional: it
- * follows the draft place table (sietches become wrecks, the palace and the
+ * follows the draft place table (wrecks become wrecks, the palace and the
  * fort cities, the rest pan towns) until that table is approved.
  */
 export const SPRITE_FOR_KIND: Record<LocationKind, SpriteId> = {

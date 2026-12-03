@@ -1,9 +1,9 @@
-// src/game-engine/sietch/loyalty.ts
+// src/game-engine/wreck/loyalty.ts
 // PURE loyalty rules. Pledging is something the player earns through visits,
 // gifts and dialogue — not a single free click.
 //
-// Loyalty is deliberately reversible in both directions: a neglected sietch
-// unpledges, and an unpledged sietch can be won back. A one-way ratchet in
+// Loyalty is deliberately reversible in both directions: a neglected wreck
+// unpledges, and an unpledged wreck can be won back. A one-way ratchet in
 // either direction kills the middle game.
 
 export const PLEDGE_THRESHOLD = 60
@@ -38,7 +38,7 @@ function clampLoyalty(value: number): number {
  * there. The act2 -> act3 transition gates on charisma >= 50, so acts 3 and 4
  * — the forts, the endgame and every act-based ending — were unreachable in
  * normal play. Renown now comes from the three things that visibly grow a
- * house: sietches sworn, tribute met, raids beaten.
+ * house: wrecks sworn, tribute met, raids beaten.
  */
 /**
  * Canonical-numbers decision (chunk W3g, docs/PRD/game-completion/
@@ -59,7 +59,7 @@ export const CHARISMA_PER_PLEDGE = 4
 export const CHARISMA_PER_QUOTA = 5
 export const CHARISMA_PER_RAID = 5
 
-/** How many sietches the player may hold at a given charisma. */
+/** How many wrecks the player may hold at a given charisma. */
 export function maxPledged(charisma: number): number {
   return Math.floor(Math.max(0, charisma) / 10)
 }
@@ -102,7 +102,7 @@ export interface GiftResult {
 /**
  * Offer spice for loyalty.
  *
- * Capped per visit so the player cannot simply buy a sietch outright the
+ * Capped per visit so the player cannot simply buy a wreck outright the
  * moment they can afford it — they have to come back, which is what makes
  * travel time a real cost.
  */
@@ -136,9 +136,9 @@ export interface DecayResult {
 }
 
 /**
- * Daily loyalty drift for a neglected sietch.
+ * Daily loyalty drift for a neglected wreck.
  *
- * Dropping below the unpledge threshold releases the sietch but leaves its
+ * Dropping below the unpledge threshold releases the wreck but leaves its
  * loyalty intact, so the player can win it back rather than losing it forever.
  */
 export function decayLoyalty(

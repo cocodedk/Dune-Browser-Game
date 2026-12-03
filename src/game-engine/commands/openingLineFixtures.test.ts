@@ -14,9 +14,9 @@ import { world, setWorld, createInitialState } from '../GameState'
 import { runPledgeCommand } from './pledgeCommand'
 import { runAssignCrewCommand } from './assignCrewCommand'
 import { runSettleCommand } from './settleCommand'
-import { giftPlayerSietch } from '../SietchVisitSystem'
-import { pledgedCount } from '../sietch/assignTask'
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../sietch/loyalty'
+import { giftPlayerWreck } from '../WreckVisitSystem'
+import { pledgedCount } from '../wreck/assignTask'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
 import { DAY_SECONDS } from '../TimeSystem'
 import { BRIEFING_COMPLETE_FLAG, OPENING_COMPLETE_FLAG } from '../acts/openingObjectives'
 
@@ -97,10 +97,10 @@ describe('opening-invest-line: pledge Red Wall, gift and pledge Tabr, both crews
     expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
     runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan')
 
-    world.player.location = 'saint_ebba' // Tabr seeds at loyalty 45 (data/sietches.ts) — needs a gift
+    world.player.location = 'saint_ebba' // Tabr seeds at loyalty 45 (data/wrecks.ts) — needs a gift
     const spiceBeforeGifts = world.player.spice
-    expect(giftPlayerSietch('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
-    expect(giftPlayerSietch('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
+    expect(giftPlayerWreck('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
+    expect(giftPlayerWreck('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
     // "Both costs visible before Q1" — the engine-level half of that: the
     // gift's cost has already left player.spice by the time of the pledge.
     expect(world.player.spice).toBe(spiceBeforeGifts - 2 * GIFT_SPICE_COST)

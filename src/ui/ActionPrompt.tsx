@@ -2,7 +2,7 @@
 // The decision card: the two verbs that produce ALL spice income, offered
 // where the player is looking instead of only in the command column.
 //
-// Both — pledge a sietch, put a crew on a field — existed solely as sidebar
+// Both — pledge a wreck, put a crew on a field — existed solely as sidebar
 // controls, so a player watching the centre did the only thing the centre
 // afforded (clicking the globe) and lost the day-12 tribute with no crew.
 //

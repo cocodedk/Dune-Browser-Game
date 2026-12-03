@@ -20,7 +20,7 @@ export default function CrewPanel() {
     return (
       <div style={styles.panel} data-coach="crew-panel">
         <div style={styles.title}>Crews</div>
-        <div style={styles.empty}>No crews. Pledge a sietch to raise one.</div>
+        <div style={styles.empty}>No crews. Pledge a wreck to raise one.</div>
       </div>
     )
   }

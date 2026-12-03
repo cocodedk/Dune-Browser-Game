@@ -19,7 +19,7 @@ import type { TroopGroup } from '../game-engine/troops/types'
 
 const RED_WALL = 'terns_keel'
 
-/** A world with the player standing at Red Wall Sietch, its loyalty set. */
+/** A world with the player standing at The Tern's Keel, its loyalty set. */
 function atRedWall(loyalty: number): WorldState {
   const state = createInitialState()
   state.player.location = RED_WALL
@@ -88,7 +88,7 @@ describe('livePrompt — the pledge card', () => {
   })
 
   it('stays silent below the pledge threshold — the same rule PledgePanel disables on', () => {
-    const state = atRedWall(55) // data/sietches.ts's own seed; threshold is 60
+    const state = atRedWall(55) // data/wrecks.ts's own seed; threshold is 60
     expect(livePrompt(state)).toBeNull()
   })
 

@@ -1,4 +1,4 @@
-// src/game-engine/sietch/loyalty.test.ts
+// src/game-engine/wreck/loyalty.test.ts
 
 import { describe, it, expect } from 'vitest'
 import {
@@ -25,7 +25,7 @@ function state(overrides: Partial<LoyaltyState> = {}): LoyaltyState {
 // ---------------------------------------------------------------------------
 
 describe('maxPledged', () => {
-  it('allows two sietches at the starting charisma of 20', () => {
+  it('allows two wrecks at the starting charisma of 20', () => {
     expect(maxPledged(20)).toBe(2)
   })
 
@@ -45,7 +45,7 @@ describe('maxPledged', () => {
 // ---------------------------------------------------------------------------
 
 describe('checkPledge', () => {
-  it('accepts a loyal sietch under the cap', () => {
+  it('accepts a loyal wreck under the cap', () => {
     expect(checkPledge(state({ loyalty: PLEDGE_THRESHOLD }), 20, 0)).toEqual({ ok: true })
   })
 
@@ -59,7 +59,7 @@ describe('checkPledge', () => {
       .toEqual({ ok: false, reason: 'charisma-cap' })
   })
 
-  it('refuses an already-pledged sietch', () => {
+  it('refuses an already-pledged wreck', () => {
     expect(checkPledge(state({ loyalty: 90, pledged: true }), 50, 0))
       .toEqual({ ok: false, reason: 'already-pledged' })
   })
@@ -90,7 +90,7 @@ describe('giveGift', () => {
   })
 
   it('caps total gain per visit', () => {
-    // Otherwise a rich player buys a sietch outright the moment they can
+    // Otherwise a rich player buys a wreck outright the moment they can
     // afford it, and travel time stops being a real cost.
     let s = state({ loyalty: 0 })
     let gained = 0
@@ -141,7 +141,7 @@ describe('decayLoyalty', () => {
   })
 
   it('unpledges below the threshold but keeps the loyalty value', () => {
-    // Releasing the sietch must not also erase its loyalty, or the player can
+    // Releasing the wreck must not also erase its loyalty, or the player can
     // never win it back.
     const result = decayLoyalty(state({ loyalty: 30, pledged: true }), NEGLECT_DAYS, 1)
     expect(result.unpledged).toBe(true)
@@ -149,7 +149,7 @@ describe('decayLoyalty', () => {
     expect(result.state.loyalty).toBe(29)
   })
 
-  it('does not report unpledging for a sietch that was never pledged', () => {
+  it('does not report unpledging for a wreck that was never pledged', () => {
     const result = decayLoyalty(state({ loyalty: 20, pledged: false }), NEGLECT_DAYS, 1)
     expect(result.unpledged).toBe(false)
   })

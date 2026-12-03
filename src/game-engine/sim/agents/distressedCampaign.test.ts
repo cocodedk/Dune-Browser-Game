@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest'
 import { distressedCampaign } from './distressedCampaign'
 import { STARTING_PATIENCE } from '../../quota/quota'
-import { UNPLEDGE_THRESHOLD, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
+import { UNPLEDGE_THRESHOLD, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 
 describe('distressedCampaign: the recorded reading (07\'s recovery row)', () => {
   it('patience 1, real arrears, a threatened pledge, a fully worked field', () => {

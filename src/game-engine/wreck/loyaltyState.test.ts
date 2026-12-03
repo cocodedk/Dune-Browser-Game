@@ -1,4 +1,4 @@
-// src/game-engine/sietch/loyaltyState.test.ts
+// src/game-engine/wreck/loyaltyState.test.ts
 // The WreckState <-> LoyaltyState field-name adapter (the "LoyaltyState.
 // pledged naming mismatch" chunk W2b was asked to adapt).
 
@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest'
 import { readLoyaltyState, writeLoyaltyState } from './loyaltyState'
 import type { WreckState } from './types'
 
-function sietch(overrides: Partial<WreckState> = {}): WreckState {
+function wreck(overrides: Partial<WreckState> = {}): WreckState {
   return {
     villageId: 'v1', pledgedToPlayer: false, fremenWorkers: 20, ...overrides,
   }
@@ -14,25 +14,25 @@ function sietch(overrides: Partial<WreckState> = {}): WreckState {
 
 describe('readLoyaltyState', () => {
   it('maps pledgedToPlayer to pledged', () => {
-    expect(readLoyaltyState(sietch({ pledgedToPlayer: true })).pledged).toBe(true)
+    expect(readLoyaltyState(wreck({ pledgedToPlayer: true })).pledged).toBe(true)
   })
 
   it('defaults absent loyalty/lastVisitedDay/giftedThisVisit to 0 (pre-W2a fixtures)', () => {
-    const state = readLoyaltyState(sietch())
+    const state = readLoyaltyState(wreck())
     expect(state.loyalty).toBe(0)
     expect(state.lastVisitedDay).toBe(0)
     expect(state.giftedThisVisit).toBe(0)
   })
 
   it('reads real values when present', () => {
-    const state = readLoyaltyState(sietch({ loyalty: 62, lastVisitedDay: 4, giftedThisVisit: 8 }))
+    const state = readLoyaltyState(wreck({ loyalty: 62, lastVisitedDay: 4, giftedThisVisit: 8 }))
     expect(state).toEqual({ loyalty: 62, pledged: false, lastVisitedDay: 4, giftedThisVisit: 8 })
   })
 })
 
 describe('writeLoyaltyState', () => {
   it('folds pledged back onto pledgedToPlayer and preserves other fields', () => {
-    const original = sietch({ fremenWorkers: 40, morale: 65, crewIds: ['a'] })
+    const original = wreck({ fremenWorkers: 40, morale: 65, crewIds: ['a'] })
     const written = writeLoyaltyState(original, {
       loyalty: 70, pledged: true, lastVisitedDay: 3, giftedThisVisit: 8,
     })
@@ -48,7 +48,7 @@ describe('writeLoyaltyState', () => {
   })
 
   it('round-trips through read then write unchanged', () => {
-    const original = sietch({ loyalty: 55, lastVisitedDay: 2, giftedThisVisit: 4, pledgedToPlayer: true })
+    const original = wreck({ loyalty: 55, lastVisitedDay: 2, giftedThisVisit: 4, pledgedToPlayer: true })
     const roundTripped = writeLoyaltyState(original, readLoyaltyState(original))
     expect(roundTripped).toEqual(original)
   })

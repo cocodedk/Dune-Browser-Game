@@ -10,7 +10,7 @@
 // UNLIKE every other opening beat tree, this one carries NO effect of any
 // kind — no loyaltyDelta/spiceDelta/charismaDelta, and no setFlags either.
 // It only explains the numbers; the actual gift stays the GiftPanel command
-// (GIFT_SPICE_COST/GIFT_LOYALTY_GAIN in sietch/loyalty.ts), which this
+// (GIFT_SPICE_COST/GIFT_LOYALTY_GAIN in wreck/loyalty.ts), which this
 // content previews in prose but never touches. It is also NOT in
 // DialogueSystem.ts's canCloseDialogue mandatory set — 03 explicitly
 // forbids scripting this decision, so the player may Escape/× out at any

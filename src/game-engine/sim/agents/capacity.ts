@@ -8,7 +8,7 @@
 // point of running both strategies through the same seed sweep (07's
 // dominance invariant needs genuinely different priorities to compare).
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../sietch/loyalty'
+import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import {
   canPledgeNow, canGiftNow, pledgeCapacityLeft, idleCrewsHere, fullAvailable, travelToward,
   bestPledgeTarget,

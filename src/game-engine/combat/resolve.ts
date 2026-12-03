@@ -68,7 +68,7 @@ export interface CombatSide {
 /**
  * Raw combat power.
  *
- * Unarmed crews are weakened, not nullified — a sietch defending itself with
+ * Unarmed crews are weakened, not nullified — a wreck defending itself with
  * nothing still fights, and zeroing them would make an early raid unsurvivable
  * rather than merely costly.
  */

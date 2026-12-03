@@ -76,7 +76,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     // update()/advanceToDay(): world.dialogue !== null keeps the campaign
     // clock frozen (pause.ts), so this must resolve first or every
     // following advanceToDay call would silently do nothing. Red Wall seeds
-    // at loyalty 55 (data/sietches.ts) as of this chunk; either reply's +5
+    // at loyalty 55 (data/wrecks.ts) as of this chunk; either reply's +5
     // reaches PLEDGE_THRESHOLD (60) with no gift needed.
     expect(world.dialogue?.treeId).toBe(REDWALL_TRUST_TREE_ID)
     chooseDialogue('redwall_trust_transaction')
@@ -117,7 +117,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     // pendingSettlement.stock is a snapshot of world.player.spice at the
     // moment tribute came due (quota/settlement.ts's buildPendingSettlement)
     // — taken AFTER that same day's harvest, before any settlement payment.
-    // With VillageSystem's legacy village-production skim and the sietch
+    // With VillageSystem's legacy village-production skim and the wreck
     // threshold payout loop both deleted (WP02e), the crew rule is the only
     // thing that could have moved player.spice between day 0 and day 12; if
     // anything else silently credited spice, this sum would fall short of

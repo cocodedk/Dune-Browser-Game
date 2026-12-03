@@ -14,7 +14,7 @@ import { evaluateActTransition, evaluateEnding } from './transitions'
 import type { ActWorldView } from './transitions'
 import {
   CHARISMA_PER_PLEDGE, CHARISMA_PER_QUOTA, CHARISMA_PER_RAID,
-} from '../sietch/loyalty'
+} from '../wreck/loyalty'
 
 const STARTING_CHARISMA = 20
 

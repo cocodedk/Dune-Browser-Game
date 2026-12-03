@@ -1,6 +1,6 @@
 // src/game-engine/troops/assignCrewRefusal.ts
 // PURE prose for the assign-crew command's refusal codes — no world, no
-// React. Mirrors sietch/pledgeRefusal.ts: the shared codes (too-small,
+// React. Mirrors wreck/pledgeRefusal.ts: the shared codes (too-small,
 // no-target, target-undiscovered, target-exhausted, already-assigned,
 // needs-thopter) delegate to assign.ts's own assignRefusalMessage so that
 // wording is not duplicated here; only the command-layer codes (crew not

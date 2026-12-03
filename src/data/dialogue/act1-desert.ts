@@ -51,7 +51,7 @@ export const DESERT_NODES: DialogueNode[] = [
     id: 'shadir_considering_root',
     speaker: 'Harrow',
     text:
-      'The sietch has been talking about you. Not warmly — but they have been ' +
+      'The wreck has been talking about you. Not warmly — but they have been ' +
       'talking, and last season they would not have bothered.',
     choices: [
       { id: 'shadir_c1', text: 'What would settle it?', nextId: 'shadir_settle' },

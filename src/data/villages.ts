@@ -64,7 +64,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'smuggler_den',
     // Known from the start, deliberately. Every other production path into
     // the equipment economy runs through this den's market, and the ONLY
-    // production writer that discovers a location is prospecting's sietch
+    // production writer that discovers a location is prospecting's wreck
     // find — which itself refuses without an ornithopter bought at this
     // market. Seeded hidden, that is a closed loop: fifteen locations,
     // Sixth Bell among them, were permanently unreachable (user report,

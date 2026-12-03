@@ -68,7 +68,7 @@ export function visibleState(): VisibleState {
       villageId: s.villageId,
       owner: world.villages.find(v => v.id === s.villageId)?.owner ?? 'pantowns',
       pledgedToPlayer: s.pledgedToPlayer,
-      // sietch/loyaltyState.ts's own default for an unmigrated/fixture
+      // wreck/loyaltyState.ts's own default for an unmigrated/fixture
       // WreckState with no loyalty field yet.
       loyalty: s.loyalty ?? 0,
       giftedThisVisit: s.giftedThisVisit ?? 0,

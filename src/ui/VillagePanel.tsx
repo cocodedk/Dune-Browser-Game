@@ -1,4 +1,4 @@
-import { useGameStore, selectSietch } from './store'
+import { useGameStore, selectWreck } from './store'
 import { EventBus } from '../EventBus'
 import type { Village } from '../types'
 import PledgePanel from './PledgePanel'
@@ -30,14 +30,14 @@ export default function VillagePanel() {
   const region = world.regions.find(r => r.id === selectedVillage.id) ?? null
   const isHere = world.player.location === selectedVillage.id
   const isTraveling = world.player.state === 'traveling'
-  const sietch = selectSietch(world, selectedVillage.id)
-  // Sietch-kind locations: WreckState is now the sole loyalty authority
-  // (docs/PRD/game-completion/02-runtime-consolidation.md "Sietches and
+  const wreck = selectWreck(world, selectedVillage.id)
+  // Wreck-kind locations: WreckState is now the sole loyalty authority
+  // (docs/PRD/game-completion/02-runtime-consolidation.md "Wrecks and
   // loyalty") — Village.loyalty is a stale legacy copy for these. Every
   // other kind still reads Village.loyalty, which the (untouched) village
   // diplomacy systems keep mutating.
   const loyalty = selectedVillage.kind === 'wreck'
-    ? sietch?.loyalty ?? selectedVillage.loyalty
+    ? wreck?.loyalty ?? selectedVillage.loyalty
     : selectedVillage.loyalty
 
   function travel() {
@@ -98,14 +98,14 @@ export default function VillagePanel() {
         villageId={selectedVillage.id}
         villageName={selectedVillage.name}
         villageOwner={selectedVillage.owner}
-        sietch={sietch}
+        wreck={wreck}
         playerIsHere={isHere}
       />
       <GiftPanel
         villageId={selectedVillage.id}
         villageName={selectedVillage.name}
         villageOwner={selectedVillage.owner}
-        sietch={sietch}
+        wreck={wreck}
         playerIsHere={isHere}
         playerSpice={world.player.spice}
       />

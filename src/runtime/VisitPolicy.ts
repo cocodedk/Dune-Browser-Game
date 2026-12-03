@@ -18,7 +18,7 @@ import type { FlagStore } from '../game-engine/dialogue/conditions'
  * This map is the whole point of the module. Before it, decideVisit named two
  * tree ids inline — harkonnen_stronghold and village_leader — and there was no
  * third branch, so five of the seven authored trees had zero runtime references
- * anywhere in the codebase: fremen_sietch, atreides_embassy, smuggler_outpost,
+ * anywhere in the codebase: fremen_wreck, atreides_embassy, smuggler_outpost,
  * emperor_delegation and neutral_settlement. That is 78 authored dialogue nodes
  * out of 105 that no player could reach by any route.
  *
@@ -33,7 +33,7 @@ import type { FlagStore } from '../game-engine/dialogue/conditions'
  */
 const TREE_BY_OWNER: Partial<Record<FactionId, string>> = {
   malvane: 'harkonnen_stronghold',
-  clans: 'fremen_sietch',
+  clans: 'fremen_wreck',
   orrin: 'atreides_embassy',
   runners: 'smuggler_outpost',
   company: 'emperor_delegation',

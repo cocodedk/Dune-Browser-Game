@@ -1,10 +1,10 @@
 import type { DialogueNode } from '../types';
 
-export const fremenSietch: DialogueNode[] = [
+export const fremenWreck: DialogueNode[] = [
   {
     id: 'fremen_start',
     speaker: 'Clan Elder',
-    text: 'The Maker\'s path brought you here -- or was it desperation? Our sietch has sheltered many who could not shelter themselves. Speak.',
+    text: 'The Maker\'s path brought you here -- or was it desperation? Our wreck has sheltered many who could not shelter themselves. Speak.',
     choices: [
       {
         id: 'fremen_seek_alliance',
@@ -72,7 +72,7 @@ export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_reject',
     speaker: 'Clan Elder',
-    text: 'You carry the stench of those who take without giving. The desert culls such men. Leave this sietch before the sands take you.',
+    text: 'You carry the stench of those who take without giving. The desert culls such men. Leave this wreck before the sands take you.',
     choices: [
       {
         id: 'fremen_apologize_depart',
@@ -91,7 +91,7 @@ export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_bond',
     speaker: 'Clan Elder',
-    text: 'You have a name among us now. The sietch remembers its friends. Walk with care -- the desert knows its enemies too.',
+    text: 'You have a name among us now. The wreck remembers its friends. Walk with care -- the desert knows its enemies too.',
     choices: [
       {
         id: 'fremen_depart_honored',

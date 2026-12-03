@@ -3,7 +3,7 @@
 //
 // The hint used to be one fixed line describing the map, shown in every view
 // including the ones where none of it applied. Standing in a location, it said
-// "click a sietch to travel" over a scene with nothing clickable in it — which
+// "click a wreck to travel" over a scene with nothing clickable in it — which
 // is worse than saying nothing, because it sends the player hunting for a
 // control that does not exist.
 

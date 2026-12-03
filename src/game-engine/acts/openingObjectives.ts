@@ -19,7 +19,7 @@
 // re-derivation of existing state.
 //
 // targetHint discriminates two kinds a UI Show action can act on today:
-// `location` is a village/sietch id the existing pick/selection store can
+// `location` is a village/wreck id the existing pick/selection store can
 // select (EventBus 'village:selected', already how a canvas click routes —
 // see ui/store.ts); `panel` is a command-column panel key with no
 // navigation seam yet, so the UI renders it as plain text (W3f wires real
@@ -46,10 +46,10 @@ export const TRAVEL_TERNS_KEEL_FLAG = 'travel.terns_keel'
 /**
  * Written once, at the pledge command (commands/pledgeCommand.ts).
  * Deliberately NOT derived from the live pledge count
- * (sietch/assignTask.ts's pledgedCount over `world.wrecks`): that count
+ * (wreck/assignTask.ts's pledgedCount over `world.wrecks`): that count
  * falls back toward 0 if every pledge is later lost to neglect
- * (economy/sietchLoyaltyRun.ts). A historical opening beat must stay
- * complete even if a sietch is won back and lost again much later in the
+ * (economy/wreckLoyaltyRun.ts). A historical opening beat must stay
+ * complete even if a wreck is won back and lost again much later in the
  * campaign — this seam outlives the 12-day opening window.
  */
 export const EARNED_TRUST_FLAG = 'trust.earned'
@@ -73,7 +73,7 @@ export const FIRST_HARVEST_FLAG = 'crew.harvest_assigned'
  */
 export const OPENING_COMPLETE_FLAG = 'opening.complete'
 
-/** A location id (village/sietch) the selection store can pick. */
+/** A location id (village/wreck) the selection store can pick. */
 export type LocationTargetHint = { kind: 'location'; id: string }
 /** A command-column panel key with no navigation seam yet — render as text. */
 export type PanelTargetHint = { kind: 'panel'; key: string }

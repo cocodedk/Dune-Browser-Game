@@ -2,7 +2,7 @@ import { world } from './GameState';
 import { EventBus } from '../EventBus';
 import { pushEvent } from './EventSystem';
 import { visitVillage } from './VillageSystem';
-import { visitPlayerSietch } from './SietchVisitSystem';
+import { visitPlayerWreck } from './WreckVisitSystem';
 import type { VillageId, WorldState } from '../types';
 import { checkTravel, rejectionMessage, travelDurationFor } from './travel/rules';
 import type { TravelMode } from './travel/rules';
@@ -126,23 +126,23 @@ export function checkTravelArrival(): void {
   // back a selection update off of.
   EventBus.emit('village:selected', { villageId: arrivedAt });
 
-  // Sietch-kind arrivals: WreckState is the sole loyalty authority (02
-  // "Sietches and loyalty"). Its authored visit rule (loyalty.ts's
+  // Wreck-kind arrivals: WreckState is the sole loyalty authority (02
+  // "Wrecks and loyalty"). Its authored visit rule (loyalty.ts's
   // onArrival) does NOT grant a flat loyalty bump \u2014 visitVillage's legacy
   // +5 is superseded here, not moved, because the authored rule only resets
   // the neglect clock and the per-visit gift budget; loyalty itself moves
   // through gifts and dialogue. Every other kind keeps the legacy path,
   // since Village.loyalty is still that kind's authority.
   if (village?.kind === 'wreck') {
-    visitPlayerSietch(arrivedAt);
+    visitPlayerWreck(arrivedAt);
   } else {
     visitVillage(arrivedAt);
   }
 
   // Opening objective seam (acts/openingObjectives.ts): arrival at Red Wall
   // completes act1.travel_red_wall. A dedicated flag rather than a read of
-  // sietch.lastVisitedDay — every sietch seeds lastVisitedDay: 0
-  // (data/sietches.ts), indistinguishable from "visited on day 0".
+  // wreck.lastVisitedDay — every wreck seeds lastVisitedDay: 0
+  // (data/wrecks.ts), indistinguishable from "visited on day 0".
   if (arrivedAt === 'terns_keel' && world.flags[TRAVEL_TERNS_KEEL_FLAG] !== true) {
     world.flags[TRAVEL_TERNS_KEEL_FLAG] = true;
   }

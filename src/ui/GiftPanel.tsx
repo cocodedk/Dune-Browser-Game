@@ -3,19 +3,19 @@
 // baseline/wp02-critic-verdict.md — C3-FAIL, finding 3a: "player:gift_wreck
 // has no production emitter at all. The only thing that ever emits this
 // command is a test."). Same split as PledgePanel.tsx (both come from the
-// old SietchCommandSection.tsx), but visibility does NOT gate on
+// old WreckCommandSection.tsx), but visibility does NOT gate on
 // `pledgedToPlayer` the way PledgePanel's does — see giftButtonVisibility.ts.
 
 import { EventBus } from '../EventBus'
-import type { WreckState } from '../game-engine/sietch/types'
-import { GIFT_SPICE_COST, GIFT_LOYALTY_GAIN } from '../game-engine/sietch/loyalty'
+import type { WreckState } from '../game-engine/wreck/types'
+import { GIFT_SPICE_COST, GIFT_LOYALTY_GAIN } from '../game-engine/wreck/loyalty'
 import { giftButtonVisible } from './giftButtonVisibility'
 
 interface Props {
   villageId: string
   villageName: string
   villageOwner: string
-  sietch: WreckState | null
+  wreck: WreckState | null
   playerIsHere: boolean
   playerSpice: number
 }
@@ -24,11 +24,11 @@ export default function GiftPanel({
   villageId,
   villageName,
   villageOwner,
-  sietch,
+  wreck,
   playerIsHere,
   playerSpice,
 }: Props) {
-  if (!giftButtonVisible({ villageOwner, sietch, playerIsHere, playerSpice })) return null
+  if (!giftButtonVisible({ villageOwner, wreck, playerIsHere, playerSpice })) return null
 
   function gift() {
     EventBus.emit('player:gift_wreck', { villageId })
@@ -41,7 +41,7 @@ export default function GiftPanel({
       </p>
       {/* Beat 6 (03-opening-experience.md): "a gift has a previewed cost and
           loyalty gain" — GIFT_SPICE_COST/GIFT_LOYALTY_GAIN, the same
-          constants the command itself reads (sietch/loyalty.ts). */}
+          constants the command itself reads (wreck/loyalty.ts). */}
       <p style={styles.preview}>
         Costs {GIFT_SPICE_COST} saltglass · +{GIFT_LOYALTY_GAIN} trust
       </p>

@@ -1,5 +1,5 @@
 // src/data/portraits.test.ts
-// Regression test for "Stilgar is at every sietch I visit" — the bug was
+// Regression test for "Stilgar is at every wreck I visit" — the bug was
 // visual, not data (names were always correct), so this asserts the visual
 // identity axes themselves, not just that the module parses.
 

@@ -13,7 +13,7 @@
 // parity protocol builds on.
 //
 // The world singleton (game-engine/GameState.ts) is what every production
-// command already operates on — SietchSystem, TravelSystem, DialogueSystem,
+// command already operates on — WreckSystem, TravelSystem, DialogueSystem,
 // none of it takes a WorldState parameter. A runner "instance" is therefore
 // a thin handle around installing and re-installing that one singleton via
 // setWorld(), the same seam every engine-level fixture in this codebase

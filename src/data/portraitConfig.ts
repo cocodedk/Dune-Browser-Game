@@ -12,7 +12,7 @@ export type PortraitKey =
 export const DIALOGUE_PORTRAITS: Record<string, PortraitKey> = {
   village_leader: 'elder',
   harkonnen_stronghold: 'harkonnen',
-  fremen_sietch: 'fremen_naib',
+  fremen_wreck: 'fremen_naib',
   atreides_embassy: 'atreides_envoy',
   smuggler_outpost: 'smuggler_baron',
   emperor_delegation: 'imperial_legate',

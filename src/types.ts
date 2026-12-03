@@ -1,6 +1,6 @@
 // src/types.ts — All shared types for the Dune Browser Game PoC
 import type { DesertSite } from './game-engine/desert/sites';
-import type { WreckState } from './game-engine/sietch/types'
+import type { WreckState } from './game-engine/wreck/types'
 import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
@@ -93,7 +93,7 @@ export interface WorldState {
   // game-completion/02-runtime-consolidation.md "Campaign status") is fully
   // removed as of WP02f: GameLoop's PoC win check that used to read it died
   // in WP01 (dayRunner.ts / legacy-authority-inventory.md category 3).
-  // The spiceTripleCredit/sietchPayoutLoop baseline characterization tests
+  // The spiceTripleCredit/wreckPayoutLoop baseline characterization tests
   // that used to pin the last non-test constructors were themselves deleted
   // in WP02e, closing the reason the field stayed optional instead of gone.
   regions: Region[];
@@ -113,7 +113,7 @@ export interface WorldState {
   troopGroups: TroopGroup[];
   spiceFields: SpiceField[];
   equipment: Equipment[];
-  /** 20 at the start; gates how many sietches the player may hold. */
+  /** 20 at the start; gates how many wrecks the player may hold. */
   charisma: number;
   /** First-class narrative state — not a story flag, so it stays typed. */
   act: ActId;

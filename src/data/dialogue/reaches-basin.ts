@@ -105,7 +105,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     text:
       'That you pay. That is the whole of it, and you would be amazed how rare ' +
       'it is. The Malvanes take and the Company demands and you *pay*, and ' +
-      'out here that is nearly a religion. Keep doing it and the sietches will ' +
+      'out here that is nearly a religion. Keep doing it and the wrecks will ' +
       'come to you before you go to them.',
     choices: [
       { id: 'zur_n1', text: 'I intend to keep doing it.', nextId: null,
