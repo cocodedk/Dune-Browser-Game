@@ -18,7 +18,7 @@ present=$(git diff --cached --name-only --diff-filter=ACMR)
 # This hook is the only gate; GitHub runs no checks on pull requests.
 needs=$(printf '%s\n' "$all" | scripts/check-tier.sh)
 code=$(printf '%s\n' "$present" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
-related=$(printf '%s\n' "$present" | grep -E '^(src/|[a-z]+-shop/)' || true)
+related=$(printf '%s\n' "$present" | grep -E '^(src/|vehicle-shop/)' || true)
 has() { printf '%s\n' "$needs" | grep -qx "$1"; }
 
 if has lint && [ -n "$code" ]; then npx eslint $code; fi

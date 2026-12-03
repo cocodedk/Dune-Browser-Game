@@ -65,7 +65,7 @@ npm run preview              # serves dist/ → http://localhost:4173
 ```bash
 npm run lint
 npx tsc --noEmit
-npm run shop:check           # type-checks the asset workshops
+npm run shop:check           # type-checks the ornithopter workshop
 npm run build
 npm run test:unit            # Vitest, no browser, no DOM
 npm test                     # Playwright end-to-end against a fresh preview build
@@ -107,7 +107,7 @@ src/
 ├── ui/             # React panels and the 2D canvas map; EventBus links the map and React
 ├── runtime/        # Command wiring, game driver, debug handle
 └── data/           # Written content: places, conversations, glass fields, characters
-vehicle-shop/ character-shop/ landscape-shop/   # Asset workshops, outside the game bundle
+vehicle-shop/ornihopter/   # Ornithopter workshop for the Dragonfly sprite bake, outside the game bundle
 website/            # Static website (GitHub Pages)
 ```
 
