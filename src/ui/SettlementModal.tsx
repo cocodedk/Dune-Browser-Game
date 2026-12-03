@@ -15,7 +15,7 @@ import { EventBus } from '../EventBus'
 import { settleQuota } from '../game-engine/quota/quota'
 import { getDifficultyConfig } from '../game-engine/difficulty'
 import { palette, type, space, row, panelShell, button } from './theme'
-import { bandMessage, flooredDefault } from './SettlementModal.helpers'
+import { bandMessage, carriedArithmetic, clampAmount, flooredDefault } from './SettlementModal.helpers'
 
 export default function SettlementModal() {
   const { world } = useGameStore()
@@ -52,6 +52,7 @@ export default function SettlementModal() {
   const fullPreview = settleQuota(world.quota, pending.legalRange.max, config.quotaMultiplier)
   const minPreview = settleQuota(world.quota, minAmount, config.quotaMultiplier)
   const chosenPreview = settleQuota(world.quota, chosen, config.quotaMultiplier)
+  const carriedLine = carriedArithmetic(chosenPreview)
 
   // W3h / evidence finding F3: `legalRange.max` is capped at `stock`, so
   // when stock falls short of the full due it is "all you hold", not "the
@@ -126,9 +127,9 @@ export default function SettlementModal() {
           // number than what an untouched confirm actually pays (the old
           // bug: the display rounded but the submitted amount stayed the
           // raw float). A value the player typed passes through exactly as
-          // typed — `amount` itself is never rounded or floored.
+          // typed, only clamped to legalRange — never rounded or floored.
           value={chosen}
-          onChange={e => setAmount(Number(e.target.value))}
+          onChange={e => setAmount(clampAmount(Number(e.target.value), pending.legalRange))}
           style={styles.input}
         />
 
@@ -138,6 +139,7 @@ export default function SettlementModal() {
         <div style={{ ...type.note, marginTop: space.xs }}>
           Your amount — {bandMessage(chosenPreview)}
         </div>
+        {carriedLine && <div style={type.note}>{carriedLine}</div>}
 
         <button
           style={{ ...button.base, ...button.active, marginTop: space.sm }}
