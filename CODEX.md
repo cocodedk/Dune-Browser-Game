@@ -13,7 +13,7 @@ with them, which is the point.
 - Runtime: Node.js 20
 - Language: TypeScript 5
 - UI shell: React 18
-- Game runtime: three.js
+- Game runtime: 2D canvas (three.js is a devDependency, kept for the vehicle-shop rigs and the sprite bake)
 - Bundler: Vite 6
 - Package manager: npm
 - Lint: ESLint flat config
@@ -167,18 +167,8 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 
 Current budget classes:
 
-- `three-core-*.js`: `700_000` bytes
-- `three-addons-*.js`: `200_000` bytes
 - `react-vendor-*.js`: `250_000` bytes
-- `game-*.js`: `200_000` bytes
-- `vehicle-*.js`: `150_000` bytes — one chunk per `vehicle-shop/<name>/` release
-- `character-*.js`: `150_000` bytes — one chunk per `character-shop/<name>/` release
-- `landscape-*.js`: `150_000` bytes — one chunk per `landscape-shop/<name>/` release,
-  each budgeted separately. Usually one chunk; `vite.config.ts`'s `manualChunks` splits
-  a shop's own baked geometry into `landscape-<name>-geo`/`landscape-<name>-index`
-  alongside the default `landscape-<name>` (code + smaller bakes) when a single bake's
-  quantized payload alone would not fit in one chunk (`landscape-cliff`'s massif bake
-  is the first case — see `landscape-shop/cliff/tools/bake/quantize.mjs`).
+- `Map2DContainer-*.js`: `150_000` bytes — the lazy-loaded 2D renderer (map and canvas drawing)
 - fallback `*.js`: `500_000` bytes
 - `public/assets/sprites/` (`SPRITES_MAX_BYTES`): `1_000_000` bytes in total — the
   optional sprite atlas (`atlas.png` plus its `atlas.json` frame map). When both are
@@ -190,7 +180,7 @@ Prefer code-splitting, reducing eager imports, or changing chunk boundaries firs
 
 ## Vite and three.js Notes
 
-- three.js is split into `three-core` and `three-addons` chunks so each can hold its own bundle budget
+- The game build ships no three.js chunk; `npm run build` would budget any stray one under the fallback
 - Import three narrowly (`import { Scene } from 'three'`) so tree shaking works; never `import * as THREE`
 - The map is lazy-loaded via `Map2DContainer`, keeping its chunk out of the title screen's payload; only `src/game-render` may import three (lint, S28)
 

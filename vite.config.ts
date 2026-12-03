@@ -77,37 +77,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Each shop asset ships as its own budgeted chunk (scripts/check-bundle-size.mjs).
-          if (id.includes('/vehicle-shop/')) {
-            return `vehicle-${id.split('/vehicle-shop/')[1].split('/')[0]}`
-          }
-
-          if (id.includes('/character-shop/')) {
-            return `character-${id.split('/character-shop/')[1].split('/')[0]}`
-          }
-
-          if (id.includes('/landscape-shop/')) {
-            const shop = id.split('/landscape-shop/')[1].split('/')[0]
-            // A single bake's Int16/Uint16 payload can still blow the
-            // 150,000-byte budget on its own (landscape-shop/cliff's
-            // massif: 386 KB of plain JSON, still ~192 KB quantized —
-            // tools/bake/quantize.mjs's header has the arithmetic). Its own
-            // named chunk, split from the shop's code and every other bake,
-            // is what CODEX.md's bundle-budget section now documents as the
-            // multi-chunk fallback.
-            if (id.endsWith('BakeIndex.json')) return `landscape-${shop}-index`
-            if (id.endsWith('BakeGeo.json')) return `landscape-${shop}-geo`
-            return `landscape-${shop}`
-          }
-
           if (!id.includes('node_modules')) {
             return undefined
-          }
-
-          // Split three the same way phaser is split, so the budget script can
-          // hold core and addons to separate ceilings.
-          if (id.includes('/node_modules/three/')) {
-            return id.includes('/examples/jsm/') ? 'three-addons' : 'three-core'
           }
 
           if (
