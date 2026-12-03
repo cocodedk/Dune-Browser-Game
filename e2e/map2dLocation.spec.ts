@@ -10,6 +10,8 @@ import { INITIAL_CHARACTERS } from '../src/data/characters'
 // with its hotspots, and the talk hotspot opens the dialogue panel.
 // S15: in conversation the scene stays behind the panel, dimmed, and the
 // panel shows its portrait (label box or PNG).
+// S92: the place's sprite stands large behind the panel as a camp backdrop,
+// and the portrait slot falls back to a drawn frame (role img, named).
 // `?debug=1` attaches __DUNE__.
 
 /** The Morrow is in walking range of Port Lumen at the start, and someone lives there. */
@@ -25,7 +27,7 @@ async function cornerBrightness(page: Page): Promise<number> {
   })
 }
 
-test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue opens', async ({ page }) => {
+test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue opens', async ({ page }, info) => {
   await page.goto('/?view=2d&debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
@@ -51,12 +53,18 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
   await page.waitForFunction(() => window.__DUNE__?.mode === 'conversation')
   await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeVisible()
 
-  // The portrait slot shows a resident's name box (or their PNG, alt = name).
+  // The portrait slot is a resident's drawn frame or their PNG, named either way.
   const names = INITIAL_CHARACTERS.filter(c => c.locationId === TARGET_ID).map(c => c.name.toUpperCase())
   expect(names.length).toBeGreaterThan(0)
-  const portrait = page.getByText(new RegExp(`^(${names.join('|')})$`))
-    .or(page.getByRole('img', { name: new RegExp(names.join('|')) }))
+  const portrait = page.getByRole('img', { name: new RegExp(names.join('|')) })
   await expect(portrait.first()).toBeVisible()
+  // No PNG ships, so the frame is drawn: its canvas has painted pixels.
+  const frame = page.locator('canvas[role="img"]')
+  await expect.poll(() => frame.evaluate((c: HTMLCanvasElement) => {
+    const data = c.getContext('2d')?.getImageData(0, 0, c.width, c.height).data ?? []
+    return Array.from(data).some((v, i) => i % 4 === 3 && v > 0)
+  })).toBe(true)
+  await page.screenshot({ path: info.outputPath('conversation.png') })
   // The location scene is still drawn behind the panel, only darker.
   await expect.poll(() => cornerBrightness(page)).toBeLessThan(litBrightness)
 })

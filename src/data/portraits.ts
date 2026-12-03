@@ -17,6 +17,8 @@
 
 import { CAST_PORTRAITS } from './portraits.cast'
 import { FREMEN_PORTRAITS } from './portraits.fremen'
+import { INITIAL_CHARACTERS } from './characters'
+import { SPEAKER_ARCHETYPES } from './speakerArchetypes'
 
 /** What covers the head — the single biggest silhouette differentiator. */
 export type Headgear = 'hood' | 'scarf' | 'bare' | 'cap' | 'helm'
@@ -103,4 +105,24 @@ export function portraitFor(characterId: string): PortraitDef {
 
 export function portraitCount(): number {
   return Object.keys(PORTRAITS).length
+}
+
+/** An archetype label as a portrait id: lower case, words joined by hyphens. */
+function archetypeId(label: string): string {
+  return label.toLowerCase().replace(/\s+/g, '-')
+}
+
+/**
+ * Speaker name -> portrait id: a character's name gives their character id,
+ * an archetype label ("Village Elder") its own id ("village-elder"). The id
+ * names the PNG slot, public/assets/portraits/<id>.png (data/userPortrait.ts).
+ */
+const SPEAKER_PORTRAIT_IDS: ReadonlyMap<string, string> = new Map([
+  ...INITIAL_CHARACTERS.map((c): [string, string] => [c.name, c.id]),
+  ...SPEAKER_ARCHETYPES.map((a): [string, string] => [a, archetypeId(a)]),
+])
+
+/** The portrait id for a dialogue speaker, or undefined for a name nobody has. */
+export function portraitIdFor(speaker: string): string | undefined {
+  return SPEAKER_PORTRAIT_IDS.get(speaker)
 }

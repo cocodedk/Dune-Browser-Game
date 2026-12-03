@@ -7,13 +7,14 @@
 //
 //   public/assets/portraits/<characterId>.png
 //   - characterId matches data/characters.ts's Character.id (e.g. aurel,
-//     brannock, harrow) — see the README's id/name table.
+//     brannock, harrow) — see the README's id/name table — or, for an
+//     archetype speaker, the id data/portraits.ts's portraitIdFor gives.
 //   - square, 512×512 suggested, face centered and filling most of the frame
 //     (DialoguePortrait.tsx renders it at 64×64 with object-fit: cover).
 //
 // Pure characterId -> candidate URL, so the resolution logic is unit-testable
-// with no DOM. DialoguePanel prefers this image over the procedural
-// portrait; onError falls back to it (see ui/DialoguePortrait.tsx). The
+// with no DOM. DialoguePanel prefers this image over the drawn
+// portrait frame; onError falls back to it (see ui/DialoguePortrait.tsx). The
 // folder ships with the README and a .gitkeep only — no sample binaries —
 // so this always falls back today, exactly as before this chunk.
 

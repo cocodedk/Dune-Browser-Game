@@ -1,62 +1,84 @@
 // src/ui/DialoguePortrait.tsx
-// The named-character portrait slot: a user-supplied image if one exists at
-// public/assets/portraits/<characterId>.png (see data/userPortrait.ts for
-// the exact contract), falling back to the procedural label box DialoguePanel
-// always drew before this chunk. Split out of DialoguePanel.tsx to keep the
-// onError/fallback state local rather than adding another field there, and
-// to keep DialoguePanel under the file-length cap.
+// The speaker's portrait slot: a user-supplied image if one exists at
+// public/assets/portraits/<portraitId>.png (see data/userPortrait.ts for the
+// exact contract, data/portraits.ts's portraitIdFor for the ids), falling
+// back to a portrait frame drawn through drawSprite with the speaker's
+// initials inside. Split out of DialoguePanel.tsx to keep the onError state
+// local and DialoguePanel under the file-length cap.
 //
-// `key={characterId}` at the call site (DialoguePanel.tsx) is load-bearing:
+// `key={portraitId}` at the call site (DialoguePanel.tsx) is load-bearing:
 // it forces a fresh mount — and so a fresh `broken` state — whenever the
-// speaking character changes, so one character's missing image never
-// poisons the next character's chance to load theirs.
+// speaker changes, so one speaker's missing image never poisons the next
+// speaker's chance to load theirs.
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { userPortraitUrl } from '../data/userPortrait'
+import { drawSprite } from './sprites/drawSprite'
 
 interface Props {
-  /** Undefined for a generic (faction-archetype) speaker — always falls back. */
-  characterId?: string
+  /** Undefined when the speaker has no portrait id: always the frame. */
+  portraitId?: string
   color: string
   label: string
 }
 
-export default function DialoguePortrait({ characterId, color, label }: Props) {
+/** The slot's side, in CSS pixels. */
+const PORTRAIT_PX = 64
+const CENTRE_PX = PORTRAIT_PX / 2
+/** The frame's half-side: inside the canvas, leaving room for its line. */
+const FRAME_RADIUS_PX = 30
+const INITIALS_FONT = 'bold 20px system-ui, sans-serif'
+const MAX_INITIALS = 2
+
+/** "CASTELLAN BRANNOCK" -> "CB". */
+function initials(label: string): string {
+  return label.split(/\s+/).filter(Boolean).slice(0, MAX_INITIALS).map(w => w[0]).join('')
+}
+
+function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d')
+    if (!ctx) return
+    ctx.clearRect(0, 0, PORTRAIT_PX, PORTRAIT_PX)
+    drawSprite(ctx, 'portraitFrame', CENTRE_PX, CENTRE_PX, FRAME_RADIUS_PX, color)
+    ctx.font = INITIALS_FONT
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = color
+    ctx.fillText(initials(label), CENTRE_PX, CENTRE_PX)
+  }, [color, label])
+  return (
+    <canvas ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label} style={styles.box} />
+  )
+}
+
+export default function DialoguePortrait({ portraitId, color, label }: Props) {
   const [broken, setBroken] = useState(false)
 
-  if (characterId && !broken) {
+  if (portraitId && !broken) {
     return (
       <img
-        src={userPortraitUrl(characterId)}
+        src={userPortraitUrl(portraitId)}
         alt={label}
         onError={() => setBroken(true)}
-        style={{ ...styles.box, borderColor: color, objectFit: 'cover' as const }}
+        style={{ ...styles.box, ...styles.image, borderColor: color }}
       />
     )
   }
 
-  return (
-    <div style={{ ...styles.box, ...styles.fallback, borderColor: color, color }}>
-      {label}
-    </div>
-  )
+  return <FramePlaceholder color={color} label={label} />
 }
 
 const styles = {
   box: {
-    width: 64,
-    height: 64,
-    border: '2px solid',
-    borderRadius: 4,
+    width: PORTRAIT_PX,
+    height: PORTRAIT_PX,
     flexShrink: 0,
   },
-  fallback: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: 9,
-    fontWeight: 'bold' as const,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.05em',
+  image: {
+    border: '2px solid',
+    borderRadius: 4,
+    objectFit: 'cover' as const,
   },
 }

@@ -7,7 +7,7 @@ import { FACTION_CSS_COLORS } from '../scene/factionColors'
 import { displaySpeaker } from '../game-engine/dialogue/resident'
 import { speakerCharacter } from '../game-engine/dialogue/speakerCharacter'
 import { INITIAL_CHARACTERS } from '../data/characters'
-import { portraitFor } from '../data/portraits'
+import { portraitFor, portraitIdFor } from '../data/portraits'
 import DialoguePortrait from './DialoguePortrait'
 import { styles } from './DialoguePanel.styles'
 
@@ -44,6 +44,9 @@ export default function DialoguePanel() {
     ? speakerCharacter(INITIAL_CHARACTERS, currentDialogueNode.speaker, world.player.location)
     : undefined
   const residentPortrait = speaker ? portraitFor(speaker.id) : undefined
+  // A speaker with no roster card (an archetype nobody lives behind) still
+  // gets a portrait id, so its PNG slot works too.
+  const portraitId = speaker?.id ?? portraitIdFor(currentDialogueNode.speaker)
   const portraitColor = factionId
     ? FACTION_CSS_COLORS[factionId]
     : residentPortrait?.rim ?? '#d4a017'
@@ -73,8 +76,8 @@ export default function DialoguePanel() {
             </div>
           ) : (
             <DialoguePortrait
-              key={speaker?.id ?? portraitLabel}
-              characterId={speaker?.id}
+              key={portraitId ?? portraitLabel}
+              portraitId={portraitId}
               color={portraitColor}
               label={portraitLabel}
             />

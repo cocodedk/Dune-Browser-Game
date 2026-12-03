@@ -1,7 +1,7 @@
 # Character portraits — drop-in slot
 
 The dialogue panel shows a small portrait next to whoever is speaking. By
-default it draws a procedural, colour-coded box. Drop a real image in here
+default it draws a coloured frame with the speaker's initials. Drop a real image in here
 and the game will use it instead, automatically — no code change needed.
 
 ## Where to put a file
@@ -61,6 +61,11 @@ roster, from `src/data/characters.ts`:
 
 Example: to give Lord Aurel Orrin a portrait, add
 `public/assets/portraits/aurel.png`.
+
+A speaker who is a kind of person rather than a named character, with
+nobody from the roster behind them, uses the label in lower case with
+hyphens: `village-elder`, `clan-elder`, `orrin-envoy`,
+`malvane-overseer`, `company-agent`, `runner-chief`.
 
 ## Not covered by this slot
 
