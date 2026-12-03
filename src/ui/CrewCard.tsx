@@ -119,7 +119,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages }: Pr
                 ...(f.id === best?.id ? styles.btnRecommended : {}),
               }}
               onClick={() => order('harvest', f.id, harvestOrderLabel(fieldDisplayName(f.id)), yieldRangeText(range))}
-              title={`${f.remaining.toFixed(0)} left`}
+              title={`${f.remaining.toFixed(0)} glass left in this field`}
             >
               {fieldDisplayName(f.id)}{f.id === best?.id ? ' ★' : ''}
             </button>
