@@ -7,7 +7,10 @@ import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './help
 // the WebMCP feature switched on. Every call goes through the registry
 // (getTools / executeTool); a tool the registry does not list is not proved.
 
-const TOOLS = ['conversation_options', 'describe', 'location_hotspots', 'map_places']
+const TOOLS = [
+  'choose_option', 'conversation_options', 'describe', 'location_hotspots', 'map_places',
+  'pause', 'select_place', 'set_speed', 'speak', 'travel',
+]
 
 /** Long enough for the real-time trip from Arrakeen to Hagg. */
 const TRIP_TIMEOUT_MS = 30000
@@ -40,7 +43,7 @@ async function callTool(page: Page, name: string): Promise<Record<string, unknow
   }, name)
 }
 
-test('the 2D page lists every WebMCP read tool and each call answers its shape', async ({ page }) => {
+test('the 2D page lists every WebMCP tool and each read tool call answers its shape', async ({ page }) => {
   test.setTimeout(TRIP_TIMEOUT_MS * 2)
   await page.goto('/?view=2d&debug=1')
   await enterGameFromTitle(page)

@@ -1,5 +1,5 @@
 // src/ui/webmcp/registerTools.ts
-// Declares the game page's WebMCP read tools (document.modelContext), so an
+// Declares the game page's WebMCP read and action tools (document.modelContext), so an
 // agent in the visitor's browser can read the map, the location and the
 // conversation without scraping the canvas. Silent where the API is missing.
 // Reads the live world and the scene mode only; never changes either.
@@ -10,13 +10,14 @@ import { currentNode } from '../../game-engine/DialogueSystem'
 import { INITIAL_MODE_2D } from '../map2d/modeState'
 import type { SceneModeId } from '../../types'
 import { TOOL_NAMES, describePage, listHotspots, listOptions, listPlaces } from './tools'
+import { actionToolDefs } from './actionTools'
 
-interface ToolDef {
+export interface ToolDef {
   name: string
   description: string
   inputSchema: object
   annotations: { readOnlyHint: boolean }
-  execute: () => Promise<unknown>
+  execute: (input?: unknown) => Promise<unknown>
 }
 
 interface ModelContext {
@@ -56,6 +57,7 @@ export function registerWebMcpTools(): () => void {
     readTool(TOOL_NAMES.options,
       'In conversation mode, gives the speaker, their line and the replies the player can pick; in any other mode answers available false.',
       () => listOptions(currentNode(), mode)),
+    ...actionToolDefs(),
   ]
   for (const def of defs) {
     // One refusal must not stop the rest, and must never reach the page.
