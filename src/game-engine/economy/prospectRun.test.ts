@@ -73,4 +73,19 @@ describe('runProspectDay: hidden sietch finds', () => {
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('sietch')
   })
+
+  it('repeated finds discover every hidden place, clan-owned ones first', () => {
+    const hiddenIds = world.villages.filter(v => !v.discovered).map(v => v.id)
+    const clanCount = world.villages.filter(v => !v.discovered && v.owner === 'clans').length
+    expect(hiddenIds.length).toBeGreaterThan(clanCount)
+    const order: string[] = []
+    for (let i = 0; i < hiddenIds.length; i++) {
+      world.flags['finds.saint_ebba'] = 0 // past the region's find cap; this test is about reveal order
+      const before = new Set(world.villages.filter(v => v.discovered).map(v => v.id))
+      runProspectDay(queuedRng([0.99, 0.0, 0.99]))
+      order.push(...world.villages.filter(v => v.discovered && !before.has(v.id)).map(v => v.owner))
+    }
+    expect(world.villages.every(v => v.discovered)).toBe(true)
+    expect(order.slice(0, clanCount).every(o => o === 'clans')).toBe(true)
+  })
 })

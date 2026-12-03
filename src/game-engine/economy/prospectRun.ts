@@ -53,9 +53,11 @@ export function runProspectDay(rng: RngService): void {
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
     if (outcome.kind === 'nothing') continue
 
-    // A sietch find reveals a hidden pledgeable (clan-owned) place; with none
-    // left it is no find at all, so no count and no message.
+    // A sietch find reveals a hidden place: clan-owned (pledgeable) ones first,
+    // then any other in list order, so every hidden place stays findable.
+    // With none left it is no find at all, so no count and no message.
     const hidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
+      ?? world.villages.find(v => !v.discovered)
     if (outcome.kind === 'sietch' && !hidden) continue
 
     world.flags[`finds.${regionId}`] = regionFinds(regionId) + 1
