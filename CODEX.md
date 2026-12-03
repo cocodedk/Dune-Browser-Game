@@ -128,8 +128,9 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
   (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`; the title screen is the same in
   both views). Specs that open `?view=2d` themselves and the play scripts (`e2e/play/`) run
   in `chromium` only (`VIEW_2D_ONLY_SPECS` in `playwright.config.ts`). Expected count
-  (S124): 42 in `chromium`, 35 in `view-3d`, 77 in all; `npx playwright test --list`
-  prints it, and a different number means a spec was added or skipped. `--project=<name>` runs one
+  (S124): 42 in `chromium`, 35 in `view-3d`, 77 in all, counting runtime skips;
+  `npx playwright test --list --project=<name>` prints one project's total, and a different
+  number means a test was added, removed or ignored. `--project=<name>` runs one project
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too
