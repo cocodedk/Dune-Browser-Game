@@ -29,6 +29,7 @@ import { registerWebMcpTools } from './webmcp/registerTools'
 import type { SceneModeId, Village, WorldState } from '../types'
 import { activateHotspot, drawLocationScene, showsLocationScene, spotsAt } from './scene2d/locationScene'
 import { hotspotAtPoint } from './scene2d/hotspotHit'
+import { drawConversationScene, showsConversationScene } from './scene2d/conversationScene'
 
 /** A click this close to a marker's centre picks it. */
 export const PICK_RADIUS_PX = 18
@@ -48,9 +49,15 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
   return best
 }
 
-/** A location shows its own scene; every other mode shows the map. */
+/** The map and its markers are hidden behind a location or conversation scene. */
+function mapHidden(world: WorldState, mode: SceneModeId): boolean {
+  return showsLocationScene(world, mode) || showsConversationScene(world, mode)
+}
+
+/** A location shows its own scene, a conversation that scene dimmed; other modes show the map. */
 function paint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId): void {
   if (showsLocationScene(world, mode)) return drawLocationScene(canvas, world)
+  if (showsConversationScene(world, mode)) return drawConversationScene(canvas, world)
   drawMap(canvas, world.villages, world.time)
   drawPlayerMarker(canvas, world)
 }
@@ -69,9 +76,9 @@ export default function Map2DContainer() {
   useEffect(() => {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
-    // No map markers are drawn while the location scene shows.
+    // No map markers are drawn while a location or conversation scene shows.
     wireDebugExtras2d(debug, () => canvasRef.current,
-      () => (showsLocationScene(world, modeRef.current) ? [] : world.villages))
+      () => (mapHidden(world, modeRef.current) ? [] : world.villages))
     wireDebugSources(debug)
     initLoop()
     const audio = startAmbientAudio()
@@ -137,6 +144,7 @@ export default function Map2DContainer() {
         if (spot) activateHotspot(spot.id, applyRef.current)
         return
       }
+      if (showsConversationScene(world, modeRef.current)) return
       const id = pickNearest(canvas, world.villages, x, y)
       if (id) dispatchPick(id)
     }
