@@ -3,7 +3,7 @@ import type { DesertSite } from './game-engine/desert/sites';
 import type { WreckState } from './game-engine/wreck/types'
 import type { TitheState, PendingSettlement } from './game-engine/tithe/tithe'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
-import type { RegionEcology } from './game-engine/ecology/ecology'
+import type { RegionReturn } from './game-engine/theReturn/theReturn'
 import type { FortState } from './game-engine/acts/endgame'
 import type { TroopGroup, GlassField, Equipment } from './game-engine/troops/types'
 import type { RngState } from './game-engine/rng/rng'
@@ -118,7 +118,7 @@ export interface WorldState {
   /** First-class narrative state — not a story flag, so it stays typed. */
   act: ActId;
   ending: EndingId | null;
-  ecology: RegionEcology[];
+  returnState: RegionReturn[];
   forts: FortState[];
   /** Grey storms on the map, moved once a day (game-engine/grey/storms.ts). */
   storms: Storm[];

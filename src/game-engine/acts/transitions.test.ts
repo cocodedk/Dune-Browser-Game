@@ -19,7 +19,7 @@ function view(overrides: Partial<ActWorldView> = {}): ActWorldView {
     charisma: 20,
     patience: 3,
     raidsRepelled: 0,
-    maxRegionVegetation: 0,
+    maxRegionWater: 0,
     fortsDestroyed: 0,
     capitalFortDestroyed: false,
     palaceHeld: true,
@@ -52,7 +52,7 @@ describe('act 1 exit', () => {
 
 describe('later act exits', () => {
   it('gates act 2 on raids, greening and charisma together', () => {
-    const nearly = view({ act: 'act2', raidsRepelled: 2, maxRegionVegetation: 30, charisma: 49 })
+    const nearly = view({ act: 'act2', raidsRepelled: 2, maxRegionWater: 30, charisma: 49 })
     expect(evaluateActTransition(nearly)).toBeNull()
     expect(evaluateActTransition({ ...nearly, charisma: 50 })).toBe('act3')
   })

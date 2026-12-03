@@ -71,7 +71,7 @@ describe('driftMorale', () => {
   })
 
   it('respects a floor above neutral', () => {
-    // Region vegetation >= 30 raises the floor (Stage 16).
+    // Region water >= 30 raises the floor (Stage 16).
     const s = driftMorale(state({ morale: 40 }), 60)
     expect(s.morale).toBeGreaterThanOrEqual(60)
   })

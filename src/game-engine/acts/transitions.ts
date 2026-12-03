@@ -34,7 +34,7 @@ export interface ActWorldView {
   charisma: number
   patience: number
   raidsRepelled: number
-  maxRegionVegetation: number
+  maxRegionWater: number
   fortsDestroyed: number
   capitalFortDestroyed: boolean
   palaceHeld: boolean
@@ -72,7 +72,7 @@ export function evaluateActTransition(view: ActWorldView): ActId | null {
 
     case 'act2':
       return view.raidsRepelled >= 2 &&
-        view.maxRegionVegetation >= 30 &&
+        view.maxRegionWater >= 30 &&
         view.charisma >= 50
         ? 'act3'
         : null

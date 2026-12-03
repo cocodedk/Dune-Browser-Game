@@ -90,8 +90,8 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     forts: INITIAL_FORTS.map(f => ({ ...f })),
     storms: [],
     desertSites: generateSites(DESERT_SEED),
-    ecology: (regionsData as unknown as Region[]).map(r => ({
-      regionId: r.id, vegetation: 0, windtraps: 0,
+    returnState: (regionsData as unknown as Region[]).map(r => ({
+      regionId: r.id, water: 0, springs: 0,
     })),
     rng: { seed, step: 0 },
     // A fresh campaign has processed no day yet — see types.ts's

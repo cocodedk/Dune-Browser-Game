@@ -1,5 +1,5 @@
 // src/game-engine/economy/upkeepRun.ts
-// The two quiet daily runs: planting and drill.
+// The two quiet daily runs: the Return and drill.
 //
 // Neither produces glass. Both are the player choosing to spend crews on
 // something other than income, which is the decision the whole middle game
@@ -9,13 +9,13 @@ import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { trainDay } from '../combat/resolve'
 import {
-  ecologyDay, SETTLED_THRESHOLD, GREEN_THRESHOLD,
-} from '../ecology/ecology'
+  returnDay, SETTLED_THRESHOLD, GREEN_THRESHOLD,
+} from '../theReturn/theReturn'
 import { carriedKinds } from './carried'
 
-/** One day of planting for every region with crews on ecology work. */
-export function runEcologyDay(): void {
-  world.ecology = world.ecology.map(region => {
+/** One day of the Return for every region with crews on Return work. */
+export function runReturnDay(): void {
+  world.returnState = world.returnState.map(region => {
     const crews = world.troopGroups.filter(
       g => g.task === 'ecology' &&
            g.changeoverDaysLeft === 0 &&
@@ -28,15 +28,15 @@ export function runEcologyDay(): void {
       : 0
     const hasBulbs = crews.some(g => carriedKinds(g.id).includes('bulb_cache'))
 
-    const before = region.vegetation
+    const before = region.water
     const place = world.regions.find(r => r.id === region.regionId)?.name ?? region.regionId
-    const after = ecologyDay(region, workers, skill, hasBulbs)
+    const after = returnDay(region, workers, skill, hasBulbs)
 
     // Announce the thresholds, since their effects are otherwise invisible.
-    if (before < SETTLED_THRESHOLD && after.vegetation >= SETTLED_THRESHOLD) {
+    if (before < SETTLED_THRESHOLD && after.water >= SETTLED_THRESHOLD) {
       pushEvent('glass_shipment_received', `Water returns to ${place}.`)
     }
-    if (before < GREEN_THRESHOLD && after.vegetation >= GREEN_THRESHOLD) {
+    if (before < GREEN_THRESHOLD && after.water >= GREEN_THRESHOLD) {
       pushEvent(
         'glass_shipment_received',
         `${place} holds water now. No glass will grow here again.`,

@@ -34,11 +34,11 @@ function actView(): ActWorldView {
     patience: world.tithe.patience,
     raidsRepelled: typeof world.flags['raids.repelled'] === 'number'
       ? (world.flags['raids.repelled'] as number) : 0,
-    maxRegionVegetation: maxVegetation(world.ecology),
+    maxRegionWater: maxWater(world.returnState),
     fortsDestroyed: destroyedCount(world.forts),
     capitalFortDestroyed: capitalDestroyed(world.forts),
     palaceHeld: true,
-    greenRegions: greenRegionCount(world.ecology),
+    greenRegions: greenRegionCount(world.returnState),
     averagePledgedLoyalty: averagePledgedWreckLoyalty(world.wrecks),
     countdownExpired: false,
   }
@@ -51,7 +51,7 @@ import { evaluateEnding, evaluateActTransition, actTitheMultiplier, actNumber } 
 import { onActTransition } from '../tithe/tithe'
 import type { ActWorldView, EndingId } from '../acts/transitions'
 import type { WreckState } from '../wreck/types'
-import { greenRegionCount, maxVegetation } from '../ecology/ecology'
+import { greenRegionCount, maxWater } from '../theReturn/theReturn'
 import { destroyedCount, capitalDestroyed } from '../acts/endgame'
 
 /**
