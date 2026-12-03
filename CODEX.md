@@ -123,8 +123,9 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview`, every spec twice: the
-  `chromium` project as each spec opens the game, and the `view-2d` project with `?view=2d`
-  appended (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`). `--project=<name>` runs one
+  `chromium` project as each spec opens the game, and the `view-2d` project, which enters the
+  game with `?view=2d` (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`; the title screen is
+  the same in both views). `--project=<name>` runs one
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too

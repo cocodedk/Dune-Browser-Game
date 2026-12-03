@@ -10,9 +10,9 @@ import { withProjectView } from './viewProject'
 
 /**
  * Click through the title screen's New Campaign path, assuming the page is
- * already on a loaded '/' (or '/?debug=1'). Does not navigate itself, so a
- * caller that needs the raw goto() Response (status-code assertions,
- * ?debug=1 query params) keeps that call under its own control.
+ * already on a loaded '/' (or '/?debug=1'). Navigates only under the 2D
+ * project, to reload a page opened without ?view=2d; a caller that needs
+ * the raw goto() Response opens its URL through projectUrl instead.
  *
  * The 2s wait is the same buffer every pre-title test in this suite already
  * used after page.goto('/') — the title's own async step (newGame's
@@ -57,7 +57,7 @@ export async function enterGame(
   page: Page,
   difficulty: 'Easy' | 'Normal' | 'Hard' = 'Normal',
 ): Promise<Response | null> {
-  const response = await page.goto('/')
+  const response = await page.goto(projectUrl('/'))
   await enterGameFromTitle(page, difficulty)
   return response
 }
