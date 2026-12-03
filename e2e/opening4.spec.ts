@@ -71,8 +71,8 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await expect(page.locator('text=Pledge here')).toBeVisible()
 })
 
-// Row (c): "Orders prospecting without a skiff | Refuse before
-// confirmation and identify the equipment/location path." CrewCard.tsx's
+// Row (c), on prospecting without a skiff (the spec says thopter): refuse
+// before confirmation and identify the equipment/location path. CrewCard.tsx's
 // order() now runs the same read-only checkAssign the command itself would,
 // BEFORE opening ConfirmModal — this proves that through production UI, not
 // just the command-layer unit test (assignCrewCommand.fixtures.test.ts's

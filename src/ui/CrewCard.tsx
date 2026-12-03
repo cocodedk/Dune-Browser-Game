@@ -51,8 +51,8 @@ function statusText(group: TroopGroup, field: GlassField | undefined): string {
 
 export default function CrewCard({ group, glassFields, equipment, villages }: Props) {
   const [pending, setPending] = useState<PendingOrder | null>(null)
-  // 03-opening-experience.md "Recovery and refusal behavior": "Orders
-  // prospecting without a skiff | Refuse before confirmation." An inline
+  // 03-opening-experience.md "Recovery and refusal behavior": a prospect
+  // order without a skiff is refused before confirmation. An inline
   // message, not the ConfirmModal — that modal is reserved for a legal
   // order actually about to fire (its own changeover consequence), not a
   // refusal the player cannot proceed past.
