@@ -13,8 +13,8 @@
 import { useEffect, useState } from 'react'
 import { EventBus } from '../EventBus'
 import { palette } from './theme'
-import { CENTER_FRAME_WIDTH_CSS, CENTER_LAYER } from './CenterFrame'
-import { TOAST_TOP_CSS } from './centreBand'
+import { CENTER_FRAME_WIDTH_CSS, CENTER_LAYER, useOpenBoxBottom } from './CenterFrame'
+import { BAND_CLEARANCE_PX, TOAST_TOP_CSS } from './centreBand'
 import { toastDurationMs, MAX_VISIBLE } from './toastPolicy'
 import type { GameEvent } from '../types'
 
@@ -30,6 +30,7 @@ const FADE_MS = 320
 
 export default function EventToasts() {
   const [toasts, setToasts] = useState<Toast[]>([])
+  const boxBottom = useOpenBoxBottom()
 
   useEffect(() => {
     // Timers are tracked so unmount cancels them; a setState after unmount is
@@ -66,7 +67,7 @@ export default function EventToasts() {
   if (toasts.length === 0) return null
 
   return (
-    <div style={styles.layer} aria-live="polite">
+    <div style={{ ...styles.layer, top: boxBottom === null ? TOAST_TOP_CSS : boxBottom + BAND_CLEARANCE_PX }} aria-live="polite">
       {toasts.map(t => (
         <div key={t.id} data-message="" style={{ ...styles.toast, opacity: t.leaving ? 0 : 1 }}>
           {t.message}
@@ -91,13 +92,16 @@ const styles = {
    * left only 58px for a ~104px banner. centreBand.ts owns that arithmetic
    * for both surfaces and centreBand.test.ts pins it.
    *
+   * While a box is open the column starts just under the lowest one
+   * instead (Saltglass S141): over its top edge it hid the speaker's name
+   * and portrait.
+   *
    * pointerEvents none is load-bearing. The map is this game's primary control
    * surface and a transparent div over the middle of it would eat clicks on
    * exactly the wrecks the message is usually about.
    */
   layer: {
     position: 'fixed' as const,
-    top: TOAST_TOP_CSS,
     left: 0,
     width: '100%',
     display: 'flex',
