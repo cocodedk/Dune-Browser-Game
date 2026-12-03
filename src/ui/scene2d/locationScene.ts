@@ -12,6 +12,7 @@ import type { EngineSignal } from '../../game-render/core/SceneModes'
 import { HOTSPOT_RADIUS_PX, hotspotToCanvas } from './hotspotHit'
 import type { SceneModeId, WorldState } from '../../types'
 import { palette } from '../theme'
+import { drawSprite } from '../sprites/drawSprite'
 
 const LOCATION_MODE: SceneModeId = 'location'
 const TRAVELING_STATE = 'traveling'
@@ -24,8 +25,6 @@ const TITLE_FONT = '600 22px system-ui, sans-serif'
 const TITLE_TOP_PX = 36
 const LABEL_FONT = '600 14px system-ui, sans-serif'
 const LABEL_GAP_PX = 8
-const RING_PX = 2
-const SPOT_FILL = 'rgba(13, 9, 6, 0.6)'
 
 /**
  * Whether the location scene shows. A skipped flight enters location mode
@@ -80,13 +79,7 @@ export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState):
   ctx.font = LABEL_FONT
   for (const spot of spotsAt(world)) {
     const p = hotspotToCanvas(spot, width, height)
-    ctx.beginPath()
-    ctx.arc(p.x, p.y, HOTSPOT_RADIUS_PX, 0, Math.PI * 2)
-    ctx.fillStyle = SPOT_FILL
-    ctx.fill()
-    ctx.lineWidth = RING_PX
-    ctx.strokeStyle = palette.amberGlass
-    ctx.stroke()
+    drawSprite(ctx, 'hotspot', p.x, p.y, HOTSPOT_RADIUS_PX)
     ctx.fillStyle = palette.text
     ctx.fillText(spot.label, p.x, p.y + HOTSPOT_RADIUS_PX + LABEL_GAP_PX)
   }
