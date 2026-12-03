@@ -9,8 +9,9 @@ describe('dayWords', () => {
     expect(dayLabel(12 * DAY_SECONDS + DAY_SECONDS / 2)).toBe('12½')
   })
 
-  it('rounds a span to half-days, never below half a day', () => {
-    expect(durationLabel(6)).toBe('half a day')
+  it('rounds a span to half-days, and says when it is shorter', () => {
+    expect(durationLabel(6)).toBe('under half a day')
+    expect(durationLabel(DAY_SECONDS / 2)).toBe('half a day')
     expect(durationLabel(DAY_SECONDS)).toBe('1 day')
     expect(durationLabel(1.5 * DAY_SECONDS)).toBe('1½ days')
     expect(durationLabel(3 * DAY_SECONDS)).toBe('3 days')

@@ -102,7 +102,7 @@ export function startTravel(targetId: VillageId): void {
   player.arrivalTime = world.time + time;
 
   const target = world.villages.find(v => v.id === targetId);
-  pushEvent('travel_start', `\ud83d\udc2a Traveling to ${target?.name ?? targetId}...`);
+  pushEvent('travel_start', `Traveling to ${target?.name ?? targetId}...`);
 }
 
 export function checkTravelArrival(): void {
@@ -117,7 +117,7 @@ export function checkTravelArrival(): void {
   player.travelTarget = null;
 
   const village = world.villages.find(v => v.id === arrivedAt);
-  pushEvent('travel_complete', `\u2705 Arrived at ${village?.name ?? arrivedAt}.`);
+  pushEvent('travel_complete', `Arrived at ${village?.name ?? arrivedAt}.`);
 
   // W3h (acceptance-4 failure at Hagg): mirrors 'dialogue:started''s own
   // selection write (DialogueSystem.ts) for every arrival, not only the

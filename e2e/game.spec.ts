@@ -162,9 +162,9 @@ test('a production pick action emits a logged event', async ({ page }) => {
   await page.evaluate(() => window.__DUNE__?.pick('port_lumen'))
   await page.waitForTimeout(500)
 
-  // A timestamp marker (number followed by "s") is present in an event
-  // entry once the dialogue_start event lands in EventLog.
-  await expect(page.locator('text=/\\d+s/').first()).toBeVisible()
+  // A day marker ("day" and a number) is present in an event entry once
+  // the dialogue_start event lands in EventLog.
+  await expect(page.locator('text=/^day \\d+½?$/').first()).toBeVisible()
 
   // Into test-results/, which is gitignored and is where Playwright already
   // puts its own artifacts. This wrote to the repository root on every run, so

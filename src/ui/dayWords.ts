@@ -11,9 +11,10 @@ export function dayLabel(seconds: number): string {
   return seconds % DAY_SECONDS >= HALF_DAY_SECONDS ? `${day}${HALF_MARK}` : `${day}`
 }
 
-/** A span of game time to the nearest half-day, at least half a day: "half a day", "1 day", "1½ days". */
+/** A span of game time to the nearest half-day: "under half a day", "half a day", "1 day", "1½ days". */
 export function durationLabel(seconds: number): string {
-  const halves = Math.max(1, Math.round(seconds / HALF_DAY_SECONDS))
+  if (seconds < HALF_DAY_SECONDS) return 'under half a day'
+  const halves = Math.round(seconds / HALF_DAY_SECONDS)
   if (halves === 1) return 'half a day'
   const whole = Math.floor(halves / 2)
   const amount = halves % 2 === 0 ? `${whole}` : `${whole}${HALF_MARK}`

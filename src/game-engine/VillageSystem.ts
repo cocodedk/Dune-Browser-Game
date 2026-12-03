@@ -16,12 +16,12 @@ export function checkOwnershipTransition(village: Village): void {
   if (village.owner === 'pantowns' && village.loyalty >= 60) {
     village.owner = 'player';
     village.status = 'friendly';
-    pushEvent('alliance_offer', `🤝 ${village.name} has joined your cause.`);
+    pushEvent('alliance_offer', `${village.name} has joined your cause.`);
   } else if (village.owner === 'malvane' && village.loyalty >= 75) {
     // Village defects from Harkonnen through diplomacy
     village.owner = 'player';
     village.status = 'friendly';
-    pushEvent('alliance_offer', `🤝 ${village.name} defected from House Malvane — they stand with you!`);
+    pushEvent('alliance_offer', `${village.name} defected from House Malvane — they stand with you!`);
   }
 }
 
