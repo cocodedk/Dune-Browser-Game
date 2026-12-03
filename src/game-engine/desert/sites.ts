@@ -9,7 +9,7 @@
 // seed rather than random at discovery time, so the same game always holds the
 // same secrets and a save can be reloaded without the desert reshuffling.
 
-export type SiteKind = 'spice_blow' | 'wreck' | 'outcrop' | 'cache'
+export type SiteKind = 'glass_seam' | 'hulk' | 'outcrop' | 'cache'
 
 export interface DesertSite {
   id: string
@@ -37,10 +37,10 @@ export interface SiteYield {
 const KIND_YIELD: Record<SiteKind, Omit<SiteYield, 'message'>> = {
   // A fresh blow: the richest thing in the desert, and the loudest. Worms
   // come to a blow, which is the whole reason it is still there to find.
-  spice_blow: { spice: 260, salvage: null, dangerous: true },
+  glass_seam: { spice: 260, salvage: null, dangerous: true },
   // Someone else's harvester, half-swallowed. The Harkonnens lost a great
   // many of these and did not go back for them.
-  wreck: { spice: 40, salvage: 'harvester', dangerous: false },
+  hulk: { spice: 40, salvage: 'harvester', dangerous: false },
   // Bare rock. Worthless and safe, which on Arrakis makes it valuable: a
   // crew can camp here without drumming the sand.
   outcrop: { spice: 0, salvage: null, dangerous: false },
@@ -49,8 +49,8 @@ const KIND_YIELD: Record<SiteKind, Omit<SiteYield, 'message'>> = {
 }
 
 const MESSAGES: Record<SiteKind, string> = {
-  spice_blow: 'A blow, still steaming. Take it fast or not at all.',
-  wreck: 'A harvester, half-swallowed. The crew did not get out.',
+  glass_seam: 'A blow, still steaming. Take it fast or not at all.',
+  hulk: 'A harvester, half-swallowed. The crew did not get out.',
   outcrop: 'Bare rock in an ocean of sand. A crew can sleep here.',
   cache: 'A sealed cache. Clan water, and someone will miss it.',
 }
@@ -78,8 +78,8 @@ export function generateSites(seed: number, count = 14): DesertSite[] {
   // The two old wormsign slots are outcrops (S38: no worms in the Grey), kept
   // in place so every other site keeps its kind. Both yield nothing.
   const kinds: SiteKind[] = [
-    'spice_blow', 'wreck', 'outcrop', 'outcrop', 'cache',
-    'wreck', 'outcrop', 'spice_blow', 'outcrop', 'outcrop',
+    'glass_seam', 'hulk', 'outcrop', 'outcrop', 'cache',
+    'hulk', 'outcrop', 'glass_seam', 'outcrop', 'outcrop',
   ]
 
   const sites: DesertSite[] = []
