@@ -1,7 +1,6 @@
 // src/types.ts — All shared types for the Dune Browser Game PoC
 import type { DesertSite } from './game-engine/desert/sites';
 import type { SietchState } from './game-engine/sietch/types'
-import type { FactionProfile } from './game-engine/faction/types'
 import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
@@ -53,11 +52,6 @@ export interface Player {
   prescience: PrescienceLevel;
 }
 
-export interface AITimer {
-  nextDecisionAt: number;
-  lastDecision: AIDecision | null;
-}
-
 export type GameEventType =
   | 'alliance_offer' | 'betrayal' | 'attack' | 'dialogue_start' | 'dialogue_end'
   | 'village_selected' | 'travel_start' | 'travel_complete'
@@ -94,7 +88,6 @@ export interface WorldState {
   lastProcessedDay: number | null;
   villages: Village[];
   player: Player;
-  aiTimers: Record<string, AITimer>;
   dialogue: DialogueState | null;
   events: GameEvent[];    // ring buffer — keep last 20
   goalAchieved: boolean;
@@ -105,7 +98,6 @@ export interface WorldState {
   // The spiceTripleCredit/sietchPayoutLoop baseline characterization tests
   // that used to pin the last non-test constructors were themselves deleted
   // in WP02e, closing the reason the field stayed optional instead of gone.
-  factionProfiles: FactionProfile[];
   regions: Region[];
   sietches: SietchState[];
   difficulty: Difficulty;
@@ -154,18 +146,6 @@ export interface WormSighting {
   /** Engine time in seconds. */
   atTime: number;
 }
-
-export interface AIDecision {
-  action: 'attack' | 'ally' | 'ignore';
-  targetVillageId: VillageId;
-  reason: string;
-}
-
-// Faction simulation types live in game-engine/faction/types.ts (200-line cap).
-export type {
-  FactionType, Resources, StrategyProfile, Relation,
-  GoalStatus, FactionGoal, FactionProfile, Goal,
-} from './game-engine/faction/types';
 
 // The EventBus contract lives in its own module, re-exported so every
 // existing import keeps working.

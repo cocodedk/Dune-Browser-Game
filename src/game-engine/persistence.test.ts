@@ -29,23 +29,10 @@ describe('persistence serialization', () => {
     expect(restored.events).toHaveLength(0);
   });
 
-  it('preserves faction profile structure', () => {
+  it('preserves null dialogue', () => {
     const state = createInitialState();
     const json = serializeWorld(state);
     const restored = deserializeWorld(json);
-    expect(restored.factionProfiles).toHaveLength(state.factionProfiles.length);
-    const original = state.factionProfiles[0];
-    const restoredFp = restored.factionProfiles[0];
-    expect(restoredFp.id).toBe(original.id);
-    expect(restoredFp.name).toBe(original.name);
-    expect(restoredFp.type).toBe(original.type);
-  });
-
-  it('preserves AI timers and null dialogue', () => {
-    const state = createInitialState();
-    const json = serializeWorld(state);
-    const restored = deserializeWorld(json);
-    expect(restored.aiTimers).toEqual(state.aiTimers);
     expect(restored.dialogue).toBeNull();
   });
 

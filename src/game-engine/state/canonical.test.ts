@@ -33,12 +33,6 @@ describe('serializeCanonical', () => {
     expect(json).not.toContain('goalAchieved')
   })
 
-  it('omits factionProfiles (WP02f: static quarantined-sandbox content, reseeded on load, never persisted)', () => {
-    const world = createInitialState()
-    expect(world.factionProfiles.length).toBeGreaterThan(0) // sanity: the field is populated in memory
-    expect(serializeCanonical(world)).not.toContain('factionProfiles')
-  })
-
   it('omits paused (W3i: derived/transient, same "Campaign status" precedent as goalAchieved — a save must not carry the manual pause into the next load)', () => {
     const world = createInitialState()
     world.paused = true

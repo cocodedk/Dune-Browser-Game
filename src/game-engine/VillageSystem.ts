@@ -8,11 +8,7 @@ import type { Village } from '../types';
 // day, village.spice += village.productionRate fed collectPlayerSpice's 10%
 // skim straight into world.player.spice, duplicating crew harvest. The
 // functions below have live production callers OUTSIDE the day loop
-// (TravelSystem.checkTravelArrival, DialogueSystem.applyEffect) or are kept
-// compilable only because AISystem.ts still imports them — nothing calls
-// AISystem from the campaign path (WP01 quarantine), so harkonnenAttack/
-// harkonnenBribe are unreachable in production today, but AISystem.test.ts
-// pins their behavior and is outside this package's scope to edit.
+// (TravelSystem.checkTravelArrival, DialogueSystem.applyEffect).
 
 // Check if a loyalty change should flip village ownership.
 // Called after any loyalty mutation (dialogue effects, visits).
@@ -35,30 +31,4 @@ export function visitVillage(villageId: string): void {
   if (!village) return;
   village.loyalty = Math.min(100, village.loyalty + 5);
   checkOwnershipTransition(village);
-}
-
-// Harkonnen attacks a village — reduce loyalty and take ownership
-export function harkonnenAttack(villageId: string): void {
-  const village = world.villages.find(v => v.id === villageId);
-  if (!village) return;
-  village.loyalty = Math.max(0, village.loyalty - 25);
-  if (village.loyalty < 30 && village.owner === 'player') {
-    village.owner = 'harkonnen';
-    village.status = 'neutral';
-    pushEvent('attack', `⚔ Harkonnen forces seized ${village.name}!`);
-  } else {
-    pushEvent('attack', `⚔ Harkonnen forces attacked ${village.name}. Loyalty –25.`);
-  }
-}
-
-// Harkonnen bribes a village — cause betrayal
-export function harkonnenBribe(villageId: string): void {
-  const village = world.villages.find(v => v.id === villageId);
-  if (!village || village.owner !== 'player') return;
-  village.loyalty = Math.max(0, village.loyalty - 30);
-  if (village.loyalty < 40) {
-    village.owner = 'neutral';
-    village.status = 'neutral';
-    pushEvent('betrayal', `💀 ${village.name} betrayed you — Harkonnen gold.`);
-  }
 }

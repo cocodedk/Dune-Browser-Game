@@ -71,7 +71,6 @@ describe('parityHash', () => {
     expect(view).toHaveProperty('flags')
     // Inherited from toCanonicalState — still excluded here too.
     expect(view).not.toHaveProperty('goalAchieved')
-    expect(view).not.toHaveProperty('factionProfiles')
     expect(view).not.toHaveProperty('paused')
   })
 })

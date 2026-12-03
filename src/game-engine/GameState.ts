@@ -1,7 +1,6 @@
 import type { WorldState, Village, Region, Difficulty } from '../types';
 import { INITIAL_VILLAGES } from '../data/villages';
 import { INITIAL_SIETCHES } from '../data/sietches';
-import { seedFactionProfiles } from '../data/factionProfiles';
 import regionsData from '../data/regions.json';
 import { createQuotaState } from './quota/quota';
 import { getDifficultyConfig } from './difficulty';
@@ -56,9 +55,6 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
       spice: 60,
       prescience: 0,
     },
-    aiTimers: {
-      harkonnen: { nextDecisionAt: 10, lastDecision: null },
-    },
     dialogue: null,
     events: [],
     goalAchieved: false,
@@ -66,17 +62,12 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     // win-condition check that used to read it was removed from GameLoop's
     // campaign day path in WP01 (legacy-authority-inventory.md category 3),
     // and no field remains to seed here.
-    // Static, quarantined-sandbox content — not persisted (see
-    // data/factionProfiles.ts's doc for why); every load reseeds fresh the
-    // same way a New Game already does.
-    factionProfiles: seedFactionProfiles(),
     regions: (regionsData as unknown as Region[]).map(r => ({ ...r })),
     // crewIds is copied, not aliased — spreading a plain `{ ...s }` would
     // share one array per seed entry across every createInitialState() call
     // (New Game, a reset, a test fixture), so a future mutation to one run's
     // sietch.crewIds (W2b's pledge chain) would leak into every other run
-    // built from the same seed module. factionProfiles above takes the same
-    // precaution for its nested relations/goals.
+    // built from the same seed module.
     sietches: INITIAL_SIETCHES.map(s => ({ ...s, crewIds: [...(s.crewIds ?? [])] })),
     difficulty,
     scoutedDefense: {},

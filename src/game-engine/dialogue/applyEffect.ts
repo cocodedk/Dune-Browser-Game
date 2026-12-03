@@ -104,13 +104,9 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
     world.flags[key] = true;
   }
   // effect.reputationAction is accepted-but-ignored (WP02e): the faction
-  // reputation write (WP01-audit residue) dies with the quarantined faction
-  // simulation it fed (legacy-authority-inventory.md category 1 — "Do not
-  // call in campaign"; 02's "Current conflicts to retire"). The field stays
-  // on DialogueEffect and every authored reputationAction stays in
-  // src/data/ untouched, for the same smaller-diff reason as influenceDelta
-  // above — nothing reachable reads world.factionProfiles once FactionPanel
-  // is unmounted (category 1's own panel-removal row).
+  // simulation it fed was cut in S34. The field stays on DialogueEffect and
+  // every authored reputationAction stays in src/data/ untouched, for the
+  // same smaller-diff reason as influenceDelta above.
   // attemptRitual re-checks its own gate (act, charisma, forts, uses-left)
   // and refuses silently-to-the-caller (it pushes its own event) rather than
   // trusting the choice was only offered when eligible — the same defence

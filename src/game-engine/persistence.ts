@@ -2,7 +2,6 @@ import type { WorldState } from '../types';
 import { toCanonicalState } from './state/canonical';
 import { SCHEMA_VERSION } from './state/schema';
 import type { CanonicalSaveEnvelope, StoredSave } from './state/schema';
-import { seedFactionProfiles } from '../data/factionProfiles';
 import { writeRaw, readRaw, deleteRaw } from './saveStore';
 import { DAY_SECONDS } from './TimeSystem';
 
@@ -31,8 +30,8 @@ function readState(save: StoredSave | undefined): WorldState | null {
 /**
  * Turn a stored envelope into a loadable WorldState, or null for no save.
  * Derived values are rebuilt, never trusted from disk: `goalAchieved` from
- * `ending`, `factionProfiles` from the static seed, and `paused` forced
- * to false so a save taken mid-pause never restores frozen.
+ * `ending`, and `paused` forced to false so a save taken mid-pause never
+ * restores frozen.
  */
 export function fromEnvelope(save: StoredSave | undefined): WorldState | null {
   const state = readState(save);
@@ -41,7 +40,6 @@ export function fromEnvelope(save: StoredSave | undefined): WorldState | null {
     ...state,
     goalAchieved: state.ending !== null,
     pendingSettlement: state.pendingSettlement ?? null,
-    factionProfiles: seedFactionProfiles(),
     paused: false,
   };
 }
