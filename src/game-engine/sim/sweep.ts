@@ -22,6 +22,7 @@ import { capacityAgent } from './agents/capacity'
 import { reactiveAgent } from './agents/reactive'
 import { noviceAgent } from './agents/novice'
 import { recoveryAgent } from './agents/recovery'
+import { pathfinderAgent } from './agents/pathfinder'
 import { readPublishedSeeds } from './sweep/seeds'
 import { runOne, finalHashes } from './sweep/runOne'
 import { renderReport } from './sweep/report'
@@ -40,9 +41,10 @@ const OUT_BASE = '../../../docs/PRD/game-completion/baseline/wp04-sweep/'
 export const RAW_OUTPUT_DIR = fileURLToPath(new URL(`${OUT_BASE}raw/`, import.meta.url))
 export const REPORT_PATH = fileURLToPath(new URL(`${OUT_BASE}sweep-report.md`, import.meta.url))
 
-/** The 13 configs: 4 opening-scope agents x 3 difficulties (12), plus one
+/** The 14 configs: 4 opening-scope agents x 3 difficulties (12), plus one
  * recovery-normal config (the distressed fixture is only built for Normal —
- * distressedCampaign.ts's own doc). */
+ * distressedCampaign.ts's own doc), plus one pathfinder-normal config that
+ * plays on past act 1 (S131). */
 export function buildConfigs(): SweepConfigDef[] {
   const configs: SweepConfigDef[] = []
   for (const agent of OPENING_AGENTS) {
@@ -51,6 +53,7 @@ export function buildConfigs(): SweepConfigDef[] {
     }
   }
   configs.push({ key: 'recovery-normal', agent: recoveryAgent, difficulty: 'normal', kind: 'recovery' })
+  configs.push({ key: 'pathfinder-normal', agent: pathfinderAgent, difficulty: 'normal', kind: 'campaign' })
   return configs
 }
 

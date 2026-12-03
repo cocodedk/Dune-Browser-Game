@@ -6,7 +6,8 @@ import type { ObjectiveRecord } from '../acts/openingObjectives'
 import type { PendingSettlement } from '../quota/quota'
 import type { Projection } from '../quota/projection'
 import type { TravelCheck } from '../travel/rules'
-import type { TroopTask } from '../troops/types'
+import type { TroopTask, EquipmentKind } from '../troops/types'
+import type { ActId } from '../acts/transitions'
 import type { VillageId, FactionId } from '../../types'
 
 /** DialoguePanel.tsx's own render fields (speaker, text, and the choice
@@ -49,9 +50,19 @@ export interface VisibleSietch {
   giftedThisVisit: number
 }
 
+/** One owned piece of equipment: the market panel's issue list. */
+export interface VisibleEquipment {
+  id: string
+  kind: EquipmentKind
+  /** The crew carrying it, or null while it sits in stores. */
+  groupId: string | null
+}
+
 export interface VisibleState {
   /** QuotaLedger.tsx's own currentDay() read. */
   day: number
+  /** The story's current act — the player sees "The story turns" when it moves. */
+  act: ActId
   player: {
     location: VillageId
     state: 'idle' | 'traveling'
@@ -80,6 +91,8 @@ export interface VisibleState {
     amountDue: number
     daysRemaining: number
   }
+  /** Owned equipment, one row per world.equipment entry. */
+  equipment: VisibleEquipment[]
   /** CrewCard.tsx's per-crew fields, one row per world.troopGroups entry. */
   crews: VisibleCrew[]
   /** DestinationList.tsx's per-sietch pledge/loyalty fields. */

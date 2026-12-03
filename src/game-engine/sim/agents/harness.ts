@@ -117,7 +117,7 @@ export function runAgentCampaign(
   const finalView = rc.visibleState()
   return {
     agentName: agent.name, seed, difficulty, settlements,
-    ending: rc.ending(), finalDay: finalView.day,
+    ending: rc.ending(), finalAct: finalView.act, finalDay: finalView.day,
     actionCounts, trace: rc.trace, hashLog: rc.hashLog,
     // WP04 chunk W4d: final-state reads for the sweep's progression
     // metrics — taken from THIS finished runner before any later

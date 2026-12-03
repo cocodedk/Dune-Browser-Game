@@ -8,8 +8,9 @@
 
 import type { Difficulty } from '../../../types'
 import type { Agent, SettlementRecord } from '../agents/types'
+import type { ActId } from '../../acts/transitions'
 
-/** One of the 13 configs the sweep runs (progress.md Round 16 / this
+/** One of the 14 configs the sweep runs (progress.md Round 16 / this
  * chunk's own task: 4 agents x 3 difficulties = 12 "opening" configs, plus
  * one "recovery" config that starts from the distressed fixture on Normal
  * only — 07's own recovery row has no Easy/Hard reading, only invariant 2's
@@ -20,7 +21,8 @@ export interface SweepConfigDef {
   key: string
   agent: Agent
   difficulty: Difficulty
-  kind: 'opening' | 'recovery'
+  /** 'campaign' (S131) plays past the opening window, to see act 1 left. */
+  kind: 'opening' | 'recovery' | 'campaign'
 }
 
 /** The full per-(config, seed) reading — one row of the raw results array
@@ -31,6 +33,8 @@ export interface SweepRunSummary {
   difficulty: Difficulty
   seed: number
   ending: string | null
+  /** The act the run stood in when it stopped. */
+  finalAct: ActId
   endingDay: number | null
   finalDay: number
   settlements: SettlementRecord[]

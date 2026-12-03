@@ -60,8 +60,9 @@ export function renderReport(result: SweepResult): string {
     '',
     `- Commit: ${result.generatedAtCommit}`,
     `- Seeds file: \`${SEEDS_FILE_PATH.replace(/^.*(?=docs\/)/, '')}\` (${result.seedCount} published seeds)`,
-    `- Configs: ${result.configCount} (4 agents x 3 difficulties opening-scope, + recovery-normal)`,
-    '- Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window.',
+    `- Configs: ${result.configCount} (4 agents x 3 difficulties opening-scope, + recovery-normal, + pathfinder-normal)`,
+    '- Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window; ' +
+      'pathfinder config through day <=44, to see act 1 left.',
     '- Regenerate: `node scripts/run-seed-sweep.mjs`',
     `- Wall clock: ${(result.wallClockMs / 1000).toFixed(1)}s`,
     '- Sampling caveat: min/max stock is sampled once per agent decision-point (every loop iteration of ' +

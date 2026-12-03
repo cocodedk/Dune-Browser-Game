@@ -30,6 +30,7 @@ export function visibleState(): VisibleState {
 
   return {
     day,
+    act: world.act,
     player: {
       location: world.player.location,
       state: world.player.state,
@@ -52,6 +53,7 @@ export function visibleState(): VisibleState {
       amountDue: due,
       daysRemaining: daysRemaining(world.quota, day),
     },
+    equipment: world.equipment.map(e => ({ id: e.id, kind: e.kind, groupId: e.groupId })),
     crews: world.troopGroups.map(g => ({
       id: g.id,
       homeSietchId: g.homeSietchId,
