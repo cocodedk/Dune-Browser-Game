@@ -87,18 +87,21 @@ export default function StatusBar() {
   // rather than re-prompting (03-opening-experience.md "Title and run
   // setup": difficulty is written once per campaign, not once ever).
   async function handleLoad() {
-    setLoadNote((await loadGame()) ? null : NO_READABLE_SAVE_TEXT)
+    // A failed read (storage blocked) is no readable save too.
+    const loaded = await loadGame().catch(() => false)
+    setLoadNote(loaded ? null : NO_READABLE_SAVE_TEXT)
   }
 
   async function handleNew() {
     if (!window.confirm('Start a new game? Current progress will be lost.')) return
+    setLoadNote(null)
     await newGame(difficulty)
   }
 
   return (
     <div style={styles.bar}>
       <span style={styles.item}>
-        <button style={button.base} onClick={() => saveGame()}>Save</button>
+        <button style={button.base} onClick={() => { setLoadNote(null); void saveGame() }}>Save</button>
         {saveTimeStr && <span style={styles.saveTime}> {saveTimeStr}</span>}
         <button style={button.base} onClick={handleLoad}>Load</button>
         <button style={button.base} onClick={handleNew}>New</button>

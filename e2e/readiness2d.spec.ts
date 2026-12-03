@@ -46,6 +46,9 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
   await expect(page.getByRole('button', { name: 'Not yet' })).toBeVisible()
+  await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
+  // Wait two frames so the card has taken its location layout.
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
 
   const canvas = page.locator('#scene-container canvas')
   const box = await canvas.boundingBox()
@@ -55,4 +58,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   const p = hotspotToCanvas(depart, box.width, box.height)
   const tag = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, { x: box.x + p.x, y: box.y + p.y })
   expect(tag).toBe('CANVAS')
+  // And the click really leaves the place.
+  await canvas.click({ position: p })
+  await page.waitForFunction(() => window.__DUNE__?.mode !== 'location')
 })
