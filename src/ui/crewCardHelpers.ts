@@ -7,7 +7,7 @@ import { effectiveDensity, extractionTier } from '../game-engine/troops/types'
 import { previewYieldRange, type YieldRange } from '../game-engine/troops/harvestRecommendation'
 import type { TroopGroup, SpiceField, Equipment } from '../game-engine/troops/types'
 import { canSeeDensity, type PrescienceLevel } from '../game-engine/prescience/prescience'
-import { isRegionDiscovered } from '../game-engine/prescience/regionDiscovery'
+import { isRegionDiscovered } from '../game-engine/desert/regionDiscovery'
 import type { Village } from '../types'
 
 export function tierFor(group: TroopGroup, equipment: Equipment[]) {

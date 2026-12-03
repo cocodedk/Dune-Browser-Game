@@ -19,7 +19,7 @@ import { createCampaignRunner, type CampaignRunner } from '../runner'
 import type { Difficulty } from '../../../types'
 import type { PendingSettlement } from '../../quota/quota'
 import { drainDialogue } from './dialoguePolicy'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 import type { Agent, AgentAction, AgentRunResult, SettlementRecord } from './types'
 
 const ACTIONS_PER_ADVANCE = 20

@@ -73,7 +73,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
 
   // The pledge really ran: CrewPanel is gated on the first pledge, so its
   // heading appearing IS the crew being raised.
-  await expect(page.locator('text=Crews')).toBeVisible()
+  await expect(page.getByText('Crews', { exact: true })).toBeVisible()
   await expect(pledgeFromCentre).toHaveCount(0)
 
   // The first-harvest card follows on its own, naming the recommended field

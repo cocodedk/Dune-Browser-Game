@@ -1,4 +1,4 @@
-// src/game-engine/prescience/regionDiscovery.test.ts
+// src/game-engine/desert/regionDiscovery.test.ts
 
 import { describe, it, expect } from 'vitest'
 import { isRegionDiscovered } from './regionDiscovery'

@@ -17,7 +17,7 @@ import {
   bestPledgeTarget,
 } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 
 const RED_WALL = 'red_wall_sietch'
 /** "Threatened" for this agent's own gift-to-protect trigger — within this

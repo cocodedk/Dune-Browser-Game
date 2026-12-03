@@ -10,7 +10,7 @@
 
 import type { VillageId } from '../../../types'
 import type { TroopTask, EquipmentKind } from '../../troops/types'
-import type { VisibleState } from '../visibleState'
+import type { VisibleState } from '../visibleTypes'
 import type { EndingId } from '../../acts/transitions'
 import type { CommandTrace, HashStep } from '../trace'
 

@@ -1,4 +1,4 @@
-// src/game-engine/prescience/regionDiscovery.ts
+// src/game-engine/desert/regionDiscovery.ts
 // Whether a region counts as "discovered" for canSeeDensity's gate.
 //
 // Region carries no `discovered` field of its own (see the Region interface
