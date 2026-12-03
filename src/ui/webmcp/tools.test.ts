@@ -5,6 +5,7 @@ import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPl
 import { registerWebMcpTools } from './registerTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
+import { TRADE_TOOL_NAME } from './tradeTool'
 import { INITIAL_CHARACTERS } from '../../data/characters'
 
 const keys = (o: object): string[] => Object.keys(o).sort()
@@ -24,7 +25,7 @@ describe('WebMCP tool answers', () => {
     expect(answer.playerLocation?.id).toBe(world.player.location)
     expect(keys(answer.playerLocation!)).toEqual(['id', 'name'])
     expect(answer.tools).toEqual([
-      ...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES),
+      ...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES), TRADE_TOOL_NAME,
     ])
   })
 
@@ -109,7 +110,7 @@ describe('registerWebMcpTools', () => {
     vi.stubGlobal('document', { modelContext: { registerTool } })
     const withdraw = registerWebMcpTools(vi.fn())
     await Promise.resolve()
-    const actions: string[] = [...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES)]
+    const actions: string[] = [...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES), TRADE_TOOL_NAME]
     expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length + actions.length)
     expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options, TOOL_NAMES.people, TOOL_NAMES.storms, ...actions])
     for (const [tool] of registerTool.mock.calls) {

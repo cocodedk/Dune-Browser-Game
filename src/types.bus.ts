@@ -50,5 +50,7 @@ export interface BusEvents {
   'scene:mode': { mode: SceneModeId };
   /** The Trade spot was clicked: the market opens in the centre frame. */
   'scene:open_market': void;
+  /** The Pledge spot was clicked: the pledge confirm opens in the centre frame. */
+  'scene:open_pledge': void;
   'assets:progress': { loaded: number; total: number };
 }

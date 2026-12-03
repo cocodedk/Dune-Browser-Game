@@ -20,6 +20,7 @@ import PositionStrip from './ui/PositionStrip'
 import ObjectivePanel from './ui/ObjectivePanel'
 import ObjectiveBanner from './ui/ObjectiveBanner'
 import ActionPrompt from './ui/ActionPrompt'
+import ScenePledgeConfirm from './ui/scene2d/ScenePledgeConfirm'
 import DestinationList from './ui/DestinationList'
 import FlightSkipButton from './ui/FlightSkipButton'
 import CoachMark from './ui/CoachMark'
@@ -89,6 +90,7 @@ export default function App() {
           budget against EventToasts is ui/centreBand.ts's. */}
       <ObjectiveBanner />
       <ActionPrompt />
+      <ScenePledgeConfirm />
       <CoachMark />
 
       {/* Command column, floating right. Scrolls independently of the map. */}

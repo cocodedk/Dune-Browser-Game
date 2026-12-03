@@ -32,6 +32,7 @@ Action tools:
 - `pledge`: asks the clan where the player stands to pledge to them.
 - `order_crew`: sends one crew to harvest one glass field.
 - `pay_tithe`: pays the Company tithe that is due.
+- `trade`: at the smuggler's den, opens the market and lists its stock with prices; given an item, also buys one.
 - `set_speed`: runs game time at speed 1, 2 or 5.
 - `pause`: pauses game time.
 
