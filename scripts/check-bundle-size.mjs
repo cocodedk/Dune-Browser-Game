@@ -9,7 +9,8 @@ const SPRITES_MAX_BYTES = 1_000_000
 const budgets = [
   { pattern: /^react-vendor-.*\.js$/, maxBytes: 250_000 },
   // The lazy-loaded 2D renderer: the map and its canvas drawing (src/ui/Map2DContainer).
-  { pattern: /^Map2DContainer-.*\.js$/, maxBytes: 150_000 },
+  // Required: a build that stops emitting it (a rename) fails rather than skipping the budget.
+  { pattern: /^Map2DContainer-.*\.js$/, maxBytes: 150_000, required: true },
   { pattern: /\.js$/, maxBytes: 500_000 },
 ]
 
@@ -31,6 +32,12 @@ for (const file of files) {
     failures.push(
       `${file}: ${formatKiB(size)} exceeds budget ${formatKiB(budget.maxBytes)}`
     )
+  }
+}
+
+for (const budget of budgets) {
+  if (budget.required && !files.some(file => budget.pattern.test(file))) {
+    failures.push(`no chunk matches required budget ${budget.pattern}`)
   }
 }
 

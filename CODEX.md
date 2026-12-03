@@ -168,7 +168,7 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 Current budget classes:
 
 - `react-vendor-*.js`: `250_000` bytes
-- `Map2DContainer-*.js`: `150_000` bytes — the lazy-loaded 2D renderer (map and canvas drawing)
+- `Map2DContainer-*.js`: `150_000` bytes — the lazy-loaded 2D renderer (map and canvas drawing); the build fails if no chunk matches
 - fallback `*.js`: `500_000` bytes
 - `public/assets/sprites/` (`SPRITES_MAX_BYTES`): `1_000_000` bytes in total — the
   optional sprite atlas (`atlas.png` plus its `atlas.json` frame map). When both are
