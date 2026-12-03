@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-/* Dune landscape silhouette */
+/* Landscape silhouette */
 .hero::before {
   content: '';
   position: absolute;

@@ -1,0 +1,24 @@
+/* Persian page (fa/index.html): Vazirmatn for body text, Cinzel kept for headings. */
+body {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+.hero-title, .hero-title-sub, .section-title, .feature-title, .step-title {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  letter-spacing: 0.02em;
+}
+.hero-eyebrow, .section-eyebrow, .btn {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+.hero-tagline {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  font-style: normal;
+}
+.feature-desc, .step-desc, .section-subtitle {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  font-style: normal;
+}
+footer p {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  direction: rtl;
+}
