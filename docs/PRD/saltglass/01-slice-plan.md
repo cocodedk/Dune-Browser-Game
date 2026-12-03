@@ -1513,6 +1513,38 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: The scan test passes; e2e green.
 - **Out of scope**: Identifiers, comments, story beats.
 
+### S124 — No duplicate 2D runs in the view-3d project
+
+- **Goal**: Specs that pin ?view=2d and the play spec run once, in the 2D project only, and the test count is asserted.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S27
+- **Steps**:
+  1. In playwright.config.ts give the view-3d project a testIgnore for the specs that pin ?view=2d and for e2e/play/.
+  2. Assert the new per-project test count in CODEX.md.
+- **Files**: `playwright.config.ts`, `CODEX.md`
+- **Tests**: npm test green; the count matches.
+- **Out of scope**: Removing the 3D project (S28).
+
+### S125 — Cut what the faction sandbox left behind
+
+- **Goal**: No code remains that only the deleted faction sandbox used.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S34, S52
+- **Steps**:
+  1. Confirm each has no live reader, then delete: unused factions.json fields (all but id, name and relations still read), aiActionChanceMultiplier and its difficulty text, the faction_decision and betrayal event types, reputationAction in dialogue data, territory accumulateUnrest.
+  2. Raise SCHEMA_VERSION only if saved shape changes, and regenerate parity fixtures.
+- **Files**: `src/data/factions.json`, `src/types.ts`, `src/game-engine/territory/territory.ts`, `src/data/difficulty*`
+- **Tests**: Unit and e2e green.
+- **Out of scope**: Anything a live path reads.
+
+### S126 — Reduced motion for the opening
+
+- **Goal**: With prefers-reduced-motion the opening shows still layers and its captions.
+- **Builder**: session · **Gate**: 1.0 · **Depends on**: S94
+- **Steps**:
+  1. ParallaxScene reads prefers-reduced-motion and draws offset 0 when set.
+- **Files**: `src/ui/parallax/ParallaxScene.tsx`, `e2e/openingScene.spec.ts`
+- **Tests**: Playwright with reducedMotion: 'reduce' sees no layer offset change.
+- **Out of scope**: Other animation.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.
