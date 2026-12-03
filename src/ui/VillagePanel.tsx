@@ -5,15 +5,13 @@ import PledgePanel from './PledgePanel'
 import GiftPanel from './GiftPanel'
 import PeopleHere from './PeopleHere'
 import TravelAction from './TravelAction'
+import { seedFactionProfiles } from '../data/factionProfiles'
 
+// Faction names come from factions.json alone, so the panel cannot drift from it.
 const OWNER_LABEL: Record<string, string> = {
-  player:    'Your territory',
-  harkonnen: 'House Malvane',
-  fremen:    'Wreck clans',
-  atreides:  'House Orrin',
-  smugglers: 'Drift Runners',
-  emperor:   'Lumen Charter Company',
-  neutral:   'Neutral',
+  player:  'Your territory',
+  neutral: 'Neutral',
+  ...Object.fromEntries(seedFactionProfiles().map(f => [f.id, f.name])),
 }
 
 export default function VillagePanel() {
