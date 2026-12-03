@@ -66,11 +66,11 @@ test('at each opening step the coach mark covers no button or input and never po
   expect((await markReport(page)).shown).toEqual([])
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
-  await expectClearMark(page, 'destination-red_wall_sietch')
+  await advanceUntilArrived(page, 'morrow')
+  await expectClearMark(page, 'destination-terns_keel')
 
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
   await expectClearMark(page, 'pledge-button')
@@ -79,7 +79,7 @@ test('at each opening step the coach mark covers no button or input and never po
   await clickButton(page, 'Pledge')
   await expectClearMark(page, 'crew-panel')
 
-  await clickButton(page, 'Red Wall Pan', false)
+  await clickButton(page, 'Terns Keel Pan', false)
   await clickButton(page, 'Issue order')
   await expectClearMark(page, 'quota-ledger')
 

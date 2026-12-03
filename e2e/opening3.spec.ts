@@ -32,7 +32,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await reachFirstCrew(page) // Beats 3-5: Red Wall pledged, first crew harvesting
 
   // Travel: Red Wall -> Tabr (adjacent — one hop, no waypoint).
-  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba(?! Shallows)/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'saint_ebba')
 

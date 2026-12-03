@@ -66,7 +66,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await clickButton(page, 'Issue order')
 
   // Investment line through to Q1, same balance shape as opening3.spec.ts.
-  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba(?! Shallows)/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'saint_ebba')
   await expect(page.locator('text=Isra').first()).toBeVisible()

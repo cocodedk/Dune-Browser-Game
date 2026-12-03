@@ -47,11 +47,11 @@ test('?view=2d: no Speak target behind the dialogue box', async ({ page }) => {
   await completeOpeningBriefing(page)
   await awaitConversationClosed(page)
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
   await settleFrames(page)
 
-  const hagg = INITIAL_VILLAGES.find(v => v.id === 'hagg')
+  const hagg = INITIAL_VILLAGES.find(v => v.id === 'morrow')
   const talk = hagg && hotspotsFor(hagg.kind, true).find(s => s.id === TALK_SPOT)
   if (!talk) throw new Error('no talk hotspot at The Morrow')
   const box = await canvasBox(page)
@@ -73,10 +73,10 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await completeOpeningBriefing(page)
   await awaitConversationClosed(page)
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await awaitConversationClosed(page)
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 
@@ -84,7 +84,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.mode)).toBe('location')
   const cardRight = () => page.getByRole('button', { name: DEFER_LABEL, exact: true })
     .evaluate(b => b.parentElement?.parentElement?.getBoundingClientRect().right ?? Infinity)
-  const sietch = INITIAL_VILLAGES.find(v => v.id === 'red_wall_sietch')
+  const sietch = INITIAL_VILLAGES.find(v => v.id === 'terns_keel')
   const leave = sietch && hotspotsFor(sietch.kind, true).find(s => s.id === LEAVE_SPOT)
   if (!leave) throw new Error('no Depart hotspot')
   const box = await canvasBox(page)
@@ -94,7 +94,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
 
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
-  await clickButton(page, 'Red Wall Pan', false)
+  await clickButton(page, 'Terns Keel Pan', false)
   await clickButton(page, 'Issue order')
 
   // Day 12: the tribute decision opens over the location; Escape leaves it there.

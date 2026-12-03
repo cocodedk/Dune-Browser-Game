@@ -76,6 +76,6 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   expect((spots.location as { id: string }).id).toBe('morrow')
   expect(Array.isArray(spots.hotspots)).toBe(true)
   const people = await callTool(page, 'people_here')
-  expect((people.location as { id: string }).id).toBe('hagg')
+  expect((people.location as { id: string }).id).toBe('morrow')
   expect(Array.isArray(people.people)).toBe(true)
 })
