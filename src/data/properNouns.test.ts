@@ -44,7 +44,7 @@ const DUNE_NOUNS = new RegExp('\\b(' + [
 /** S49: old engine words the bible replaced (saltglass, wreck, tithe, skiff, the Grey). */
 const OLD_TERMS = new RegExp('\\b(' + [
   'spice', 'sietch(es)?', 'tribute', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
-  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand',
+  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand', 'ecology', 'quota', 'solaris?',
 ].join('|') + ')\\b', 'i')
 
 /** Pathfinder seed 1 reaches act 2 (sim/agents/pathfinder.test.ts). */

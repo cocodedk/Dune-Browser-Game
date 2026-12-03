@@ -4,7 +4,7 @@
 
 import { EventBus } from '../EventBus'
 import { useGameStore } from './store'
-import { availableStock } from '../game-engine/market/market'
+import { availableStock, MARKET_STOCK } from '../game-engine/market/market'
 import { palette, type as typo, space, panelShell, button } from './theme'
 
 const DEN_KIND = 'smuggler_den'
@@ -48,7 +48,7 @@ export default function MarketPanel() {
       )}
       {unissued.map(item => (
         <div key={item.id} style={styles.issueRow}>
-          <span style={styles.itemName}>{item.kind}</span>
+          <span style={styles.itemName}>{MARKET_STOCK.find(s => s.kind === item.kind)?.label ?? item.kind}</span>
           <button
             style={{ ...styles.btn, ...(targetId ? {} : styles.btnDisabled) }}
             disabled={!targetId}

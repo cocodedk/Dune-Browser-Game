@@ -27,6 +27,9 @@ import type { AssignRefusal } from '../troops/assign'
 import { FIRST_HARVEST_FLAG } from '../acts/openingObjectives'
 import { fieldDisplayName } from '../troops/fieldDisplayName'
 
+/** What the event log calls each task that has no field name of its own. */
+const TASK_WORDS: Partial<Record<TroopTask, string>> = { ecology: 'work for the Return' }
+
 export type AssignCrewCode = 'assigned'
 export type AssignCrewRefusal = 'unknown-crew' | 'crew-destroyed' | 'too-far' | AssignRefusal
 
@@ -74,7 +77,7 @@ export function runAssignCrewCommand(
     ? 'stand down'
     : task === 'harvest'
       ? `harvest ${target ? fieldDisplayName(target.id) : ''}`.trim()
-      : task
+      : TASK_WORDS[task] ?? task
   pushEvent('sietch_task_assigned', `Crew ordered to ${label}.`)
 
   // Opening objective seam: the first-ever harvest order completes
