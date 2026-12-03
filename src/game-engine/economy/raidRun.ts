@@ -19,7 +19,7 @@ import type { RngService } from '../rng/rng'
  * and act 3 needs two repelled raids, so at the first raid the old rule
  * always gave 0. Set a different number here to give a fixed warning.
  */
-export const RAID_WARNING_DAYS = 0
+export const RAID_NOTICE_DAYS = 0
 
 /**
  * The Harkonnen raid clock.
@@ -42,7 +42,7 @@ export function runRaidCheck(rng: RngService): void {
 
   if (day < nextRaid) {
     world.flags['raids.nextDay'] = nextRaid
-    const warning = RAID_WARNING_DAYS
+    const warning = RAID_NOTICE_DAYS
     if (warning > 0 && nextRaid - day === warning && !world.flags[`warned.${nextRaid}`]) {
       world.flags[`warned.${nextRaid}`] = true
       pushEvent('attack', `You see it before it forms: raiders in ${warning} days.`)

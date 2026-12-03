@@ -6,7 +6,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { world, setWorld, createInitialState } from '../GameState'
 import { canUseDragonfly } from './canUseDragonfly'
 import { canOrderCrewRemotely } from '../EconomySystem'
-import { runRaidCheck, RAID_WARNING_DAYS } from '../economy/raidRun'
+import { runRaidCheck, RAID_NOTICE_DAYS } from '../economy/raidRun'
 import { currentDay } from '../TimeSystem'
 import { visibleState } from '../sim/visibleState'
 import { createRng } from '../rng/rng'
@@ -50,7 +50,7 @@ describe('remote orders', () => {
 
 describe('raid warning', () => {
   it('uses the fixed constant, not prescience', () => {
-    expect(RAID_WARNING_DAYS).toBe(0)
+    expect(RAID_NOTICE_DAYS).toBe(0)
     world.act = 'act2'
     world.flags['raids.nextDay'] = currentDay() + OLD_WARNING_DAYS
     runRaidCheck(createRng(world.rng))

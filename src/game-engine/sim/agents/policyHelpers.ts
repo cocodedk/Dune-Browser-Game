@@ -129,7 +129,7 @@ export function pledgeCapacityLeft(view: VisibleState): number {
 /** Idle crews currently at the player's own location — the only crews an
  * assign action can legally target without traveling first
  * (EconomySystem.ts's canOrderCrewRemotely requires either presence or a
- * prescience level no opening-window fixture reaches). */
+ * working Dragonfly, which canUseDragonfly keeps false until S64). */
 export function idleCrewsHere(view: VisibleState): VisibleCrew[] {
   return view.crews.filter(c => c.task === 'idle' && c.locationId === view.player.location)
 }
