@@ -11,7 +11,6 @@ import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { findChance, resolveFind, regionExhausted, findMessage } from '../troops/prospect'
 import { nextFind, siteYield } from '../desert/sites'
-import { canUseDragonfly } from '../dragonfly/canUseDragonfly'
 import type { RngService } from '../rng/rng'
 
 /**
@@ -53,14 +52,6 @@ export function runProspectDay(rng: RngService): void {
     const chance = findChance(group.skills.prospect, richness, false)
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
     if (outcome.kind === 'nothing') continue
-
-    // A hidden sietch is not the player's to find without the repaired
-    // Dragonfly (dragonfly/canUseDragonfly.ts). Treat the roll exactly
-    // like `nothing`: no count, no reveal, no message. The alternative —
-    // counting the find and announcing "a sietch no map records" while
-    // revealing nothing — tells the player they got a reward they did not
-    // earn, which is worse than staying silent.
-    if (outcome.kind === 'sietch' && !canUseDragonfly(world)) continue
 
     world.flags[`finds.${regionId}`] = regionFinds(regionId) + 1
 

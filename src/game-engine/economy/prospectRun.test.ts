@@ -1,23 +1,17 @@
 // src/game-engine/economy/prospectRun.test.ts
 //
-// Focused on the sietch-find outcome and its Dragonfly gate (S36): a hidden
-// village is found only once canUseDragonfly says the Dragonfly works, and
-// prescience no longer counts. runProspectDay now takes an injected
+// Focused on the sietch-find outcome (S36): a hidden village can always be
+// found by prospecting, with no Dragonfly and no prescience. runProspectDay now takes an injected
 // RngService (docs/PRD/game-completion/02-runtime-consolidation.md
 // "Randomness") instead of calling Math.random() directly, so rolls are
 // rigged with a fake service that returns a fixed queue of values rather
 // than a Math.random spy.
 
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { runProspectDay } from './prospectRun'
 import { world, setWorld, createInitialState } from '../GameState'
 import { canUseDragonfly } from '../dragonfly/canUseDragonfly'
 import type { RngService } from '../rng/rng'
-
-vi.mock('../dragonfly/canUseDragonfly', () => ({ canUseDragonfly: vi.fn(() => false) }))
-
-/** The highest prescience level, which used to unlock hidden finds. */
-const TOP_PRESCIENCE = 3
 
 /** A fake RngService that returns a fixed queue of next() values in order. */
 function queuedRng(values: number[]): RngService {
@@ -62,26 +56,12 @@ function riggedSietchRoll(): void {
   ])
 }
 
-describe('runProspectDay: sietch outcome gated on the Dragonfly', () => {
+describe('runProspectDay: hidden sietch finds', () => {
   beforeEach(riggedSietchRoll)
 
-  it('without the Dragonfly, reveals nothing, counts no find, and stays silent, even at top prescience', () => {
-    vi.mocked(canUseDragonfly).mockReturnValue(false)
-    world.player.prescience = TOP_PRESCIENCE
-    const undiscoveredBefore = world.villages.filter(v => !v.discovered).map(v => v.id)
-    expect(undiscoveredBefore.length).toBeGreaterThan(0) // sanity: there is something to find
-
-    runProspectDay(rng)
-
-    const undiscoveredAfter = world.villages.filter(v => !v.discovered).map(v => v.id)
-    expect(undiscoveredAfter).toEqual(undiscoveredBefore)
-    expect(world.flags['finds.saint_ebba']).toBeUndefined()
-    expect(world.events).toHaveLength(0)
-  })
-
-  it('with the Dragonfly, reveals an undiscovered village and counts the find, even at no prescience', () => {
-    vi.mocked(canUseDragonfly).mockReturnValue(true)
-    world.player.prescience = 0
+  it('a prospecting crew discovers a hidden pledgeable place while canUseDragonfly is false', () => {
+    expect(canUseDragonfly(world)).toBe(false)
+    expect(world.player.prescience).toBe(0)
     const firstHidden = world.villages.find(v => !v.discovered)
     expect(firstHidden).toBeDefined()
 

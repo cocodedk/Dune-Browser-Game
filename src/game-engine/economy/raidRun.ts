@@ -13,13 +13,8 @@ import { carriedKinds } from './carried'
 import { CHARISMA_PER_RAID } from '../sietch/loyalty'
 import type { RngService } from '../rng/rng'
 
-/**
- * Days of warning before a raid. Derived, not chosen: the old prescience
- * rule warned only at level 3, which act 3 grants, but raids begin in act 2
- * and act 3 needs two repelled raids, so at the first raid the old rule
- * always gave 0. Set a different number here to give a fixed warning.
- */
-export const RAID_NOTICE_DAYS = 0
+/** Days of warning before a raid: the old top-level (Foresight) warning, to be balanced in S111. */
+export const RAID_NOTICE_DAYS = 3
 
 /**
  * The Harkonnen raid clock.

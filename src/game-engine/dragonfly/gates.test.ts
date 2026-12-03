@@ -49,12 +49,14 @@ describe('remote orders', () => {
 })
 
 describe('raid warning', () => {
-  it('uses the fixed constant, not prescience', () => {
-    expect(RAID_NOTICE_DAYS).toBe(0)
+  it('uses the fixed constant, whatever the prescience', () => {
+    expect(RAID_NOTICE_DAYS).toBe(OLD_WARNING_DAYS)
+    world.player.prescience = 0
     world.act = 'act2'
-    world.flags['raids.nextDay'] = currentDay() + OLD_WARNING_DAYS
+    world.flags['raids.nextDay'] = currentDay() + RAID_NOTICE_DAYS
     runRaidCheck(createRng(world.rng))
-    expect(world.events).toHaveLength(0)
+    expect(world.events).toHaveLength(1)
+    expect(world.events[0].message).toContain('3 days')
   })
 })
 
