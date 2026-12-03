@@ -77,12 +77,12 @@ tests) live in the plan; this board holds only status.
 | S52 | Rename faction ids | P6 | S51, S34, S45 | oc-agent |  | **BUILT** |
 | S53 | Rename place ids | P6 | S44, S52 | oc-agent |  | **BUILT** |
 | S54 | Free the word wreck in desert sites | P6 | S38 | oc-agent |  | **BUILT** |
-| S55 | sietch to wreck: state and types | P6 | S53, S54 | oc-agent |  | TODO |
-| S56 | sietch to wreck: modules and files | P6 | S55 | oc-agent |  | TODO |
-| S57 | spice to glass | P6 | S56, S37 | oc-agent |  | TODO |
-| S58 | quota to tithe | P6 | S57, S48 | oc-agent |  | TODO |
-| S59 | solaris to marks | P6 | S58 | oc-agent |  | TODO |
-| S60 | Travel modes and equipment to skiffs | P6 | S59 | oc-agent |  | TODO |
+| S55 | sietch to wreck: state and types | P6 | S53, S54 | oc-agent |  | **BUILT** |
+| S56 | sietch to wreck: modules and files | P6 | S55 | oc-agent |  | **BUILT** |
+| S57 | spice to glass | P6 | S56, S37 | oc-agent |  | **BUILT** |
+| S58 | quota to tithe | P6 | S57, S48 | oc-agent |  | **BUILT** |
+| S59 | solaris to marks | P6 | S58 | oc-agent |  | **BUILT** |
+| S60 | Travel modes and equipment to skiffs | P6 | S59 | oc-agent |  | **BUILT** |
 | S61 | ecology to the Return | P6 | S60 | oc-agent |  | TODO |
 | S62 | Act structure | P7 | S61 | session | ❓ | TODO |
 | S63 | Logbook state | P7 | S62 | session |  | TODO |
@@ -147,7 +147,7 @@ tests) live in the plan; this board holds only status.
 | S122 | Tithe modal input and arithmetic shown | P1 | S118 | session |  | **BUILT** |
 | S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | **BUILT** |
 | S124 | No duplicate 2D runs in the view-3d project | P1 | S27 | session |  | **BUILT** |
-| S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | IN PROGRESS |
+| S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | **BUILT** |
 | S126 | Reduced motion for the opening | P9 | S94 | session |  | **BUILT** |
 | S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | **BUILT** |
 | S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | **BUILT** |
