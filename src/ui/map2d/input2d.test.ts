@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { EventBus } from '../../EventBus'
 import { FLIGHT_SKIP_GATE_MS } from '../../runtime/travelSkipGate'
-import type { EngineSignal } from '../../game-render/core/SceneModes'
+import type { EngineSignal } from '../../scene/SceneModes'
 import { SKIP_KEY, attachInput2D, keySignal, type KeyTarget } from './input2d'
 
 const SKIP = { kind: 'travel_complete' }

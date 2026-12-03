@@ -45,7 +45,7 @@ interface UIState {
    * The top-level app gate (03-opening-experience.md "Title and run
    * setup": "The title screen appears before the renderer begins advancing
    * campaign time"). App.tsx renders TitleScreen while this is 'title' and
-   * does not mount ThreeContainer at all — not paused, not constructed —
+   * does not mount Map2DContainer at all — not paused, not constructed —
    * so GameDriver/GameLoop never tick pre-entry. Starts 'title' on every
    * fresh page load, including a mid-run reload: main.tsx no longer
    * auto-installs a save before mount, so a reload always re-shows the

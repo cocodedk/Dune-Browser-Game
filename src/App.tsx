@@ -25,20 +25,14 @@ import FlightSkipButton from './ui/FlightSkipButton'
 import CoachMark from './ui/CoachMark'
 import { ledgerDisclosed, destinationsDisclosed, EARNED_TRUST_FLAG } from './game-engine/acts/openingObjectives'
 import { marketDisclosed } from './game-engine/acts/openingDisclosure'
-import { is2DView } from './ui/viewFlag'
 
-// Both renderers load lazily, so the unused one's chunk (three.js for the
-// 3D view) stays out of the initial payload.
-const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
-const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
-
-/** The plain 2D map by default; ?view=3d opens the old 3D renderer (S27). */
-const GameContainer = is2DView(window.location.search) ? Map2DContainer : ThreeContainer
+// The map loads lazily, so its chunk stays out of the title screen's payload.
+const GameContainer = lazy(() => import('./ui/Map2DContainer'))
 
 /**
  * The map IS the screen.
  *
- * The 3D view fills the entire viewport and the interface floats over it as
+ * The map fills the entire viewport and the interface floats over it as
  * translucent panes, rather than the map living in a box beside a sidebar.
  * Arrakis is the subject; the panels are instruments read against it.
  */
@@ -47,7 +41,7 @@ export default function App() {
   // appears before the renderer begins advancing campaign time." Gating by
   // NOT MOUNTING GameContainer at all (rather than pausing it once mounted)
   // is the strongest form of that: GameDriver/GameLoop never tick, and
-  // ThreeContainer's wireCommands()/initLoop() never run, until the store's
+  // the map's wireCommands()/initLoop() never run, until the store's
   // `screen` flips to 'game' inside loadGame()/newGame() (ui/store.ts).
   const screen = useGameStore(s => s.screen)
   // 03 "Progressive disclosure": "Tribute ledger — Thufir explains the first
@@ -75,7 +69,7 @@ export default function App() {
 
   return (
     <div style={styles.root}>
-      {/* Full-bleed 3D view, underneath everything */}
+      {/* Full-bleed map, underneath everything */}
       <div style={styles.stage}>
         <Suspense fallback={<div style={styles.fallback}>{LOADING_TEXT}</div>}>
           <GameContainer />

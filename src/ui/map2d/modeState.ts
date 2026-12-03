@@ -3,8 +3,8 @@
 // SceneModes reducer needs when a conversation ends. The same bookkeeping
 // ModeManager does for the 3D host, without three.js. Pure.
 
-import { nextMode } from '../../game-render/core/SceneModes'
-import type { EngineSignal } from '../../game-render/core/SceneModes'
+import { nextMode } from '../../scene/SceneModes'
+import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId } from '../../types'
 
 export interface ModeState2D {

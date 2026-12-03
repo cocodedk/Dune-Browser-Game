@@ -14,10 +14,6 @@ import { dialogueIsCloseable } from '../game-engine/DialogueSystem'
 import type { SceneModeId } from '../types'
 import { palette } from './theme'
 import { hintFor } from './viewHintCopy'
-import { is2DView } from './viewFlag'
-
-/** Read once: the view is fixed for the page's life. */
-const IS_2D = is2DView(window.location.search)
 
 export default function ViewHint() {
   const [mode, setMode] = useState<SceneModeId>('strategic')
@@ -33,7 +29,7 @@ export default function ViewHint() {
     return () => EventBus.off('scene:mode', onMode)
   }, [])
 
-  const text = hintFor(mode, IS_2D, closeable)
+  const text = hintFor(mode, closeable)
 
   return <div style={styles.hint}>{text}</div>
 }

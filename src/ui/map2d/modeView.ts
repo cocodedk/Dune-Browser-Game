@@ -4,7 +4,7 @@
 // the view from the world and the scene mode.
 
 import { dispatchPick } from '../../runtime/pickDispatch'
-import type { EngineSignal } from '../../game-render/core/SceneModes'
+import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId, Village, WorldState } from '../../types'
 import { positionToCanvas } from './positionToCanvas'
 import { drawMap } from './drawMap'

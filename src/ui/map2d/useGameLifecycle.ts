@@ -1,5 +1,5 @@
 // src/ui/map2d/useGameLifecycle.ts
-// The 2D game lifecycle, the twin of ThreeContainer's: commands, engine loop,
+// The game lifecycle: commands, engine loop,
 // scene mode signals, the debug handle with the 2D extras (renderInfo,
 // inspect), ambient audio and keyboard input. It keeps modeRef and applyRef
 // current for the canvas pointer and redraw handlers.
@@ -14,7 +14,7 @@ import { INITIAL_MODE_STATE, modeSignals, readModeState } from '../../runtime/mo
 import { wireCommands } from '../../runtime/CommandWiring'
 import { attachDebugHandle, detachDebugHandle } from '../../runtime/debug/DebugHandle'
 import { wireDebugSources } from '../../runtime/debug/debugSources'
-import type { EngineSignal } from '../../game-render/core/SceneModes'
+import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId } from '../../types'
 import { INITIAL_MODE_2D, stepMode } from './modeState'
 import { wireDebugExtras2d } from './debugExtras2d'

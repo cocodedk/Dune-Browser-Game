@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test'
 import { chooseReply, completeOpeningBriefing, enterGameFromTitle, advanceUntilArrived } from './helpers'
-import { VIEW_3D_PROJECT } from './viewProject'
 import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { LEAVE_SPOT, hotspotsFor } from '../src/scene/location/locationDefs'
 
@@ -40,7 +39,6 @@ test('the "Travel here" tag covers no other destination row', async ({ page }) =
 })
 
 test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
-  test.skip(test.info().project.name === VIEW_3D_PROJECT, 'the Depart spot is a 2D canvas target')
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)

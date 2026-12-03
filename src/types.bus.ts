@@ -23,7 +23,7 @@ export interface BusEvents {
   'audio:changed': { isPlaying: boolean; isMuted: boolean; volume: number };
   'player:travel': { targetVillageId: VillageId };
   /** The visible flight Skip control (FlightSkipButton.tsx). Render-only —
-   * ui/sceneInput.ts applies the same first-three-seconds gate Escape does
+   * ui/map2d/input2d.ts applies the same first-three-seconds gate Escape does
    * (runtime/travelSkipGate.ts) and never mutates engine state itself. */
   'player:skip_travel': Record<string, never>;
   'player:choose': { choiceId: string };

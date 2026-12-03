@@ -27,24 +27,7 @@
 // Whatever remains is worth finding with this tool rather than by reading.
 
 import { Vector3, type Camera, type Object3D } from 'three'
-
-export interface InspectedLight {
-  type: string
-  intensity: number
-  /** Hex colour, as the renderer holds it. */
-  color: string
-  position: { x: number; y: number; z: number }
-  /** Unit direction from the light's target toward the light. */
-  direction: { x: number; y: number; z: number }
-  /**
-   * Angle between this light and the camera's own view direction, in degrees.
-   *
-   * The single most useful number here for a body lit from orbit: 0 means the
-   * light sits directly behind the viewer and the whole visible disc is lit,
-   * 90 puts the terminator across the middle of it, 180 is a fully dark face.
-   */
-  angleFromCameraDegrees: number
-}
+import type { InspectedLight } from '../../runtime/debug/debugHandleTypes'
 
 const lightPos = new Vector3()
 const targetPos = new Vector3()

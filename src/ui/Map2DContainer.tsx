@@ -1,5 +1,5 @@
 // src/ui/Map2DContainer.tsx
-// The plain 2D view, the default (?view=3d opens the old 3D one): one canvas. This shell wires the
+// The game's view, plain 2D: one canvas. This shell wires the
 // canvas, its resize observer and pointer, and two modules: useGameLifecycle
 // runs the game, modeView draws and picks for the current scene mode.
 
@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react'
 import { useGameStore } from './store'
 import { INITIAL_MODE_2D } from './map2d/modeState'
 import { COMMAND_COLUMN_WIDTH } from './theme'
-import type { EngineSignal } from '../game-render/core/SceneModes'
+import type { EngineSignal } from '../scene/SceneModes'
 import { registerWebMcpTools } from './webmcp/registerTools'
 import type { SceneModeId } from '../types'
 import { useGameLifecycle } from './map2d/useGameLifecycle'

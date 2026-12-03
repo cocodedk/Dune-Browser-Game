@@ -84,7 +84,7 @@ src/
 
 - The React shell is intentionally light; the heavy runtime is lazy-loaded
 - `App.tsx` should stay small and shell-focused
-- Be careful when changing `ThreeContainer`, the runtime driver, or the event bus, because those changes affect test stability
+- Be careful when changing `Map2DContainer`, the runtime driver, or the event bus, because those changes affect test stability
 
 ## Build and Test Commands
 
@@ -95,8 +95,6 @@ npm run shop:check
 npm run build
 npm run test:unit
 npm test
-npx playwright test --project=chromium
-npx playwright test --project=view-3d
 npm run test:play
 
 # scaffold a new asset workshop — not part of the verification gate above
@@ -132,15 +130,10 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
-- `npm test` runs Playwright E2E tests against `vite preview` in two projects: the
-  `chromium` project runs every spec on the default 2D view, and the `view-3d` project
-  runs them again entering the game with `?view=3d` until S28 removes the 3D path
-  (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`; the title screen is the same in
-  both views). Specs that open `?view=2d` themselves and the play scripts (`e2e/play/`) run
-  in `chromium` only (`VIEW_2D_ONLY_SPECS` in `playwright.config.ts`). Expected count
-  (S124): 42 in `chromium`, 35 in `view-3d`, 77 in all, counting runtime skips;
-  `npx playwright test --list --project=<name>` prints one project's total, and a different
-  number means a test was added, removed or ignored. `--project=<name>` runs one project
+- `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
+  on the 2D view (the only view since S28). Expected count (S28): 51, counting runtime skips;
+  `npx playwright test --list` prints the total, and a different number means a test was
+  added, removed or ignored
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too
@@ -199,7 +192,7 @@ Prefer code-splitting, reducing eager imports, or changing chunk boundaries firs
 
 - three.js is split into `three-core` and `three-addons` chunks so each can hold its own bundle budget
 - Import three narrowly (`import { Scene } from 'three'`) so tree shaking works; never `import * as THREE`
-- The renderer is lazy-loaded via `ThreeContainer`, keeping the 3D chunk out of the initial payload
+- The map is lazy-loaded via `Map2DContainer`, keeping its chunk out of the title screen's payload; only `src/game-render` may import three (lint, S28)
 
 ## Testing Notes
 

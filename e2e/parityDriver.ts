@@ -37,7 +37,7 @@
 import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { enterGameFromTitle, projectUrl } from './helpers'
+import { enterGameFromTitle } from './helpers'
 import { SAVE_DB_NAME, SAVE_STORE_NAME, SAVE_KEY } from '../src/game-engine/saveStore'
 
 /** game-engine/TimeSystem.ts's own constant — see this file's header. */
@@ -101,7 +101,7 @@ export async function driveSteps(page: Page, steps: HashStep[], trace: ParityFix
 }
 
 export async function enterAtSeed(page: Page, seed: number): Promise<void> {
-  await page.goto(projectUrl(`/?debug=1&seed=${seed}`))
+  await page.goto(`/?debug=1&seed=${seed}`)
   await enterGameFromTitle(page)
 }
 

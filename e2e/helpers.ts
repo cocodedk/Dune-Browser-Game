@@ -4,20 +4,16 @@
 // folding the click sequence into each test file directly would have
 // pushed both over the 200-line cap.
 
-import { test } from '@playwright/test'
 import type { Page, Response } from '@playwright/test'
-import { withProjectView } from './viewProject'
 
 /**
  * Click through the title screen's New Campaign path, assuming the page is
- * already on a loaded '/' (or '/?debug=1'). Navigates only under the 3D
- * project, to reload a page opened without ?view=3d; a caller that needs
- * the raw goto() Response opens its URL through projectUrl instead.
+ * already on a loaded '/' (or '/?debug=1').
  *
  * The 2s wait is the same buffer every pre-title test in this suite already
  * used after page.goto('/') — the title's own async step (newGame's
  * deleteSave IndexedDB round-trip) plus the lazily-loaded renderer chunk
- * (Map2DContainer, or ThreeContainer under the 3D project) both land inside it, so it moves here rather than disappearing.
+ * (Map2DContainer) both land inside it, so it moves here rather than disappearing.
  * Waiting on the canvas first makes that buffer additive to actual
  * readiness instead of a blind race against it.
  */
@@ -25,28 +21,12 @@ export async function enterGameFromTitle(
   page: Page,
   difficulty: 'Easy' | 'Normal' | 'Hard' = 'Normal',
 ): Promise<void> {
-  await reloadInProjectView(page)
   await page.getByRole('button', { name: 'New Campaign' }).click()
   await page.getByRole('button', { name: difficulty, exact: true }).click()
   await page.getByRole('button', { name: 'Start Campaign' }).click()
   await page.getByRole('button', { name: 'Skip', exact: true }).click() // S94's opening
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
   await page.waitForTimeout(2000)
-}
-
-/** `path` with ?view=3d set when the running project is the 3D one (viewProject.ts). */
-export function projectUrl(path: string): string {
-  return withProjectView(path, test.info().project.name)
-}
-
-/**
- * App.tsx reads ?view once at load, so under the 3D project a title page
- * opened without it is reloaded with it before the title is clicked.
- */
-async function reloadInProjectView(page: Page): Promise<void> {
-  const { pathname, search } = new URL(page.url())
-  const wanted = projectUrl(`${pathname}${search}`)
-  if (wanted !== `${pathname}${search}`) await page.goto(wanted)
 }
 
 /**
@@ -58,7 +38,7 @@ export async function enterGame(
   page: Page,
   difficulty: 'Easy' | 'Normal' | 'Hard' = 'Normal',
 ): Promise<Response | null> {
-  const response = await page.goto(projectUrl('/'))
+  const response = await page.goto('/')
   await enterGameFromTitle(page, difficulty)
   return response
 }

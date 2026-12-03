@@ -12,7 +12,7 @@
 //
 // Wall-clock (real, not simulated game-time): the gate is about how long the
 // player has actually watched the cinematic, which game speed/pause must
-// not shrink. ui/sceneInput.ts's Escape handler and ui/FlightSkipButton.tsx
+// not shrink. ui/map2d/input2d.ts's Escape handler and ui/FlightSkipButton.tsx
 // both consult this one function so the two input paths cannot drift apart.
 
 /** How long a flight must play, in real milliseconds, before it may be skipped. */
