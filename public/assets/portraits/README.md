@@ -36,31 +36,31 @@ any order, one at a time.
 Only characters who actually speak in dialogue need an entry. The full
 roster, from `src/data/characters.ts`:
 
-| characterId  | Display name              | Where              |
-|--------------|----------------------------|--------------------|
-| `duke_armand`| Duke Leto Atreides         | Arrakeen           |
-| `vell`       | Thufir Hawat               | Arrakeen           |
-| `corvin`     | Count Fenring               | Arrakeen           |
-| `shadir`     | Stilgar                    | Red Wall Sietch    |
-| `ysane`      | Chani                      | Sietch Tabr        |
-| `sova`       | Reverend Mother Ramallo    | Sietch Tabr        |
-| `pell`       | Shishakli                  | Hagg               |
-| `voss`       | Gurney Halleck             | Arrakeen           |
-| `vast`       | Liet-Kynes                 | Hagg               |
-| `maren`      | Lady Jessica                | Arrakeen           |
-| `varn`       | Glossu Rabban               | Carthag            |
-| `baron`      | Baron Vladimir Harkonnen    | Carthag            |
-| `meko`       | Esmar Tuek                  | Tsimpo             |
-| `sabiha`     | Harah                       | Cielago Depression |
-| `orrin`      | Otheym                      | Cielago Depression |
-| `krail`      | Overseer Krail              | Imperial Basin     |
-| `dessin`     | Factor Dessin               | Imperial Basin     |
-| `zurrah`     | Zurrah                      | Tsimpo             |
-| `hallock`    | Sergeant Hallock            | Carthag            |
-| `duncan`     | Duncan Idaho                 | Wind Pass          |
+| characterId | Display name | Where |
+|-------------|--------------|-------|
+| `aurel` | Lord Aurel Orrin | Port Lumen |
+| `brannock` | Castellan Brannock | Port Lumen |
+| `venn` | Auditor Sable Venn | Port Lumen |
+| `harrow` | Harrow | The Tern's Keel |
+| `isra` | Isra | Saint Ebba |
+| `wenna` | Old Wenna | Saint Ebba |
+| `joss` | Joss | The Morrow |
+| `rook` | Tamsin Rook | Port Lumen |
+| `marr` | Surveyor Elio Marr | The Morrow |
+| `odile` | Odile Orrin | Port Lumen |
+| `gorse` | Gorse Malvane | Cinderhold |
+| `hesper` | Lady Hesper Malvane | Cinderhold |
+| `varga` | Pell Varga | Ninefathom |
+| `nima` | Nima | Rakehold |
+| `ober` | Ober | Rakehold |
+| `dunmore` | Overseer Dunmore | Pale Cistern |
+| `dessin` | Factor Dessin | Pale Cistern |
+| `zurrah` | Zurrah | Ninefathom |
+| `brask` | Sergeant Brask | Cinderhold |
+| `sorrel` | Kit Sorrel | Sixth Bell |
 
-Example: to give Duke Leto a portrait, add
-`public/assets/portraits/duke_armand.png`.
+Example: to give Lord Aurel Orrin a portrait, add
+`public/assets/portraits/aurel.png`.
 
 ## Not covered by this slot
 

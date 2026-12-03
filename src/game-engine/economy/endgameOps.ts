@@ -39,7 +39,7 @@ export function attemptRitual(): void {
   world.flags['prescience'] = check.level
   // Only a successful grant spends one of the three uses — a refusal already
   // costs the player spice via the dialogue effect, and should not also
-  // burn down the cap that sova.ritual_available checks.
+  // burn down the cap that wenna.ritual_available checks.
   world.flags['ritual.count'] = ritualsUsed + 1
   pushEvent('poc_goal_achieved', levelDescription(check.level))
 }

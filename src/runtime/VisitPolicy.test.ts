@@ -17,7 +17,7 @@ function stateAt(overrides: Partial<WorldState> = {}): WorldState {
   // The canonical opening now starts the player at Arrakeen, not Sietch
   // Tabr (docs/PRD/game-completion/00-index.md "Opening state"). These
   // fixtures pin dialogue-routing behavior that is specifically about
-  // Sietch Tabr's residents (Chani/ysane, then Sova), so they re-establish
+  // Sietch Tabr's residents (Chani/isra, then Sova), so they re-establish
   // that precondition explicitly rather than relying on the old default.
   return { ...base, player: { ...base.player, location: 'sietch_tabr' }, ...overrides }
 }
@@ -133,12 +133,12 @@ describe('decideVisit', () => {
 
 describe('decideSpeakTo', () => {
   // The defect decideSpeakTo exists to fix: Sietch Tabr is the default start
-  // and holds two residents, Chani (ysane) then Sova. decideVisit's
+  // and holds two residents, Chani (isra) then Sova. decideVisit's
   // first-resident default can only ever reach Chani; Sova was permanently
   // stranded behind her until a caller could name a resident directly.
   it("opens the second resident's own story node, unreachable via decideVisit", () => {
     const state = stateAt()
-    const action = decideSpeakTo(state, 'sova')
+    const action = decideSpeakTo(state, 'wenna')
     expect(action).toEqual({
       kind: 'dialogue', treeId: STORY_TREE_ID, villageId: state.player.location, nodeId: 'sova_greeting_root',
     })
@@ -146,21 +146,21 @@ describe('decideSpeakTo', () => {
 
   it('returns none for a character who is elsewhere', () => {
     const state = stateAt()
-    // Stilgar (shadir) lives at red_wall_sietch; the player starts at sietch_tabr.
-    const action = decideSpeakTo(state, 'shadir')
+    // Stilgar (harrow) lives at red_wall_sietch; the player starts at sietch_tabr.
+    const action = decideSpeakTo(state, 'harrow')
     expect(action).toEqual({ kind: 'none', reason: 'not-here' })
   })
 
   it('returns none while the player is traveling', () => {
     const state = stateAt()
     state.player.state = 'traveling'
-    expect(decideSpeakTo(state, 'sova')).toEqual({ kind: 'none', reason: 'traveling' })
+    expect(decideSpeakTo(state, 'wenna')).toEqual({ kind: 'none', reason: 'traveling' })
   })
 
   it('returns none while a dialogue is active', () => {
     const state = stateAt()
     state.dialogue = { treeId: 'village_leader', currentNodeId: 'n1', villageId: state.villages[0].id }
-    expect(decideSpeakTo(state, 'sova')).toEqual({ kind: 'none', reason: 'in-dialogue' })
+    expect(decideSpeakTo(state, 'wenna')).toEqual({ kind: 'none', reason: 'in-dialogue' })
   })
 
   it('returns none for an unknown character id', () => {

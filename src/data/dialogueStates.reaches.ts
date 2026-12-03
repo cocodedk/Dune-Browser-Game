@@ -9,20 +9,20 @@ import type { DialogueStateDef } from '../game-engine/dialogue/types'
 
 export const REACHES_STATES: DialogueStateDef[] = [
 {
-    id: 'sabiha.sign',
-    characterId: 'sabiha',
+    id: 'nima.sign',
+    characterId: 'nima',
     condition: null,
     rootNodeId: 'sabiha_root',
   },
   {
-    id: 'orrin.makers',
-    characterId: 'orrin',
+    id: 'ober.makers',
+    characterId: 'ober',
     condition: null,
     rootNodeId: 'orrin_root',
   },
   {
-    id: 'krail.basin',
-    characterId: 'krail',
+    id: 'dunmore.basin',
+    characterId: 'dunmore',
     condition: null,
     rootNodeId: 'krail_root',
   },
@@ -39,14 +39,14 @@ export const REACHES_STATES: DialogueStateDef[] = [
     rootNodeId: 'zurrah_root',
   },
   {
-    id: 'hallock.tired',
-    characterId: 'hallock',
+    id: 'brask.tired',
+    characterId: 'brask',
     condition: null,
     rootNodeId: 'hallock_root',
   },
   {
-    id: 'duncan.between',
-    characterId: 'duncan',
+    id: 'sorrel.between',
+    characterId: 'sorrel',
     condition: null,
     rootNodeId: 'duncan_root',
   },

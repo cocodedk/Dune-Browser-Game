@@ -26,9 +26,9 @@ beforeEach(() => {
 
 describe('speaking to a named resident', () => {
   it('opens that person, not whoever the location lists first', () => {
-    // vell is Castellan Brannock; duke_armand (Duke Leto) is listed before him at
+    // brannock is Castellan Brannock; aurel (Duke Leto) is listed before him at
     // Arrakeen, which is exactly the confusion this path exists to avoid.
-    onSpeakTo({ characterId: 'vell' })
+    onSpeakTo({ characterId: 'brannock' })
     expect(world.dialogue).not.toBeNull()
     expect(currentNode()?.speaker).toBe('Castellan Brannock')
   })
@@ -38,17 +38,17 @@ describe('speaking to a named resident', () => {
     expect(world.dialogue?.treeId).toBe('story/briefing')
     const openedOn = world.dialogue?.currentNodeId
 
-    const decided = decideSpeakTo(world, 'vell')
+    const decided = decideSpeakTo(world, 'brannock')
     expect(decided).toEqual({ kind: 'none', reason: 'in-dialogue' })
 
-    onSpeakTo({ characterId: 'vell' })
+    onSpeakTo({ characterId: 'brannock' })
     // The briefing is untouched — and the player was told why.
     expect(world.dialogue?.currentNodeId).toBe(openedOn)
     expect(world.events[0]?.message).toBe(visitRefusalMessage('in-dialogue'))
   })
 
   it('refuses someone who is not at this location', () => {
-    onSpeakTo({ characterId: 'shadir' }) // a resident of somewhere else
+    onSpeakTo({ characterId: 'harrow' }) // a resident of somewhere else
     expect(world.dialogue).toBeNull()
     expect(world.events[0]?.message).toBe(visitRefusalMessage('not-here'))
   })

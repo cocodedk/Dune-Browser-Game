@@ -9,7 +9,7 @@ import {
 import type { FlagCondition, FlagStore } from './conditions'
 
 const FLAGS: FlagStore = {
-  'met.shadir': true,
+  'met.harrow': true,
   'beat.duke_revelation': false,
   'quota.cycle': 3,
   'pledged.count': 2,
@@ -22,7 +22,7 @@ const FLAGS: FlagStore = {
 
 describe('evaluateCondition: eq', () => {
   it('matches a true boolean flag', () => {
-    expect(evaluateCondition({ op: 'eq', key: 'met.shadir', value: true }, FLAGS)).toBe(true)
+    expect(evaluateCondition({ op: 'eq', key: 'met.harrow', value: true }, FLAGS)).toBe(true)
   })
 
   it('matches a false boolean flag', () => {
@@ -61,7 +61,7 @@ describe('evaluateCondition: gte and lte', () => {
   it('reads a boolean flag as 1 or 0', () => {
     // Authors mix booleans and numbers constantly; a silent NaN comparison
     // would fail closed with no explanation.
-    expect(evaluateCondition({ op: 'gte', key: 'met.shadir', value: 1 }, FLAGS)).toBe(true)
+    expect(evaluateCondition({ op: 'gte', key: 'met.harrow', value: 1 }, FLAGS)).toBe(true)
     expect(evaluateCondition({ op: 'lte', key: 'beat.duke_revelation', value: 0 }, FLAGS)).toBe(true)
   })
 
@@ -76,7 +76,7 @@ describe('evaluateCondition: gte and lte', () => {
 // ---------------------------------------------------------------------------
 
 describe('evaluateCondition: combinators', () => {
-  const metShadir: FlagCondition = { op: 'eq', key: 'met.shadir', value: true }
+  const metShadir: FlagCondition = { op: 'eq', key: 'met.harrow', value: true }
   const highCharisma: FlagCondition = { op: 'gte', key: 'charisma', value: 50 }
 
   it('ands and ors correctly', () => {

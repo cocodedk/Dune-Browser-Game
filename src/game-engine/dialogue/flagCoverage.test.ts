@@ -1,7 +1,7 @@
 // src/game-engine/dialogue/flagCoverage.test.ts
 //
 // Generalised guard for the bug class this task closes: pledged.count was
-// read by a gate (sova.ritual_available) and written by nothing, and no test
+// read by a gate (wenna.ritual_available) and written by nothing, and no test
 // noticed until a player did. This walks every condition in the live roster
 // and checks each flag key it reads is written somewhere — either by a
 // dialogue effect's setFlags/addFlags, or by the engine (see
@@ -23,17 +23,17 @@ import { STORY_NODES } from '../../data/dialogue'
  * accident.
  *
  *   - 'pledged.red_wall_sietch' / 'loyalty.red_wall_sietch'
- *     (shadir.pledged, shadir.considering): no per-sietch pledge or loyalty
+ *     (harrow.pledged, harrow.considering): no per-sietch pledge or loyalty
  *     flag is ever written; only the aggregate pledged.count is (this fix).
- *   - 'recruited.ysane' (ysane.recruited): no Chani dialogue choice sets it.
- *   - 'beat.duke_departed' (maren.alone): nothing sets this beat flag.
+ *   - 'recruited.isra' (isra.recruited): no Chani dialogue choice sets it.
+ *   - 'beat.duke_departed' (odile.alone): nothing sets this beat flag.
  *   - 'beat.duke_revelation' (duke.after_revelation): nothing sets this beat
  *     flag either, despite types.ts citing it as the example dotted key.
  */
 const PRE_EXISTING_UNREACHABLE_GATES = new Set<string>([
   'pledged.red_wall_sietch',
   'loyalty.red_wall_sietch',
-  'recruited.ysane',
+  'recruited.isra',
   'beat.duke_departed',
   'beat.duke_revelation',
 ])

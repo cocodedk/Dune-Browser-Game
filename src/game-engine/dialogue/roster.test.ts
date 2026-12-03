@@ -68,34 +68,34 @@ describe('roster gating', () => {
   }
 
   it('escalates Corvin as the Emperor loses patience', () => {
-    const states = statesFor('corvin')
-    expect(selectFirstMatch(states, { 'quota.patience': 3 })?.id).toBe('corvin.formal')
-    expect(selectFirstMatch(states, { 'quota.patience': 2 })?.id).toBe('corvin.displeased')
-    expect(selectFirstMatch(states, { 'quota.patience': 1 })?.id).toBe('corvin.final_warning')
-    expect(selectFirstMatch(states, { 'quota.patience': 0 })?.id).toBe('corvin.final_warning')
+    const states = statesFor('venn')
+    expect(selectFirstMatch(states, { 'quota.patience': 3 })?.id).toBe('venn.formal')
+    expect(selectFirstMatch(states, { 'quota.patience': 2 })?.id).toBe('venn.displeased')
+    expect(selectFirstMatch(states, { 'quota.patience': 1 })?.id).toBe('venn.final_warning')
+    expect(selectFirstMatch(states, { 'quota.patience': 0 })?.id).toBe('venn.final_warning')
   })
 
   it('moves Shadir from wary to considering to pledged', () => {
-    const states = statesFor('shadir')
-    expect(selectFirstMatch(states, {})?.id).toBe('shadir.wary')
+    const states = statesFor('harrow')
+    expect(selectFirstMatch(states, {})?.id).toBe('harrow.wary')
     expect(selectFirstMatch(states, { 'loyalty.red_wall_sietch': 45 })?.id)
-      .toBe('shadir.considering')
+      .toBe('harrow.considering')
     expect(selectFirstMatch(states, { 'pledged.red_wall_sietch': true })?.id)
-      .toBe('shadir.pledged')
+      .toBe('harrow.pledged')
   })
 
   it('offers Sova a ritual only after a pledge and below the use cap', () => {
-    const states = statesFor('sova')
-    expect(selectFirstMatch(states, {})?.id).toBe('sova.greeting')
+    const states = statesFor('wenna')
+    expect(selectFirstMatch(states, {})?.id).toBe('wenna.greeting')
     expect(selectFirstMatch(states, { 'pledged.count': 1, 'ritual.count': 0 })?.id)
-      .toBe('sova.ritual_available')
+      .toBe('wenna.ritual_available')
     // Three rituals used — the offer withdraws rather than silently failing.
     expect(selectFirstMatch(states, { 'pledged.count': 2, 'ritual.count': 3 })?.id)
-      .toBe('sova.greeting')
+      .toBe('wenna.greeting')
   })
 
   it('advances the Duke through the story', () => {
-    const states = statesFor('duke_armand')
+    const states = statesFor('aurel')
     expect(selectFirstMatch(states, {})?.id).toBe('duke.briefing')
     expect(selectFirstMatch(states, { 'quota.cycle': 1 })?.id).toBe('duke.first_quota_due')
     expect(selectFirstMatch(states, {

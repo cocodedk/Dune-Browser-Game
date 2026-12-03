@@ -14,7 +14,7 @@ import { ACT2_NODES } from './act2'
 import { ACT3_NODES } from './act3'
 import { REACHES_DESERT_NODES } from './reaches-desert'
 import { REACHES_BASIN_NODES } from './reaches-basin'
-import { DUNCAN_NODES } from './duncan'
+import { SORREL_NODES } from './sorrel'
 import { BRIEFING_NODES } from './opening-briefing'
 import { LEDGER_NODES } from './opening-ledger'
 import { REDWALL_TRUST_NODES } from './opening-redwall-trust'
@@ -24,7 +24,7 @@ import type { DialogueNode } from '../../types'
 
 export const STORY_NODES: DialogueNode[] = [
   ...PALACE_NODES, ...DESERT_NODES, ...ACT2_NODES, ...ACT3_NODES,
-  ...REACHES_DESERT_NODES, ...REACHES_BASIN_NODES, ...DUNCAN_NODES,
+  ...REACHES_DESERT_NODES, ...REACHES_BASIN_NODES, ...SORREL_NODES,
 ]
 
 /**

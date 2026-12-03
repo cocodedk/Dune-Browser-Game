@@ -22,20 +22,20 @@ describe('the act gate', () => {
     expect(createInitialState().flags['act']).toBe(1)
   })
 
-  // The defect this bridge closes. corvin.final_demand is
+  // The defect this bridge closes. venn.final_demand is
   // `{ op: 'eq', key: 'act', value: 4 }` — a numeric comparison against a flag
   // nothing wrote, while world.act held the string 'act4'. Count Fenring's
   // final demand could not fire however far the story ran.
   it('opens Fenring’s final demand at act 4, and not before', () => {
-    const early = rootNodeForCharacter('corvin', INITIAL_DIALOGUE_STATES, { act: 1 })
+    const early = rootNodeForCharacter('venn', INITIAL_DIALOGUE_STATES, { act: 1 })
     expect(early).not.toBe('corvin_final_demand_root')
 
-    const late = rootNodeForCharacter('corvin', INITIAL_DIALOGUE_STATES, { act: 4 })
+    const late = rootNodeForCharacter('venn', INITIAL_DIALOGUE_STATES, { act: 4 })
     expect(late).toBe('corvin_final_demand_root')
   })
 
   it('points at a node that exists', () => {
-    const root = rootNodeForCharacter('corvin', INITIAL_DIALOGUE_STATES, { act: 4 })
+    const root = rootNodeForCharacter('venn', INITIAL_DIALOGUE_STATES, { act: 4 })
     expect(STORY_NODES.some(n => n.id === root)).toBe(true)
   })
 })

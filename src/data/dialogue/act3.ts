@@ -103,7 +103,7 @@ export const ACT3_NODES: DialogueNode[] = [
       { id: 'baron_f1', text: 'Then most men are cheaper than me.', nextId: 'baron_refused',
         effect: { influenceDelta: 5 } },
       { id: 'baron_f2', text: 'I need the time.', nextId: 'baron_accepted',
-        effect: { loyaltyDelta: -20, setFlags: { 'baron.truce': true } } },
+        effect: { loyaltyDelta: -20, setFlags: { 'hesper.truce': true } } },
     ],
   },
   {

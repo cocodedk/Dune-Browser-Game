@@ -7,15 +7,15 @@ import { userPortraitUrl } from './userPortrait'
 
 describe('userPortraitUrl', () => {
   it('builds the relative path from a characterId', () => {
-    expect(userPortraitUrl('duke_armand')).toBe('assets/portraits/duke_armand.png')
+    expect(userPortraitUrl('aurel')).toBe('assets/portraits/aurel.png')
   })
 
   it('does the same for every other characterId, with no allowlist/validation', () => {
-    expect(userPortraitUrl('vell')).toBe('assets/portraits/vell.png')
-    expect(userPortraitUrl('shadir')).toBe('assets/portraits/shadir.png')
+    expect(userPortraitUrl('brannock')).toBe('assets/portraits/brannock.png')
+    expect(userPortraitUrl('harrow')).toBe('assets/portraits/harrow.png')
   })
 
   it('has no leading slash, matching AudioManager.ts\'s relative ASSET_BASE convention', () => {
-    expect(userPortraitUrl('vell').startsWith('/')).toBe(false)
+    expect(userPortraitUrl('brannock').startsWith('/')).toBe(false)
   })
 })

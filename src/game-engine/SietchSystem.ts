@@ -94,7 +94,7 @@ export function pledgePlayerSietch(villageId: VillageId): void {
   )
 
   world.charisma += CHARISMA_PER_PLEDGE
-  // Derived from the list rather than incremented — sova.ritual_available
+  // Derived from the list rather than incremented — wenna.ritual_available
   // gates on this flag, and a loaded save must report the true number
   // pledged, not how many pledge calls happened in this session.
   world.flags['pledged.count'] = pledgedCount(world.sietches)
