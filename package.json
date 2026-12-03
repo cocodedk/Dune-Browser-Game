@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "playwright test",
     "test:unit": "vitest run",
+    "test:play": "playwright test e2e/play",
     "shop:check": "node scripts/check-shops.mjs",
     "sweep": "node scripts/run-seed-sweep.mjs",
     "shop:new": "node scripts/new-shop.mjs",

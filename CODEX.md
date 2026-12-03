@@ -95,6 +95,7 @@ npm run shop:check
 npm run build
 npm run test:unit
 npm test
+npm run test:play
 
 # scaffold a new asset workshop — not part of the verification gate above
 npm run shop:new -- <name>
@@ -104,7 +105,7 @@ npm run shop:new -- <name>
 
 The hook picks checks from the staged files (`scripts/check-tier.sh`). It is the only gate:
 GitHub runs no lint, build or test job on pull requests. Screen-tier commits ("anything else"
-below) run the Playwright suite, and the WebMCP play scripts once they land (S115).
+below) run the Playwright suite, which includes the WebMCP play scripts.
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
 - **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
@@ -120,6 +121,9 @@ below) run the Playwright suite, and the WebMCP play scripts once they land (S11
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview`
+- `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
+  the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
+  This is the screen-tier proof; `npm test` runs them too
 - `npm run shop:check` type-checks every shop under `vehicle-shop/`, `character-shop/` AND
   `landscape-shop/` against its own `tsconfig.json` — separate TS programs the root
   `tsc -b` never sees
