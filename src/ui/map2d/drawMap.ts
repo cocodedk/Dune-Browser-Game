@@ -10,6 +10,8 @@ import { DAY_SECONDS } from '../../game-engine/TimeSystem'
 import { palette } from '../theme'
 import { positionToCanvas } from './positionToCanvas'
 import { mapLabel } from './mapLabels'
+import { drawSprite } from '../sprites/drawSprite'
+import { SPRITE_FOR_KIND } from '../sprites/spriteIds'
 import type { Village } from '../../types'
 
 /** Marker radius in canvas pixels. */
@@ -44,7 +46,6 @@ const LCG_MODULUS = 4294967296
 /** Half the grain specks are teal, half rust. */
 const TEAL_GRAIN_SHARE = 0.5
 
-const MARKER_OUTLINE_PX = 1
 /** The offscreen backdrop's fixed size, scaled to fit any canvas. */
 const BACKDROP_WIDTH = 1600
 const BACKDROP_HEIGHT = 1000
@@ -130,13 +131,11 @@ function drawTint(ctx: CanvasRenderingContext2D, width: number, height: number, 
 }
 
 function drawMarker(ctx: CanvasRenderingContext2D, village: Village, x: number, y: number): void {
-  ctx.beginPath()
-  ctx.arc(x, y, MARKER_RADIUS_PX, 0, Math.PI * 2)
-  ctx.fillStyle = village.discovered ? FACTION_CSS_COLORS[village.owner] : UNDISCOVERED_COLOR
-  ctx.fill()
-  ctx.lineWidth = MARKER_OUTLINE_PX
-  ctx.strokeStyle = palette.ink
-  ctx.stroke()
+  if (village.discovered) {
+    drawSprite(ctx, SPRITE_FOR_KIND[village.kind], x, y, MARKER_RADIUS_PX, FACTION_CSS_COLORS[village.owner])
+  } else {
+    drawSprite(ctx, 'unknown', x, y, MARKER_RADIUS_PX, UNDISCOVERED_COLOR)
+  }
 }
 
 function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: number): void {
