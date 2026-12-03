@@ -14,7 +14,7 @@ describe('wireDebugSources', () => {
     expect(() => wireDebugSources(null, audio)).not.toThrow()
   })
 
-  it('fills the engine affordances and leaves the 3D extras to the host', () => {
+  it('fills the engine affordances and leaves the render extras to the host', () => {
     const debug = bareHandle()
     wireDebugSources(debug, audio)
     expect(debug.audio?.()).toEqual({ muted: true })
@@ -22,7 +22,6 @@ describe('wireDebugSources', () => {
     expect(typeof debug.hashState?.()).toBe('string')
     expect(debug.parityHash?.()).toBeTypeOf('string')
     expect(debug.inspect).toBeUndefined()
-    expect(debug.lights).toBeUndefined()
     expect(debug.renderInfo).toBeUndefined()
   })
 

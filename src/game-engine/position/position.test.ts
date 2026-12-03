@@ -1,7 +1,6 @@
 // src/game-engine/position/position.test.ts
 
 import { describe, it, expect } from 'vitest'
-import { playerAnchor, anchorPoint, interpolate, longitudeDelta } from './playerAnchor'
 import { describePosition, regionDescriptor } from './whereami'
 import { world as liveWorld } from '../GameState'
 import { canvasToLatLon } from './canvasToLatLon'
@@ -25,67 +24,6 @@ function at(location: string, travelTo?: string, arrivalIn = 0): WorldState {
     },
   } as WorldState
 }
-
-describe('longitudeDelta', () => {
-  it('takes the short way across the antimeridian', () => {
-    expect(longitudeDelta(179, -179)).toBeCloseTo(2, 6)
-    expect(longitudeDelta(-179, 179)).toBeCloseTo(-2, 6)
-  })
-})
-
-describe('interpolate', () => {
-  it('returns the ends exactly', () => {
-    const a = { lat: 10, lon: 20 }
-    const b = { lat: -5, lon: 60 }
-    expect(interpolate(a, b, 0)).toEqual(a)
-    expect(interpolate(a, b, 1).lat).toBeCloseTo(b.lat, 6)
-    expect(interpolate(a, b, 1).lon).toBeCloseTo(b.lon, 6)
-  })
-
-  it('crosses the antimeridian the short way', () => {
-    // The midpoint of 179 -> -179 is 180, not 0 — half a planet apart.
-    const mid = interpolate({ lat: 0, lon: 179 }, { lat: 0, lon: -179 }, 0.5)
-    expect(Math.abs(Math.abs(mid.lon) - 180)).toBeLessThan(0.001)
-  })
-
-  it('clamps out-of-range progress', () => {
-    const a = { lat: 0, lon: 0 }
-    const b = { lat: 10, lon: 10 }
-    expect(interpolate(a, b, -1)).toEqual(a)
-    expect(interpolate(a, b, 5).lat).toBeCloseTo(10, 6)
-  })
-
-  it('always returns a normalised longitude', () => {
-    for (let t = 0; t <= 1; t += 0.1) {
-      const p = interpolate({ lat: 0, lon: 170 }, { lat: 0, lon: -170 }, t)
-      expect(p.lon).toBeGreaterThanOrEqual(-180)
-      expect(p.lon).toBeLessThanOrEqual(180)
-    }
-  })
-})
-
-describe('playerAnchor', () => {
-  it('reports where the player stands when idle', () => {
-    const a = playerAnchor(at('saint_ebba'), toLatLon)!
-    expect(a.to).toBeNull()
-    expect(a.progress).toBe(0)
-    expect(anchorPoint(a)).toEqual(a.from)
-  })
-
-  it('reports both ends while travelling', () => {
-    const a = playerAnchor(at('saint_ebba', 'terns_keel', 10), toLatLon)!
-    expect(a.to).not.toBeNull()
-  })
-
-  it('degrades rather than throwing on an unknown location', () => {
-    expect(playerAnchor(at('nowhere'), toLatLon)).toBeNull()
-  })
-
-  it('degrades when the destination has vanished', () => {
-    const a = playerAnchor(at('saint_ebba', 'nowhere', 10), toLatLon)!
-    expect(a.to).toBeNull()
-  })
-})
 
 describe('regionDescriptor', () => {
   it('calls out the far side first', () => {

@@ -1,50 +1,16 @@
 // src/runtime/debug/debugHandleTypes.ts
 // The shape of window.__DUNE__ — the observation surface for Playwright.
 //
-// E2E must never assert on pixels: headless WebGL runs through SwiftShader and
-// pixel comparison is both slow and flaky. Instead we expose the facts a test
-// actually cares about — is it rendering, which mode, how many draw calls —
+// E2E must never assert on pixels: pixel comparison is both slow and flaky.
+// Instead we expose the facts a test actually cares about — is it rendering,
+// which mode, how many sprites drawn —
 // and let assertions run against those.
 //
 // This is the TYPE surface only. DebugHandle.ts attaches and detaches the
-// handle; debugSources.ts fills in the engine affordances; the render host
-// supplies the 3D-only extras (inspect, lights, renderInfo).
+// handle; debugSources.ts fills in the engine affordances; the 2D map
+// (debugExtras2d.ts) supplies the render extras (inspect, renderInfo).
 
 import type { SceneModeId, Difficulty } from '../../types'
-
-/** One object in the live scene, with where it actually lands on screen. */
-export interface InspectedObject {
-  name: string
-  type: string
-  visible: boolean
-  /** World-space position. */
-  world: [number, number, number]
-  /** The object's local +Y in world space — its orientation, as a unit vector. */
-  up: [number, number, number]
-  /** Pixel position in the canvas, or null when behind the camera. */
-  screen: [number, number] | null
-  /** Approximate on-screen radius in pixels, from the bounding sphere. */
-  screenRadius: number | null
-}
-
-/** One light in the live scene. */
-export interface InspectedLight {
-  type: string
-  intensity: number
-  /** Hex colour, as the renderer holds it. */
-  color: string
-  position: { x: number; y: number; z: number }
-  /** Unit direction from the light's target toward the light. */
-  direction: { x: number; y: number; z: number }
-  /**
-   * Angle between this light and the camera's own view direction, in degrees.
-   *
-   * The single most useful number here for a body lit from orbit: 0 means the
-   * light sits directly behind the viewer and the whole visible disc is lit,
-   * 90 puts the terminator across the middle of it, 180 is a fully dark face.
-   */
-  angleFromCameraDegrees: number
-}
 
 /** One item the 2D map drew, in canvas pixels. */
 export interface DrawnItem {
@@ -57,25 +23,20 @@ export interface DebugHandle {
   mode: SceneModeId
   frame: number
   worldTime: number
-  /** Supplied by a host that renders: draw calls in 3D, sprites drawn in 2D. */
-  renderInfo?: { calls: number; triangles: number } | { sprites: number }
+  /** Supplied by the 2D map: sprites drawn. */
+  renderInfo?: { sprites: number }
   pick(id: string): void
   /** Populated by debugSources.ts; audio state for diagnosis. */
   audio?: () => Record<string, unknown>
   /**
-   * Supplied by a 3D host (wireDebugHandle.ts). Walks the live scene and reports where every
-   * mesh actually lands on screen.
+   * Supplied by the 2D map (debugExtras2d.ts). Reports where every drawn
+   * item actually lands on screen.
    *
    * This exists because "that object looks wrong" is not a diagnosis. Guessing
    * from a screenshot has cost this project whole sessions; reading the real
    * transform takes one call.
    */
-  inspect?: () => InspectedObject[] | DrawnItem[]
-  /**
-   * Supplied by a 3D host (wireDebugHandle.ts). Every light in the active scene, with the angle each makes to the camera.
-   * The number that says whether a body seen from orbit should read as lit.
-   */
-  lights?: () => InspectedLight[]
+  inspect?: () => DrawnItem[]
   /**
    * Populated by debugSources.ts. Scrubs the engine clock, so the whole day
    * cycle can be inspected without waiting a minute per rotation.
@@ -177,5 +138,5 @@ export interface DebugHandle {
   replay?: (entry: [string, unknown]) => string
 }
 
-/** The 3D-only fields a rendering host passes to attachDebugHandle. */
-export type DebugExtras = Pick<DebugHandle, 'inspect' | 'lights' | 'renderInfo'>
+/** The fields the rendering host passes to attachDebugHandle. */
+export type DebugExtras = Pick<DebugHandle, 'inspect' | 'renderInfo'>
