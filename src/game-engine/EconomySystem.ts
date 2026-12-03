@@ -8,7 +8,7 @@
 import { world } from './GameState'
 import { currentDay } from './TimeSystem'
 import { isDue, totalDue } from './quota/quota'
-import { canOrderRemotely } from './prescience/prescience'
+import { canUseDragonfly } from './dragonfly/canUseDragonfly'
 import {
   buildPendingSettlement, AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG, AUTO_SHIP_AMOUNT_FLAG,
   SETTLEMENT_PENDING_AUTOSAVE_FLAG,
@@ -83,11 +83,11 @@ export function runTributeCheck(): void {
 
 /**
  * Whether the player may issue orders to a crew they are not standing with.
- * Before Farspeech, presence is required — that constraint is what makes
- * travel time a cost in the early game.
+ * Until the Dragonfly is repaired, presence is required — that constraint is
+ * what makes travel time a cost in the early game.
  */
 export function canOrderCrewRemotely(groupId: string): boolean {
-  if (canOrderRemotely(world.player.prescience)) return true
+  if (canUseDragonfly(world)) return true
   const group = world.troopGroups.find(g => g.id === groupId)
   return group ? group.locationId === world.player.location : false
 }

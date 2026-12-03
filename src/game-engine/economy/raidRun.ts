@@ -9,10 +9,12 @@ import {
   raidInterval, raidPower, resolveCombat, weaponTier,
 } from '../combat/resolve'
 import { applyCasualty } from '../troops/casualty'
-import { raidWarningDays } from '../prescience/prescience'
 import { carriedKinds } from './carried'
 import { CHARISMA_PER_RAID } from '../sietch/loyalty'
 import type { RngService } from '../rng/rng'
+
+/** Days of warning before a raid: the old top-level (Foresight) warning, to be balanced in S111. */
+export const RAID_NOTICE_DAYS = 3
 
 /**
  * The Harkonnen raid clock.
@@ -35,7 +37,7 @@ export function runRaidCheck(rng: RngService): void {
 
   if (day < nextRaid) {
     world.flags['raids.nextDay'] = nextRaid
-    const warning = raidWarningDays(world.player.prescience)
+    const warning = RAID_NOTICE_DAYS
     if (warning > 0 && nextRaid - day === warning && !world.flags[`warned.${nextRaid}`]) {
       world.flags[`warned.${nextRaid}`] = true
       pushEvent('attack', `You see it before it forms: raiders in ${warning} days.`)

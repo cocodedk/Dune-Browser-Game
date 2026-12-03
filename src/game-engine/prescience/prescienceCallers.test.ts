@@ -10,10 +10,10 @@
 
 import { describe, it, expect } from 'vitest'
 
+// canSenseHidden, canOrderRemotely and raidWarningDays lost their callers
+// in S36 (the Dragonfly and a fixed raid warning replaced them); S37
+// deletes the module. Only canSeeDensity still has a live caller.
 const CAPABILITY_PREDICATES = [
-  'canSenseHidden',
-  'canOrderRemotely',
-  'raidWarningDays',
   'canSeeDensity',
 ] as const
 

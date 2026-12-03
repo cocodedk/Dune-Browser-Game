@@ -1,8 +1,7 @@
 // src/game-engine/economy/prospectRun.test.ts
 //
-// Focused on the sietch-find outcome and prescience's Awareness gate: before
-// this fix, canSenseHidden had zero callers and every sietch roll revealed a
-// hidden village regardless of level. runProspectDay now takes an injected
+// Focused on the sietch-find outcome (S36): a hidden village can always be
+// found by prospecting, with no Dragonfly and no prescience. runProspectDay now takes an injected
 // RngService (docs/PRD/game-completion/02-runtime-consolidation.md
 // "Randomness") instead of calling Math.random() directly, so rolls are
 // rigged with a fake service that returns a fixed queue of values rather
@@ -11,7 +10,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { runProspectDay } from './prospectRun'
 import { world, setWorld, createInitialState } from '../GameState'
-import { AWARENESS } from '../prescience/prescience'
+import { canUseDragonfly } from '../dragonfly/canUseDragonfly'
 import type { RngService } from '../rng/rng'
 
 /** A fake RngService that returns a fixed queue of next() values in order. */
@@ -57,30 +56,19 @@ function riggedSietchRoll(): void {
   ])
 }
 
-describe('runProspectDay: sietch outcome gated on Awareness', () => {
+describe('runProspectDay: hidden sietch finds', () => {
   beforeEach(riggedSietchRoll)
 
-  it('without Awareness, reveals nothing, counts no find, and stays silent', () => {
-    world.player.prescience = 0
-    const undiscoveredBefore = world.villages.filter(v => !v.discovered).map(v => v.id)
-    expect(undiscoveredBefore.length).toBeGreaterThan(0) // sanity: there is something to find
-
-    runProspectDay(rng)
-
-    const undiscoveredAfter = world.villages.filter(v => !v.discovered).map(v => v.id)
-    expect(undiscoveredAfter).toEqual(undiscoveredBefore)
-    expect(world.flags['finds.saint_ebba']).toBeUndefined()
-    expect(world.events).toHaveLength(0)
-  })
-
-  it('at Awareness or above, reveals an undiscovered village and counts the find', () => {
-    world.player.prescience = AWARENESS
-    const firstHidden = world.villages.find(v => !v.discovered)
+  it('a prospecting crew discovers a hidden pledgeable place while canUseDragonfly is false', () => {
+    expect(canUseDragonfly(world)).toBe(false)
+    expect(world.player.prescience).toBe(0)
+    const firstHidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
     expect(firstHidden).toBeDefined()
 
     runProspectDay(rng)
 
     expect(firstHidden!.discovered).toBe(true)
+    expect(world.sietches.some(s => s.villageId === firstHidden!.id)).toBe(true)
     expect(world.flags['finds.saint_ebba']).toBe(1)
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('sietch')

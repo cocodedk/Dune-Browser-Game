@@ -11,7 +11,6 @@ import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { findChance, resolveFind, regionExhausted, findMessage } from '../troops/prospect'
 import { nextFind, siteYield } from '../desert/sites'
-import { canSenseHidden } from '../prescience/prescience'
 import type { RngService } from '../rng/rng'
 
 /**
@@ -54,14 +53,10 @@ export function runProspectDay(rng: RngService): void {
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
     if (outcome.kind === 'nothing') continue
 
-    // A hidden sietch is not the player's to find without Awareness — the
-    // prescience ladder documents this as its level-1 grant, and it is
-    // inert unless something actually checks it. Treat the roll exactly
-    // like `nothing`: no count, no reveal, no message. The alternative —
-    // counting the find and announcing "a sietch no map records" while
-    // revealing nothing — tells the player they got a reward they did not
-    // earn, which is worse than staying silent.
-    if (outcome.kind === 'sietch' && !canSenseHidden(world.player.prescience)) continue
+    // A sietch find reveals a hidden pledgeable (clan-owned) place; with none
+    // left it is no find at all, so no count and no message.
+    const hidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
+    if (outcome.kind === 'sietch' && !hidden) continue
 
     world.flags[`finds.${regionId}`] = regionFinds(regionId) + 1
 
@@ -79,9 +74,8 @@ export function runProspectDay(rng: RngService): void {
     } else if (outcome.kind === 'skill' && outcome.skillGain) {
       group.skills.prospect += outcome.skillGain
     } else if (outcome.kind === 'sietch') {
-      // Reveal an undiscovered location — the main non-dialogue discovery path.
-      const hidden = world.villages.find(v => !v.discovered)
-      if (hidden) hidden.discovered = true
+      // The main non-dialogue discovery path.
+      hidden!.discovered = true
     }
 
     pushEvent('sietch_task_assigned', findMessage(outcome))

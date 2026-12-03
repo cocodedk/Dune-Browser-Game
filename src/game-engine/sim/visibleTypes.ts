@@ -56,7 +56,6 @@ export interface VisibleState {
     location: VillageId
     state: 'idle' | 'traveling'
     spice: number
-    prescience: number
     /** PledgePanel.tsx's own "Pledges N/cap" row (`maxPledged(world
      * .charisma)`) and its charisma-cap refusal text — WP04 chunk W4c: a
      * policy needs this to know a pledge attempt is capped before trying,
