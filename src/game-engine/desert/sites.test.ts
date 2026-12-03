@@ -114,7 +114,7 @@ describe('nextFind', () => {
 })
 
 describe('siteYield', () => {
-  const kinds: SiteKind[] = ['spice_blow', 'wreck', 'outcrop', 'cache']
+  const kinds: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']
 
   it('describes every kind', () => {
     for (const kind of kinds) {
@@ -125,8 +125,8 @@ describe('siteYield', () => {
   })
 
   it('makes the blow the richest and the most dangerous', () => {
-    const blow = siteYield('spice_blow')
-    expect(blow.spice).toBeGreaterThan(siteYield('wreck').spice)
+    const blow = siteYield('glass_seam')
+    expect(blow.spice).toBeGreaterThan(siteYield('hulk').spice)
     expect(blow.spice).toBeGreaterThan(siteYield('cache').spice)
     expect(blow.dangerous).toBe(true)
   })
@@ -137,8 +137,8 @@ describe('siteYield', () => {
   })
 
   it('gives salvage only where there is something to salvage', () => {
-    expect(siteYield('wreck').salvage).toBe('harvester')
+    expect(siteYield('hulk').salvage).toBe('harvester')
     expect(siteYield('outcrop').salvage).toBeNull()
-    expect(siteYield('spice_blow').salvage).toBeNull()
+    expect(siteYield('glass_seam').salvage).toBeNull()
   })
 })
