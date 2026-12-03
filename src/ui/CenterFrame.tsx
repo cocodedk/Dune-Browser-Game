@@ -15,8 +15,8 @@
 // PORTALLED to document.body, and that is load-bearing: App.tsx's command
 // column sets `backdropFilter`, which makes it the containing block for any
 // `position: fixed` descendant, and the frame's own transform does the same
-// for anything nested in it (ActionPrompt opens ConfirmModal from inside its
-// card). Escaping to the body makes "fixed" mean the viewport again.
+// for anything nested in it. Escaping to the body makes "fixed" mean the
+// viewport again.
 
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -31,9 +31,13 @@ export const CENTER_FRAME_MARGIN_PX = 16
 /**
  * On a narrow screen the box shrinks so that, centred on the viewport, it
  * still stops short of the command column: half its width may reach no
- * further right than the column's left edge less the margin.
+ * further right than the column's left edge less the margin. Below a
+ * window of about 1100px the floor wins and the box may touch the column.
  */
-const NARROW_WIDTH = `calc(100vw - ${2 * (COMMAND_COLUMN_WIDTH + CENTER_FRAME_MARGIN_PX)}px)`
+const NARROW_WIDTH_UNFLOORED = `calc(100vw - ${2 * (COMMAND_COLUMN_WIDTH + CENTER_FRAME_MARGIN_PX)}px)`
+/** The narrowest a box gets, so a blocking box never collapses on a small window. */
+export const CENTER_FRAME_MIN_WIDTH_PX = 360
+const NARROW_WIDTH = `max(${CENTER_FRAME_MIN_WIDTH_PX}px, ${NARROW_WIDTH_UNFLOORED})`
 
 /** Stacking order: a later step always covers an earlier one. */
 export const CENTER_LAYER = {

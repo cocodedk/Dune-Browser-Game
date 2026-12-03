@@ -4,9 +4,8 @@
 // the same one-extra-click, centre-screen shape this chunk also gives the
 // crew-assign flow). Content is passed in, not authored here.
 //
-// Its callers (PledgePanel and CrewCard in the command column, ActionPrompt
-// in its card) all sit inside a containing block for `position: fixed`;
-// CenterFrame portals to document.body, which is what keeps this box in the
+// Its callers in the command column (PledgePanel, CrewCard) sit inside a
+// containing block for `position: fixed`; CenterFrame portals to document.body, which is what keeps this box in the
 // middle of the screen rather than of its caller.
 
 import { useEffect } from 'react'

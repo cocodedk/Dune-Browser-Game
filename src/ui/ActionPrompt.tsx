@@ -98,7 +98,11 @@ export default function ActionPrompt() {
   }
 
   return (
-    <>
+    // While its own confirm step is open the card steps aside, so only one
+    // box shows in the middle of the screen.
+    confirmingKey === key ? (
+      <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
+    ) : (
       <CenterFrame zIndex={CENTER_LAYER.prompt} backdrop="none">
         <div style={styles.title}>{copy.title}</div>
         {copy.lines.map(line => (
@@ -111,10 +115,7 @@ export default function ActionPrompt() {
           </button>
         </div>
       </CenterFrame>
-      {confirmingKey === key && (
-        <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
-      )}
-    </>
+    )
   )
 }
 
