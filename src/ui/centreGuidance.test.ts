@@ -54,7 +54,7 @@ function withIdleCrew(crew: TroopGroup = idleCrew()): WorldState {
 }
 
 describe('livePrompt — nothing to offer', () => {
-  it('is silent on a fresh campaign at Arrakeen', () => {
+  it('is silent on a fresh campaign at Port Lumen', () => {
     const state = createInitialState()
     setWorld(state)
     expect(livePrompt(state)).toBeNull()
@@ -67,7 +67,7 @@ describe('livePrompt — nothing to offer', () => {
     expect(livePrompt(state)).toBeNull()
   })
 
-  it('is silent while a tribute settlement is pending', () => {
+  it('is silent while a tithe payment is pending', () => {
     const state = atRedWall(60)
     state.pendingSettlement = {
       cycleIndex: 0, dueDay: 12, amountDue: 90, stock: 100,
@@ -80,7 +80,7 @@ describe('livePrompt — nothing to offer', () => {
 })
 
 describe('livePrompt — the pledge card', () => {
-  it('offers the pledge at an unpledged Fremen sietch once the chain passes', () => {
+  it('offers the pledge at an unpledged clan wreck once the chain passes', () => {
     const state = atRedWall(60)
     expect(livePrompt(state)).toEqual({
       kind: 'pledge', villageId: RED_WALL, name: "The Tern's Keel",
@@ -92,7 +92,7 @@ describe('livePrompt — the pledge card', () => {
     expect(livePrompt(state)).toBeNull()
   })
 
-  it('stays silent once that sietch has already pledged', () => {
+  it('stays silent once that wreck has already pledged', () => {
     const state = atRedWall(60)
     state.sietches = state.sietches.map(s =>
       s.villageId === RED_WALL ? { ...s, pledgedToPlayer: true } : s)
@@ -107,7 +107,7 @@ describe('livePrompt — the pledge card', () => {
     expect(livePrompt(state)).toBeNull()
   })
 
-  it('is not offered at a non-Fremen location', () => {
+  it('is not offered at a place with no wreck clan', () => {
     const state = createInitialState()
     state.player.location = 'carthag'
     setWorld(state)
@@ -170,7 +170,7 @@ describe('livePrompt — precedence', () => {
 })
 
 describe('promptKey', () => {
-  it('scopes a pledge dismissal to its own sietch', () => {
+  it('scopes a pledge dismissal to its own wreck', () => {
     expect(promptKey({ kind: 'pledge', villageId: RED_WALL, name: "The Tern's Keel" }))
       .toBe('prompt.pledge.red_wall_sietch')
     expect(promptKey({ kind: 'pledge', villageId: 'sietch_tabr', name: 'Saint Ebba' }))

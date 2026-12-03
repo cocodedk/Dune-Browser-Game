@@ -40,20 +40,20 @@ export function promptCopy(prompt: LivePrompt): PromptCopy {
   switch (prompt.kind) {
     case 'pledge':
       return {
-        title: 'Pledge them and you gain a crew',
+        title: 'Pledge them and you gain a rake crew',
         lines: [
-          `The Fremen of ${prompt.name} are ready to swear to you. ` +
-            'A pledge puts a crew of their own people under your orders.',
-          'Nothing else on Arrakis brings spice in.',
+          `The clan of ${prompt.name} is ready to swear to you. ` +
+            'A pledge puts a rake crew of their own people under your orders.',
+          'Only a rake crew brings saltglass in.',
         ],
         primaryLabel: `Pledge ${prompt.name}`,
       }
     case 'first-harvest':
       return {
-        title: 'Your crew has no orders',
+        title: 'Your rake crew has no orders',
         lines: [
-          `${prompt.fieldName} is the nearest sand they can work. ` +
-            'They lose a day walking to it, then the spice starts arriving.',
+          `${prompt.fieldName} is the nearest glass field they can work. ` +
+            'They lose a day walking to it, then the saltglass starts arriving.',
         ],
         primaryLabel: 'Send them to work',
       }

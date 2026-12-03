@@ -10,7 +10,7 @@ const PANEL_LABELS: Record<string, string> = {
   'quota-ledger': 'Check the ledger',
   'crew-panel': 'Assign this crew',
   'pledge-button': 'Pledge here',
-  'settle-button': 'Settle the tribute',
+  'settle-button': 'Pay the tithe',
 }
 
 /** The label for one `data-coach` key (coachMarkTarget.ts). Every

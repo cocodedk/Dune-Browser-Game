@@ -78,7 +78,7 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   ).not.toBe(verdictBefore)
 
   // Objective advances to act1.prepare_q1 and presents both valid plans.
-  await expect(page.locator('text=Prepare to meet the first tribute')).toBeVisible()
+  await expect(page.locator('text=Prepare to meet the first tithe')).toBeVisible()
   await expect(page.locator('text=/Reserve: keep the field worked/')).toBeVisible()
   await expect(page.locator('text=/Invest: visit Saint Ebba/')).toBeVisible()
 })

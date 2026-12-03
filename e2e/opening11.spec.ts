@@ -81,7 +81,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // collide with e2e/helpers.ts's reachFirstCrew).
   const sendToWork = page.getByRole('button', { name: 'Send them to work', exact: true })
   await expect(sendToWork).toBeVisible()
-  await expect(page.locator('text=/Red Wall Pan is the nearest sand/')).toBeVisible()
+  await expect(page.locator('text=/Red Wall Pan is the nearest glass field/')).toBeVisible()
   const harvestBox = await sendToWork.boundingBox()
   if (!harvestBox) throw new Error('the harvest card has no box')
   expect(harvestBox.x + harvestBox.width).toBeLessThan(sceneRight)
@@ -94,7 +94,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // The order really ran: act1.order_first_harvest completes only on the
   // assign-crew command's own flag, so the objective advancing to
   // act1.prepare_q1 is engine-visible proof, not a UI echo.
-  await expect(page.locator('text=Prepare to meet the first tribute')).toBeVisible()
+  await expect(page.locator('text=Prepare to meet the first tithe')).toBeVisible()
 
   // Both cards retire once their work is done — no standing nag.
   await expect(sendToWork).toHaveCount(0)
