@@ -30,7 +30,7 @@ import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
 import { coachMarkKey } from './coachMarkTarget'
 import { coachMarkLabel } from './coachMarkCopy'
 import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/localSettings'
-import { findCoachAnchor } from './coachAnchor'
+import { findCoachAnchor, COACH_OUTLINE_PAD_PX, COACH_TAG_RISE_PX } from './coachAnchor'
 import { palette } from './theme'
 
 interface Rect { top: number; left: number; width: number; height: number }
@@ -103,10 +103,10 @@ export default function CoachMark() {
         // confirm step is never itself interrupted.
         zIndex: 160,
         pointerEvents: 'none',
-        top: rect.top - 5,
-        left: rect.left - 5,
-        width: rect.width + 10,
-        height: rect.height + 10,
+        top: rect.top - COACH_OUTLINE_PAD_PX,
+        left: rect.left - COACH_OUTLINE_PAD_PX,
+        width: rect.width + 2 * COACH_OUTLINE_PAD_PX,
+        height: rect.height + 2 * COACH_OUTLINE_PAD_PX,
       }}
     >
       <div style={styles.outline} />
@@ -135,7 +135,7 @@ const styles = {
   },
   tag: {
     position: 'absolute' as const,
-    top: -22,
+    top: -COACH_TAG_RISE_PX,
     left: 0,
     display: 'flex',
     alignItems: 'center',

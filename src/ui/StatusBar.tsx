@@ -3,6 +3,9 @@ import { EventBus } from '../EventBus'
 import { useState, useEffect } from 'react'
 import { palette, type as typo, button } from './theme'
 
+/** Shown beside Load when there is no save, or the save cannot be read. */
+const NO_READABLE_SAVE_TEXT = 'No saved campaign could be loaded.'
+
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
@@ -21,6 +24,7 @@ export default function StatusBar() {
   const { world, lastSaveTime, saveGame, loadGame, newGame } = useGameStore()
   const { player, time, speed, goalAchieved, difficulty, paused } = world
   const [isMuted, setIsMuted] = useState(false)
+  const [loadNote, setLoadNote] = useState<string | null>(null)
 
   useEffect(() => {
     function onAudioChange(state: { isMuted: boolean }) {
@@ -82,18 +86,26 @@ export default function StatusBar() {
   // createInitialState() write, just with today's value carried forward
   // rather than re-prompting (03-opening-experience.md "Title and run
   // setup": difficulty is written once per campaign, not once ever).
+  async function handleLoad() {
+    // A failed read (storage blocked) is no readable save too.
+    const loaded = await loadGame().catch(() => false)
+    setLoadNote(loaded ? null : NO_READABLE_SAVE_TEXT)
+  }
+
   async function handleNew() {
     if (!window.confirm('Start a new game? Current progress will be lost.')) return
+    setLoadNote(null)
     await newGame(difficulty)
   }
 
   return (
     <div style={styles.bar}>
       <span style={styles.item}>
-        <button style={button.base} onClick={() => saveGame()}>Save</button>
+        <button style={button.base} onClick={() => { setLoadNote(null); void saveGame() }}>Save</button>
         {saveTimeStr && <span style={styles.saveTime}> {saveTimeStr}</span>}
-        <button style={button.base} onClick={() => loadGame()}>Load</button>
+        <button style={button.base} onClick={handleLoad}>Load</button>
         <button style={button.base} onClick={handleNew}>New</button>
+        {loadNote && <span role="status" style={styles.saveTime}> {loadNote}</span>}
       </span>
       <Readout label="day" value={`${Math.floor(time / 60)}`} />
       <Readout label="time" value={`${minutes}:${seconds.toString().padStart(2, '0')}`} />
