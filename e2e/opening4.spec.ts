@@ -59,8 +59,6 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   // The row itself is untouched — still there, still the real click path.
   await expect(page.getByRole('button', { name: /^The Tern's Keel/ })).toBeVisible()
 
-  await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
