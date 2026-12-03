@@ -21,6 +21,7 @@ process.env.no_proxy = process.env.NO_PROXY
 const VIEW_2D_ONLY_SPECS = [
   '**/map2d.spec.ts',
   '**/map2dAudio.spec.ts',
+  '**/map2dContrast.spec.ts',
   '**/map2dLocation.spec.ts',
   '**/map2dLoop.spec.ts',
   '**/map2dTravel.spec.ts',

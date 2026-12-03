@@ -89,10 +89,10 @@ export default function ObjectiveBanner() {
   return (
     <div style={styles.layer}>
       <div style={styles.block}>
-        {pastOpening && <div style={styles.title}>{POST_OPENING_PLACEHOLDER}</div>}
+        {pastOpening && <div data-testid="objective-title" style={styles.title}>{POST_OPENING_PLACEHOLDER}</div>}
         {displayActive && copy && (
           <>
-            <div style={styles.title}>{copy.title}</div>
+            <div data-testid="objective-title" style={styles.title}>{copy.title}</div>
             {/* Substeps step aside while Why is open rather than stacking
                 under it: centreBand.ts budgets this block a fixed height,
                 and the explanation supersedes the summary it explains. */}
@@ -127,6 +127,11 @@ const HALO = [
   '0 2px 12px rgba(8,5,2,0.75)',
 ].join(', ')
 
+/** palette.panel at 90% — dark enough under textDim even over white. */
+const BACKING = `${palette.panel}e6`
+const BACKING_PAD_X_PX = 12
+const BACKING_RADIUS_PX = 4
+
 const styles = {
   layer: {
     position: 'fixed' as const,
@@ -153,6 +158,12 @@ const styles = {
     maxHeight: BANNER_MAX_HEIGHT_PX,
     overflow: 'hidden' as const,
     textAlign: 'center' as const,
+    // Saltglass S128: a dark backing, so the text keeps 4.5:1 contrast even
+    // over the light sand of the 2D map. Side padding only: centreBand's
+    // height budget has no room for more.
+    background: BACKING,
+    padding: `0 ${BACKING_PAD_X_PX}px`,
+    borderRadius: BACKING_RADIUS_PX,
   },
   title: { color: palette.amberGlass, fontSize: 16, fontWeight: 600 as const, lineHeight: 1.25, textShadow: HALO },
   substep: { color: palette.textDim, fontSize: 12, lineHeight: 1.3, textShadow: HALO },

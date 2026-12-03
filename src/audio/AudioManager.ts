@@ -112,8 +112,9 @@ export class AudioManager {
     let buffer = this.buffers.get(key)
     if (!buffer) {
       try {
-        const response = await fetch(`${ASSET_BASE}/${key}.ogg`)
-        if (!response.ok) {
+        // A key the build did not ship is never requested, so a load shows no 404.
+        const response = __AUDIO_KEYS__.includes(key) ? await fetch(`${ASSET_BASE}/${key}.ogg`) : null
+        if (!response?.ok) {
           // No recorded bed authored — synthesise one instead of going
           // silent. Filtered noise never repeats, so it has no loop point
           // for the player to notice.
