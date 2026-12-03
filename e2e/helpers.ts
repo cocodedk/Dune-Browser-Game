@@ -128,7 +128,7 @@ export async function reachFirstCrew(page: Page): Promise<void> {
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
 
-  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
 

@@ -63,8 +63,9 @@ function showTarget(hint: ObjectiveTargetHint): void {
   else flashPanel(hint.key)
 }
 
-function targetLabel(hint: ObjectiveTargetHint): string {
-  return hint.kind === 'location' ? hint.id.replace(/_/g, ' ') : PANEL_LABELS[hint.key] ?? hint.key
+function targetLabel(hint: ObjectiveTargetHint, villages: { id: string; name: string }[]): string {
+  if (hint.kind === 'location') return villages.find(v => v.id === hint.id)?.name ?? hint.id.replace(/_/g, ' ')
+  return PANEL_LABELS[hint.key] ?? hint.key
 }
 
 export default function ObjectiveBanner() {
@@ -106,7 +107,7 @@ export default function ObjectiveBanner() {
             )}
             <div style={styles.actions}>
               <button style={styles.link} onClick={() => showTarget(displayActive.targetHint)}>
-                Show — {targetLabel(displayActive.targetHint)}
+                Show — {targetLabel(displayActive.targetHint, world.villages)}
               </button>
               <button style={styles.link} onClick={() => setShowWhy(w => !w)}>
                 {showWhy ? 'Hide why' : 'Why?'}

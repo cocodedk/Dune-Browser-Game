@@ -37,6 +37,6 @@ describe('flooredDefault', () => {
 describe('bandMessage', () => {
   it('reads the full band as patience restored, arrears cleared', () => {
     const outcome = settleQuota(createQuotaState(), 90, 1)
-    expect(bandMessage(outcome)).toBe('Patience restored, arrears cleared.')
+    expect(bandMessage(outcome)).toBe("The Company's patience is restored and nothing is left owing.")
   })
 })

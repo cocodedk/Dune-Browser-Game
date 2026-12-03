@@ -6,14 +6,14 @@
 import type { SceneModeId } from '../types'
 
 const HINTS_3D: Record<SceneModeId, string> = {
-  strategic: 'Click a location to travel · drag to turn Arrakis · scroll to zoom in',
-  surface: 'Click a location to travel · shift-drag to pan · scroll out to leave',
+  strategic: 'Click a place to travel there · drag to turn the globe · scroll to zoom in',
+  surface: 'Click a place to travel there · shift-drag to pan · scroll out to leave',
   location: 'Click Speak to talk · Depart, scroll out or Esc to leave',
   flight: 'Press Esc to skip ahead',
   conversation: 'Choose a reply, or press Esc to step away',
 }
 
-const MAP_HINT_2D = 'Click a location to travel'
+const MAP_HINT_2D = 'Click a place to travel there'
 
 const HINTS_2D: Record<SceneModeId, string> = {
   ...HINTS_3D,

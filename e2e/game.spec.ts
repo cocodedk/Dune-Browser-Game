@@ -44,7 +44,7 @@ test('game UI structure is visible after initialisation', async ({ page }) => {
   // describes map controls rather than the old sidebar layout.
   await expect(page.getByText('Saltglass', { exact: true })).toBeVisible()
   await expect(
-    page.locator('text=/Click a location to travel/i').first()
+    page.locator('text=/Click a place to travel there/i').first()
   ).toBeVisible()
 
   const canvas = page.locator('#scene-container canvas')
@@ -61,7 +61,7 @@ test('status bar renders spice and speed buttons', async ({ page }) => {
   // "troops"/"influence" readouts removed in WP02e (legacy-authority-
   // inventory.md category 4: player.troops/player.influence left
   // WorldState) — spice is the one aggregate figure that survives.
-  await expect(page.locator('text=spice').first()).toBeVisible()
+  await expect(page.locator('text=your saltglass').first()).toBeVisible()
 
   await expect(page.getByRole('button', { name: '1×' })).toBeVisible()
   await expect(page.getByRole('button', { name: '2×' })).toBeVisible()

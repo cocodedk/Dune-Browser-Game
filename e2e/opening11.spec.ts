@@ -50,7 +50,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // this path, never a replacement for it.
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
@@ -114,7 +114,7 @@ test('Not yet dismisses the card and leaves the command-column route intact', as
 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
+  await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)

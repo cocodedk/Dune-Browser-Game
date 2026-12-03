@@ -109,7 +109,7 @@ export default function StatusBar() {
       </span>
       <Readout label="day" value={`${Math.floor(time / 60)}`} />
       <Readout label="time" value={`${minutes}:${seconds.toString().padStart(2, '0')}`} />
-      <Readout label="spice" value={player.spice.toFixed(1)} />
+      <Readout label="your saltglass" value={player.spice.toFixed(1)} />
       {!goalAchieved && (
         <span style={styles.item}>
           Speed:
@@ -143,7 +143,7 @@ export default function StatusBar() {
 
       <span style={styles.item}>
         <button style={styles.speedBtn} onClick={toggleMute}>
-          {isMuted ? '🔇 Off' : '🔊 On'}
+          {isMuted ? '🔇 Sound off' : '🔊 Sound on'}
         </button>
       </span>
     </div>

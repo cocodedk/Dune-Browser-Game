@@ -19,7 +19,7 @@ async function settlementFigures(page: Page): Promise<{ due: number; stock: numb
   return page.evaluate(() => {
     const spans = [...document.querySelectorAll('span')]
     const due = Number(spans.find(s => s.textContent?.trim() === 'due')?.nextElementSibling?.textContent)
-    const stock = Number(spans.find(s => s.textContent?.trim() === 'in stock')?.nextElementSibling?.textContent)
+    const stock = Number(spans.find(s => s.textContent?.trim() === 'your saltglass')?.nextElementSibling?.textContent)
     return { due, stock }
   })
 }
@@ -31,7 +31,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await reachFirstCrew(page) // Beats 3-5: Red Wall pledged, first crew harvesting
 
   // Travel: Red Wall -> Tabr (adjacent — one hop, no waypoint).
-  const tabrAtRedWall = page.getByRole('button', { name: /Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'sietch_tabr')
 
@@ -76,7 +76,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   // proves the real economy end to end with no state mutation.
 
   // Advance to day 12 — the setTime pattern (progress.md Round 9). Waits on
-  // the Settle button specifically, not "Imperial Tribute" text — that
+  // the Settle button specifically, not "Tithe Ledger" text — that
   // heading also names QuotaLedger's always-mounted panel, which would make
   // this resolve immediately, before the day-12 boundary actually runs.
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)
@@ -86,16 +86,16 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   expect(stock).toBeGreaterThanOrEqual(due) // canary: covers Q1 in full (two real crews, no debug bridge)
 
   // The patience preview varies with the selected amount, BEFORE confirming.
-  await clickButton(page, 'Full (', false)
-  const fullText = await page.getByText(/^Selected —/).textContent()
-  await clickButton(page, 'Minimum (', false)
-  const minText = await page.getByText(/^Selected —/).textContent()
+  await clickButton(page, 'Pay in full (', false)
+  const fullText = await page.getByText(/^Your amount —/).textContent()
+  await clickButton(page, 'Pay the smallest part (', false)
+  const minText = await page.getByText(/^Your amount —/).textContent()
   expect(fullText).not.toBe(minText)
   expect(fullText).toContain('restored')
-  expect(minText).toContain('arrears')
+  expect(minText).toContain('added to the next tithe')
 
   // Settle in full.
-  await clickButton(page, 'Full (', false)
+  await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
 
   // No victory overlay interrupts play (03 Beat 7 / task reading: nothing

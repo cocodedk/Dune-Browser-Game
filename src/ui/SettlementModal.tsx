@@ -58,7 +58,7 @@ export default function SettlementModal() {
   // full sum" — a button reading "Full (63)" against a stated due of 90
   // contradicts Fenring's own "Not the full sum" line one screen later.
   const isTrueFull = pending.legalRange.max >= pending.amountDue
-  const fullResultLabel = isTrueFull ? 'Full' : 'Pay all available'
+  const fullResultLabel = isTrueFull ? 'Pay in full' : 'Pay all you hold'
   // When stock can't even reach the true minimum partial, `minAmount`
   // collapses to the same figure as `legalRange.max` — the Full and Minimum
   // previews would otherwise read as two rows with the identical band
@@ -74,18 +74,18 @@ export default function SettlementModal() {
   return (
     <div style={styles.overlay}>
       <div style={{ ...panelShell, ...styles.box }}>
-        <div style={type.heading}>Imperial Tribute — cycle {pending.cycleIndex + 1}</div>
+        <div style={type.heading}>Company tithe {pending.cycleIndex + 1} is due</div>
 
         <div style={row}>
           <span style={type.label}>due</span>
           <span style={type.figure}>{pending.amountDue.toFixed(0)}</span>
         </div>
         <div style={row}>
-          <span style={type.label}>in stock</span>
+          <span style={type.label}>your saltglass</span>
           <span style={type.figure}>{pending.stock.toFixed(0)}</span>
         </div>
         <div style={row}>
-          <span style={type.label}>minimum partial</span>
+          <span style={type.label}>smallest part payment</span>
           <span style={type.value}>{pending.minPartialPayment.toFixed(0)}</span>
         </div>
 
@@ -95,7 +95,7 @@ export default function SettlementModal() {
           </button>
           {!minimumOutOfReach && (
             <button style={button.base} onClick={() => setAmount(minAmount)}>
-              Minimum ({minAmount.toFixed(0)})
+              Pay the smallest part ({minAmount.toFixed(0)})
             </button>
           )}
         </div>
@@ -107,13 +107,13 @@ export default function SettlementModal() {
           <>
             <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
             <div style={type.note}>
-              The minimum partial ({pending.minPartialPayment.toFixed(0)}) is out of reach.
+              You hold less than the smallest part payment ({pending.minPartialPayment.toFixed(0)}).
             </div>
           </>
         ) : (
           <>
             <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
-            <div style={type.note}>Minimum: {bandMessage(minPreview)}</div>
+            <div style={type.note}>Smallest part: {bandMessage(minPreview)}</div>
           </>
         )}
 
@@ -136,7 +136,7 @@ export default function SettlementModal() {
             confirmation (03 Beat 7) — a distinct "Selected —" prefix keeps
             this line unambiguous against the two static previews above. */}
         <div style={{ ...type.note, marginTop: space.xs }}>
-          Selected — {bandMessage(chosenPreview)}
+          Your amount — {bandMessage(chosenPreview)}
         </div>
 
         <button

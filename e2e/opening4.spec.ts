@@ -21,13 +21,13 @@ test('a coach mark appears at the active objective\'s target and disappears once
 
   // act1.travel_red_wall is active — the ★ and the mark both sit on the Red
   // Wall row.
-  const redWallAtArrakeen = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtArrakeen = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(redWallAtArrakeen).toContainText('★')
   await expect(page.locator('text=Travel here')).toBeVisible()
 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
 
@@ -53,11 +53,11 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await expect(page.locator('text=Travel here')).toHaveCount(0)
 
   // The row itself is untouched — still there, still the real click path.
-  await expect(page.getByRole('button', { name: /The Tern's Keel/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^The Tern's Keel/ })).toBeVisible()
 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
+  const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
@@ -137,7 +137,7 @@ test('reload during the pending Q1 settlement restores the same decision, no dup
   // Settling still works exactly once — one decision, not a duplicate.
   // Reserve line (reachFirstCrew, one crew) lands FULL since WP04 chunk
   // W4e's yield-lever retune (see opening6.spec.ts's own note).
-  await clickButton(page, 'Full (', false)
+  await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
   await expect(page.getByRole('button', { name: 'Settle' })).toHaveCount(0)
 })

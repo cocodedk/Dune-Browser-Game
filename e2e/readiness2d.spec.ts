@@ -41,7 +41,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   await completeOpeningBriefing(page)
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
+  await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, PLEDGE_SIETCH)
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
