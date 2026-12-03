@@ -73,6 +73,6 @@ describe('runSietchLoyaltyDay', () => {
     runSietchLoyaltyDay()
 
     expect(world.events.length).toBe(before + 1)
-    expect(world.events[0].message).toContain('Sietch Tabr')
+    expect(world.events[0].message).toContain('Saint Ebba')
   })
 })

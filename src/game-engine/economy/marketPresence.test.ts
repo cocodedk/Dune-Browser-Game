@@ -27,7 +27,7 @@ describe('buying equipment', () => {
   it('refuses away from the den, and says where to go', () => {
     buyEquipment('thopter')
     expect(world.equipment).toHaveLength(0)
-    expect(world.events[0]?.message).toMatch(/Tsimpo/)
+    expect(world.events[0]?.message).toMatch(/Ninefathom/)
   })
 
   it('succeeds while standing at the den', () => {

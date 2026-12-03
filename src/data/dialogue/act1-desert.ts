@@ -14,7 +14,7 @@ export const DESERT_NODES: DialogueNode[] = [
     id: 'shadir_wary_root',
     speaker: 'Harrow',
     text:
-      'Offworlders come to Red Wall twice. Once to count us, once to ask for ' +
+      'Offworlders come to the Tern’s Keel twice. Once to count us, once to ask for ' +
       'something. You have not counted yet, so you are early.',
     choices: [
       { id: 'shadir_w1', text: 'I came to ask what you need.', nextId: 'shadir_need',

@@ -12,7 +12,7 @@ import { INITIAL_CHARACTERS } from '../src/data/characters'
 // panel shows its portrait (label box or PNG).
 // `?debug=1` attaches __DUNE__.
 
-/** Hagg is in walking range of Arrakeen at the start, and someone lives there. */
+/** The Morrow is in walking range of Port Lumen at the start, and someone lives there. */
 const TARGET_ID = 'hagg'
 
 /** Sum of the RGB channels of the canvas's top-left pixel. */
@@ -40,7 +40,7 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
   await advanceUntilArrived(page, TARGET_ID)
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
 
-  // Someone lives at Hagg, so it offers a talk spot; placed as the page draws it.
+  // Someone lives at The Morrow, so it offers a talk spot; placed as the page draws it.
   const talk = hotspotsFor(target.kind, true).find(s => s.id === TALK_SPOT)
   if (!talk) throw new Error(`no talk hotspot at ${TARGET_ID}`)
   // The mode flips after that frame's paint; wait two frames for the scene.

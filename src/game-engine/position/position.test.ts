@@ -114,7 +114,7 @@ describe('regionDescriptor', () => {
 describe('describePosition', () => {
   it('names the place when standing still', () => {
     const r = describePosition({ world: at('sietch_tabr'), mode: 'strategic', toLatLon })
-    expect(r.headline).toContain('Sietch Tabr')
+    expect(r.headline).toContain('Saint Ebba')
     expect(r.detail.length).toBeGreaterThan(0)
   })
 
@@ -122,8 +122,8 @@ describe('describePosition', () => {
     const r = describePosition({
       world: at('sietch_tabr', 'red_wall_sietch', 10), mode: 'flight', toLatLon,
     })
-    expect(r.headline).toContain('Sietch Tabr')
-    expect(r.headline).toContain('Red Wall Sietch')
+    expect(r.headline).toContain('Saint Ebba')
+    expect(r.headline).toContain("The Tern's Keel")
   })
 
   it('says you are inside when you are inside', () => {

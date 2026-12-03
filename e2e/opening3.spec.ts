@@ -31,7 +31,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await reachFirstCrew(page) // Beats 3-5: Red Wall pledged, first crew harvesting
 
   // Travel: Red Wall -> Tabr (adjacent — one hop, no waypoint).
-  const tabrAtRedWall = page.getByRole('button', { name: /Sietch Tabr/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /Saint Ebba/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'sietch_tabr')
 
@@ -50,7 +50,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   // with current/required loyalty and at least one valid recovery route."
   // Current/required is the line just asserted; the control and its route
   // are asserted here, before either gift is spent.
-  await expect(page.getByRole('button', { name: /Pledge the Fremen of Sietch Tabr/ })).toBeDisabled()
+  await expect(page.getByRole('button', { name: /Pledge the Fremen of Saint Ebba/ })).toBeDisabled()
   await expect(page.locator('text=/offer a gift, to raise loyalty/')).toBeVisible()
 
   // Gift twice via GiftPanel (clickButton pattern) — +8 loyalty each time.
@@ -62,7 +62,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   // Pledge Tabr — second crew.
   await clickButton(page, 'Pledge the Fremen', false)
   await clickButton(page, 'Pledge')
-  await expect(page.locator('text=Sietch Tabr').first()).toBeVisible() // CrewCard's home village name
+  await expect(page.locator('text=Saint Ebba').first()).toBeVisible() // CrewCard's home village name
 
   // Order the second crew to its own recommended field — nth=1: both crews'
   // cards list every discovered field, and this one is the Tabr crew's

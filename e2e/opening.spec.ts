@@ -32,7 +32,7 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   // Beat 2 (Thufir) auto-chained in the instant Beat 1 closed
   // (DialogueSystem.ts's endDialogue) — an intermediate checkpoint.
   await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
-  await expect(page.locator('text=Travel to Red Wall Sietch')).toHaveCount(0) // not yet — Beat 2 still open
+  await expect(page.locator("text=Travel to The Tern's Keel")).toHaveCount(0) // not yet — Beat 2 still open
 
   // Beat 2, walked to its end.
   await chooseReply(page, /show me the rest/i)
@@ -44,6 +44,6 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   // Both beats complete: the objective advanced past read_ledger, and the
   // ledger panel (QuotaLedger.tsx) is now mounted (App.tsx gates it on
   // ledger.read).
-  await expect(page.locator('text=Travel to Red Wall Sietch')).toBeVisible()
+  await expect(page.locator("text=Travel to The Tern's Keel")).toBeVisible()
   await expect(page.locator('text=Imperial Tribute')).toBeVisible()
 })

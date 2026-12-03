@@ -16,7 +16,7 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
   await reachFirstCrew(page) // Red Wall pledged, one crew harvesting — no second pledge
 
   // Reserve line: exactly one crew — Tabr was never visited.
-  await expect(page.locator('text=Red Wall Sietch').first()).toBeVisible()
+  await expect(page.locator("text=The Tern's Keel").first()).toBeVisible()
   await expect(page.locator('text=sietch_tabr')).toHaveCount(0)
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)

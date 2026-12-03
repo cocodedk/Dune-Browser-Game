@@ -83,7 +83,7 @@ describe('livePrompt — the pledge card', () => {
   it('offers the pledge at an unpledged Fremen sietch once the chain passes', () => {
     const state = atRedWall(60)
     expect(livePrompt(state)).toEqual({
-      kind: 'pledge', villageId: RED_WALL, name: 'Red Wall Sietch',
+      kind: 'pledge', villageId: RED_WALL, name: "The Tern's Keel",
     })
   })
 
@@ -171,9 +171,9 @@ describe('livePrompt — precedence', () => {
 
 describe('promptKey', () => {
   it('scopes a pledge dismissal to its own sietch', () => {
-    expect(promptKey({ kind: 'pledge', villageId: RED_WALL, name: 'Red Wall Sietch' }))
+    expect(promptKey({ kind: 'pledge', villageId: RED_WALL, name: "The Tern's Keel" }))
       .toBe('prompt.pledge.red_wall_sietch')
-    expect(promptKey({ kind: 'pledge', villageId: 'sietch_tabr', name: 'Sietch Tabr' }))
+    expect(promptKey({ kind: 'pledge', villageId: 'sietch_tabr', name: 'Saint Ebba' }))
       .toBe('prompt.pledge.sietch_tabr')
   })
 

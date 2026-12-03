@@ -1,5 +1,5 @@
 // src/data/dialogue/act1-palace.ts
-// Act 1 conversations at Arrakeen: the Duke, the steward, the Emperor's envoy.
+// Act 1 conversations at Port Lumen: the Duke, the steward, the Emperor's envoy.
 // All writing original to this project.
 //
 // House style: nobody explains a mechanic. They state a position, and the

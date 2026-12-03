@@ -1,5 +1,5 @@
 // src/data/dialogue/reaches-basin.ts
-// Imperial Basin, Carthag and the road between: the people who can be bought,
+// Pale Cistern, Cinderhold and the road between: the people who can be bought,
 // and the ones who cannot be bothered. All writing original to this project.
 //
 // Krail is where the player learns that Harkonnen strength arrives on a
@@ -91,7 +91,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     speaker: 'Zurrah',
     text:
       'Water! And news, which is free, because a man who charges for news gets ' +
-      'told nothing. You are the one from Arrakeen. Everybody has an opinion ' +
+      'told nothing. You are the one from Port Lumen. Everybody has an opinion ' +
       'about you and none of them have met you, which is the best kind.',
     choices: [
       { id: 'zur_a1', text: 'What are they saying?', nextId: 'zurrah_news' },

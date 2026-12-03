@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { chooseReply, enterGameFromTitle, completeOpeningBriefing, advanceUntilArrived } from './helpers'
 
 // Remediation W3h: both package critics' biggest gap (pause) plus the
-// blind-play acceptance-4 failure at Hagg (stale location panel), each
+// blind-play acceptance-4 failure at The Morrow (stale location panel), each
 // proven through production UI — no `giveHarvester`-shaped debug bridge,
 // only the debug handle's own read-only `worldTime` (the same affordance
 // every other opening spec already uses for elapsed-time assertions).
@@ -48,20 +48,20 @@ test('spacebar toggles pause the same way the button does, ignoring text-entry t
   expect(timeAfter).toBeGreaterThan(timePaused2)
 })
 
-// Acceptance-4 failure at Hagg (blind-play L266): the location panel used
-// to stay pinned to Arrakeen on arrival there because nothing but
+// Acceptance-4 failure at The Morrow (blind-play L266): the location panel used
+// to stay pinned to Port Lumen on arrival there because nothing but
 // DialogueSystem's own 'dialogue:started' ever updated `selectedVillage`,
-// and Hagg — unlike Red Wall/Tabr — auto-opens no dialogue on arrival.
+// and The Morrow — unlike Red Wall/Tabr — auto-opens no dialogue on arrival.
 // TravelSystem.ts's checkTravelArrival now selects on every arrival.
-test('arriving at Hagg selects it in the panel with a DOM Speak/resident path, no canvas click', async ({ page }) => {
+test('arriving at The Morrow selects it in the panel with a DOM Speak/resident path, no canvas click', async ({ page }) => {
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
 
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
 
-  await expect(page.getByRole('heading', { name: 'Hagg', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'The Morrow', exact: true })).toBeVisible()
   await expect(page.locator('text=PEOPLE HERE')).toBeVisible()
   await expect(page.getByRole('button', { name: /Joss/ })).toBeVisible()
 })

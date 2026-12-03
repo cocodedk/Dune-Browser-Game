@@ -13,7 +13,7 @@
 // constraint opening-ledger.ts's header names), so a band-specific line has
 // to be a band-specific NODE. runtime/q1Debrief.ts picks the right root by
 // band (and, inside 'partial', by nearlyFull) via q1DebriefRootId. No
-// effects anywhere in this file — like Tabr's dilemma tree, this is pure
+// effects anywhere in this file — like Saint Ebba's dilemma tree, this is pure
 // narrative; opening.complete is already set by settleCommand.ts
 // independently of whether this tree is ever watched to its end.
 //

@@ -7,7 +7,7 @@
 import type { PortraitDef } from './portraits'
 
 export const FREMEN_PORTRAITS: Record<string, PortraitDef> = {
-  // Harrow: naib of Red Wall, the commanding jaw and full beard of a leader.
+  // Harrow: naib of the Tern's Keel, the commanding jaw and full beard of a leader.
   shadir: {
     backTop: '#b07038', backBottom: '#3d2413',
     rim: '#5aa9c8', figure: '#2a1809', framing: 0.7, keyHardness: 0.9, build: 1.1, dress: 'fremen',

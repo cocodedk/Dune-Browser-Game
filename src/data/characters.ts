@@ -32,7 +32,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'shadir',
     name: 'Harrow',
-    role: 'Leader of the sietch at Red Wall',
+    role: 'Leader of the clan at The Tern\'s Keel',
     locationId: 'red_wall_sietch',
     recruited: false,
   },
@@ -103,7 +103,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   // --- The far reaches ----------------------------------------------------
   //
-  // Imperial Basin and Cielago Depression had nobody in them at all: a player
+  // Pale Cistern and Rakehold had nobody in them at all: a player
   // who travelled there found a place with no one to talk to. These also give
   // the systems added since — worms, ecology, the deep desert — a voice each,
   // so a mechanic can be taught by someone rather than by a tooltip.
@@ -150,7 +150,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     recruited: false,
   },
   // Duncan, who in the books is the Atreides sent to live among the Fremen —
-  // so he stands at Sietch Tabr rather than in the palace, and is the bridge
+  // so he stands at Saint Ebba rather than in the palace, and is the bridge
   // between the two halves of the cast.
   {
     id: 'duncan',
