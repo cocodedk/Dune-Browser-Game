@@ -62,8 +62,8 @@ export default function App() {
   )
   // 03 "Progressive disclosure": "Market | Smuggler den is discovered and
   // entered" — gated the same way as the three surfaces above, rather than
-  // left to MarketPanel's own render-null (OrnamentFrame's empty chrome
-  // would still show at Arrakeen before the den is ever found).
+  // left to MarketPanel's own render-null. Unmounting on leaving the den
+  // also closes the market, so it never reopens by itself on return.
   const showMarket = useGameStore(s => marketDisclosed(s.world))
   if (screen === 'title') return <TitleScreen />
 
@@ -97,7 +97,6 @@ export default function App() {
         {showLedger && <OrnamentFrame><TitheLedger /></OrnamentFrame>}
         {showDestinations && <OrnamentFrame><DestinationList /></OrnamentFrame>}
         {showCrewPanel && <OrnamentFrame><CrewPanel /></OrnamentFrame>}
-        {showMarket && <OrnamentFrame><MarketPanel /></OrnamentFrame>}
         <OrnamentFrame><FortPanel /></OrnamentFrame>
         <OrnamentFrame plain><VillagePanel /></OrnamentFrame>
         <OrnamentFrame plain><EventLog /></OrnamentFrame>
@@ -109,6 +108,8 @@ export default function App() {
       {/* Messages on the boxes' centre line — see ui/toastPolicy.ts. */}
       <EventToasts />
 
+      {/* The market opens dead centre from the den's Trade spot. */}
+      {showMarket && <MarketPanel />}
       <DialoguePanel />
       <SettlementModal />
       <GoalOverlay />

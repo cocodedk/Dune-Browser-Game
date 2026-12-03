@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { EventBus } from '../../EventBus'
 import { createInitialState } from '../../game-engine/GameState'
-import { LEAVE_SPOT, TALK_SPOT } from '../../scene/location/locationDefs'
+import { LEAVE_SPOT, TALK_SPOT, TRADE_SPOT } from '../../scene/location/locationDefs'
 import type { Hotspot } from '../../scene/location/locationDefs'
 import { activateHotspot, showsLocationScene, spotsAt } from './locationScene'
 import { HOTSPOT_RADIUS_PX, hotspotAtPoint, hotspotToCanvas } from './hotspotHit'
@@ -50,10 +50,18 @@ describe('2D location hotspot actions', () => {
     expect(emit).not.toHaveBeenCalled()
   })
 
-  it('any other spot does nothing yet', () => {
+  it('trade opens the market', () => {
     const emit = vi.spyOn(EventBus, 'emit')
     const apply = vi.fn()
-    activateHotspot('trade', apply)
+    activateHotspot(TRADE_SPOT, apply)
+    expect(emit).toHaveBeenCalledWith('scene:open_market')
+    expect(apply).not.toHaveBeenCalled()
+  })
+
+  it('any other spot does nothing', () => {
+    const emit = vi.spyOn(EventBus, 'emit')
+    const apply = vi.fn()
+    activateHotspot('unknown', apply)
     expect(emit).not.toHaveBeenCalled()
     expect(apply).not.toHaveBeenCalled()
   })

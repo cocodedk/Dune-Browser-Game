@@ -1,11 +1,19 @@
 // src/ui/MarketPanel.tsx
 // The smuggler's stock. Only shown when the player is standing in his den —
 // the market being somewhere you travel to is what makes the trip a cost.
+//
+// Saltglass S133a: the den's Trade spot opens it dead centre in CenterFrame,
+// like every other box the player reads; × and Escape close it. App.tsx
+// mounts it only at the den, so leaving closes it too.
 
+import { useEffect, useState } from 'react'
 import { EventBus } from '../EventBus'
 import { useGameStore } from './store'
 import { availableStock, MARKET_STOCK } from '../game-engine/market/market'
-import { palette, type as typo, space, panelShell, button } from './theme'
+import { palette, type as typo, space, button } from './theme'
+import CenterFrame, { CENTER_LAYER } from './CenterFrame'
+import { styles as dialogueStyles } from './DialoguePanel.styles'
+import { buyLabel, marketTitle } from './marketCopy'
 
 const DEN_KIND = 'smuggler_den'
 const STANDING_FLAG = 'smuggler.standing'
@@ -13,6 +21,26 @@ const STANDING_FLAG = 'smuggler.standing'
 export default function MarketPanel() {
   const { world, selectedGroupId, selectGroup } = useGameStore()
   const { player, equipment, troopGroups } = world
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const show = () => setOpen(true)
+    EventBus.on('scene:open_market', show)
+    return () => EventBus.off('scene:open_market', show)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    // Captured and stopped, so the same press does not also leave the place
+    // (map2d/input2d.ts backs out of a location on Escape): one press, one step.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.stopPropagation()
+      setOpen(false)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [open])
 
   const here = world.villages.find(v => v.id === player.location)
   const atDen = here?.kind === DEN_KIND && player.state === 'idle'
@@ -29,8 +57,7 @@ export default function MarketPanel() {
   // pick made.
   const targetId = troopGroups.length === 1 ? troopGroups[0].id : selectedGroupId
 
-  // Equipment sitting in a crate helps nobody, so surface it wherever the
-  // player is rather than only at the den.
+  // Equipment sitting in a crate helps nobody, so it can be issued right here.
   const issuePanel = unissued.length > 0 && troopGroups.length > 0 && (
     <div style={styles.issueBlock}>
       <div style={styles.subTitle}>Unissued</div>
@@ -63,13 +90,12 @@ export default function MarketPanel() {
     </div>
   )
 
-  if (!atDen) {
-    return unissued.length > 0 ? <div style={styles.panel}>{issuePanel}</div> : null
-  }
+  if (!open || !atDen || !here) return null
 
   return (
-    <div style={styles.panel}>
-      <div style={styles.title}>Meko’s Stock</div>
+    <CenterFrame zIndex={CENTER_LAYER.market} backdrop="scene">
+      <button onClick={() => setOpen(false)} style={dialogueStyles.closeBtn} aria-label="Close">×</button>
+      <div style={styles.title}>{marketTitle(here.name)}</div>
       {stock.map(item => {
         const affordable = player.glass >= item.price
         return (
@@ -83,18 +109,17 @@ export default function MarketPanel() {
               disabled={!affordable}
               onClick={() => EventBus.emit('player:buy_equipment', { kind: item.kind })}
             >
-              {item.price}
+              {buyLabel(item.price)}
             </button>
           </div>
         )
       })}
       {issuePanel}
-    </div>
+    </CenterFrame>
   )
 }
 
 const styles = {
-  panel: panelShell,
   title: { ...typo.heading, marginBottom: space.sm },
   subTitle: { ...typo.note, textTransform: 'uppercase' as const, fontStyle: 'normal' as const, marginBottom: 4 },
   row: {
