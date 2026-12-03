@@ -60,6 +60,10 @@ describe('WebMCP opening tools', () => {
     expect(orderCrew({ crewId: CREW_ID, fieldId: decision.fieldId })).toEqual(OK)
     expect(emit).toHaveBeenCalledWith('player:assign_crew', { groupId: CREW_ID, task: HARVEST_TASK, targetId: decision.fieldId })
     expect(emit).toHaveBeenCalledTimes(1)
+    // Walked away from the crew: order_crew would refuse, so describe offers nothing.
+    world.player.location = world.villages.find(v => v.id !== RED_WALL)!.id
+    expect(orderCrew({ crewId: CREW_ID, fieldId: decision.fieldId }).ok).toBe(false)
+    expect(describePage(world, 'strategic').decision).toBeNull()
   })
 
   it('pay_tithe sends player:settle_tribute for a legal amount only, and describe shows the decision', () => {

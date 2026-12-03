@@ -1,6 +1,6 @@
 // src/ui/webmcp/tools.ts
-// What each WebMCP read tool answers, as pure functions of the world, the
-// scene mode and the open dialogue node. registerTools.ts wires them to the
+// What each WebMCP read tool answers, from the world, the scene mode and
+// the open dialogue node (describe's pledge check reads the live world). registerTools.ts wires them to the
 // page; nothing here touches the DOM or changes the world.
 
 import { hotspotsFor } from '../../scene/location/locationDefs'
@@ -8,6 +8,8 @@ import { INITIAL_CHARACTERS } from '../../data/characters'
 import { residentsAt } from '../../game-engine/dialogue/residents'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
 import { livePrompt } from '../centreGuidance'
+import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
+import { HARVEST_TASK } from './openingTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
 
@@ -78,7 +80,12 @@ function playerPlace(world: WorldState): PlaceRef | null {
   return here ? { id: here.id, name: here.name } : null
 }
 
-/** The waiting decision; livePrompt is the same answer the centre card shows. */
+/**
+ * The waiting decision; livePrompt is the same answer the centre card shows.
+ * A first harvest is offered only when order_crew would accept it (the card
+ * also shows a crew the player has walked away from). The pledge check reads
+ * the live world singleton, as centreGuidance.ts notes, not the argument.
+ */
 export function pendingDecision(world: WorldState): Decision | null {
   const tithe = world.pendingSettlement
   if (tithe) {
@@ -89,9 +96,9 @@ export function pendingDecision(world: WorldState): Decision | null {
   }
   const prompt = livePrompt(world)
   if (!prompt) return null
-  return prompt.kind === 'pledge'
-    ? { kind: 'pledge', placeId: prompt.villageId, name: prompt.name }
-    : { kind: 'first_harvest', crewId: prompt.groupId, fieldId: prompt.fieldId, fieldName: prompt.fieldName }
+  if (prompt.kind === 'pledge') return { kind: 'pledge', placeId: prompt.villageId, name: prompt.name }
+  if (checkAssignCrew(prompt.groupId, HARVEST_TASK, prompt.fieldId)) return null
+  return { kind: 'first_harvest', crewId: prompt.groupId, fieldId: prompt.fieldId, fieldName: prompt.fieldName }
 }
 
 export function describePage(world: WorldState, mode: SceneModeId): DescribeAnswer {
