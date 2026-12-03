@@ -16,8 +16,8 @@ import { withProjectView } from './viewProject'
  *
  * The 2s wait is the same buffer every pre-title test in this suite already
  * used after page.goto('/') — the title's own async step (newGame's
- * deleteSave IndexedDB round-trip) plus the lazily-loaded ThreeContainer
- * chunk both land inside it, so it moves here rather than disappearing.
+ * deleteSave IndexedDB round-trip) plus the lazily-loaded renderer chunk
+ * (Map2DContainer, or ThreeContainer under the 3D project) both land inside it, so it moves here rather than disappearing.
  * Waiting on the canvas first makes that buffer additive to actual
  * readiness instead of a blind race against it.
  */

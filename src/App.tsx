@@ -27,8 +27,8 @@ import { ledgerDisclosed, destinationsDisclosed, EARNED_TRUST_FLAG } from './gam
 import { marketDisclosed } from './game-engine/acts/openingDisclosure'
 import { is2DView } from './ui/viewFlag'
 
-// three.js is now the only renderer; Phaser is gone. Kept lazy so the 3D
-// chunk stays out of the initial payload.
+// Both renderers load lazily, so the unused one's chunk (three.js for the
+// 3D view) stays out of the initial payload.
 const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
 const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
 
