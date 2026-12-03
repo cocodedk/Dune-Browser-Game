@@ -70,7 +70,7 @@ describe('runProspectDay: hidden sietch finds', () => {
     expect(world.sietches.some(s => s.villageId === firstHidden!.id)).toBe(true)
     expect(world.flags['finds.saint_ebba']).toBe(1)
     expect(world.events).toHaveLength(1)
-    expect(world.events[0].message).toContain('sietch')
+    expect(world.events[0].message).toContain('wreck')
   })
 
   it('repeated finds discover every hidden place, clan-owned ones first', () => {

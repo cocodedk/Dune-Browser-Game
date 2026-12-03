@@ -9,10 +9,10 @@ import type { SettleRefusal } from '../commands/settleCommand'
 export function settleRefusalMessage(reason: SettleRefusal): string {
   switch (reason) {
     case 'no-pending-settlement':
-      return 'There is no tribute decision waiting.'
+      return 'No tithe is waiting to be paid.'
     case 'amount-negative':
       return 'The amount must be zero or more.'
     case 'amount-exceeds-available':
-      return 'You do not have that much spice to send.'
+      return 'You do not have that much saltglass to send.'
   }
 }

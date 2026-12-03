@@ -96,11 +96,11 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     // single-harvest-authority (02 "Deterministic fixtures": "spice equals
     // the crew rule's accumulated yield; no legacy threshold payout
     // occurs"). Sum every harvest-delivery event (economy/harvestRun.ts's
-    // 'Crews deliver X spice' message, the crew rule's own event) seen
+    // 'Crews deliver X saltglass.' message, the crew rule's own event) seen
     // right after each day, rather than re-reading world.events once at the
     // end — its ring buffer keeps only the last 20 and would silently drop
     // early days' events by day 12 otherwise.
-    const harvestPattern = /^Crews deliver ([\d.]+) spice$/
+    const harvestPattern = /^Crews deliver ([\d.]+) saltglass\.$/
     const seenEventIds = new Set<string>()
     let harvestedTotal = 0
     for (let d = 0; d <= 12; d++) {

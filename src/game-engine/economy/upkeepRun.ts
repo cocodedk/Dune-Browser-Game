@@ -29,16 +29,17 @@ export function runEcologyDay(): void {
     const hasBulbs = crews.some(g => carriedKinds(g.id).includes('bulb_cache'))
 
     const before = region.vegetation
+    const place = world.regions.find(r => r.id === region.regionId)?.name ?? region.regionId
     const after = ecologyDay(region, workers, skill, hasBulbs)
 
     // Announce the thresholds, since their effects are otherwise invisible.
     if (before < SETTLED_THRESHOLD && after.vegetation >= SETTLED_THRESHOLD) {
-      pushEvent('spice_shipment_received', `Green takes hold at ${region.regionId}.`)
+      pushEvent('spice_shipment_received', `Water returns to ${place}.`)
     }
     if (before < GREEN_THRESHOLD && after.vegetation >= GREEN_THRESHOLD) {
       pushEvent(
         'spice_shipment_received',
-        `${region.regionId} is green. No spice will blow here again.`,
+        `${place} holds water now. No glass will grow here again.`,
       )
     }
     return after

@@ -112,12 +112,12 @@ function endingMessage(ending: EndingId): string {
     case 'loss_patience':
       return 'The Company recalls you. The concession is taken from your house.'
     case 'loss_palace':
-      return 'The palace is lost. Your hold on the concession ends here.'
+      return 'Your house seat is lost. Your hold on the concession ends here.'
     case 'loss_abandoned':
-      return 'The last sietch turns from you. You rule nothing but sand.'
+      return 'The last wreck clan turns from you. You rule nothing but salt.'
     case 'win_military':
       return 'The Malvane capital falls. The concession is yours.'
     case 'win_ecology':
-      return 'The desert greens and the clans rise. The occupation is over.'
+      return 'Water returns to the Deeps, and the clans stand free.'
   }
 }

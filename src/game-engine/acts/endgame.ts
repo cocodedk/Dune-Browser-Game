@@ -58,7 +58,7 @@ export function assaultRefusalMessage(reason: AssaultRefusal): string {
     case 'already-destroyed':
       return 'Nothing stands there now.'
     case 'untrained':
-      return 'Your Fedaykin are not drilled for a fortress.'
+      return 'Your clan fighters are not trained to storm a fortress.'
     case 'too-few':
       return 'Too few to storm a wall.'
     case 'capital-locked':

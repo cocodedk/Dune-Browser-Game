@@ -17,7 +17,7 @@ describe('pledgeChainRefusalMessage', () => {
   it('delegates the three loyalty-owned codes to loyalty.ts wording', () => {
     expect(pledgeChainRefusalMessage('not-loyal-enough')).toBe('They do not trust you enough yet.')
     expect(pledgeChainRefusalMessage('charisma-cap'))
-      .toBe('Your name does not carry far enough to hold another sietch.')
+      .toBe('Your name does not carry far enough to win another clan.')
     expect(pledgeChainRefusalMessage('already-pledged')).toBe('They have already pledged to you.')
   })
 })

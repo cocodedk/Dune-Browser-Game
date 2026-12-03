@@ -19,6 +19,6 @@ export function giftRefusalMessage(reason: GiftRefusal): string {
     case 'gift-cap-reached':
       return 'They have accepted all they will take from you this visit.'
     case 'insufficient-spice':
-      return 'You do not have enough spice to offer.'
+      return 'You do not have enough saltglass to offer.'
   }
 }

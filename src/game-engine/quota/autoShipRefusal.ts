@@ -12,6 +12,6 @@ import type { AutoShipRefusal } from '../commands/autoShipCommand'
 export function autoShipRefusalMessage(reason: AutoShipRefusal): string {
   switch (reason) {
     case 'auto-ship-locked':
-      return 'Automatic shipment unlocks after your first tribute is settled.'
+      return 'Automatic shipment unlocks after you pay your first tithe.'
   }
 }

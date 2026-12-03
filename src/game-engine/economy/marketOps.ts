@@ -57,5 +57,5 @@ export function buyEquipment(kind: EquipmentKind): void {
     groupId: null,
     condition: 100,
   })
-  pushEvent('spice_shipment_received', `Bought ${check.item.label} for ${check.item.price} spice.`)
+  pushEvent('spice_shipment_received', `Bought ${check.item.label} for ${check.item.price} saltglass.`)
 }

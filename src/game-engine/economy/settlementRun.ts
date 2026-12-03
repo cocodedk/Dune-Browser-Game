@@ -37,11 +37,11 @@ export function applySettlement(paid: number): PaymentOutcome {
       ? (world.flags['quota.paidInFull'] as number) : 0
     world.flags['quota.paidInFull'] = paidCount + 1
     world.charisma += CHARISMA_PER_QUOTA
-    pushEvent('tribute_refused', `Tribute paid in full: ${outcome.paid.toFixed(0)} spice.`)
+    pushEvent('tribute_refused', `Tithe paid in full: ${outcome.paid.toFixed(0)} saltglass.`)
   } else if (outcome.band === 'partial') {
     pushEvent(
       'tribute_refused',
-      `Tribute short by ${outcome.shortfall.toFixed(0)}. The balance is carried, with interest.`,
+      `Tithe short by ${outcome.shortfall.toFixed(0)} saltglass. The rest is carried over, with interest.`,
     )
   } else {
     pushEvent(

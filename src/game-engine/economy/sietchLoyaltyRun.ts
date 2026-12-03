@@ -41,6 +41,9 @@ export function runSietchLoyaltyDay(): void {
   world.flags['pledged.count'] = pledgedCount(world.sietches)
 
   if (releasedNames.length > 0) {
-    pushEvent('sietch_pledged', `Neglected too long, ${releasedNames.join(', ')} withdraw their pledge.`)
+    const released = releasedNames.length === 1
+      ? `The clan at ${releasedNames[0]} takes back its pledge.`
+      : `The clans at ${releasedNames.join(', ')} take back their pledges.`
+    pushEvent('sietch_pledged', `${released} You left them alone too long.`)
   }
 }

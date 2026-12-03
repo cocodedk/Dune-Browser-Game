@@ -98,7 +98,7 @@ describe('wireCommands', () => {
 
     EventBus.emit('player:set_auto_ship', { enabled: true })
     expect(world.events.length).toBe(before + 1)
-    expect(world.events[0].message).toBe('Automatic shipment unlocks after your first tribute is settled.')
+    expect(world.events[0].message).toBe('Automatic shipment unlocks after you pay your first tithe.')
 
     EventBus.emit('player:set_auto_ship', { enabled: true }) // default mock: success
     expect(world.events.length).toBe(before + 1) // no second event from this seam

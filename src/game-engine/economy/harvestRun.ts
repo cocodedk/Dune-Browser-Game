@@ -83,7 +83,7 @@ export function runHarvestDay(): void {
         }
         continue
       } else {
-        pushEvent('attack', `A Grey storm passed over ${fieldDisplayName(field.id)}. Your thopter lifted the crew out in time, and they keep working.`)
+        pushEvent('attack', `A Grey storm passed over ${fieldDisplayName(field.id)}. Your skiff carried the crew out in time, and they keep working.`)
       }
     }
 
@@ -92,7 +92,7 @@ export function runHarvestDay(): void {
     if (field.remaining <= 0 && group.taskTargetId === field.id) {
       group.task = 'idle'
       group.taskTargetId = null
-      pushEvent('spice_shipment_received', `The sand at ${field.id} is spent. Your crew awaits orders.`)
+      pushEvent('spice_shipment_received', `The glass at ${fieldDisplayName(field.id)} is used up. Your crew waits for new orders.`)
     }
   }
 
@@ -107,7 +107,7 @@ export function runHarvestDay(): void {
   if (dayTotal > 0) {
     const scaled = dayTotal * getDifficultyConfig(world.difficulty).playerSpiceMultiplier
     world.player.spice += scaled
-    pushEvent('spice_shipment_received', `Crews deliver ${scaled.toFixed(1)} spice`)
+    pushEvent('spice_shipment_received', `Crews deliver ${scaled.toFixed(1)} saltglass.`)
   }
 }
 

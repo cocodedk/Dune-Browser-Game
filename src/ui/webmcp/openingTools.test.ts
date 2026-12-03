@@ -67,14 +67,14 @@ describe('WebMCP opening tools', () => {
   })
 
   it('pay_tithe sends player:settle_tribute for a legal amount only, and describe shows the decision', () => {
-    expect(payTithe({ amount: 1 })).toEqual({ ok: false, reason: 'There is no tribute decision waiting.' })
+    expect(payTithe({ amount: 1 })).toEqual({ ok: false, reason: 'No tithe is waiting to be paid.' })
     world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
     const pending = world.pendingSettlement
     expect(describePage(world, 'location').decision).toEqual({
       kind: 'tithe', due: pending.amountDue, stock: pending.stock,
       minimum: pending.minPartialPayment, maxPayable: pending.legalRange.max,
     })
-    expect(payTithe({ amount: pending.legalRange.max + 1 })).toEqual({ ok: false, reason: 'You do not have that much spice to send.' })
+    expect(payTithe({ amount: pending.legalRange.max + 1 })).toEqual({ ok: false, reason: 'You do not have that much saltglass to send.' })
     expect(payTithe({ amount: '5' })).toEqual({ ok: false, reason: 'The amount must be zero or more.' })
     expect(payTithe({ amount: pending.legalRange.max })).toEqual(OK)
     expect(emit).toHaveBeenCalledWith('player:settle_tribute', { amount: pending.legalRange.max })

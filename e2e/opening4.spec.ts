@@ -91,7 +91,7 @@ test('ordering prospect without a thopter refuses before confirmation, naming th
   await expect(page.locator('text=/Order: prospect/')).toHaveCount(0)
 
   // The refusal names the equipment/location path (assign.ts's own copy).
-  await expect(page.locator('text=/buy one from the smuggler/')).toBeVisible()
+  await expect(page.locator('text=/Buy one from the smuggler/')).toBeVisible()
 })
 
 // Row (f): "Closes during travel or settlement | Autosave restores the same
