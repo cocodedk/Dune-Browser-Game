@@ -87,16 +87,6 @@ export interface DebugHandle {
    * each check.
    */
   setVegetation?: (value: number) => void
-  /** Populated by debugSources.ts. Live worm sightings, for driver scripts. */
-  worms?: () => { fieldId: string; atTime: number }[]
-  /**
-   * Populated by debugSources.ts. Stages a worm attack on a field.
-   *
-   * Worms only take crews working a *harvester*, which has to be bought from
-   * the smugglers first — so reaching a real attack takes a long game, and
-   * checking that the sign draws should not.
-   */
-  signWorm?: (fieldId: string) => void
   /** Populated by debugSources.ts. Reveals every deep-desert site at once. */
   /** Populated by ThreeContainer. Reveals every deep-desert site at once. */
   revealSites?: () => void
