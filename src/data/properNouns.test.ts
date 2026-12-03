@@ -22,6 +22,17 @@ import { assignRefusalMessage, type AssignRefusal } from '../game-engine/troops/
 import { purchaseRefusalMessage, type PurchaseRefusal, MARKET_STOCK } from '../game-engine/market/market'
 import { findMessage, type FindKind } from '../game-engine/troops/prospect'
 import { siteYield, type SiteKind } from '../game-engine/desert/sites'
+import { settleRefusalMessage } from '../game-engine/quota/settlementRefusal'
+import { autoShipRefusalMessage } from '../game-engine/quota/autoShipRefusal'
+import { giftRefusalMessage } from '../game-engine/sietch/giftRefusal'
+import { pledgeChainRefusalMessage } from '../game-engine/sietch/pledgeRefusal'
+import { assignCrewRefusalMessage } from '../game-engine/troops/assignCrewRefusal'
+import { issueRefusalMessage } from '../game-engine/troops/equipmentRefusal'
+import type { SettleRefusal } from '../game-engine/commands/settleCommand'
+import type { GiftRefusal } from '../game-engine/SietchVisitSystem'
+import type { PledgeRefusal } from '../game-engine/SietchSystem'
+import type { AssignCrewRefusal } from '../game-engine/commands/assignCrewCommand'
+import type { IssueRefusal } from '../game-engine/troops/equipment'
 
 /** S123's and S130's listed nouns; each is replaced by a world-bible name or a plain word. */
 const DUNE_NOUNS = new RegExp('\\b(' + [
@@ -33,7 +44,7 @@ const DUNE_NOUNS = new RegExp('\\b(' + [
 /** S49: old engine words the bible replaced (saltglass, wreck, tithe, skiff, the Grey). */
 const OLD_TERMS = new RegExp('\\b(' + [
   'spice', 'sietch(es)?', 'tribute', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
-  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes',
+  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand',
 ].join('|') + ')\\b', 'i')
 
 /** Pathfinder seed 1 reaches act 2 (sim/agents/pathfinder.test.ts). */
@@ -77,6 +88,11 @@ const ASSIGN: AssignRefusal[] = ['too-small', 'no-target', 'target-undiscovered'
 const PURCHASE: PurchaseRefusal[] = ['unknown-item', 'cannot-afford', 'tier-locked', 'not-at-market']
 const FINDS: FindKind[] = ['field', 'skill', 'cache', 'sietch']
 const SITES: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']
+const SETTLE: SettleRefusal[] = ['no-pending-settlement', 'amount-negative', 'amount-exceeds-available']
+const GIFT: GiftRefusal[] = ['not-present', 'no-sietch', 'gift-cap-reached', 'insufficient-spice']
+const PLEDGE: PledgeRefusal[] = ['not-present', 'no-sietch', 'not-fremen', 'already-pledged', 'not-loyal-enough', 'charisma-cap']
+const CREW: AssignCrewRefusal[] = ['unknown-crew', 'crew-destroyed', 'too-far']
+const ISSUE: IssueRefusal[] = ['unknown-equipment', 'already-issued', 'no-target', 'unknown-crew', 'crew-destroyed']
 
 function refusalStrings(): string[] {
   return [
@@ -84,6 +100,9 @@ function refusalStrings(): string[] {
     ...ASSIGN.map(assignRefusalMessage), ...PURCHASE.map(purchaseRefusalMessage),
     ...FINDS.map(kind => findMessage({ kind, density: 1 })),
     ...SITES.map(kind => siteYield(kind).message),
+    ...SETTLE.map(settleRefusalMessage), autoShipRefusalMessage('auto-ship-locked'),
+    ...GIFT.map(giftRefusalMessage), ...PLEDGE.map(pledgeChainRefusalMessage),
+    ...CREW.map(assignCrewRefusalMessage), ...ISSUE.map(issueRefusalMessage),
     ...MARKET_STOCK.flatMap(item => [item.label, item.description]),
   ]
 }
@@ -104,7 +123,7 @@ function simEventStrings(): string[] {
 describe('proper nouns and old terms in engine messages', () => {
   it('keeps them out of refusal, find and market text', () => {
     const strings = refusalStrings()
-    expect(strings.length).toBeGreaterThan(25)
+    expect(strings.length).toBeGreaterThan(45)
     expect(strings.filter(s => DUNE_NOUNS.test(s) || OLD_TERMS.test(s))).toEqual([])
   })
 
