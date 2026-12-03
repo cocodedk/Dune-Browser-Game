@@ -19,7 +19,8 @@ async function settlementFigures(page: Page): Promise<{ due: number; stock: numb
   return page.evaluate(() => {
     const spans = [...document.querySelectorAll('span')]
     const due = Number(spans.find(s => s.textContent?.trim() === 'due')?.nextElementSibling?.textContent)
-    const stock = Number(spans.find(s => s.textContent?.trim() === 'your saltglass')?.nextElementSibling?.textContent)
+    // The modal renders last, after the status bar and ledger's same label.
+    const stock = Number([...spans].reverse().find(s => s.textContent?.trim() === 'your saltglass')?.nextElementSibling?.textContent)
     return { due, stock }
   })
 }
