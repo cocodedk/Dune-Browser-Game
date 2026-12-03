@@ -9,6 +9,9 @@ import {
   MAX_FIND_CHANCE,
   BASE_FIND_CHANCE,
   FINDS_PER_REGION,
+  CACHE_GLASS,
+  PROSPECT_DAYS_TO_WRECK,
+  wreckDue,
 } from './prospect'
 import type { FindKind } from './prospect'
 
@@ -127,8 +130,15 @@ describe('findMessage', () => {
   it('describes every real find and stays silent on nothing', () => {
     expect(findMessage({ kind: 'field', density: 55 })).toContain('55')
     expect(findMessage({ kind: 'skill', skillGain: 3 }).length).toBeGreaterThan(0)
-    expect(findMessage({ kind: 'cache' }).length).toBeGreaterThan(0)
+    expect(findMessage({ kind: 'cache' })).toContain(`${CACHE_GLASS} saltglass`)
     expect(findMessage({ kind: 'wreck' }).length).toBeGreaterThan(0)
     expect(findMessage({ kind: 'nothing' })).toBe('')
+  })
+})
+
+describe('wreckDue', () => {
+  it('is due only once enough dry crew-days have passed', () => {
+    expect(wreckDue(PROSPECT_DAYS_TO_WRECK - 1)).toBe(false)
+    expect(wreckDue(PROSPECT_DAYS_TO_WRECK)).toBe(true)
   })
 })

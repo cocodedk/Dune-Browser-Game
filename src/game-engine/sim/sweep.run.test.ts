@@ -15,7 +15,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { runSweep } from './sweep'
-import { actTwoRuns } from './sweep/actExit'
+import { invariant3ActExit } from './sweep/actExit'
 
 const RUN_SWEEP = process.env.RUN_SWEEP === '1'
 // Generous relative to the ~15-minute runtime budget (07's own release-
@@ -33,9 +33,9 @@ describe('WP04 chunk W4d: published seed sweep (RUN_SWEEP=1 only)', () => {
     expect(result.seedCount).toBeGreaterThanOrEqual(1)
     expect(result.configCount).toBe(14)
     expect(result.runs.length).toBe(result.seedCount * result.configCount)
-    // Invariant 3, act-1 slice (S131): some runs must reach act 2, or a rule
-    // change that blocks it would pass the sweep unseen.
-    expect(actTwoRuns(result.runs).length).toBeGreaterThan(0)
+    // Invariant 3, act-1 slice (S131, S139): most pathfinder runs must reach
+    // act 2, or a rule change that blocks it would pass the sweep unseen.
+    expect(invariant3ActExit(result.runs).status).toBe('HOLDS')
     expect(result.determinismAudit.length).toBeGreaterThan(0)
     for (const row of result.determinismAudit) {
       expect(row.matchHash).toBe(true)

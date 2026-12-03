@@ -4,6 +4,7 @@
 // commands). S131: the opening configs stop at day 22, before act 1 can end,
 // so only the pathfinder config can show it. This holds while at least one
 // of its runs reaches act 2 — later act-2 rule changes are proved by those runs.
+// S139: it now holds only while most of them do (ACT_EXIT_MAJORITY).
 
 import type { InvariantVerdict } from './invariants'
 import type { SweepRunSummary } from './types'
@@ -12,7 +13,10 @@ import { CAMPAIGN_THROUGH_DAY } from './runOne'
 /** The agent name of the one config built to leave act 1 (agents/pathfinder.ts). */
 export const PATHFINDER = 'pathfinder'
 
-const TITLE = 'Act 1 can be left (some pathfinder runs reach act 2)'
+/** Share of pathfinder runs that must leave act 1 (S139: most of them). */
+export const ACT_EXIT_MAJORITY = 0.5
+
+const TITLE = 'Act 1 can be left (most pathfinder runs reach act 2)'
 
 /** The runs that left act 1. */
 export function actTwoRuns(runs: SweepRunSummary[]): SweepRunSummary[] {
@@ -30,7 +34,7 @@ export function invariant3ActExit(runs: SweepRunSummary[]): InvariantVerdict {
   return {
     id: 3,
     title: TITLE,
-    status: left.length > 0 ? 'HOLDS' : 'VIOLATED',
+    status: left.length > pathfinder.length * ACT_EXIT_MAJORITY ? 'HOLDS' : 'VIOLATED',
     numbers: `${left.length}/${pathfinder.length} pathfinder-normal runs left act 1 by day ${CAMPAIGN_THROUGH_DAY} (seeds: ${seeds}).`,
   }
 }

@@ -12,6 +12,20 @@ export const RICHNESS_FIND_BONUS = 0.001
 export const MAX_FIND_CHANCE = 0.35
 export const TUTOR_MULTIPLIER = 1.5
 export const FINDS_PER_REGION = 3
+/**
+ * Crew-days of prospecting with no wreck find after which the next find is
+ * the first hidden clan place (S139). Act 1 needs a third pledge, and only
+ * two clan places start on the map, so this keeps act 1 finishable; later
+ * acts keep the plain find table. With a find every six or seven days, one
+ * steady crew turns up the clan about a tithe cycle after it starts (sweep:
+ * 2 days 69, 3 days 66, 5 days 57, 9 days 15 of 100 pathfinder runs leave
+ * act 1).
+ */
+export const PROSPECT_DAYS_TO_WRECK = 3
+/** world.flags key counting prospecting crew-days since the last wreck find. */
+export const DAYS_WITHOUT_WRECK_FLAG = 'prospect.daysWithoutWreck'
+/** Saltglass a buried cache holds: one gift's worth. */
+export const CACHE_GLASS = 20
 /** Share of finds that are a new field (the rest of resolveFind's table). */
 export const FIELD_FIND_SHARE = 0.7
 
@@ -48,8 +62,8 @@ export function findChance(
  * Resolve what was found. Both rolls are injected so tests are deterministic.
  *
  * `findRoll` decides whether anything was found at all; `tableRoll` picks from
- * the find table: 70% a new field, 15% nothing but experience, 10% an
- * equipment cache, 5% a hidden wreck.
+ * the find table: 70% a new field, 15% nothing but experience, 10% a
+ * buried saltglass cache, 5% a hidden wreck.
  */
 export function resolveFind(
   chance: number,
@@ -74,11 +88,16 @@ export function resolveFind(
   return { kind: 'wreck' }
 }
 
+/** Whether enough dry crew-days have already passed that the next find is a wreck. */
+export function wreckDue(daysWithoutWreck: number): boolean {
+  return daysWithoutWreck >= PROSPECT_DAYS_TO_WRECK
+}
+
 /**
  * Whether a region still has anything to give.
  *
  * Regions exhaust after three finds so the player is pushed outward instead of
- * grinding one safe region forever.
+ * grinding one safe region forever. Wreck finds do not count.
  */
 export function regionExhausted(findsSoFar: number): boolean {
   return findsSoFar >= FINDS_PER_REGION
@@ -91,7 +110,7 @@ export function findMessage(outcome: FindOutcome): string {
     case 'skill':
       return 'No glass, but your crew learns to read the salt better.'
     case 'cache':
-      return 'Your crew turns up a buried equipment cache.'
+      return `Your crew digs up a buried cache and brings back ${CACHE_GLASS} saltglass.`
     case 'wreck':
       return 'Your prospectors find a wreck no map records.'
     case 'nothing':

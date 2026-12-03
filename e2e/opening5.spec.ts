@@ -96,5 +96,5 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
-  await expect(page.locator('text=/Act 1 continues: strengthen your position/')).toBeVisible()
+  await expect(page.locator('text=/Act 1 continues: it ends once/')).toBeVisible()
 })
