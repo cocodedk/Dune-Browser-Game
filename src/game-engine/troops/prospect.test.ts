@@ -12,6 +12,7 @@ import {
   CACHE_GLASS,
   PROSPECT_DAYS_TO_WRECK,
   wreckDue,
+  daysToClanFind,
 } from './prospect'
 import type { FindKind } from './prospect'
 
@@ -137,8 +138,16 @@ describe('findMessage', () => {
 })
 
 describe('wreckDue', () => {
-  it('is due only once enough dry crew-days have passed', () => {
+  it('is due only once the prospecting day count is reached', () => {
     expect(wreckDue(PROSPECT_DAYS_TO_WRECK - 1)).toBe(false)
     expect(wreckDue(PROSPECT_DAYS_TO_WRECK)).toBe(true)
+  })
+})
+
+describe('daysToClanFind', () => {
+  it('counts down to the find day and never below one', () => {
+    expect(daysToClanFind(0)).toBe(PROSPECT_DAYS_TO_WRECK)
+    expect(daysToClanFind(PROSPECT_DAYS_TO_WRECK - 1)).toBe(1)
+    expect(daysToClanFind(PROSPECT_DAYS_TO_WRECK + 4)).toBe(1)
   })
 })

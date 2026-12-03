@@ -18,7 +18,8 @@ import { carriedKinds } from '../game-engine/economy/carried'
 import { assignRefusalMessage } from '../game-engine/troops/assign'
 import type { TroopGroup, GlassField, Equipment } from '../game-engine/troops/types'
 import type { Village } from '../types'
-import { rangeFor } from './crewCardHelpers'
+import { rangeFor, clanCountdownText } from './crewCardHelpers'
+import { useGameStore } from './store'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
 import ConfirmModal from './ConfirmModal'
 import { orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
@@ -59,6 +60,7 @@ export default function CrewCard({ group, glassFields, equipment, villages }: Pr
   const [refusal, setRefusal] = useState<string | null>(null)
 
   const field = glassFields.find(f => f.id === group.taskTargetId)
+  const countdown = clanCountdownText(group, useGameStore().world)
 
   const home = villages.find(v => v.id === group.homeWreckId)
   const current = villages.find(v => v.id === group.locationId)
@@ -100,6 +102,7 @@ export default function CrewCard({ group, glassFields, equipment, villages }: Pr
       </div>
 
       <div style={styles.status}>{statusText(group, field)}</div>
+      {countdown && <div style={styles.recommend}>{countdown}</div>}
 
       {best && bestRange && (
         <div style={styles.recommend}>
