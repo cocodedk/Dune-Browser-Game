@@ -14,9 +14,9 @@ const LIGHTEST_SAND: [number, number, number] = [255, 255, 255]
 interface Reading { fontSize: number; fontStyle: string; ratio: number }
 
 /**
- * Size, style and contrast of one text. Backgrounds are composited from its
- * first positioned ancestor down over white sand, and the opacity of the
- * whole chain fades the text towards that backing, as the screen shows it.
+ * Size, style and contrast of one text. Layers are composited from its first
+ * positioned ancestor down over white sand; each layer's opacity fades its
+ * own background and everything inside it towards what lies beneath it.
  */
 async function read(text: Locator): Promise<Reading> {
   return text.evaluate((el, sand) => {
@@ -27,20 +27,22 @@ async function read(text: Locator): Promise<Reading> {
       const pos = getComputedStyle(n).position
       if (pos === 'fixed' || pos === 'absolute') break
     }
-    let bg = [...sand]
-    let opacity = 1
-    for (const n of chain) {
-      const style = getComputedStyle(n)
+    const mix = (top: number[], under: number[], a: number) => top.map((c, i) => c * a + under[i] * (1 - a))
+    // What layer i shows on screen, over the colour beneath it: its backing and its text.
+    const layer = (i: number, under: number[]): { bg: number[]; fg: number[] } => {
+      const style = getComputedStyle(chain[i])
       const [r, g, b, a = 1] = rgba(style.backgroundColor)
-      bg = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a))
-      opacity *= Number(style.opacity)
+      const own = mix([r, g, b], under, a)
+      const inner = i === chain.length - 1 ? { bg: own, fg: rgba(style.color).slice(0, 3) } : layer(i + 1, own)
+      const o = Number(style.opacity)
+      return { bg: mix(inner.bg, under, o), fg: mix(inner.fg, under, o) }
     }
+    const { bg, fg } = layer(0, [...sand])
     const lum = (c: number[]) => {
       const [r, g, b] = c.map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4 })
       return 0.2126 * r + 0.7152 * g + 0.0722 * b
     }
     const style = getComputedStyle(el)
-    const fg = rgba(style.color).slice(0, 3).map((c, i) => c * opacity + bg[i] * (1 - opacity))
     const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x)
     return { fontSize: parseFloat(style.fontSize), fontStyle: style.fontStyle, ratio: (hi + 0.05) / (lo + 0.05) }
   }, LIGHTEST_SAND)
