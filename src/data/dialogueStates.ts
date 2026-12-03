@@ -122,8 +122,14 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   {
     id: 'joss.offer',
     characterId: 'joss',
-    condition: null,
+    condition: { op: 'gte', key: 'crews.count', value: 1 },
     rootNodeId: 'pell_offer_root',
+  },
+  {
+    id: 'joss.opening',
+    characterId: 'joss',
+    condition: null,
+    rootNodeId: 'pell_opening_root',
   },
 
   ...LATER_ACT_STATES,

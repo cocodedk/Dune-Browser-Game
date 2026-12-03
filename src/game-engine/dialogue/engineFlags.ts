@@ -17,4 +17,5 @@ export const ENGINE_WRITTEN_FLAGS: Readonly<Record<string, string>> = {
   'tithe.arrears': 'EconomySystem (tithe settlement)',
   'raids.repelled': 'economy/raidRun.runRaidCheck()',
   'smuggler.standing': 'economy/marketOps',
+  'crews.count': 'dialogue/dialogueFlags.dialogueFlags(), derived at read time, never saved',
 }
