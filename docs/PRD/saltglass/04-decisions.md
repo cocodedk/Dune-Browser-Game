@@ -107,3 +107,18 @@ The "Waits for Babak" line above is replaced by:
 - **S31** rewrote the CLAUDE.md non-negotiables: "Scene and rendering in src/game-render/" → "2D rendering in
   src/ui/map2d/ and src/ui/scene2d/ … Nothing under src/ imports three"; the DataTexture clause was dropped,
   the no-DOM/WebGL-in-unit-tests rule kept.
+
+## Update (advisor, 2026-12-03, night)
+
+- **S139: act 1 can be finished (advisor, delegated).** No dialogue revealed a hidden place, and a region closed
+  after 3 finds, so 5 of 100 pathfinder runs left act 1. Now: after 3 crew-days of prospecting with no wreck
+  find, the next find is the first hidden clan place (act 1 only); wreck finds no longer use up a region; a
+  cache find gives 20 saltglass. Result: 66 of 100 runs leave act 1 by day 44.
+- **S132 and S140, his request:** every text box, message and the objective banner share the screen's centre
+  line; messages that need no answer clear after 2 seconds (S140 dropped the 5-second hold). S141: messages
+  stack under an open box instead of over it.
+- **S60:** harvester ids keep their name; no document names a new word for them.
+- **Open for S64:** a crew with only a Dragonfly cannot prospect; the "long-range skiff" refusal text; the
+  dragonfly equipment kind and `canUseDragonfly` answer the same question twice. Two skiff dialogue lines still
+  talk about the air.
+- **Still says "tribute":** several dialogue lines (opening briefing, palace, Q1 debrief). Swept in S134.
