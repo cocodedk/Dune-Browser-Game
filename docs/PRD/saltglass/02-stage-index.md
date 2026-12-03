@@ -43,21 +43,21 @@ tests) live in the plan; this board holds only status.
 | S18 | Bible palette tokens | P2 | S03 | oc-agent | ❓ | **BUILT** |
 | S19 | Sprite registry with procedural placeholders | P2 | S13, S14, S18 | session |  | **BUILT** |
 | S20 | PNG atlas overrides placeholders | P2 | S19 | session |  | **BUILT** |
-| S21 | Art spec for Babak | P2 | S20 | session | ❓ | TODO |
+| S21 | Art spec for Babak | P2 | S20 | session | ❓ | **BUILT** |
 | S22 | Bake the Dragonfly sprite frames | P2 | S20, S18 | session | ❓ | TODO |
 | S23 | Art batch 1: map and places | P2 | S21 | babak |  | TODO |
 | S24 | Art batch 2: portraits and camp backdrops | P2 | S21, S51 | babak |  | TODO |
 | S25 | Art batch 3: parallax layers | P2 | S21 | babak |  | TODO |
-| S26 | Babak plays the 2D path | P3 | S17, S19 | babak | ❓ | TODO |
-| S27 | Make 2D the default | P3 | S26 | oc-agent |  | TODO |
+| S26 | Babak plays the 2D path | P3 | S17, S19 | babak | ❓ | DECIDED (advisor, delegated: go after S118) |
+| S27 | Make 2D the default | P3 | S26 | oc-agent |  | IN PROGRESS |
 | S28 | Remove the 3D runtime path | P3 | S27 | session |  | TODO |
 | S29 | Bundle without three | P3 | S28 | session |  | TODO |
 | S30 | CI and Playwright without GPU | P3 | S28 | session |  | TODO |
 | S31 | Delete dead 3D render code | P3 | S29, S30 | session | ❓ | TODO |
 | S32 | Delete unused shops | P3 | S22, S31 | session | ❓ | TODO |
 | S33 | Fresh Saltglass save store | P4 | S02 | session | ❓ | **BUILT** |
-| S34 | Cut the faction sandbox | P4 | S33 | session |  | IN PROGRESS |
-| S35 | Prepare the prescience cut | P4 | S33 | oc-agent |  | TODO |
+| S34 | Cut the faction sandbox | P4 | S33 | session |  | **BUILT** |
+| S35 | Prepare the prescience cut | P4 | S33 | oc-agent |  | IN PROGRESS |
 | S36 | Replace the four prescience gates | P4 | S35, S34 | session | ❓ | TODO |
 | S37 | Delete prescience | P4 | S36 | session |  | TODO |
 | S38 | Grey storm state | P4 | S33 | session | ❓ | TODO |
@@ -68,13 +68,13 @@ tests) live in the plan; this board holds only status.
 | S43 | Place mapping table | P5 | S02 | session | ❓ | **BUILT** |
 | S44 | Rename places | P5 | S42, S43 | session |  | **BUILT** |
 | S45 | Rename factions shown to players | P5 | S42 | session |  | **BUILT** |
-| S46 | Wording pass: guidance copy | P5 | S44, S45 | session |  | IN PROGRESS |
-| S47 | Wording pass: pledge, gift, village and crew panels | P5 | S46 | session |  | TODO |
-| S48 | Wording pass: ledger, settlement, prompt, hint and status | P5 | S47 | session |  | TODO |
+| S46 | Wording pass: guidance copy | P5 | S44, S45 | session |  | **BUILT** |
+| S47 | Wording pass: pledge, gift, village and crew panels | P5 | S46 | session |  | **BUILT** |
+| S48 | Wording pass: ledger, settlement, prompt, hint and status | P5 | S47 | session |  | IN PROGRESS |
 | S49 | Wording pass: engine messages | P5 | S39, S46 | session |  | TODO |
 | S50 | Saltglass title in game | P5 | S18, S03 | session |  | **BUILT** |
-| S51 | Rename character ids | P6 | S42, S33 | oc-agent |  | IN PROGRESS |
-| S52 | Rename faction ids | P6 | S51, S34, S45 | oc-agent |  | TODO |
+| S51 | Rename character ids | P6 | S42, S33 | oc-agent |  | **BUILT** |
+| S52 | Rename faction ids | P6 | S51, S34, S45 | oc-agent |  | IN PROGRESS |
 | S53 | Rename place ids | P6 | S44, S52 | oc-agent |  | TODO |
 | S54 | Free the word wreck in desert sites | P6 | S38 | oc-agent |  | TODO |
 | S55 | sietch to wreck: state and types | P6 | S53, S54 | oc-agent |  | TODO |
@@ -114,9 +114,9 @@ tests) live in the plan; this board holds only status.
 | S89 | Act 4: open war and the legend | P8 | S88, S72 | session |  | TODO |
 | S90 | The gathering and the reveal | P8 | S74, S89 | session |  | TODO |
 | S91 | Ending texts | P8 | S73, S90 | session |  | TODO |
-| S92 | Camp scenes with portraits | P9 | S15, S20, S51 | session |  | TODO |
-| S93 | Parallax scene component | P9 | S20 | session |  | IN PROGRESS |
-| S94 | Parallax opening | P9 | S93, S50 | session |  | TODO |
+| S92 | Camp scenes with portraits | P9 | S15, S20, S51 | session |  | IN PROGRESS |
+| S93 | Parallax scene component | P9 | S20 | session |  | **BUILT** |
+| S94 | Parallax opening | P9 | S93, S50 | session |  | IN PROGRESS |
 | S95 | ASCII logbook panel | P9 | S63 | session |  | TODO |
 | S96 | ASCII Company terminal ledger | P9 | S58 | session |  | TODO |
 | S97 | Dragonfly on the map | P9 | S22, S64 | session |  | TODO |
@@ -140,4 +140,9 @@ tests) live in the plan; this board holds only status.
 | S115 | Play scripts test the game through WebMCP | P1 | S114 | session |  | **BUILT** |
 | S116 | Retire the CI verify job | P0 | S00 | session |  | **BUILT** |
 | S117 | Split Map2DContainer | P1 | S19 | session |  | **BUILT** |
-| S118 | 2D readiness pass | P1 | S117, S50, S33 | session |  | TODO |
+| S118 | 2D readiness pass | P1 | S117, S50, S33 | session |  | **BUILT** |
+| S119 | WebMCP tools for every opening action | P1 | S118 | session |  | IN PROGRESS |
+| S120 | 2D-only screen defects from the S118 play | P1 | S118 | session |  | TODO |
+| S121 | Coach marks never cover controls | P1 | S118 | session |  | TODO |
+| S122 | Tithe modal input and arithmetic shown | P1 | S118 | session |  | TODO |
+| S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | TODO |

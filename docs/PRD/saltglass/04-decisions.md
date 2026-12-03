@@ -36,3 +36,12 @@ The "Waits for Babak" line above is replaced by:
   checked with acts/reachability.test.ts and npm run sweep before and after S39.
 - **S99**: the name is "Saltglass"; repo and domain stay as they are (parked: outward-facing, and
   "Saltglass Reach" and "Saltglass Duel" exist). S100, S101 and S105 may proceed.
+
+## Update (advisor, 2026-12-03, after the S118 play)
+
+- **S26 settled (advisor, delegated):** the independent play reached the first tithe in 2D; 2D becomes
+  the default now (S27, reversible). One Playwright project stays pinned to ?view=3d until S28.
+- **S28–S31 hold** until: S22 has baked the Dragonfly and the contact sheet is read; S120 has landed; a
+  fresh agent replays main with no 2D-only defect of medium or worse; a git tag is pushed.
+- **New slices S119–S123** come from the play report (`05-play-report-s118.md`). Story contradictions
+  in dialogue go to the P8 slices; ledger and tribute wording goes to S48; balance stays with S111.
