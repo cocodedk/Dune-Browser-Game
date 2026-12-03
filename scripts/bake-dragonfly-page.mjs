@@ -125,7 +125,7 @@ export async function bakeInPage(opts) {
 /**
  * Decode the written sheet again and report what breaks the rules: pixels
  * that are neither fully clear nor fully opaque, opaque pixels off the
- * palette, and heading pairs whose first frames are identical.
+ * palette, and frames identical to another frame.
  */
 export async function verifyInPage({ dataUrl, tokens, frame, wingFrames }) {
   const img = new Image()
@@ -144,9 +144,10 @@ export async function verifyInPage({ dataUrl, tokens, frame, wingFrames }) {
     if (data[i + 3] !== 0 && data[i + 3] !== 255) partial++
     else if (data[i + 3] === 255 && !allowed.has(hex(i))) offPalette++
   }
-  const rows = img.height / frame
-  const firstFrames = []
-  for (let r = 0; r < rows; r++) firstFrames.push(ctx.getImageData(0, r * frame, frame, frame).data.join(','))
-  const duplicates = firstFrames.length - new Set(firstFrames).size
+  const cells = []
+  for (let y = 0; y < img.height; y += frame) {
+    for (let x = 0; x < img.width; x += frame) cells.push(ctx.getImageData(x, y, frame, frame).data.join(','))
+  }
+  const duplicates = cells.length - new Set(cells).size
   return { width: img.width, height: img.height, partial, offPalette, duplicates, columns: img.width / frame === wingFrames }
 }

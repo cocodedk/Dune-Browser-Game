@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { frameLookup, type FrameMap } from './frameLookup'
 
 // The baked Dragonfly sheet (scripts/bake-dragonfly.mjs, npm run dragonfly:bake).
 // The bake itself checks the PNG: palette tokens only, no half-clear pixels, distinct headings.
-const SHEET_JSON = 'public/assets/sprites/dragonfly.json'
+const SHEET_JSON = fileURLToPath(new URL('../../../public/assets/sprites/dragonfly.json', import.meta.url))
 const HEADINGS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 const WING_FRAMES = 4
 const FRAME = 32

@@ -9,9 +9,8 @@
 
 import { chromium } from '@playwright/test'
 import { spawn } from 'node:child_process'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { palette } from '../src/ui/theme.ts'
 import { bakeInPage, verifyInPage } from './bake-dragonfly-page.mjs'
 
 const PORT = 5231
@@ -46,15 +45,19 @@ const LIGHT = {
   exposure: 1.6, sunColor: 0xffe8c4, sunIntensity: 3.1, sunDirection: [-190, 560, 330],
   skyColor: 0xd9b98a, groundColor: 0xa07845, hemiIntensity: 1.15,
 }
-const CONTACT = { scale: 6, gap: 6, backdrop: palette.tealDusk }
+/** The palette's home. Read as text: importing a .ts file needs Node 22.18+, the repo builds on Node 20. */
+const THEME = 'src/ui/theme.ts'
+const theme = await readFile(THEME, 'utf-8')
+const token = name => {
+  const hex = theme.match(new RegExp(`\\b${name}: '(#[0-9a-fA-F]{6})'`))?.[1]
+  if (!hex) throw new Error(`${THEME} has no #rrggbb palette.${name}`)
+  return hex
+}
+const CONTACT = { scale: 6, gap: 6, backdrop: token('tealDusk') }
 /** Fewer solid pixels than this means the craft missed the frame (edge-on wings from behind give about 40). */
 const MIN_OPAQUE = 20
 
-const tokens = TOKEN_NAMES.map(name => {
-  const hex = palette[name]
-  if (!/^#[0-9a-f]{6}$/i.test(hex ?? '')) throw new Error(`palette.${name} is not a #rrggbb colour`)
-  return hex
-})
+const tokens = TOKEN_NAMES.map(token)
 
 // Vite's own entry under this node, not npx: killing an npx wrapper leaves its Vite child running.
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', SHOP, '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], {
@@ -90,7 +93,7 @@ try {
     ...errors,
     check.partial ? `${check.partial} half-clear pixels` : '',
     check.offPalette ? `${check.offPalette} pixels off the palette` : '',
-    check.duplicates ? `${check.duplicates} headings look the same` : '',
+    check.duplicates ? `${check.duplicates} frames repeat another frame` : '',
     check.columns ? '' : 'sheet width is not the wing-frame count',
     ...thin.map(f => `frame ${f.heading}/${f.wing} has only ${f.opaque} solid pixels`),
   ].filter(Boolean)
