@@ -1451,6 +1451,66 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: Playwright both projects green; the play report is attached to the PR.
 - **Out of scope**: Art, story.
 
+### S119 — WebMCP tools for every opening action
+
+- **Goal**: The play script can play from the title through paying the first tithe with tools only.
+- **Builder**: session · **Gate**: 0.8 · **Depends on**: S118
+- **Steps**:
+  1. Add a people_here read tool (person ids and names at the current place) and action tools depart, pledge, order_crew and pay_tithe, each calling the same command the button sends.
+  2. describe reports a pending decision (the tithe modal); set_speed refuses with a reason while a modal holds the clock; choose_option and travel list their required fields.
+  3. Extend e2e/play/opening.play.spec.ts to pay the first tithe through the tools alone.
+- **Files**: `src/ui/webmcp/`, `e2e/play/opening.play.spec.ts`
+- **Tests**: The play spec pays the first tithe with no click.
+- **Out of scope**: Save/Load tools; audio.
+
+### S120 — 2D-only screen defects from the S118 play
+
+- **Goal**: The 2D screens show no overlap or missing hint the S118 play found.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S118
+- **Steps**:
+  1. Map labels readable on the light map and clear of the objective list; SKIP does not cover a map node.
+  2. The dialogue box does not cover the Speak hotspot; the pledge callout does not crowd Depart.
+  3. Travelling while paused says the clock is stopped.
+  4. No 404 on load when the sprite atlas is absent.
+  5. Check Esc under the tithe modal in 3D; if 2D-only, Esc does nothing while the modal is open.
+- **Files**: `src/ui/map2d/`, `src/ui/sprites/atlas.ts`, `src/ui/DialoguePanel.tsx`
+- **Tests**: e2e checks for each fix in the view-2d project.
+- **Out of scope**: Coach marks; wording.
+
+### S121 — Coach marks never cover controls
+
+- **Goal**: One placement rule keeps every coach mark off other controls and off disabled targets.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S118
+- **Steps**:
+  1. Replace per-mark offsets with one rule: place the mark beside its target where it overlaps no interactive element, else hide it.
+  2. A mark never points at a disabled row.
+- **Files**: `src/ui/coachMark*`
+- **Tests**: e2e: at each opening step no coach mark's box intersects a button or input.
+- **Out of scope**: Mark wording.
+
+### S122 — Tithe modal input and arithmetic shown
+
+- **Goal**: The tithe amount cannot exceed its maximum and the modal shows how the carried amount is worked out.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S118
+- **Steps**:
+  1. Clamp the input to its min and max.
+  2. Read the engine's arrears rule (36 x 1.25 = 45 suggests interest) and show it in one line; fix only a real bug.
+- **Files**: `src/ui/SettlementModal.tsx`, `src/ui/SettlementModal.helpers.ts`
+- **Tests**: Unit for the shown arithmetic; e2e that 200 is clamped to the max.
+- **Out of scope**: Balance numbers (S111).
+
+### S123 — Proper-noun pass on dialogue and visible text
+
+- **Goal**: No Dune proper noun (Thufir, Stilgar, Atreides, Fremen, Sardaukar, Duke, Emperor, Arrakis) appears in text a player can see.
+- **Builder**: session · **Gate**: 0.8 · **Depends on**: S51, S47
+- **Steps**:
+  1. Replace each in dialogue and objective strings with its bible counterpart per the world bible and 03-place-map.md; names only, no story rewrite.
+  2. Run customer-words; list old -> new in the PR body.
+  3. Add a unit test that scans exported dialogue and copy strings for the listed nouns.
+- **Files**: `src/data/dialogue*`, `src/game-engine/acts/openingObjectives.ts`
+- **Tests**: The scan test passes; e2e green.
+- **Out of scope**: Identifiers, comments, story beats.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.

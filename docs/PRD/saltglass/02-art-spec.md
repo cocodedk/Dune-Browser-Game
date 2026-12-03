@@ -104,26 +104,26 @@ size on screen and draws at 1:1.
 
 | Id today | Name | File |
 |---|---|---|
-| `duke_armand` | Lord Aurel Orrin | `public/assets/portraits/duke_armand.png` |
-| `vell` | Castellan Brannock | `public/assets/portraits/vell.png` |
-| `corvin` | Auditor Sable Venn | `public/assets/portraits/corvin.png` |
-| `shadir` | Harrow | `public/assets/portraits/shadir.png` |
-| `ysane` | Isra | `public/assets/portraits/ysane.png` |
-| `sova` | Old Wenna | `public/assets/portraits/sova.png` |
-| `pell` | Joss | `public/assets/portraits/pell.png` |
-| `voss` | Tamsin Rook | `public/assets/portraits/voss.png` |
-| `vast` | Surveyor Elio Marr | `public/assets/portraits/vast.png` |
-| `maren` | Odile Orrin | `public/assets/portraits/maren.png` |
-| `varn` | Gorse Malvane | `public/assets/portraits/varn.png` |
-| `baron` | Lady Hesper Malvane | `public/assets/portraits/baron.png` |
-| `meko` | Pell Varga | `public/assets/portraits/meko.png` |
-| `sabiha` | Nima | `public/assets/portraits/sabiha.png` |
-| `orrin` | Ober | `public/assets/portraits/orrin.png` |
-| `krail` | Overseer Dunmore | `public/assets/portraits/krail.png` |
+| `aurel` | Lord Aurel Orrin | `public/assets/portraits/aurel.png` |
+| `brannock` | Castellan Brannock | `public/assets/portraits/brannock.png` |
+| `venn` | Auditor Sable Venn | `public/assets/portraits/venn.png` |
+| `harrow` | Harrow | `public/assets/portraits/harrow.png` |
+| `isra` | Isra | `public/assets/portraits/isra.png` |
+| `wenna` | Old Wenna | `public/assets/portraits/wenna.png` |
+| `joss` | Joss | `public/assets/portraits/joss.png` |
+| `rook` | Tamsin Rook | `public/assets/portraits/rook.png` |
+| `marr` | Surveyor Elio Marr | `public/assets/portraits/marr.png` |
+| `odile` | Odile Orrin | `public/assets/portraits/odile.png` |
+| `gorse` | Gorse Malvane | `public/assets/portraits/gorse.png` |
+| `hesper` | Lady Hesper Malvane | `public/assets/portraits/hesper.png` |
+| `varga` | Pell Varga | `public/assets/portraits/varga.png` |
+| `nima` | Nima | `public/assets/portraits/nima.png` |
+| `ober` | Ober | `public/assets/portraits/ober.png` |
+| `dunmore` | Overseer Dunmore | `public/assets/portraits/dunmore.png` |
 | `dessin` | Factor Dessin | `public/assets/portraits/dessin.png` |
 | `zurrah` | Zurrah | `public/assets/portraits/zurrah.png` |
-| `hallock` | Sergeant Brask | `public/assets/portraits/hallock.png` |
-| `duncan` | Kit Sorrel | `public/assets/portraits/duncan.png` |
+| `brask` | Sergeant Brask | `public/assets/portraits/brask.png` |
+| `sorrel` | Kit Sorrel | `public/assets/portraits/sorrel.png` |
 
 The seven faction archetype portraits (`src/data/portraitConfig.ts`) are out of scope here: they
 stand for "whoever leads here" and have no fixed face.
