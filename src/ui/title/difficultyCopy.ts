@@ -4,7 +4,7 @@
 // (docs/PRD/game-completion/03-opening-experience.md "Title and run
 // setup": "Each option explains its player-facing effect in one sentence").
 //
-// Of DifficultyConfig's six multipliers, only two are reachable from the
+// Of DifficultyConfig's five multipliers, only two are reachable from the
 // production campaign day loop today: `playerSpiceMultiplier` scales crew
 // harvest yield (game-engine/economy/harvestRun.ts) and `quotaMultiplier`
 // scales the Company's tithe demand (game-engine/economy/settlementRun.ts
@@ -14,10 +14,9 @@
 // `aiAggressionMultiplier` scales raid strength (economy/raidRun.ts) but
 // raids are blocked in Act 1 (`raidInterval('act1')` returns null —
 // baseline/captures.md), so it is not opening-reachable.
-// `aiActionChanceMultiplier`, `unrestMultiplier` and
-// `reputationDecayMultiplier` have zero production callers at all today
-// (AISystem was cut in S34; territory.ts's accumulateUnrest is
-// unreachable from the campaign day path — see dayRunner.ts's step list).
+// `unrestMultiplier` and `reputationDecayMultiplier` have zero
+// production callers at all today (the faction sandbox that read them was
+// cut in S34 and S125).
 // The one-sentence copy below names only the two live, opening-reachable
 // levers; the details expander shows every configured number, including the
 // not-yet-live ones, so nothing about the real config is hidden from a
@@ -55,7 +54,6 @@ export const MULTIPLIER_LABELS: readonly (readonly [keyof DifficultyConfig, stri
   ['playerSpiceMultiplier', 'rake crew saltglass yield'],
   ['quotaMultiplier', "Company's tithe demand"],
   ['aiAggressionMultiplier', 'raid strength (after the opening)'],
-  ['aiActionChanceMultiplier', 'how often rival houses act (no effect yet)'],
   ['unrestMultiplier', 'unrest in your lands (no effect yet)'],
   ['reputationDecayMultiplier', 'how fast your standing fades (no effect yet)'],
 ]

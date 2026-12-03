@@ -36,7 +36,6 @@ describe('runPledgeCommand', () => {
     // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (sietch/loyalty.ts's own
     // doc, citing the opening-charisma-cap fixture).
     expect(world.charisma).toBe(charismaBefore + CHARISMA_PER_PLEDGE)
-    expect(world.flags['pledged.count']).toBe(1)
     const crew = world.troopGroups.find(g => g.id === 'group_saint_ebba')
     expect(crew).toBeDefined()
     expect(crew?.homeSietchId).toBe('saint_ebba')
@@ -103,7 +102,6 @@ describe('runPledgeCommand', () => {
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     expect(world.charisma).toBe(charismaBefore)
     expect(world.troopGroups).toHaveLength(0)
-    expect(world.flags['pledged.count']).toBeUndefined()
   })
 
   it('refuses charisma-cap once the player already holds as many sietches as charisma allows', () => {

@@ -33,13 +33,12 @@ describe('pledge-below-threshold: loyalty 59, free capacity', () => {
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     expect(world.charisma).toBe(20)
     expect(world.troopGroups).toHaveLength(0)
-    expect(world.flags['pledged.count']).toBeUndefined()
     expect(world.events.some(e => e.type === 'sietch_pledged')).toBe(false)
   })
 })
 
 describe('pledge-at-threshold: loyalty 60', () => {
-  it('grants one pledge, one crew, one charisma award, and updates the objective/flag projection', () => {
+  it('grants one pledge, one crew, one charisma award, and updates the objective projection', () => {
     const state = freshAtTabr()
     state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
@@ -51,7 +50,6 @@ describe('pledge-at-threshold: loyalty 60', () => {
     // doc) — 20 + 4 = 24, not the pre-W3g 25.
     expect(world.charisma).toBe(20 + CHARISMA_PER_PLEDGE)
     expect(world.troopGroups).toHaveLength(1)
-    expect(world.flags['pledged.count']).toBe(1)
     // The act machine's projection reads world.sietches live (actRun.ts's
     // actView), so it reflects this pledge with no separate write.
     expect(world.sietches.filter(s => s.pledgedToPlayer)).toHaveLength(1)
@@ -69,14 +67,12 @@ describe('pledge-replayed: the same successful command sent twice', () => {
     runPledgeCommand('saint_ebba')
     const charismaAfterFirst = world.charisma
     const crewCountAfterFirst = world.troopGroups.length
-    const flagAfterFirst = world.flags['pledged.count']
 
     const second = runPledgeCommand('saint_ebba')
 
     expect(second).toEqual({ ok: false, reason: 'already-pledged' })
     expect(world.charisma).toBe(charismaAfterFirst)
     expect(world.troopGroups.length).toBe(crewCountAfterFirst)
-    expect(world.flags['pledged.count']).toBe(flagAfterFirst)
   })
 })
 
@@ -120,10 +116,9 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     const afterDecay = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(afterDecay?.pledgedToPlayer).toBe(false)
     expect(afterDecay?.loyalty).toBe(29)
-    // The opening objective seam stays complete even though pledged.count
-    // just fell back to 0 — see EARNED_TRUST_FLAG's own doc for why this is
-    // a dedicated sticky flag, not a live read of that counter.
-    expect(world.flags['pledged.count']).toBe(0)
+    // The opening objective seam stays complete even though nothing is
+    // pledged any more — see EARNED_TRUST_FLAG's own doc for why this is a
+    // dedicated sticky flag, not a live read of the pledge count.
     expect(world.flags[EARNED_TRUST_FLAG]).toBe(true)
 
     // Win back: loyalty recovers, re-pledge through the real chain.

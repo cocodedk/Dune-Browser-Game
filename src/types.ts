@@ -39,7 +39,7 @@ export type LocationId = VillageId;
 // Conversation types live in their own module but are re-exported here, so
 // every existing import of them keeps working.
 export type {
-  DialogueNode, DialogueChoice, PlayerAction, DialogueEffect,
+  DialogueNode, DialogueChoice, DialogueEffect,
 } from './types.dialogue';
 
 export interface Player {
@@ -51,9 +51,9 @@ export interface Player {
 }
 
 export type GameEventType =
-  | 'alliance_offer' | 'betrayal' | 'attack' | 'dialogue_start' | 'dialogue_end'
+  | 'alliance_offer' | 'attack' | 'dialogue_start' | 'dialogue_end'
   | 'village_selected' | 'travel_start' | 'travel_complete'
-  | 'faction_decision' | 'tribute_refused' | 'poc_goal_achieved'
+  | 'tribute_refused' | 'poc_goal_achieved'
   | 'sietch_pledged' | 'sietch_task_assigned' | 'spice_shipment_received' | 'fedaykin_ready'
   /** Dialogue spiceDelta effects — distinct from harvest income (02 "Crew lifecycle"). */
   | 'story_reward';

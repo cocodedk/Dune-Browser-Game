@@ -19,10 +19,6 @@ const createRegion = (overrides?: Partial<Region>): Region => ({
 
 const createWorld = (regions: Region[] = []): TerritoryWorld => ({
   regions,
-  factions: [
-    { id: 'player', relations: {} },
-    { id: 'malvane', relations: {} },
-  ],
 });
 
 describe('getFactionRegions', () => {

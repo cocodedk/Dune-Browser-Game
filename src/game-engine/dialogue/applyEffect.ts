@@ -99,8 +99,4 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   if (isReward && !rewardAlreadyPaid) {
     world.flags[key] = true;
   }
-  // effect.reputationAction is accepted-but-ignored (WP02e): the faction
-  // simulation it fed was cut in S34. The field stays on DialogueEffect and
-  // every authored reputationAction stays in src/data/ untouched, for the
-  // same smaller-diff reason as influenceDelta above.
 }

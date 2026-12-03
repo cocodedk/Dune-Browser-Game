@@ -14,7 +14,6 @@ import { currentDay } from '../TimeSystem'
 import { pushEvent } from '../EventSystem'
 import { decayLoyalty } from '../sietch/loyalty'
 import { readLoyaltyState, writeLoyaltyState } from '../sietch/loyaltyState'
-import { pledgedCount } from '../sietch/assignTask'
 
 /**
  * No difficulty lever is authored for sietch neglect specifically —
@@ -37,8 +36,6 @@ export function runSietchLoyaltyDay(): void {
     }
     return writeLoyaltyState(sietch, result.state)
   })
-
-  world.flags['pledged.count'] = pledgedCount(world.sietches)
 
   if (releasedNames.length > 0) {
     const released = releasedNames.length === 1

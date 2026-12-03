@@ -24,10 +24,8 @@ export function pledgeSietch(sietches: SietchState[], villageId: VillageId): Sie
 /**
  * Number of sietches currently pledged.
  *
- * Callers write this straight into world.flags['pledged.count'] after any
- * mutation that can change pledge state, rather than incrementing a counter
- * — a loaded save has to land on the true count, not on how many pledge
- * calls happened this session.
+ * Derived from the list rather than kept as a counter, so a loaded save
+ * lands on the true count, not on how many pledge calls happened.
  */
 export function pledgedCount(sietches: readonly SietchState[]): number {
   return sietches.filter(s => s.pledgedToPlayer).length

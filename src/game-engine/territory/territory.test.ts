@@ -5,7 +5,6 @@ import { describe, it, expect } from 'vitest';
 import type { Region } from '../../types';
 import {
   captureRegion,
-  accumulateUnrest,
   produceSpice,
   processRegionDefection,
   type TerritoryWorld,
@@ -22,11 +21,6 @@ const createRegion = (overrides?: Partial<Region>): Region => ({
 
 const createWorld = (regions: Region[] = []): TerritoryWorld => ({
   regions,
-  factions: [
-    { id: 'player', relations: {} },
-    { id: 'malvane', relations: {} },
-    { id: 'clans', relations: {} },
-  ],
 });
 
 describe('captureRegion', () => {
@@ -68,72 +62,6 @@ describe('captureRegion', () => {
     expect(() => captureRegion('nonexistent', 'player', world)).toThrow(
       'Region not found: nonexistent'
     );
-  });
-});
-
-describe('accumulateUnrest', () => {
-  it('adds +2 base when owner != null', () => {
-    const region = createRegion({ owner: 'player', unrest: 10 });
-    const world = createWorld([region]);
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBe(12);
-  });
-
-  it('adds +3 when owner at war with >2 factions', () => {
-    const region = createRegion({ owner: 'player', unrest: 10 });
-    const world: TerritoryWorld = {
-      regions: [region],
-      factions: [
-        {
-          id: 'player',
-          relations: {
-            f1: { trust: 0, trade: false, war: true },
-            f2: { trust: 0, trade: false, war: true },
-            f3: { trust: 0, trade: false, war: true },
-          },
-        },
-      ],
-    };
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBe(15); // +2 base + 3 extra = +5
-  });
-
-  it('adds +2 when spice > 70', () => {
-    const region = createRegion({ owner: null, spice: 75, unrest: 10 });
-    const world = createWorld([region]);
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBe(12);
-  });
-
-  it('subtracts -2 when owner has trade relation', () => {
-    const region = createRegion({ owner: 'player', unrest: 10 });
-    const world: TerritoryWorld = {
-      regions: [region],
-      factions: [
-        {
-          id: 'player',
-          relations: {
-            ally: { trust: 50, trade: true, war: false },
-          },
-        },
-      ],
-    };
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBe(10); // +2 base - 2 trade = 0 delta
-  });
-
-  it('clamps result to [0, 100]', () => {
-    const region = createRegion({ owner: null, spice: 75, unrest: 99 });
-    const world = createWorld([region]);
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBe(100);
-  });
-
-  it('does not go below 0', () => {
-    const region = createRegion({ owner: null, spice: 50, unrest: 1 });
-    const world = createWorld([region]);
-    const result = accumulateUnrest(region, world);
-    expect(result.unrest).toBeGreaterThanOrEqual(0);
   });
 });
 

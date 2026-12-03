@@ -45,10 +45,10 @@ export const LEDGER_READ_FLAG = 'ledger.read'
 export const TRAVEL_TERNS_KEEL_FLAG = 'travel.terns_keel'
 /**
  * Written once, at the pledge command (commands/pledgeCommand.ts).
- * Deliberately NOT derived from `world.flags['pledged.count']`
- * (SietchSystem.ts): that counter is recomputed live from `world.sietches`
- * every day (economy/sietchLoyaltyRun.ts) and falls back toward 0 if every
- * pledge is later lost to neglect. A historical opening beat must stay
+ * Deliberately NOT derived from the live pledge count
+ * (sietch/assignTask.ts's pledgedCount over `world.sietches`): that count
+ * falls back toward 0 if every pledge is later lost to neglect
+ * (economy/sietchLoyaltyRun.ts). A historical opening beat must stay
  * complete even if a sietch is won back and lost again much later in the
  * campaign — this seam outlives the 12-day opening window.
  */
