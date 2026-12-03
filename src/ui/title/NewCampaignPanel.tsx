@@ -9,6 +9,7 @@ import { useGameStore } from '../store'
 import { titleStyles } from './titleStyles'
 import { button, space } from '../theme'
 import DifficultyCard from './DifficultyCard'
+import OpeningScene from '../opening/OpeningScene'
 import { DIFFICULTY_ORDER, difficultySummary } from './difficultyCopy'
 import { formatSaveMetadata, type SaveAvailability } from './titleState'
 import type { Difficulty } from '../../types'
@@ -21,6 +22,7 @@ export default function NewCampaignPanel({
 }) {
   const [difficulty, setDifficulty] = useState<Difficulty>('normal')
   const [confirmingReplace, setConfirmingReplace] = useState(false)
+  const [playingOpening, setPlayingOpening] = useState(false)
   const newGame = useGameStore(s => s.newGame)
 
   function handleStart(): void {
@@ -28,7 +30,13 @@ export default function NewCampaignPanel({
       setConfirmingReplace(true)
       return
     }
-    void newGame(difficulty)
+    setPlayingOpening(true)
+  }
+
+  // Saltglass S94: the opening plays first; the campaign starts when it ends.
+  // A failed start (the old save could not be cleared) returns to this panel, so Start can be retried.
+  if (playingOpening) {
+    return <OpeningScene onDone={() => { newGame(difficulty).catch(() => setPlayingOpening(false)) }} />
   }
 
   return (

@@ -28,6 +28,7 @@ test('keyboard-only traversal reaches every required opening control with no mou
   await tabToButtonAndActivate(page, /^New Campaign$/)
   await tabToButtonAndActivate(page, /^Normal$/)
   await tabToButtonAndActivate(page, /^Start Campaign$/)
+  await tabToButtonAndActivate(page, /^Skip$/) // S94's opening
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
   await page.waitForTimeout(2000)
 
