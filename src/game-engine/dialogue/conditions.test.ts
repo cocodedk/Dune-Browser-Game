@@ -11,7 +11,7 @@ import type { FlagCondition, FlagStore } from './conditions'
 const FLAGS: FlagStore = {
   'met.harrow': true,
   'beat.duke_revelation': false,
-  'quota.cycle': 3,
+  'tithe.cycle': 3,
   'pledged.count': 2,
   charisma: 30,
 }
@@ -37,8 +37,8 @@ describe('evaluateCondition: eq', () => {
   })
 
   it('matches numeric equality', () => {
-    expect(evaluateCondition({ op: 'eq', key: 'quota.cycle', value: 3 }, FLAGS)).toBe(true)
-    expect(evaluateCondition({ op: 'eq', key: 'quota.cycle', value: 4 }, FLAGS)).toBe(false)
+    expect(evaluateCondition({ op: 'eq', key: 'tithe.cycle', value: 3 }, FLAGS)).toBe(true)
+    expect(evaluateCondition({ op: 'eq', key: 'tithe.cycle', value: 4 }, FLAGS)).toBe(false)
   })
 
   it('treats an unset numeric flag as 0', () => {
@@ -99,7 +99,7 @@ describe('evaluateCondition: combinators', () => {
       op: 'and',
       terms: [
         metShadir,
-        { op: 'not', term: { op: 'or', terms: [highCharisma, { op: 'gte', key: 'quota.cycle', value: 9 }] } },
+        { op: 'not', term: { op: 'or', terms: [highCharisma, { op: 'gte', key: 'tithe.cycle', value: 9 }] } },
       ],
     }
     expect(evaluateCondition(nested, FLAGS)).toBe(true)
@@ -113,8 +113,8 @@ describe('evaluateCondition: combinators', () => {
 describe('selectFirstMatch', () => {
   it('honours declaration order as priority', () => {
     const entries = [
-      { id: 'late', condition: { op: 'gte', key: 'quota.cycle', value: 5 } as FlagCondition },
-      { id: 'mid', condition: { op: 'gte', key: 'quota.cycle', value: 2 } as FlagCondition },
+      { id: 'late', condition: { op: 'gte', key: 'tithe.cycle', value: 5 } as FlagCondition },
+      { id: 'mid', condition: { op: 'gte', key: 'tithe.cycle', value: 2 } as FlagCondition },
       { id: 'fallback', condition: null },
     ]
     expect(selectFirstMatch(entries, FLAGS)?.id).toBe('mid')
@@ -122,7 +122,7 @@ describe('selectFirstMatch', () => {
 
   it('falls through to an unconditional entry', () => {
     const entries = [
-      { id: 'gated', condition: { op: 'gte', key: 'quota.cycle', value: 99 } as FlagCondition },
+      { id: 'gated', condition: { op: 'gte', key: 'tithe.cycle', value: 99 } as FlagCondition },
       { id: 'fallback', condition: null },
     ]
     expect(selectFirstMatch(entries, FLAGS)?.id).toBe('fallback')
@@ -130,7 +130,7 @@ describe('selectFirstMatch', () => {
 
   it('returns null when nothing matches — a content bug, not a normal state', () => {
     const entries = [
-      { id: 'gated', condition: { op: 'gte', key: 'quota.cycle', value: 99 } as FlagCondition },
+      { id: 'gated', condition: { op: 'gte', key: 'tithe.cycle', value: 99 } as FlagCondition },
     ]
     expect(selectFirstMatch(entries, FLAGS)).toBeNull()
   })

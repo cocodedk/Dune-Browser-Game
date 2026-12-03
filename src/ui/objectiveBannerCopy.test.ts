@@ -24,7 +24,7 @@ describe('bannerCopy', () => {
   })
 
   it('leaves every other step on its own wording', () => {
-    const ledger: ObjectiveRecord = { ...EARN, id: 'act1.read_ledger', targetHint: { kind: 'panel', key: 'quota-ledger' } }
+    const ledger: ObjectiveRecord = { ...EARN, id: 'act1.read_ledger', targetHint: { kind: 'panel', key: 'tithe-ledger' } }
     expect(bannerCopy(ledger, worldWith(PLEDGE_THRESHOLD))).toBe(OBJECTIVE_COPY['act1.read_ledger'])
   })
 })

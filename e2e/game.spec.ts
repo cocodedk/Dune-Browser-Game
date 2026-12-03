@@ -54,13 +54,13 @@ test('game UI structure is visible after initialisation', async ({ page }) => {
 // ---------------------------------------------------------------------------
 // Test 3 — Status bar renders with game stats
 // ---------------------------------------------------------------------------
-test('status bar renders spice and speed buttons', async ({ page }) => {
+test('status bar renders glass and speed buttons', async ({ page }) => {
   await enterGame(page)
 
-  // Readouts are a word label beside a tabular figure, not "Spice: 0".
+  // Readouts are a word label beside a tabular figure, not "Glass: 0".
   // "troops"/"influence" readouts removed in WP02e (legacy-authority-
   // inventory.md category 4: player.troops/player.influence left
-  // WorldState) — spice is the one aggregate figure that survives.
+  // WorldState) — glass is the one aggregate figure that survives.
   await expect(page.locator('text=your saltglass').first()).toBeVisible()
 
   await expect(page.getByRole('button', { name: '1×' })).toBeVisible()

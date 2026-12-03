@@ -8,7 +8,7 @@
 
 export const PLEDGE_THRESHOLD = 60
 export const UNPLEDGE_THRESHOLD = 30
-export const GIFT_SPICE_COST = 20
+export const GIFT_GLASS_COST = 20
 export const GIFT_LOYALTY_GAIN = 8
 export const GIFT_PER_VISIT_CAP = 24
 export const NEGLECT_DAYS = 10
@@ -48,15 +48,15 @@ function clampLoyalty(value: number): number {
  * successful pledges. At +5, 20 -> 25 -> 30 opens a third slot after the
  * second pledge alone (maxPledged(30) = 3), making that fixture
  * unwritable. At +4: 20 -> 24 -> 28, capacity stays 2 after two pledges;
- * the third slot arrives only via CHARISMA_PER_QUOTA (28 + 5 = 33 ->
+ * the third slot arrives only via CHARISMA_PER_TITHE (28 + 5 = 33 ->
  * maxPledged 3), i.e. a full tribute payment — which is exactly what
  * PledgePanel.tsx's charisma-cap recovery copy already names as a "next
  * known source", so the copy stays true under the new value with no
- * change of its own. CHARISMA_PER_QUOTA and CHARISMA_PER_RAID are
+ * change of its own. CHARISMA_PER_TITHE and CHARISMA_PER_RAID are
  * untouched — this is the one authored balance change for this chunk.
  */
 export const CHARISMA_PER_PLEDGE = 4
-export const CHARISMA_PER_QUOTA = 5
+export const CHARISMA_PER_TITHE = 5
 export const CHARISMA_PER_RAID = 5
 
 /** How many wrecks the player may hold at a given charisma. */
@@ -94,22 +94,22 @@ export function pledgeRefusalMessage(reason: PledgeRefusal): string {
 
 export interface GiftResult {
   state: LoyaltyState
-  spiceSpent: number
+  glassSpent: number
   loyaltyGained: number
   accepted: boolean
 }
 
 /**
- * Offer spice for loyalty.
+ * Offer glass for loyalty.
  *
  * Capped per visit so the player cannot simply buy a wreck outright the
  * moment they can afford it — they have to come back, which is what makes
  * travel time a real cost.
  */
-export function giveGift(state: LoyaltyState, availableSpice: number): GiftResult {
+export function giveGift(state: LoyaltyState, availableGlass: number): GiftResult {
   const remainingCap = GIFT_PER_VISIT_CAP - state.giftedThisVisit
-  if (remainingCap <= 0 || availableSpice < GIFT_SPICE_COST) {
-    return { state, spiceSpent: 0, loyaltyGained: 0, accepted: false }
+  if (remainingCap <= 0 || availableGlass < GIFT_GLASS_COST) {
+    return { state, glassSpent: 0, loyaltyGained: 0, accepted: false }
   }
 
   const gain = Math.min(GIFT_LOYALTY_GAIN, remainingCap)
@@ -119,7 +119,7 @@ export function giveGift(state: LoyaltyState, availableSpice: number): GiftResul
       loyalty: clampLoyalty(state.loyalty + gain),
       giftedThisVisit: state.giftedThisVisit + gain,
     },
-    spiceSpent: GIFT_SPICE_COST,
+    glassSpent: GIFT_GLASS_COST,
     loyaltyGained: gain,
     accepted: true,
   }

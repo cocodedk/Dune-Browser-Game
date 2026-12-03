@@ -39,7 +39,7 @@ describe('generateSites: placement', () => {
   })
 
   it('keeps them off the polar caps', () => {
-    // There is no spice under ice, and no reason to walk there.
+    // There is no glass under ice, and no reason to walk there.
     for (const s of sites) expect(Math.abs(s.latitude)).toBeLessThan(55)
   })
 
@@ -120,19 +120,19 @@ describe('siteYield', () => {
     for (const kind of kinds) {
       const y = siteYield(kind)
       expect(y.message.length).toBeGreaterThan(0)
-      expect(y.spice).toBeGreaterThanOrEqual(0)
+      expect(y.glass).toBeGreaterThanOrEqual(0)
     }
   })
 
   it('makes the blow the richest and the most dangerous', () => {
     const blow = siteYield('glass_seam')
-    expect(blow.spice).toBeGreaterThan(siteYield('hulk').spice)
-    expect(blow.spice).toBeGreaterThan(siteYield('cache').spice)
+    expect(blow.glass).toBeGreaterThan(siteYield('hulk').glass)
+    expect(blow.glass).toBeGreaterThan(siteYield('cache').glass)
     expect(blow.dangerous).toBe(true)
   })
 
   it('makes the safe places worth nothing, which is the trade', () => {
-    expect(siteYield('outcrop').spice).toBe(0)
+    expect(siteYield('outcrop').glass).toBe(0)
     expect(siteYield('outcrop').dangerous).toBe(false)
   })
 

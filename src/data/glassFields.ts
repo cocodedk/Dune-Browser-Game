@@ -1,11 +1,11 @@
-// src/data/spiceFields.ts
-// Act 1 spice fields. Two start discovered so the player can begin harvesting
+// src/data/glassFields.ts
+// Act 1 glass fields. Two start discovered so the player can begin harvesting
 // immediately; the rest are prospecting rewards.
 //
 // Capacity is density x 8, so a rich field is also a deep one — but every
 // field runs out, which is what pushes the player to keep exploring.
 
-import type { SpiceField } from '../game-engine/troops/types'
+import type { GlassField } from '../game-engine/troops/types'
 import { MAX_AUTHORED_DENSITY } from '../game-engine/troops/harvestRecommendation'
 
 function makeField(
@@ -14,17 +14,17 @@ function makeField(
   density: number,
   discovered: boolean,
   position: { x: number; y: number },
-): SpiceField {
+): GlassField {
   const capacity = density * 8
   return { id, regionId, position, discovered, density, capacity, remaining: capacity }
 }
 
 // WP04 chunk W4e (balance tuning, round 1): both opening densities raised —
 // one leg of the combined yield lever alongside troopGroups.ts's crew-size
-// floor and quota.ts's BASE_AMOUNTS[1]/[2] cut — see troopGroups.ts's own
+// floor and tithe.ts's BASE_AMOUNTS[1]/[2] cut — see troopGroups.ts's own
 // citation for the measured problem this answers. Both are set to
 // MAX_AUTHORED_DENSITY exactly (harvestRecommendation.ts's own documented
-// ceiling for SpiceField.density, "Initial richness, 10-95" — types.ts)
+// ceiling for GlassField.density, "Initial richness, 10-95" — types.ts)
 // rather than past it: previewYieldRange's Beat-5 yield bracket brackets at
 // this same constant, and a real density above it would make that
 // player-facing preview quietly understate a crew's true maximum, the same
@@ -35,7 +35,7 @@ function makeField(
 // (the RECOVERY probe's reassigned crew runs on Saint Ebba Shallows after Red
 // Wall Pan is hand-set exhausted, and needed the same ceiling reserve's own
 // field already had).
-export const INITIAL_SPICE_FIELDS: SpiceField[] = [
+export const INITIAL_GLASS_FIELDS: GlassField[] = [
   // Known from the start — the opening income.
   makeField('field_saint_ebba_shallows', 'saint_ebba', MAX_AUTHORED_DENSITY, true, { x: 180, y: 400 }),
   makeField('field_terns_keel_pan', 'terns_keel', MAX_AUTHORED_DENSITY, true, { x: 90, y: 300 }),

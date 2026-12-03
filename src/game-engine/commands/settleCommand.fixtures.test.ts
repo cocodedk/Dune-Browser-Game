@@ -13,7 +13,7 @@ import { serializeWorld, deserializeWorld } from '../persistence'
 import { runSettleCommand } from './settleCommand'
 import { DAY_SECONDS } from '../TimeSystem'
 import { BRIEFING_COMPLETE_FLAG, OPENING_COMPLETE_FLAG } from '../acts/openingObjectives'
-import { Q1_DEBRIEF_PENDING_FLAG, Q1_DEBRIEF_BAND_FLAG, buildPendingSettlement } from '../quota/settlement'
+import { Q1_DEBRIEF_PENDING_FLAG, Q1_DEBRIEF_BAND_FLAG, buildPendingSettlement } from '../tithe/settlement'
 
 vi.mock('../../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -24,7 +24,7 @@ function advanceToDay(day: number): void {
   update(1)
 }
 
-function reachQ1(spice: number): void {
+function reachQ1(glass: number): void {
   const state = createInitialState()
   // pause.ts's briefingPending gate blocks processDayBoundary() until
   // briefing.complete is set — irrelevant to what these three fixtures
@@ -33,7 +33,7 @@ function reachQ1(spice: number): void {
   // test.ts drives the real tree instead, since that IS part of what it
   // proves.
   state.flags[BRIEFING_COMPLETE_FLAG] = true
-  state.player.spice = spice
+  state.player.glass = glass
   setWorld(state)
   initLoop()
   for (let d = 0; d <= 12; d++) advanceToDay(d) // FIRST_DEADLINE_DAY
@@ -53,27 +53,27 @@ describe('settlement-reload: same decision survives a save/load round trip', () 
     const outcome = runSettleCommand(60)
     expect(outcome).toEqual({ ok: true, code: 'settled' })
     expect(world.pendingSettlement).toBeNull()
-    expect(world.quota.cycleIndex).toBe(1)
-    const nextDeadline = world.quota.nextDueDay
+    expect(world.tithe.cycleIndex).toBe(1)
+    const nextDeadline = world.tithe.nextDueDay
 
     const second = runSettleCommand(1)
     expect(second).toEqual({ ok: false, reason: 'no-pending-settlement' })
-    expect(world.quota.cycleIndex).toBe(1) // unchanged — one settlement, one next deadline
-    expect(world.quota.nextDueDay).toBe(nextDeadline)
+    expect(world.tithe.cycleIndex).toBe(1) // unchanged — one settlement, one next deadline
+    expect(world.tithe.nextDueDay).toBe(nextDeadline)
   })
 })
 
 describe('opening-partial-payment: paying exactly the minimum partial threshold', () => {
   it('holds patience, carries 45 arrears after the surcharge, and advances the deadline', () => {
     reachQ1(60) // due 90; minPartialPayment = round(90 * 0.6) = 54
-    const patienceBefore = world.quota.patience
+    const patienceBefore = world.tithe.patience
 
     const outcome = runSettleCommand(54)
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.quota.patience).toBe(patienceBefore) // held, not restored (not full) or lost
-    expect(world.quota.arrears).toBe(45) // round((90-54) * 1.25)
-    expect(world.quota.nextDueDay).toBe(12 + 8)
+    expect(world.tithe.patience).toBe(patienceBefore) // held, not restored (not full) or lost
+    expect(world.tithe.arrears).toBe(45) // round((90-54) * 1.25)
+    expect(world.tithe.nextDueDay).toBe(12 + 8)
     expect(world.ending).toBeNull()
     expect(world.flags[OPENING_COMPLETE_FLAG]).toBe(true) // any band closes the opening (03 "Beat 7")
   })
@@ -83,15 +83,15 @@ describe('opening-short-payment: reaching day 12 below the minimum partial thres
   it('applies once, loses one patience, carries the full shortfall, and the campaign continues', () => {
     reachQ1(30) // below 54 — the fixture's own legal range caps at 30
     expect(world.pendingSettlement?.legalRange.max).toBe(30)
-    const patienceBefore = world.quota.patience
+    const patienceBefore = world.tithe.patience
 
     const outcome = runSettleCommand(30)
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.quota.patience).toBe(patienceBefore - 1)
-    expect(world.quota.arrears).toBe(60) // 90 - 30, no surcharge below the partial band
+    expect(world.tithe.patience).toBe(patienceBefore - 1)
+    expect(world.tithe.arrears).toBe(60) // 90 - 30, no surcharge below the partial band
     expect(world.ending).toBeNull() // patience started at 3; one loss does not end the run
-    expect(world.player.spice).toBe(0)
+    expect(world.player.glass).toBe(0)
     expect(world.flags[OPENING_COMPLETE_FLAG]).toBe(true) // short still closes the opening
   })
 })
@@ -124,10 +124,10 @@ describe('Beat 7 debrief signal: cycle 0 sets it, cycle 1 does not', () => {
     // eight more days (which, with this fixture's zero-crew, zero-pledge
     // setup, risks tripping an unrelated loss_abandoned ending) — this test
     // is about the debrief SIGNAL, not day-boundary mechanics.
-    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    world.pendingSettlement = buildPendingSettlement(world.tithe, world.player.glass)
     runSettleCommand(world.pendingSettlement.legalRange.max)
 
-    expect(world.quota.cycleIndex).toBe(2)
+    expect(world.tithe.cycleIndex).toBe(2)
     expect(world.flags[Q1_DEBRIEF_PENDING_FLAG]).toBe(false)
   })
 })

@@ -17,11 +17,11 @@ import { visitRefusalMessage } from './visitRefusal'
 import { runPledgeCommand } from '../game-engine/commands/pledgeCommand'
 import { pledgeChainRefusalMessage } from '../game-engine/wreck/pledgeRefusal'
 import { runSettleCommand } from '../game-engine/commands/settleCommand'
-import { settleRefusalMessage } from '../game-engine/quota/settlementRefusal'
+import { settleRefusalMessage } from '../game-engine/tithe/settlementRefusal'
 import { runSetAutoShipCommand } from '../game-engine/commands/autoShipCommand'
 import { giftPlayerWreck } from '../game-engine/WreckVisitSystem'
 import { giftRefusalMessage } from '../game-engine/wreck/giftRefusal'
-import { autoShipRefusalMessage } from '../game-engine/quota/autoShipRefusal'
+import { autoShipRefusalMessage } from '../game-engine/tithe/autoShipRefusal'
 import { buyEquipment } from '../game-engine/EconomySystem'
 import { runAssignCrewCommand } from '../game-engine/commands/assignCrewCommand'
 import { assignCrewRefusalMessage } from '../game-engine/troops/assignCrewRefusal'
@@ -169,7 +169,7 @@ export const onSettle = ({ amount }: BusEvents['player:settle_tribute']): void =
 }
 /**
  * Same refusal-mapping shape as onSettle (chunk W2g — finding 3c, minor:
- * QuotaLedger.tsx only renders the control once unlocked, but the wiring
+ * TitheLedger.tsx only renders the control once unlocked, but the wiring
  * must not trust that and discard the outcome unchecked).
  */
 export const onAutoShip = ({ enabled, amount }: BusEvents['player:set_auto_ship']): void => {

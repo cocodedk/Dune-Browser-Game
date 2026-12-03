@@ -11,7 +11,7 @@ export const VISIT_MORALE_GAIN = 10
 export const VISIT_COOLDOWN_DAYS = 5
 export const EQUIPMENT_MORALE_GAIN = 5
 export const RAID_MORALE_LOSS = 15
-export const QUOTA_MISS_MORALE_LOSS = 5
+export const TITHE_MISS_MORALE_LOSS = 5
 
 /** Output multiplier range: 0.4 at zero morale, 1.0 at full. */
 export const MORALE_MULTIPLIER_BASE = 0.4

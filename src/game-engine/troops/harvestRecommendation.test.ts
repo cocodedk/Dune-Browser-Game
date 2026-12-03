@@ -3,9 +3,9 @@
 import { describe, it, expect } from 'vitest'
 import { recommendedField, previewYieldRange, MIN_AUTHORED_DENSITY, MAX_AUTHORED_DENSITY } from './harvestRecommendation'
 import { harvestYield } from './harvest'
-import type { SpiceField } from './types'
+import type { GlassField } from './types'
 
-function field(over: Partial<SpiceField> = {}): SpiceField {
+function field(over: Partial<GlassField> = {}): GlassField {
   return {
     id: 'field_x',
     regionId: 'terns_keel',
@@ -45,7 +45,7 @@ describe('recommendedField', () => {
 })
 
 describe('previewYieldRange', () => {
-  const base = { tier: 'hand' as const, size: 30, spiceSkill: 30, morale: 50 }
+  const base = { tier: 'hand' as const, size: 30, glassSkill: 30, morale: 50 }
 
   it('brackets harvestYield at the authored density bounds, scaled by remaining fraction', () => {
     const range = previewYieldRange({ ...base, remainingFraction: 1 })

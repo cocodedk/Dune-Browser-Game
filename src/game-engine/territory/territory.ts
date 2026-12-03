@@ -38,11 +38,11 @@ export function captureRegion(
   return { world: updatedWorld, event };
 }
 
-// Spice production per cycle: region.spice * (1 - region.unrest/100) * 0.1
+// Glass production per cycle: region.glass * (1 - region.unrest/100) * 0.1
 // Returns 0 if unrest >= 80
-export function produceSpice(region: Region): number {
+export function produceGlass(region: Region): number {
   if (region.unrest >= 80) return 0;
-  return region.spice * (1 - region.unrest / 100) * 0.1;
+  return region.glass * (1 - region.unrest / 100) * 0.1;
 }
 
 // If unrest >= 100: region defects — owner loses it (owner becomes null)

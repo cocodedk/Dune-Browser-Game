@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { giftButtonVisible, type GiftButtonState } from './giftButtonVisibility'
-import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/wreck/loyalty'
+import { GIFT_GLASS_COST, GIFT_PER_VISIT_CAP } from '../game-engine/wreck/loyalty'
 import type { WreckState } from '../game-engine/wreck/types'
 
 function baseWreck(overrides: Partial<WreckState> = {}): WreckState {
@@ -31,7 +31,7 @@ function baseState(overrides: Partial<GiftButtonState> = {}): GiftButtonState {
     villageOwner: 'clans',
     wreck: baseWreck(),
     playerIsHere: true,
-    playerSpice: GIFT_SPICE_COST,
+    playerGlass: GIFT_GLASS_COST,
     ...overrides,
   }
 }
@@ -57,8 +57,8 @@ describe('giftButtonVisible', () => {
     expect(giftButtonVisible(baseState({ wreck: null }))).toBe(false)
   })
 
-  it('hides when saltglass is short of GIFT_SPICE_COST', () => {
-    expect(giftButtonVisible(baseState({ playerSpice: GIFT_SPICE_COST - 1 }))).toBe(false)
+  it('hides when saltglass is short of GIFT_GLASS_COST', () => {
+    expect(giftButtonVisible(baseState({ playerGlass: GIFT_GLASS_COST - 1 }))).toBe(false)
   })
 
   it('hides once the per-visit gift budget is exhausted', () => {

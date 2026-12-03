@@ -1,5 +1,5 @@
 // src/game-engine/troops/types.ts
-// Troop groups, equipment and spice fields — the entities the economy runs on.
+// Troop groups, equipment and glass fields — the entities the economy runs on.
 
 import type { LocationId } from '../../types'
 
@@ -39,7 +39,7 @@ export interface Equipment {
 }
 
 export interface TroopSkills {
-  spice: number
+  glass: number
   prospect: number
   military: number
   ecology: number
@@ -52,7 +52,7 @@ export interface TroopSkills {
  * ever set `Equipment.groupId`), so it stayed `[]` forever while
  * `Equipment.groupId` carried the real, live link — a two-holders bug for
  * this specific relationship: `CrewPanel.tsx`'s tier readout and
- * `quota/projection.ts`'s income projection both read the dead field and so
+ * `tithe/projection.ts`'s income projection both read the dead field and so
  * silently under-reported any crew that had actually been issued gear.
  * Removed for WP02d's single-holder model (02 "Equipment"); every reader now
  * goes through `economy/carried.ts`'s `carriedKinds(groupId)`, which already
@@ -71,7 +71,7 @@ export interface TroopGroup {
   changeoverDaysLeft: number
 }
 
-export interface SpiceField {
+export interface GlassField {
   id: string
   regionId: string
   position: { x: number; y: number }
@@ -95,7 +95,7 @@ export const CHANGEOVER_DAYS = 1
  * crew-size and field-density legs alone left the invariant-2 recovery
  * probe (game-engine/sim/agents/recoveryProbe.test.ts) dying at its second
  * post-handoff settlement even after troopGroups.ts's round-2 crew-size
- * bump and quota.ts's BASE_AMOUNTS[2] cut — a single hand-tier crew still
+ * bump and tithe.ts's BASE_AMOUNTS[2] cut — a single hand-tier crew still
  * could not out-earn both a genuine loyalty-protection gift and two
  * consecutive settlements. This is the calibration-affecting lever
  * harvest.test.ts's own header names ("updating those pins IS the authored
@@ -111,7 +111,7 @@ export const EXTRACTION_RATE = {
 export type ExtractionTier = keyof typeof EXTRACTION_RATE
 
 /** A field's effective density tapers as it empties, so yields fade rather than cliff. */
-export function effectiveDensity(field: SpiceField): number {
+export function effectiveDensity(field: GlassField): number {
   if (field.capacity <= 0) return 0
   const fraction = Math.max(0, Math.min(1, field.remaining / field.capacity))
   return field.density * fraction

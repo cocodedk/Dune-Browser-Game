@@ -22,8 +22,8 @@ import { assignRefusalMessage, type AssignRefusal } from '../game-engine/troops/
 import { purchaseRefusalMessage, type PurchaseRefusal, MARKET_STOCK } from '../game-engine/market/market'
 import { findMessage, type FindKind } from '../game-engine/troops/prospect'
 import { siteYield, type SiteKind } from '../game-engine/desert/sites'
-import { settleRefusalMessage } from '../game-engine/quota/settlementRefusal'
-import { autoShipRefusalMessage } from '../game-engine/quota/autoShipRefusal'
+import { settleRefusalMessage } from '../game-engine/tithe/settlementRefusal'
+import { autoShipRefusalMessage } from '../game-engine/tithe/autoShipRefusal'
 import { giftRefusalMessage } from '../game-engine/wreck/giftRefusal'
 import { pledgeChainRefusalMessage } from '../game-engine/wreck/pledgeRefusal'
 import { assignCrewRefusalMessage } from '../game-engine/troops/assignCrewRefusal'
@@ -44,7 +44,7 @@ const DUNE_NOUNS = new RegExp('\\b(' + [
 /** S49: old engine words the bible replaced (saltglass, wreck, tithe, skiff, the Grey). */
 const OLD_TERMS = new RegExp('\\b(' + [
   'spice', 'sietch(es)?', 'tribute', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
-  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand', 'ecology', 'quota', 'solaris?',
+  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand', 'ecology', 'solaris?',
 ].join('|') + ')\\b', 'i')
 
 /** Pathfinder seed 1 reaches act 2 (sim/agents/pathfinder.test.ts). */
@@ -89,7 +89,7 @@ const PURCHASE: PurchaseRefusal[] = ['unknown-item', 'cannot-afford', 'tier-lock
 const FINDS: FindKind[] = ['field', 'skill', 'cache', 'wreck']
 const SITES: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']
 const SETTLE: SettleRefusal[] = ['no-pending-settlement', 'amount-negative', 'amount-exceeds-available']
-const GIFT: GiftRefusal[] = ['not-present', 'no-wreck', 'gift-cap-reached', 'insufficient-spice']
+const GIFT: GiftRefusal[] = ['not-present', 'no-wreck', 'gift-cap-reached', 'insufficient-glass']
 const PLEDGE: PledgeRefusal[] = ['not-present', 'no-wreck', 'not-fremen', 'already-pledged', 'not-loyal-enough', 'charisma-cap']
 const CREW: AssignCrewRefusal[] = ['unknown-crew', 'crew-destroyed', 'too-far']
 const ISSUE: IssueRefusal[] = ['unknown-equipment', 'already-issued', 'no-target', 'unknown-crew', 'crew-destroyed']

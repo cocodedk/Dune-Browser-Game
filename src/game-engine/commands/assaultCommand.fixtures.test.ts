@@ -21,7 +21,7 @@ const FORT_ID = 'ninefathom' // strength 160, not capital — see data/forts.ts
 function attacker(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1', homeWreckId: 'wreck_a', locationId: FORT_ID, size: 40,
-    skills: { spice: 30, prospect: 25, military: 70, ecology: 15 }, morale: 70,
+    skills: { glass: 30, prospect: 25, military: 70, ecology: 15 }, morale: 70,
     task: 'garrison', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
   }
@@ -87,7 +87,7 @@ describe('assault-fort refusals', () => {
 
   it('refuses an untrained force', () => {
     const state = fixture(1)
-    state.troopGroups = [attacker({ skills: { spice: 30, prospect: 25, military: 10, ecology: 15 } })]
+    state.troopGroups = [attacker({ skills: { glass: 30, prospect: 25, military: 10, ecology: 15 } })]
     setWorld(state)
     expect(runAssaultCommand(FORT_ID)).toEqual({ ok: false, reason: 'untrained' })
   })

@@ -8,7 +8,7 @@
 // point of running both strategies through the same seed sweep (07's
 // dominance invariant needs genuinely different priorities to compare).
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import {
   canPledgeNow, canGiftNow, pledgeCapacityLeft, idleCrewsHere, fullAvailable, travelToward,
   bestPledgeTarget,
@@ -19,7 +19,7 @@ import type { VisibleState } from '../visibleTypes'
 /** The agent's own chosen floor — never spend a gift that would drop stock
  * below one further gift's worth. A policy choice, not an engine number
  * (07's own phrase is "a visible minimum reserve", not a fixed constant). */
-const MIN_RESERVE = GIFT_SPICE_COST
+const MIN_RESERVE = GIFT_GLASS_COST
 
 export const capacityAgent: Agent = {
   name: 'capacity',
@@ -45,7 +45,7 @@ export const capacityAgent: Agent = {
     if (travel) return travel
 
     if (target.loyalty < PLEDGE_THRESHOLD) {
-      if (canGiftNow(view, target.villageId) && view.player.spice - GIFT_SPICE_COST >= MIN_RESERVE) {
+      if (canGiftNow(view, target.villageId) && view.player.glass - GIFT_GLASS_COST >= MIN_RESERVE) {
         return { kind: 'gift', villageId: target.villageId }
       }
       return null // affordable-but-under-reserve, or capped for this visit — wait

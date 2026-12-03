@@ -9,7 +9,7 @@
 import { runAgentCampaign } from '../agents/harness'
 import { distressedCampaign } from '../agents/distressedCampaign'
 import { SECOND_DEADLINE_DAY } from '../reserveLine'
-import { CYCLE_DAYS } from '../../quota/quota'
+import { CYCLE_DAYS } from '../../tithe/tithe'
 import type { VisibleState } from '../visibleTypes'
 import { dominantCommandShare } from './metrics'
 import type { SweepConfigDef, SweepRunSummary } from './types'
@@ -48,8 +48,8 @@ export function runOne(config: SweepConfigDef, seed: number, opts: RunOneOptions
   let minStock = Infinity
   let maxStock = -Infinity
   const sample = (view: VisibleState) => {
-    minStock = Math.min(minStock, view.player.spice)
-    maxStock = Math.max(maxStock, view.player.spice)
+    minStock = Math.min(minStock, view.player.glass)
+    maxStock = Math.max(maxStock, view.player.glass)
   }
   const straight = runConfig(config, seed, { onStep: sample })
   const reloaded = opts.spotCheckParity ? runConfig(config, seed, { onStep: () => {}, reload: true }) : null

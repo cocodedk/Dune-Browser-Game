@@ -3,7 +3,7 @@ import { useGameStore } from './ui/store'
 import TitleScreen from './ui/title/TitleScreen'
 import { GAME_TITLE, LOADING_TEXT } from './ui/title/titleCopy'
 import StatusBar from './ui/StatusBar'
-import QuotaLedger from './ui/QuotaLedger'
+import TitheLedger from './ui/TitheLedger'
 import CrewPanel from './ui/CrewPanel'
 import MarketPanel from './ui/MarketPanel'
 import FortPanel from './ui/FortPanel'
@@ -47,9 +47,9 @@ export default function App() {
   // 03 "Progressive disclosure": "Tribute ledger — Thufir explains the first
   // demand." Read as the ledger CONVERSATION completing (game-engine/acts/
   // openingObjectives.ts's ledgerDisclosed — also covers every pre-W3c save,
-  // see its own doc). Gated here rather than inside QuotaLedger itself:
+  // see its own doc). Gated here rather than inside TitheLedger itself:
   // OrnamentFrame renders its border/corner chrome around whatever child it
-  // is given, including null, so gating inside QuotaLedger would still draw
+  // is given, including null, so gating inside TitheLedger would still draw
   // an empty carved box in the command column pre-disclosure.
   const showLedger = useGameStore(s => ledgerDisclosed(s.world))
   const showDestinations = useGameStore(s => destinationsDisclosed(s.world))
@@ -94,7 +94,7 @@ export default function App() {
       {/* Command column, floating right. Scrolls independently of the map. */}
       <div style={styles.column}>
         <OrnamentFrame plain><StatusBar /></OrnamentFrame>
-        {showLedger && <OrnamentFrame><QuotaLedger /></OrnamentFrame>}
+        {showLedger && <OrnamentFrame><TitheLedger /></OrnamentFrame>}
         {showDestinations && <OrnamentFrame><DestinationList /></OrnamentFrame>}
         {showCrewPanel && <OrnamentFrame><CrewPanel /></OrnamentFrame>}
         {showMarket && <OrnamentFrame><MarketPanel /></OrnamentFrame>}

@@ -1,11 +1,11 @@
-// src/game-engine/quota/quota.test.ts
+// src/game-engine/tithe/tithe.test.ts
 
 import { describe, it, expect } from 'vitest'
 import {
-  createQuotaState,
+  createTitheState,
   baseAmountForCycle,
   totalDue,
-  settleQuota,
+  settleTithe,
   onActTransition,
   isDue,
   daysRemaining,
@@ -13,27 +13,27 @@ import {
   FIRST_DEADLINE_DAY,
   STARTING_PATIENCE,
   BASE_AMOUNTS,
-} from './quota'
-import type { QuotaState } from './quota'
+} from './tithe'
+import type { TitheState } from './tithe'
 
-function quota(overrides: Partial<QuotaState> = {}): QuotaState {
-  return { ...createQuotaState(), ...overrides }
+function tithe(overrides: Partial<TitheState> = {}): TitheState {
+  return { ...createTitheState(), ...overrides }
 }
 
 // ---------------------------------------------------------------------------
 // Schedule and amounts
 // ---------------------------------------------------------------------------
 
-describe('quota schedule', () => {
+describe('tithe schedule', () => {
   it('starts with the first demand due after one cycle', () => {
-    const q = createQuotaState()
+    const q = createTitheState()
     expect(q.nextDueDay).toBe(FIRST_DEADLINE_DAY)
     expect(q.amount).toBe(BASE_AMOUNTS[0])
     expect(q.patience).toBe(STARTING_PATIENCE)
     expect(q.arrears).toBe(0)
   })
 
-  // WP04 chunk W4e: [1]/[2] retuned 150/260->100/173->100/30 (quota.ts). [0] FORBIDDEN.
+  // WP04 chunk W4e: [1]/[2] retuned 150/260->100/173->100/30 (tithe.ts). [0] FORBIDDEN.
   it('uses the authored amounts for the first three cycles', () => {
     expect(baseAmountForCycle(0)).toBe(90)
     expect(baseAmountForCycle(1)).toBe(100)
@@ -47,12 +47,12 @@ describe('quota schedule', () => {
   })
 
   it('scales the opening demand by difficulty', () => {
-    expect(createQuotaState(0.75).amount).toBe(68)
-    expect(createQuotaState(1.3).amount).toBe(117)
+    expect(createTitheState(0.75).amount).toBe(68)
+    expect(createTitheState(1.3).amount).toBe(117)
   })
 
   it('reports due state and countdown', () => {
-    const q = quota({ nextDueDay: 8 })
+    const q = tithe({ nextDueDay: 8 })
     expect(isDue(q, 7)).toBe(false)
     expect(isDue(q, 8)).toBe(true)
     expect(daysRemaining(q, 5)).toBe(3)
@@ -60,7 +60,7 @@ describe('quota schedule', () => {
   })
 
   it('adds arrears to the amount owed', () => {
-    expect(totalDue(quota({ amount: 250, arrears: 60 }))).toBe(310)
+    expect(totalDue(tithe({ amount: 250, arrears: 60 }))).toBe(310)
   })
 })
 
@@ -68,84 +68,84 @@ describe('quota schedule', () => {
 // Payment bands
 // ---------------------------------------------------------------------------
 
-describe('settleQuota: full payment', () => {
+describe('settleTithe: full payment', () => {
   it('clears arrears and holds patience at maximum', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 3 }), 100)
+    const result = settleTithe(tithe({ amount: 100, patience: 3 }), 100)
     expect(result.band).toBe('full')
-    expect(result.quota.arrears).toBe(0)
-    expect(result.quota.patience).toBe(3)
+    expect(result.tithe.arrears).toBe(0)
+    expect(result.tithe.patience).toBe(3)
     expect(result.gameOver).toBe(false)
   })
 
   it('restores one patience when below maximum', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 1 }), 100)
-    expect(result.quota.patience).toBe(2)
+    const result = settleTithe(tithe({ amount: 100, patience: 1 }), 100)
+    expect(result.tithe.patience).toBe(2)
   })
 
   it('restores at most once per act', () => {
     // Without this a single strong cycle refills patience permanently and the
     // player never feels pressure again.
-    const first = settleQuota(quota({ amount: 100, patience: 1 }), 100)
-    expect(first.quota.patience).toBe(2)
-    const second = settleQuota({ ...first.quota, amount: 100 }, 100)
-    expect(second.quota.patience).toBe(2)
+    const first = settleTithe(tithe({ amount: 100, patience: 1 }), 100)
+    expect(first.tithe.patience).toBe(2)
+    const second = settleTithe({ ...first.tithe, amount: 100 }, 100)
+    expect(second.tithe.patience).toBe(2)
   })
 
   it('allows restoration again after an act transition', () => {
-    const first = settleQuota(quota({ amount: 100, patience: 1 }), 100)
-    const nextAct = onActTransition({ ...first.quota, amount: 100 })
-    expect(settleQuota(nextAct, 100).quota.patience).toBe(3)
+    const first = settleTithe(tithe({ amount: 100, patience: 1 }), 100)
+    const nextAct = onActTransition({ ...first.tithe, amount: 100 })
+    expect(settleTithe(nextAct, 100).tithe.patience).toBe(3)
   })
 
   it('treats overpayment as full without banking credit', () => {
-    const result = settleQuota(quota({ amount: 100 }), 500)
+    const result = settleTithe(tithe({ amount: 100 }), 500)
     expect(result.band).toBe('full')
     expect(result.paid).toBe(100)
-    expect(result.quota.arrears).toBe(0)
+    expect(result.tithe.arrears).toBe(0)
   })
 
   it('pays off carried arrears too', () => {
-    const result = settleQuota(quota({ amount: 100, arrears: 50 }), 150)
+    const result = settleTithe(tithe({ amount: 100, arrears: 50 }), 150)
     expect(result.band).toBe('full')
-    expect(result.quota.arrears).toBe(0)
+    expect(result.tithe.arrears).toBe(0)
   })
 })
 
-describe('settleQuota: partial payment', () => {
+describe('settleTithe: partial payment', () => {
   it('holds patience and carries the shortfall with a surcharge', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 3 }), 60)
+    const result = settleTithe(tithe({ amount: 100, patience: 3 }), 60)
     expect(result.band).toBe('partial')
-    expect(result.quota.patience).toBe(3)
-    expect(result.quota.arrears).toBe(50) // 40 short, +25%
+    expect(result.tithe.patience).toBe(3)
+    expect(result.tithe.arrears).toBe(50) // 40 short, +25%
   })
 
   it('treats exactly 60% as partial rather than short', () => {
-    expect(settleQuota(quota({ amount: 100 }), 60).band).toBe('partial')
-    expect(settleQuota(quota({ amount: 100 }), 59.99).band).toBe('short')
+    expect(settleTithe(tithe({ amount: 100 }), 60).band).toBe('partial')
+    expect(settleTithe(tithe({ amount: 100 }), 59.99).band).toBe('short')
   })
 })
 
-describe('settleQuota: short payment', () => {
+describe('settleTithe: short payment', () => {
   it('costs a patience and carries the full shortfall', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 3 }), 10)
+    const result = settleTithe(tithe({ amount: 100, patience: 3 }), 10)
     expect(result.band).toBe('short')
-    expect(result.quota.patience).toBe(2)
-    expect(result.quota.arrears).toBe(90) // no surcharge, but no mercy either
+    expect(result.tithe.patience).toBe(2)
+    expect(result.tithe.arrears).toBe(90) // no surcharge, but no mercy either
   })
 
   it('ends the run when patience reaches zero', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 1 }), 0)
+    const result = settleTithe(tithe({ amount: 100, patience: 1 }), 0)
     expect(result.gameOver).toBe(true)
-    expect(result.quota.patience).toBe(0)
+    expect(result.tithe.patience).toBe(0)
   })
 
   it('never reports negative patience', () => {
-    const result = settleQuota(quota({ amount: 100, patience: 0 }), 0)
-    expect(result.quota.patience).toBe(0)
+    const result = settleTithe(tithe({ amount: 100, patience: 0 }), 0)
+    expect(result.tithe.patience).toBe(0)
   })
 
   it('paying nothing at full patience does not end the run immediately', () => {
-    expect(settleQuota(quota({ amount: 100, patience: 3 }), 0).gameOver).toBe(false)
+    expect(settleTithe(tithe({ amount: 100, patience: 3 }), 0).gameOver).toBe(false)
   })
 })
 
@@ -153,48 +153,48 @@ describe('settleQuota: short payment', () => {
 // Multi-cycle behaviour
 // ---------------------------------------------------------------------------
 
-describe('quota over several cycles', () => {
+describe('tithe over several cycles', () => {
   it('advances the due day and cycle each settlement', () => {
-    const first = settleQuota(quota(), 100)
-    expect(first.quota.cycleIndex).toBe(1)
-    expect(first.quota.nextDueDay).toBe(FIRST_DEADLINE_DAY + CYCLE_DAYS)
-    const second = settleQuota(first.quota, 250)
-    expect(second.quota.cycleIndex).toBe(2)
-    expect(second.quota.nextDueDay).toBe(FIRST_DEADLINE_DAY + CYCLE_DAYS * 2)
+    const first = settleTithe(tithe(), 100)
+    expect(first.tithe.cycleIndex).toBe(1)
+    expect(first.tithe.nextDueDay).toBe(FIRST_DEADLINE_DAY + CYCLE_DAYS)
+    const second = settleTithe(first.tithe, 250)
+    expect(second.tithe.cycleIndex).toBe(2)
+    expect(second.tithe.nextDueDay).toBe(FIRST_DEADLINE_DAY + CYCLE_DAYS * 2)
   })
 
   // WP04 chunk W4e: BASE_AMOUNTS[1]/[2] retuned 150/260->100/30, recomputing
   // the demand side below; the 40-short/50-arrears/patience-2 figures don't.
   it('compounds arrears into the next demand across three cycles', () => {
-    let q = quota({ amount: 100 })
-    let result = settleQuota(q, 60) // 40 short -> 50 arrears
-    expect(result.quota.arrears).toBe(50)
+    let q = tithe({ amount: 100 })
+    let result = settleTithe(q, 60) // 40 short -> 50 arrears
+    expect(result.tithe.arrears).toBe(50)
 
-    q = result.quota
+    q = result.tithe
     expect(totalDue(q)).toBe(100 + 50)
 
-    result = settleQuota(q, 0) // pays nothing -> full shortfall carried
-    expect(result.quota.arrears).toBe(150)
-    expect(result.quota.patience).toBe(2)
+    result = settleTithe(q, 0) // pays nothing -> full shortfall carried
+    expect(result.tithe.arrears).toBe(150)
+    expect(result.tithe.patience).toBe(2)
 
-    q = result.quota
+    q = result.tithe
     expect(totalDue(q)).toBe(30 + 150)
   })
 
   it('kills a player who ignores three consecutive demands', () => {
-    let q = quota()
-    for (let i = 0; i < 2; i++) q = settleQuota(q, 0).quota
-    const final = settleQuota(q, 0)
+    let q = tithe()
+    for (let i = 0; i < 2; i++) q = settleTithe(q, 0).tithe
+    const final = settleTithe(q, 0)
     expect(final.gameOver).toBe(true)
   })
 
   it('lets a recovering player climb back from patience 1', () => {
     // The design promise: from patience 1, paying in full must buy headroom.
-    let q = quota({ patience: 1, amount: 100 })
-    q = settleQuota(q, 100).quota
+    let q = tithe({ patience: 1, amount: 100 })
+    q = settleTithe(q, 100).tithe
     expect(q.patience).toBe(2)
     q = onActTransition(q)
-    q = settleQuota(q, totalDue(q)).quota
+    q = settleTithe(q, totalDue(q)).tithe
     expect(q.patience).toBe(3)
   })
 })

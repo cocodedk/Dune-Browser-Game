@@ -33,7 +33,7 @@ export const recoveryAgent: Agent = {
       const p = view.pendingSettlement
       // Settle minimum viable: enough to clear the partial-band floor
       // (never a 'short' settlement — that is the exact patience-loss this
-      // agent exists to stop) but never a spice-hoarding overpay either.
+      // agent exists to stop) but never a glass-hoarding overpay either.
       const amount = Math.min(p.stock, p.minPartialPayment)
       return { kind: 'settle', amount }
     }

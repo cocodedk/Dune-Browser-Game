@@ -5,7 +5,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { distressedCampaign } from './distressedCampaign'
-import { STARTING_PATIENCE } from '../../quota/quota'
+import { STARTING_PATIENCE } from '../../tithe/tithe'
 import { UNPLEDGE_THRESHOLD, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 
 describe('distressedCampaign: the recorded reading (07\'s recovery row)', () => {
@@ -39,7 +39,7 @@ describe('distressedCampaign: the recorded reading (07\'s recovery row)', () => 
     const { runner } = distressedCampaign(2)
     const view = runner.visibleState()
 
-    expect(view.quota.patience).toBe(1)
+    expect(view.tithe.patience).toBe(1)
     expect(view.dialogue).toBeNull() // no open decision blocking the caller
     expect(runner.isBlocked()).toBe(false)
   })

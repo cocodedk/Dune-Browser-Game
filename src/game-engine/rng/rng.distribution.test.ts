@@ -46,7 +46,7 @@ describe('int() bounds', () => {
 
 describe('pick() coverage', () => {
   it('returns only items from the array and reaches every item given enough draws', () => {
-    const items = ['spice', 'water', 'melange', 'plastic'] as const
+    const items = ['glass', 'water', 'melange', 'plastic'] as const
     const rng = createRng({ seed: 271, step: 0 })
     const seen = new Set<string>()
     for (let i = 0; i < 500; i++) {

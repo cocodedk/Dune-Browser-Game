@@ -24,7 +24,7 @@ export interface DialogueChoice {
 export interface DialogueEffect {
   loyaltyDelta?: number;
   influenceDelta?: number;
-  spiceDelta?: number;
+  glassDelta?: number;
   /** Story flags written when this choice is taken. */
   setFlags?: Record<string, boolean | number>;
   /** Numeric flag increments, applied after setFlags. */

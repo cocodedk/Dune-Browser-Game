@@ -13,9 +13,9 @@ export const fremenWreck: DialogueNode[] = [
         effect: { loyaltyDelta: 10, influenceDelta: 5 },
       },
       {
-        id: 'fremen_ask_spice',
-        text: 'Teach me about the spice. I wish to understand the desert\'s gift.',
-        nextId: 'fremen_spice_wisdom',
+        id: 'fremen_ask_glass',
+        text: 'Teach me about the saltglass. I wish to understand the desert\'s gift.',
+        nextId: 'fremen_glass_wisdom',
       },
       {
         id: 'fremen_demand_water',
@@ -45,13 +45,13 @@ export const fremenWreck: DialogueNode[] = [
     ],
   },
   {
-    id: 'fremen_spice_wisdom',
+    id: 'fremen_glass_wisdom',
     speaker: 'Clan Elder',
-    text: 'The spice flows. It gives life, bends time, and poisons those who hoard it without respect. The cycle of the Grey is sacred. Do you understand?',
+    text: 'The saltglass flows. It gives life, bends time, and poisons those who hoard it without respect. The cycle of the Grey is sacred. Do you understand?',
     choices: [
       {
         id: 'fremen_respect_cycle',
-        text: 'I understand. The spice is not a commodity -- it is the breath of the desert.',
+        text: 'I understand. The saltglass is not a commodity -- it is the breath of the desert.',
         nextId: 'fremen_bond',
         effect: { loyaltyDelta: 15, influenceDelta: 10 },
       },
@@ -97,7 +97,7 @@ export const fremenWreck: DialogueNode[] = [
         id: 'fremen_depart_honored',
         text: 'I will honor this bond.',
         nextId: null,
-        effect: { influenceDelta: 5, spiceDelta: 10 },
+        effect: { influenceDelta: 5, glassDelta: 10 },
       },
     ],
   },

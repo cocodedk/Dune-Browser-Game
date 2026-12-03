@@ -121,7 +121,7 @@ test('coach-mark tags stay inside the window and cover no text', async ({ page }
   await expect.poll(() => tagProblems(page, 'crew-panel')).toEqual([])
   await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
-  await expect.poll(() => tagProblems(page, 'quota-ledger')).toEqual([])
+  await expect.poll(() => tagProblems(page, 'tithe-ledger')).toEqual([])
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), TITHE_TIME)
   await expect.poll(() => tagProblems(page, 'settle-button')).toEqual([])
 })

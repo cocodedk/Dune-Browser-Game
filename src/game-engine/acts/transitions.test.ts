@@ -6,7 +6,7 @@ import {
   evaluateEnding,
   evaluateActTransition,
   evaluateAct,
-  actQuotaMultiplier,
+  actTitheMultiplier,
   ACT_ORDER,
 } from './transitions'
 import type { ActWorldView, ActId } from './transitions'
@@ -14,7 +14,7 @@ import type { ActWorldView, ActId } from './transitions'
 function view(overrides: Partial<ActWorldView> = {}): ActWorldView {
   return {
     act: 'act1',
-    quotasPaid: 0,
+    tithesPaid: 0,
     pledgedCount: 0,
     charisma: 20,
     patience: 3,
@@ -36,13 +36,13 @@ function view(overrides: Partial<ActWorldView> = {}): ActWorldView {
 
 describe('act 1 exit', () => {
   it('requires both three tributes and three wrecks', () => {
-    expect(evaluateActTransition(view({ quotasPaid: 3, pledgedCount: 2 }))).toBeNull()
-    expect(evaluateActTransition(view({ quotasPaid: 2, pledgedCount: 3 }))).toBeNull()
-    expect(evaluateActTransition(view({ quotasPaid: 3, pledgedCount: 3 }))).toBe('act2')
+    expect(evaluateActTransition(view({ tithesPaid: 3, pledgedCount: 2 }))).toBeNull()
+    expect(evaluateActTransition(view({ tithesPaid: 2, pledgedCount: 3 }))).toBeNull()
+    expect(evaluateActTransition(view({ tithesPaid: 3, pledgedCount: 3 }))).toBe('act2')
   })
 
   it('stays satisfied beyond the thresholds', () => {
-    expect(evaluateActTransition(view({ quotasPaid: 9, pledgedCount: 6 }))).toBe('act2')
+    expect(evaluateActTransition(view({ tithesPaid: 9, pledgedCount: 6 }))).toBe('act2')
   })
 })
 
@@ -82,11 +82,11 @@ describe('endings', () => {
 
   it('does not call an opening with no wrecks abandonment', () => {
     // A player on day 1 has not been abandoned — they have not started.
-    expect(evaluateEnding(view({ pledgedCount: 0, quotasPaid: 0 }))).toBeNull()
+    expect(evaluateEnding(view({ pledgedCount: 0, tithesPaid: 0 }))).toBeNull()
   })
 
   it('ends the run once every wreck is lost after a real start', () => {
-    expect(evaluateEnding(view({ pledgedCount: 0, quotasPaid: 2 }))).toBe('loss_abandoned')
+    expect(evaluateEnding(view({ pledgedCount: 0, tithesPaid: 2 }))).toBe('loss_abandoned')
   })
 
   it('awards the ecology win only in act 4 and only on both conditions', () => {
@@ -118,19 +118,19 @@ describe('evaluateAct', () => {
   })
 
   it('advances when the exit conditions are met', () => {
-    expect(evaluateAct(view({ quotasPaid: 3, pledgedCount: 3 })))
+    expect(evaluateAct(view({ tithesPaid: 3, pledgedCount: 3 })))
       .toEqual({ ending: null, nextAct: 'act2' })
   })
 
   it('lets an ending pre-empt an act advance on the same day', () => {
     // Both fire together: the run is over, so advancing would be nonsense.
-    const result = evaluateAct(view({ quotasPaid: 3, pledgedCount: 3, patience: 0 }))
+    const result = evaluateAct(view({ tithesPaid: 3, pledgedCount: 3, patience: 0 }))
     expect(result.ending).toBe('loss_patience')
     expect(result.nextAct).toBeNull()
   })
 
   it('is stable — evaluating twice gives the same answer', () => {
-    const v = view({ quotasPaid: 3, pledgedCount: 3 })
+    const v = view({ tithesPaid: 3, pledgedCount: 3 })
     expect(evaluateAct(v)).toEqual(evaluateAct(v))
   })
 })
@@ -139,17 +139,17 @@ describe('evaluateAct', () => {
 // Escalation
 // ---------------------------------------------------------------------------
 
-describe('actQuotaMultiplier', () => {
+describe('actTitheMultiplier', () => {
   it('escalates in the later acts', () => {
-    expect(actQuotaMultiplier('act1')).toBe(1)
-    expect(actQuotaMultiplier('act2')).toBe(1)
-    expect(actQuotaMultiplier('act3')).toBe(1.5)
-    expect(actQuotaMultiplier('act4')).toBe(1.5)
+    expect(actTitheMultiplier('act1')).toBe(1)
+    expect(actTitheMultiplier('act2')).toBe(1)
+    expect(actTitheMultiplier('act3')).toBe(1.5)
+    expect(actTitheMultiplier('act4')).toBe(1.5)
   })
 
   it('never reduces the demand', () => {
     for (const act of ACT_ORDER) {
-      expect(actQuotaMultiplier(act as ActId)).toBeGreaterThanOrEqual(1)
+      expect(actTitheMultiplier(act as ActId)).toBeGreaterThanOrEqual(1)
     }
   })
 })

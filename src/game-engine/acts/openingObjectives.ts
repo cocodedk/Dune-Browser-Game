@@ -26,7 +26,7 @@
 // panel-scrolling/highlighting later).
 
 import type { WorldState } from '../../types'
-import { totalDue } from '../quota/quota'
+import { totalDue } from '../tithe/tithe'
 
 export type ObjectiveId =
   | 'act1.receive_briefing'
@@ -106,11 +106,11 @@ function flagIsTrue(world: WorldState, key: string): boolean {
   return world.flags[key] === true
 }
 
-/** quota.cycle (economy/settlementRun.ts) advances unconditionally on every
+/** tithe.cycle (economy/settlementRun.ts) advances unconditionally on every
  * settlement, any band — so `>= 1` means "Q1 has been settled" regardless
  * of full/partial/short, matching OPENING_COMPLETE_FLAG's own condition. */
-function quotaCycle(world: WorldState): number {
-  return typeof world.flags['quota.cycle'] === 'number' ? (world.flags['quota.cycle'] as number) : 0
+function titheCycle(world: WorldState): number {
+  return typeof world.flags['tithe.cycle'] === 'number' ? (world.flags['tithe.cycle'] as number) : 0
 }
 
 function isComplete(id: ObjectiveId, world: WorldState): boolean {
@@ -120,7 +120,7 @@ function isComplete(id: ObjectiveId, world: WorldState): boolean {
     case 'act1.travel_red_wall': return flagIsTrue(world, TRAVEL_TERNS_KEEL_FLAG)
     case 'act1.earn_trust': return flagIsTrue(world, EARNED_TRUST_FLAG)
     case 'act1.order_first_harvest': return flagIsTrue(world, FIRST_HARVEST_FLAG)
-    case 'act1.prepare_q1': return quotaCycle(world) >= 1
+    case 'act1.prepare_q1': return titheCycle(world) >= 1
     case 'opening.complete': return flagIsTrue(world, OPENING_COMPLETE_FLAG)
   }
 }
@@ -128,21 +128,21 @@ function isComplete(id: ObjectiveId, world: WorldState): boolean {
 function targetHint(id: ObjectiveId): ObjectiveTargetHint {
   switch (id) {
     case 'act1.receive_briefing': return { kind: 'location', id: 'port_lumen' }
-    case 'act1.read_ledger': return { kind: 'panel', key: 'quota-ledger' }
+    case 'act1.read_ledger': return { kind: 'panel', key: 'tithe-ledger' }
     case 'act1.travel_red_wall': return { kind: 'location', id: 'terns_keel' }
     case 'act1.earn_trust': return { kind: 'location', id: 'terns_keel' }
     case 'act1.order_first_harvest': return { kind: 'panel', key: 'crew-panel' }
-    case 'act1.prepare_q1': return { kind: 'panel', key: 'quota-ledger' }
-    case 'opening.complete': return { kind: 'panel', key: 'quota-ledger' }
+    case 'act1.prepare_q1': return { kind: 'panel', key: 'tithe-ledger' }
+    case 'opening.complete': return { kind: 'panel', key: 'tithe-ledger' }
   }
 }
 
 /** Only prepare_q1 has a numerically meaningful progress today (03: "where
- * numeric progress is meaningful") — spice in hand against the full amount
+ * numeric progress is meaningful") — glass in hand against the full amount
  * due, the same figures the tribute ledger already shows. */
 function progressFor(id: ObjectiveId, world: WorldState): ObjectiveProgress | null {
   if (id !== 'act1.prepare_q1') return null
-  return { current: world.player.spice, target: totalDue(world.quota) }
+  return { current: world.player.glass, target: totalDue(world.tithe) }
 }
 
 /** The full seven-step opening chain, in order, each with its live completion state. */
@@ -169,7 +169,7 @@ export function completedOpeningObjectives(world: WorldState): ObjectiveRecord[]
 }
 
 /**
- * Whether the tribute ledger (QuotaLedger.tsx) should be mounted (03
+ * Whether the tribute ledger (TitheLedger.tsx) should be mounted (03
  * "Progressive disclosure": "Tribute ledger — Thufir explains the first
  * demand" — read as the ledger conversation COMPLETING).
  *
@@ -178,7 +178,7 @@ export function completedOpeningObjectives(world: WorldState): ObjectiveRecord[]
  * that predates this chunk: such a save has already crossed a day boundary
  * (the opening's briefing/ledger pause did not exist yet to have gated it),
  * so it necessarily never sets `ledger.read` — without this branch the
- * ledger, "the single most important element on screen" per QuotaLedger's
+ * ledger, "the single most important element on screen" per TitheLedger's
  * own header, would vanish forever from an existing campaign, including at
  * its very next tribute deadline. This is exactly pause.ts's own
  * `briefingPending` sentinel, reused for the same "predates this feature"

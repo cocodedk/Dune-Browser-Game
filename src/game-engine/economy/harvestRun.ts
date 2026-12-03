@@ -1,5 +1,5 @@
 // src/game-engine/economy/harvestRun.ts
-// One day of spice extraction, and the Grey storms that bury crews and leave
+// One day of glass extraction, and the Grey storms that bury crews and leave
 // new glass.
 //
 // Split out of EconomySystem, which had grown past the repository's file
@@ -19,7 +19,7 @@ import { STORM_FIELD_DAYS, hasMapPlace, stormFieldsDay, underStorm } from '../gr
 
 /**
  * Run one day of harvesting for every assigned crew.
- * Spice accrues continuously to the player's stock — the shipment event is
+ * Glass accrues continuously to the player's stock — the shipment event is
  * kept as the player-facing notification. Storms are read where they stand
  * at the start of the day: grey/storms.ts moves them later in the day, along
  * the same path checked here. No dice: the storm's path decides.
@@ -39,15 +39,15 @@ export function runHarvestDay(): void {
     if (!group) continue
     if (group.task !== 'harvest' || !group.taskTargetId) continue
 
-    const fieldIndex = world.spiceFields.findIndex(f => f.id === group.taskTargetId)
+    const fieldIndex = world.glassFields.findIndex(f => f.id === group.taskTargetId)
     if (fieldIndex < 0) continue
 
     const kinds = carriedKinds(group.id)
     const tier = extractionTier(kinds)
-    const { extracted, field } = harvestDay(group, world.spiceFields[fieldIndex], tier)
+    const { extracted, field } = harvestDay(group, world.glassFields[fieldIndex], tier)
 
     if (extracted > 0) {
-      world.spiceFields[fieldIndex] = field
+      world.glassFields[fieldIndex] = field
       dayTotal += extracted
     }
 
@@ -92,7 +92,7 @@ export function runHarvestDay(): void {
     if (field.remaining <= 0 && group.taskTargetId === field.id) {
       group.task = 'idle'
       group.taskTargetId = null
-      pushEvent('spice_shipment_received', `The glass at ${fieldDisplayName(field.id)} is used up. Your crew waits for new orders.`)
+      pushEvent('glass_shipment_received', `The glass at ${fieldDisplayName(field.id)} is used up. Your crew waits for new orders.`)
     }
   }
 
@@ -105,16 +105,16 @@ export function runHarvestDay(): void {
   }
 
   if (dayTotal > 0) {
-    const scaled = dayTotal * getDifficultyConfig(world.difficulty).playerSpiceMultiplier
-    world.player.spice += scaled
-    pushEvent('spice_shipment_received', `Crews deliver ${scaled.toFixed(1)} saltglass.`)
+    const scaled = dayTotal * getDifficultyConfig(world.difficulty).playerGlassMultiplier
+    world.player.glass += scaled
+    pushEvent('glass_shipment_received', `Crews deliver ${scaled.toFixed(1)} saltglass.`)
   }
 }
 
 /** Storm fields fade, and each storm crossing the middle of the map today leaves one. */
 function runStormFields(): void {
-  const { fields, added } = stormFieldsDay(world.spiceFields, world.storms, world.villages, currentDay())
-  world.spiceFields = fields
+  const { fields, added } = stormFieldsDay(world.glassFields, world.storms, world.villages, currentDay())
+  world.glassFields = fields
   for (const field of added) {
     pushEvent('wreck_task_assigned', `A Grey storm left a new glass field: ${fieldDisplayName(field.id)}. It fades within ${STORM_FIELD_DAYS} days, so send a crew soon.`)
   }

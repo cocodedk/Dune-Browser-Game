@@ -4,13 +4,13 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_summon',
     speaker: 'Company Agent',
-    text: 'By order of the Lumen Charter Company, this territory is subject to Company oversight. You will present your spice tribute. Am I understood?',
+    text: 'By order of the Lumen Charter Company, this territory is subject to Company oversight. You will present your saltglass tribute. Am I understood?',
     choices: [
       {
         id: 'emp_comply',
         text: 'Of course. The Company\'s will is law.',
         nextId: 'emp_paid',
-        effect: { spiceDelta: -20, loyaltyDelta: 5, influenceDelta: -5 },
+        effect: { glassDelta: -20, loyaltyDelta: 5, influenceDelta: -5 },
       },
       {
         id: 'emp_negotiate',
@@ -33,9 +33,9 @@ export const emperorDelegation: DialogueNode[] = [
     choices: [
       {
         id: 'emp_accept_oversight',
-        text: 'I understand. We will meet the next quota as well.',
+        text: 'I understand. We will meet the next tithe as well.',
         nextId: null,
-        effect: { spiceDelta: -5, influenceDelta: 3 },
+        effect: { glassDelta: -5, influenceDelta: 3 },
       },
       {
         id: 'emp_cautionary',
@@ -54,13 +54,13 @@ export const emperorDelegation: DialogueNode[] = [
         id: 'emp_offer_alliance',
         text: 'I offer my services as a local informer. Knowledge for a lighter tribute.',
         nextId: 'emp_concede',
-        effect: { spiceDelta: -10, influenceDelta: 5 },
+        effect: { glassDelta: -10, influenceDelta: 5 },
       },
       {
         id: 'emp_offered_little',
         text: 'I can offer a smaller shipment now, with the rest to follow.',
         nextId: 'emp_concede',
-        effect: { spiceDelta: -8, loyaltyDelta: -5 },
+        effect: { glassDelta: -8, loyaltyDelta: -5 },
       },
     ],
   },
@@ -86,7 +86,7 @@ export const emperorDelegation: DialogueNode[] = [
         id: 'emp_retreat',
         text: 'Perhaps I was hasty. I will pay the tribute.',
         nextId: 'emp_paid',
-        effect: { spiceDelta: -20, loyaltyDelta: -5 },
+        effect: { glassDelta: -20, loyaltyDelta: -5 },
       },
       {
         id: 'emp_stand_firm',

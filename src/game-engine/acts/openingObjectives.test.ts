@@ -48,7 +48,7 @@ describe('activeOpeningObjective: derives from flags, no seed write needed', () 
     world.flags[FIRST_HARVEST_FLAG] = true
     expect(activeOpeningObjective(world)?.id).toBe('act1.prepare_q1')
 
-    world.flags['quota.cycle'] = 1
+    world.flags['tithe.cycle'] = 1
     expect(activeOpeningObjective(world)?.id).toBe('opening.complete')
 
     world.flags[OPENING_COMPLETE_FLAG] = true
@@ -61,9 +61,9 @@ describe('activeOpeningObjective: derives from flags, no seed write needed', () 
     ])
   })
 
-  it('prepare_q1 completes on any settled band (quota.cycle >= 1), not only full payment', () => {
+  it('prepare_q1 completes on any settled band (tithe.cycle >= 1), not only full payment', () => {
     const world = createInitialState()
-    world.flags['quota.cycle'] = 3 // a later, short-paid cycle still counts
+    world.flags['tithe.cycle'] = 3 // a later, short-paid cycle still counts
     expect(activeOpeningObjective(world)?.id).not.toBe('act1.prepare_q1')
   })
 })
@@ -78,9 +78,9 @@ describe('progress: only prepare_q1 carries numeric progress', () => {
     }
   })
 
-  it('reads current spice against the full amount due for prepare_q1', () => {
+  it('reads current glass against the full amount due for prepare_q1', () => {
     const world = createInitialState()
-    world.player.spice = 60
+    world.player.glass = 60
     const record = openingObjectiveChain(world).find(r => r.id === 'act1.prepare_q1')!
     expect(record.progress).toEqual({ current: 60, target: 90 })
   })
@@ -94,12 +94,12 @@ describe('targetHint: location ids the pick store can select, panel keys as text
     expect(byId['act1.receive_briefing']).toEqual({ kind: 'location', id: 'port_lumen' })
     expect(byId['act1.travel_red_wall']).toEqual({ kind: 'location', id: 'terns_keel' })
     expect(byId['act1.earn_trust']).toEqual({ kind: 'location', id: 'terns_keel' })
-    expect(byId['act1.read_ledger']).toEqual({ kind: 'panel', key: 'quota-ledger' })
+    expect(byId['act1.read_ledger']).toEqual({ kind: 'panel', key: 'tithe-ledger' })
     expect(byId['act1.order_first_harvest']).toEqual({ kind: 'panel', key: 'crew-panel' })
   })
 })
 
-describe('ledgerDisclosed: QuotaLedger mounts on ledger.read, or for any pre-existing save', () => {
+describe('ledgerDisclosed: TitheLedger mounts on ledger.read, or for any pre-existing save', () => {
   it('is false for a fresh campaign mid-beats — no flag, no day boundary crossed yet', () => {
     const world = createInitialState()
     expect(ledgerDisclosed(world)).toBe(false)

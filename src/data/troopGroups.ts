@@ -13,7 +13,7 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
     size: 30,
     // Deliberately green. Skill grows by doing, so the opening crew is slow
     // rather than incapable — and the player feels them improve.
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
     task: 'idle',
     taskTargetId: null,
@@ -55,7 +55,7 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
  * needing to fund both a genuine loyalty-decay gift (recovery.ts's own
  * correct policy — lastVisitedDay is never refreshed by a gift, only by a
  * true arrival, so a neglected pledge keeps decaying under it) and the
- * cycle-3 settlement from the same ~5/day income — see quota.ts's
+ * cycle-3 settlement from the same ~5/day income — see tithe.ts's
  * BASE_AMOUNTS citation for the other half of this round's fix.
  */
 export const MIN_PLEDGE_CREW_SIZE = 40
@@ -69,7 +69,7 @@ export function groupsForPledgedWreck(
     homeWreckId: wreckId,
     locationId: wreckId,
     size: Math.max(MIN_PLEDGE_CREW_SIZE, Math.round(population / 6)),
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 55,
     task: 'idle',
     taskTargetId: null,

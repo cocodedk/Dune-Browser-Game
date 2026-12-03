@@ -10,8 +10,8 @@ import { checkPledgeChain } from '../../game-engine/WreckSystem'
 import { pledgeChainRefusalMessage } from '../../game-engine/wreck/pledgeRefusal'
 import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
 import { assignCrewRefusalMessage } from '../../game-engine/troops/assignCrewRefusal'
-import { validateSettleAmount } from '../../game-engine/quota/settlement'
-import { settleRefusalMessage } from '../../game-engine/quota/settlementRefusal'
+import { validateSettleAmount } from '../../game-engine/tithe/settlement'
+import { settleRefusalMessage } from '../../game-engine/tithe/settlementRefusal'
 import { LEAVE_SPOT } from '../../scene/location/locationDefs'
 import { activateHotspot } from '../scene2d/locationScene'
 import type { EngineSignal } from '../../scene/SceneModes'
@@ -87,12 +87,12 @@ export function openingToolDefs(host: OpeningHost): ToolDef[] {
       'Asks the clan where the player stands to pledge to them, as the pledge button does. describe shows when a pledge is ready.',
       {}, pledge),
     actionTool(OPENING_TOOL_NAMES.orderCrew,
-      'Sends one crew to harvest one spice field, as the crew card does. describe gives the ids when a first harvest is ready.',
-      { crewId: str('A crew id from describe.'), fieldId: str('A spice field id from describe.') },
+      'Sends one crew to harvest one glass field, as the crew card does. describe gives the ids when a first harvest is ready.',
+      { crewId: str('A crew id from describe.'), fieldId: str('A glass field id from describe.') },
       orderCrew, ['crewId', 'fieldId']),
     actionTool(OPENING_TOOL_NAMES.payTithe,
       'Pays the waiting tribute, as the Settle button does. describe shows the decision and the most you can pay.',
-      { amount: { type: 'number', description: 'Spice to pay, from 0 up to maxPayable in describe.' } },
+      { amount: { type: 'number', description: 'Saltglass to pay, from 0 up to maxPayable in describe.' } },
       payTithe, ['amount']),
   ]
 }

@@ -42,7 +42,7 @@ test('entering a new campaign and completing both opening beats reveals the ledg
   await chooseReply(page, /go earn one/i)
 
   // Both beats complete: the objective advanced past read_ledger, and the
-  // ledger panel (QuotaLedger.tsx) is now mounted (App.tsx gates it on
+  // ledger panel (TitheLedger.tsx) is now mounted (App.tsx gates it on
   // ledger.read).
   await expect(page.locator("text=Travel to The Tern's Keel")).toBeVisible()
   await expect(page.getByText('Tithe Ledger', { exact: true })).toBeVisible()

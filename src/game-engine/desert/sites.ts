@@ -24,7 +24,7 @@ export interface DesertSite {
 }
 
 export interface SiteYield {
-  spice: number
+  glass: number
   /** Equipment salvaged, by kind. */
   salvage: string | null
   /** Whether standing here risks a worm. */
@@ -37,15 +37,15 @@ export interface SiteYield {
 const KIND_YIELD: Record<SiteKind, Omit<SiteYield, 'message'>> = {
   // A fresh blow: the richest thing in the desert, and the loudest. Worms
   // come to a blow, which is the whole reason it is still there to find.
-  glass_seam: { spice: 260, salvage: null, dangerous: true },
+  glass_seam: { glass: 260, salvage: null, dangerous: true },
   // Someone else's harvester, half-swallowed. The Harkonnens lost a great
   // many of these and did not go back for them.
-  hulk: { spice: 40, salvage: 'harvester', dangerous: false },
+  hulk: { glass: 40, salvage: 'harvester', dangerous: false },
   // Bare rock. Worthless and safe, which on Arrakis makes it valuable: a
   // crew can camp here without drumming the sand.
-  outcrop: { spice: 0, salvage: null, dangerous: false },
+  outcrop: { glass: 0, salvage: null, dangerous: false },
   // A Fremen water cache. Taking it is a choice with consequences.
-  cache: { spice: 90, salvage: 'stilltent', dangerous: false },
+  cache: { glass: 90, salvage: 'stilltent', dangerous: false },
 }
 
 const MESSAGES: Record<SiteKind, string> = {
@@ -72,7 +72,7 @@ function hash(seed: number, index: number): number {
  *
  * Deliberately outside the inhabited band, which spans roughly 55 degrees of
  * longitude and 32 of latitude either side of zero. Nothing is placed on the
- * polar caps: there is no spice under ice and no reason to walk there.
+ * polar caps: there is no glass under ice and no reason to walk there.
  */
 export function generateSites(seed: number, count = 14): DesertSite[] {
   // The two old wormsign slots are outcrops (S38: no worms in the Grey), kept

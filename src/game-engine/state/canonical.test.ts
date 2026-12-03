@@ -46,10 +46,10 @@ describe('serializeCanonical', () => {
     expect(parsed.rng).toEqual({ seed: 42, step: 0 })
   })
 
-  it('reflects a content change (spice) in the output', () => {
+  it('reflects a content change (glass) in the output', () => {
     const world = createInitialState()
     const before = serializeCanonical(world)
-    world.player.spice += 1
+    world.player.glass += 1
     expect(serializeCanonical(world)).not.toBe(before)
   })
 })

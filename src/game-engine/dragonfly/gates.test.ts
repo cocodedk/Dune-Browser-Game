@@ -28,7 +28,7 @@ describe('remote orders', () => {
   beforeEach(() => {
     world.troopGroups = [{
       id: CREW_ID, homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-      size: 10, skills: { spice: 10, prospect: 10, military: 10, ecology: 10 },
+      size: 10, skills: { glass: 10, prospect: 10, military: 10, ecology: 10 },
       morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     }]
   })

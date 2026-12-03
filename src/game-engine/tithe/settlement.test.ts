@@ -1,17 +1,17 @@
-// src/game-engine/quota/settlement.test.ts
+// src/game-engine/tithe/settlement.test.ts
 // PURE tests: buildPendingSettlement, defaultSettleAmount, validateSettleAmount.
 
 import { describe, it, expect } from 'vitest'
 import {
   buildPendingSettlement, defaultSettleAmount, validateSettleAmount,
 } from './settlement'
-import { createQuotaState } from './quota'
+import { createTitheState } from './tithe'
 
 describe('buildPendingSettlement', () => {
   it('snapshots due, stock, the partial threshold, the surcharge rate, and the legal range', () => {
-    const quota = createQuotaState() // amount 90, arrears 0, cycleIndex 0
+    const tithe = createTitheState() // amount 90, arrears 0, cycleIndex 0
 
-    const pending = buildPendingSettlement(quota, 60)
+    const pending = buildPendingSettlement(tithe, 60)
 
     expect(pending).toEqual({
       cycleIndex: 0,
@@ -25,25 +25,25 @@ describe('buildPendingSettlement', () => {
   })
 
   it('caps legalRange.max at amountDue, not stock, when stock exceeds what is owed', () => {
-    const quota = createQuotaState()
+    const tithe = createTitheState()
 
-    const pending = buildPendingSettlement(quota, 500)
+    const pending = buildPendingSettlement(tithe, 500)
 
     expect(pending.legalRange).toEqual({ min: 0, max: 90 })
   })
 
   it('never produces a negative legalRange.max with 0 stock', () => {
-    const quota = createQuotaState()
+    const tithe = createTitheState()
 
-    const pending = buildPendingSettlement(quota, 0)
+    const pending = buildPendingSettlement(tithe, 0)
 
     expect(pending.legalRange).toEqual({ min: 0, max: 0 })
   })
 
   it('includes carried arrears in amountDue', () => {
-    const quota = { ...createQuotaState(), arrears: 45 }
+    const tithe = { ...createTitheState(), arrears: 45 }
 
-    const pending = buildPendingSettlement(quota, 200)
+    const pending = buildPendingSettlement(tithe, 200)
 
     expect(pending.amountDue).toBe(135) // 90 + 45
     expect(pending.minPartialPayment).toBe(81) // round(135 * 0.6)
@@ -52,18 +52,18 @@ describe('buildPendingSettlement', () => {
 
 describe('defaultSettleAmount', () => {
   it('is the legal range max — full payment when affordable', () => {
-    const pending = buildPendingSettlement(createQuotaState(), 500)
+    const pending = buildPendingSettlement(createTitheState(), 500)
     expect(defaultSettleAmount(pending)).toBe(90)
   })
 
   it('is the most payable amount when stock is short', () => {
-    const pending = buildPendingSettlement(createQuotaState(), 30)
+    const pending = buildPendingSettlement(createTitheState(), 30)
     expect(defaultSettleAmount(pending)).toBe(30)
   })
 })
 
 describe('validateSettleAmount', () => {
-  const pending = buildPendingSettlement(createQuotaState(), 60) // range [0, 60]
+  const pending = buildPendingSettlement(createTitheState(), 60) // range [0, 60]
 
   it('accepts anything inside the legal range', () => {
     expect(validateSettleAmount(0, pending)).toBeNull()

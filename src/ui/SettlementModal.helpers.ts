@@ -3,20 +3,20 @@
 // file to 211/200 lines) — no JSX, no store access, so these need no DOM to
 // test and no reason to live inside the component module itself.
 
-import { ARREARS_SURCHARGE, MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/quota/quota'
-import { defaultSettleAmount } from '../game-engine/quota/settlement'
+import { ARREARS_SURCHARGE, MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/tithe/tithe'
+import { defaultSettleAmount } from '../game-engine/tithe/settlement'
 
 /**
  * 03-opening-experience.md Beat 7's settlement wording, shared by every
  * preview SettlementModal.tsx shows (full-result, minimum-result, and the
- * live selected-amount preview) — one function, called against settleQuota's
+ * live selected-amount preview) — one function, called against settleTithe's
  * own PaymentOutcome each time, never a second estimate of the band rule.
  */
 export function bandMessage(outcome: PaymentOutcome): string {
-  const owed = outcome.quota.arrears.toFixed(0)
+  const owed = outcome.tithe.arrears.toFixed(0)
   if (outcome.band === 'full') return "The Company's patience is restored and nothing is left owing."
   if (outcome.band === 'partial') return `The Company's patience holds; ${owed} is added to the next tithe.`
-  return `The Company's patience falls to ${outcome.quota.patience} of ${MAX_PATIENCE}; ${owed} is added to the next tithe.`
+  return `The Company's patience falls to ${outcome.tithe.patience} of ${MAX_PATIENCE}; ${owed} is added to the next tithe.`
 }
 
 /**
@@ -43,8 +43,8 @@ function oneDecimal(n: number): string {
 }
 
 /**
- * How the carried amount is worked out, read off settleQuota's own outcome
- * (shortfall, band, arrears) and the same ARREARS_SURCHARGE settleQuota
+ * How the carried amount is worked out, read off settleTithe's own outcome
+ * (shortfall, band, arrears) and the same ARREARS_SURCHARGE settleTithe
  * applies — never a second estimate of the rule. Partial band: shortfall x
  * (1 + rate), rounded. Short band: the shortfall is carried with no
  * surcharge, shown whole like bandMessage's figure. Full band: nothing is
@@ -52,7 +52,7 @@ function oneDecimal(n: number): string {
  */
 export function carriedArithmetic(outcome: PaymentOutcome): string | null {
   if (outcome.band === 'full') return null
-  const owed = outcome.quota.arrears.toFixed(0)
+  const owed = outcome.tithe.arrears.toFixed(0)
   if (outcome.band === 'short') return `How this is worked out: ${owed} short, carried with no late charge.`
   const short = oneDecimal(outcome.shortfall)
   const factor = 1 + ARREARS_SURCHARGE

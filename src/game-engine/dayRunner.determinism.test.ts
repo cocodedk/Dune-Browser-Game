@@ -28,7 +28,7 @@ function withProspectingCrew(seed: number): WorldState {
   state.flags[BRIEFING_COMPLETE_FLAG] = true
   state.troopGroups = [{
     id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-    size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
   }]
   return state
@@ -114,7 +114,7 @@ describe('save-load reset: the first update after loading a mid-campaign save pr
     //
     // Chunk W2c update (cited): tribute no longer auto-settles from stock
     // (EconomySystem.ts's runTributeCheck), so the symptom this fixture
-    // reads moved from `quota.cycleIndex` (which no longer advances without
+    // reads moved from `tithe.cycleIndex` (which no longer advances without
     // a settle command) to `lastProcessedDay` and `pendingSettlement` —
     // the direct outputs of the exact backfill hazard this fixture targets.
     // `cycleIndex` stays 0 (unsettled) either way, which is itself part of
@@ -126,14 +126,14 @@ describe('save-load reset: the first update after loading a mid-campaign save pr
     const state = createInitialState(3)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
     state.time = 40 * DAY_SECONDS
-    state.quota.nextDueDay = 12
+    state.tithe.nextDueDay = 12
     setWorld(state)
     initLoop()
 
     update(1)
 
     expect(world.lastProcessedDay).toBe(40) // not resynced from day 0
-    expect(world.quota.cycleIndex).toBe(0) // unsettled: no auto-settle anymore
+    expect(world.tithe.cycleIndex).toBe(0) // unsettled: no auto-settle anymore
     expect(world.pendingSettlement).not.toBeNull()
     expect(world.pendingSettlement?.cycleIndex).toBe(0)
   })

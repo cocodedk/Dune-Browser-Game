@@ -1,7 +1,7 @@
 // src/game-engine/troops/fieldDisplayName.ts
-// Human name for a spice field id — SpiceField (troops/types.ts) has no
+// Human name for a glass field id — GlassField (troops/types.ts) has no
 // name slot, only an id authored by convention ('field_<place>_<qualifier>',
-// data/spiceFields.ts). Blind-play finding C5: those raw ids were leaking
+// data/glassFields.ts). Blind-play finding C5: those raw ids were leaking
 // into player-facing text (crew buttons, order confirmations, the
 // assignment event log) alongside otherwise-authored prose. Pure string
 // formatting, not a data addition, so every caller stays a one-line swap.

@@ -21,7 +21,7 @@ export default function MarketPanel() {
   const standing = typeof world.flags[STANDING_FLAG] === 'number' ? (world.flags[STANDING_FLAG] as number) : 0
   // The single stock-query authority (02 "Market"): this panel renders only
   // what it returns, never the raw MARKET_STOCK table.
-  const stock = availableStock({ spice: player.spice, standing, act: world.act })
+  const stock = availableStock({ glass: player.glass, standing, act: world.act })
 
   // A lone crew is not an ambiguous choice, so it auto-targets. With more
   // than one, "issue to the first crew" is exactly what 02 "Equipment"
@@ -71,7 +71,7 @@ export default function MarketPanel() {
     <div style={styles.panel}>
       <div style={styles.title}>Meko’s Stock</div>
       {stock.map(item => {
-        const affordable = player.spice >= item.price
+        const affordable = player.glass >= item.price
         return (
           <div key={item.kind} style={styles.row}>
             <div style={styles.info}>

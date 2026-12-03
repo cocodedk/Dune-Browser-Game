@@ -1,8 +1,8 @@
 // src/game-engine/ecology/ecology.ts
 // PURE ecology rules — the long game, and the sharpest trade-off in the design.
 //
-// Ecology produces no spice. It competes directly with harvesting for bodies,
-// and past a threshold it permanently kills the spice blows that would have
+// Ecology produces no glass. It competes directly with harvesting for bodies,
+// and past a threshold it permanently kills the glass blows that would have
 // enriched the region later. Greening Arrakis is a bet against your own
 // income, and that is exactly the point.
 
@@ -15,7 +15,7 @@ export const DECAY_PER_DAY = 0.2
 export const DECAY_THRESHOLD = 30
 /** Morale floor and travel safety. */
 export const SETTLED_THRESHOLD = 30
-/** Loyalty floor — and spice blows stop. */
+/** Loyalty floor — and glass blows stop. */
 export const GREEN_THRESHOLD = 60
 
 export const MORALE_FLOOR_BONUS = 10
@@ -84,13 +84,13 @@ export function travelSafe(region: RegionEcology): boolean {
 }
 
 /**
- * Whether new spice can still blow here.
+ * Whether new glass can still blow here.
  *
- * The twist: greening a region past 60 permanently ends its spice blows. The
+ * The twist: greening a region past 60 permanently ends its glass blows. The
  * player is trading future income for loyalty and stability, and the game
  * should never soften that.
  */
-export function spiceBlowsPossible(region: RegionEcology): boolean {
+export function glassBlowsPossible(region: RegionEcology): boolean {
   return region.vegetation < GREEN_THRESHOLD
 }
 

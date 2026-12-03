@@ -28,9 +28,9 @@ export function runDay(): void {
 
   // LEGACY PRODUCTION SEAM REMOVED (WP02e, chunk W2e — see
   // legacy-authority-inventory.md category 2). VillageSystem.updateVillages()
-  // used to run here: village.spice += productionRate, then
-  // collectPlayerSpice() skimmed 10% of every player-owned village's
-  // stockpile straight into world.player.spice, duplicating crew harvest.
+  // used to run here: village.glass += productionRate, then
+  // collectPlayerGlass() skimmed 10% of every player-owned village's
+  // stockpile straight into world.player.glass, duplicating crew harvest.
   // Both the call and the function are gone — VillageSystem.ts now exports
   // only the pure village-diplomacy functions (checkOwnershipTransition,
   // visitVillage) that TravelSystem and DialogueSystem still use.
@@ -43,7 +43,7 @@ export function runDay(): void {
   // UI and release scope rather than fully built out; see troops/types.ts's
   // Equipment doc.)
   // One call fulfils all three: runHarvestDay ticks changeoverDaysLeft down,
-  // extracts spice, and resolves storm burials and storm fields — see
+  // extracts glass, and resolves storm burials and storm fields — see
   // economy/harvestRun.ts. Splitting it into three call sites would reorder
   // production against changeover state and is out of this task's scope.
   runHarvestDay()
@@ -87,7 +87,7 @@ export function runDay(): void {
   // LEGACY PRODUCTION SEAM REMOVED (WP02e — see legacy-authority-inventory.md
   // category 2). The threshold-based wreck task/payout loop
   // (wreck/updateWrecks.ts, called here every day for every pledged
-  // wreck with a currentTask) used to credit world.player.spice /
+  // wreck with a currentTask) used to credit world.player.glass /
   // world.player.troops directly, duplicating crew harvest/training. Both
   // the loop and updateWrecks.ts itself are deleted — crews (the
   // assign-crew command) are now the sole production authority (02
@@ -114,7 +114,7 @@ export function runDay(): void {
  * (02 "Day-boundary order").
  *
  * world.time is temporarily pinned to each intermediate day's start so
- * currentDay()-reading systems (quota, raids, act) see the right day; the
+ * currentDay()-reading systems (tithe, raids, act) see the right day; the
  * real elapsed time is restored for the final (current) day. A non-null
  * `world.ending` stops the loop early — "a non-null ending freezes
  * simulation" (02 "Campaign status") — so a jump that crosses an ending mid-

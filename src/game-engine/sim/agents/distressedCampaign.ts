@@ -7,7 +7,7 @@
 // and a pledge decayed close to UNPLEDGE_THRESHOLD.
 //
 // PLAYED through production commands wherever play can reach it (the
-// opening, both tribute cycles, the resulting patience/arrears/spice are
+// opening, both tribute cycles, the resulting patience/arrears/glass are
 // all genuine settlement outcomes — see settleShort's own doc). Two fields
 // are hand-set, each cited at the point it is written: play cannot reach
 // either within the ~2-cycle window invariant 2's own probe needs to test
@@ -15,7 +15,7 @@
 
 import { createCampaignRunner, type CampaignRunner } from '../runner'
 import { walkOpeningBriefing, walkToFirstCrew, walkQ1Debrief, SECOND_DEADLINE_DAY } from '../reserveLine'
-import { FIRST_DEADLINE_DAY } from '../../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../../tithe/tithe'
 import { UNPLEDGE_THRESHOLD, NEGLECT_DECAY_PER_DAY } from '../../wreck/loyalty'
 import { world } from '../../GameState'
 import type { Difficulty } from '../../../types'
@@ -48,7 +48,7 @@ export interface DistressedReading {
   stock: number
   /** terns_keel's loyalty at the point the fixture is handed off. */
   pledgeLoyalty: number
-  /** field_terns_keel_pan's remaining spice at the point the fixture is
+  /** field_terns_keel_pan's remaining glass at the point the fixture is
    * handed off. */
   fieldRemaining: number
   /** Every field this fixture set directly rather than through a
@@ -122,11 +122,11 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   // out) so `recommendedFieldId` stops recommending it and recovery's
   // "reassign to best field" move has a real, observable job —
   // field_saint_ebba_shallows (the opening's other discovered field, data/
-  // spiceFields.ts) is the fallback.
-  const field = world.spiceFields.find(f => f.id === RED_WALL_FIELD)!
+  // glassFields.ts) is the fallback.
+  const field = world.glassFields.find(f => f.id === RED_WALL_FIELD)!
   field.remaining = 0
   handSet.push({
-    field: 'spiceFields[field_terns_keel_pan].remaining',
+    field: 'glassFields[field_terns_keel_pan].remaining',
     citation: 'measured ~80.5% (611.8/760) still remaining at day 20 (WP04 chunk W4e round 2 re-measure; ' +
       'was ~93% of 440 before this round\'s yield levers) — density-proportional extraction still leaves ' +
       'genuine exhaustion unreachable within the probe\'s own window; set to 0 so recommendedFieldId moves off it.',
@@ -137,10 +137,10 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
     runner: rc,
     reading: {
       day: view.day,
-      patience: view.quota.patience,
-      arrears: view.quota.arrears,
-      amountDue: view.quota.amountDue,
-      stock: view.player.spice,
+      patience: view.tithe.patience,
+      arrears: view.tithe.arrears,
+      amountDue: view.tithe.amountDue,
+      stock: view.player.glass,
       pledgeLoyalty: NEAR_DECAY_LOYALTY,
       fieldRemaining: 0,
       handSet,

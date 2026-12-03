@@ -27,12 +27,12 @@ vi.mock('../EventBus', () => ({
 
 /**
  * A prospecting crew (proves rng.step moves) plus a SECOND crew harvesting a
- * discovered field (proves spice moves too — crew harvest is the sole spice
+ * discovered field (proves glass moves too — crew harvest is the sole glass
  * authority since WP02e removed VillageSystem's updateVillages/
- * collectPlayerSpice, legacy-authority-inventory.md category 2). A prospect
- * crew alone earns no spice, so it cannot by itself distinguish "day
+ * collectPlayerGlass, legacy-authority-inventory.md category 2). A prospect
+ * crew alone earns no glass, so it cannot by itself distinguish "day
  * boundaries fire" from "day boundaries are inert". No equipment (hand-tier
- * extraction) keeps storm burials out (a hand crew shelters). Quota
+ * extraction) keeps storm burials out (a hand crew shelters). Tithe
  * pushed out so tribute settlement never interferes with these bookkeeping
  * checks.
  */
@@ -46,24 +46,24 @@ function withProspectingCrewAndVillage(seed: number): WorldState {
   state.troopGroups = [
     {
       id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-      size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+      size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
     },
     {
       id: 'group_saint_ebba_2', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-      size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+      size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'harvest', taskTargetId: 'field_session_boundary', changeoverDaysLeft: 0,
     },
   ]
-  state.spiceFields = [
-    ...state.spiceFields,
+  state.glassFields = [
+    ...state.glassFields,
     {
       id: 'field_session_boundary', regionId: 'saint_ebba', position: { x: 0, y: 0 },
       discovered: true, density: 60, capacity: 1000, remaining: 1000,
     },
   ]
   state.equipment = []
-  state.quota.nextDueDay = 9999
+  state.tithe.nextDueDay = 9999
   return state
 }
 
@@ -82,9 +82,9 @@ describe('production Load: in-session Load does not replay intervening days', ()
     setWorld(withProspectingCrewAndVillage(seed)); initLoop()
     for (let d = 0; d <= 8; d++) advanceToDay(d)
     update(1) // mid-day-8 frame; deliberately short of day 9's boundary
-    const controlSpice = world.player.spice
+    const controlGlass = world.player.glass
     const controlStep = world.rng.step
-    const controlQuota = world.quota.cycleIndex
+    const controlTithe = world.tithe.cycleIndex
 
     // ACTUAL: identical replay to day 5, save via the production save path,
     // keep playing the SAME live session on to day 8 (its bookkeeping now
@@ -112,14 +112,14 @@ describe('production Load: in-session Load does not replay intervening days', ()
     // two branches in one module, not a game-state difference; the fields
     // that ARE meant to be identical (progress, RNG, tribute) are asserted
     // directly instead.
-    expect(world.player.spice).toBe(controlSpice)
+    expect(world.player.glass).toBe(controlGlass)
     expect(world.rng.step).toBe(controlStep)
-    expect(world.quota.cycleIndex).toBe(controlQuota)
+    expect(world.tithe.cycleIndex).toBe(controlTithe)
   })
 })
 
 describe('production New: a fresh mid-session campaign processes its own day boundaries', () => {
-  it('days 0-2 of a New campaign advance rng/spice even though the old session reached day 20', () => {
+  it('days 0-2 of a New campaign advance rng/glass even though the old session reached day 20', () => {
     const seed = 41
 
     // A live session that reached day 20 — stale bookkeeping the New
@@ -131,7 +131,7 @@ describe('production New: a fresh mid-session campaign processes its own day bou
     // setWorld(createInitialState(seed, difficulty)) replaces the engine's
     // world with a brand-new state — no initLoop() call, exactly like
     // loadGame(). resetWorld() stands in for that call here: difficulty
-    // only ever affects world.difficulty/world.quota's multiplier (see
+    // only ever affects world.difficulty/world.tithe's multiplier (see
     // GameState.ts), never lastProcessedDay/rng bookkeeping, so it is an
     // exact stand-in for this test's purposes. IndexedDB's deleteSave() and
     // the React store update are UI-layer concerns outside game-engine's
@@ -140,11 +140,11 @@ describe('production New: a fresh mid-session campaign processes its own day bou
     setWorld(withProspectingCrewAndVillage(seed))
 
     const beforeStep = world.rng.step
-    const beforeSpice = world.player.spice
+    const beforeGlass = world.player.glass
     for (let d = 0; d <= 2; d++) advanceToDay(d)
 
     expect(world.rng.step).toBeGreaterThan(beforeStep)
-    expect(world.player.spice).not.toBe(beforeSpice)
+    expect(world.player.glass).not.toBe(beforeGlass)
   })
 })
 

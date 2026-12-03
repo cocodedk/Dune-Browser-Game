@@ -8,12 +8,12 @@
 
 import { describe, it, expect } from 'vitest'
 import { flooredDefault, bandMessage, carriedArithmetic, clampAmount } from './SettlementModal.helpers'
-import { buildPendingSettlement, validateSettleAmount } from '../game-engine/quota/settlement'
-import { createQuotaState, settleQuota } from '../game-engine/quota/quota'
+import { buildPendingSettlement, validateSettleAmount } from '../game-engine/tithe/settlement'
+import { createTitheState, settleTithe } from '../game-engine/tithe/tithe'
 
 describe('flooredDefault', () => {
   it('floors the evidence-report float (66.1774507469833) down to 66.1, not up to 66.2', () => {
-    const pending = buildPendingSettlement(createQuotaState(), 66.1774507469833)
+    const pending = buildPendingSettlement(createTitheState(), 66.1774507469833)
     expect(flooredDefault(pending)).toBe(66.1)
   })
 
@@ -23,50 +23,50 @@ describe('flooredDefault', () => {
     // max itself) was always legal.
     const stocks = [63.206138100000004, 66.1774507469833, 0.05, 89.96]
     for (const stock of stocks) {
-      const pending = buildPendingSettlement(createQuotaState(), stock)
+      const pending = buildPendingSettlement(createTitheState(), stock)
       expect(validateSettleAmount(flooredDefault(pending), pending)).toBeNull()
     }
   })
 
   it('is a no-op (to one decimal) on an already-clean integer stock', () => {
-    const pending = buildPendingSettlement(createQuotaState(), 60)
+    const pending = buildPendingSettlement(createTitheState(), 60)
     expect(flooredDefault(pending)).toBe(60)
   })
 })
 
 describe('bandMessage', () => {
   it('reads the full band as patience restored, arrears cleared', () => {
-    const outcome = settleQuota(createQuotaState(), 90, 1)
+    const outcome = settleTithe(createTitheState(), 90, 1)
     expect(bandMessage(outcome)).toBe("The Company's patience is restored and nothing is left owing.")
   })
 })
 
 describe('carriedArithmetic', () => {
   it('shows the partial-band surcharge sum: 36 short x 1.25 = 45', () => {
-    const outcome = settleQuota(createQuotaState(), 54, 1)
+    const outcome = settleTithe(createTitheState(), 54, 1)
     expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 36 short × 1.25 (a 25% late charge) = 45.')
   })
 
   it('says rounded when the sum is not whole, and keeps a fractional shortfall', () => {
-    const outcome = settleQuota(createQuotaState(), 55.4, 1)
+    const outcome = settleTithe(createTitheState(), 55.4, 1)
     expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 34.6 short × 1.25 (a 25% late charge) = 43, rounded.')
   })
 
   it('shows the short band with no multiplier', () => {
-    const outcome = settleQuota(createQuotaState(), 50, 1)
+    const outcome = settleTithe(createTitheState(), 50, 1)
     expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 40 short, carried with no late charge.')
   })
 
   it('shows a fractional short-band shortfall whole, matching bandMessage', () => {
-    const outcome = settleQuota(createQuotaState(), 33.3, 1)
+    const outcome = settleTithe(createTitheState(), 33.3, 1)
     expect(carriedArithmetic(outcome)).toBe('How this is worked out: 57 short, carried with no late charge.')
   })
 
   it('shows nothing for a full payment', () => {
-    expect(carriedArithmetic(settleQuota(createQuotaState(), 90, 1))).toBeNull()
+    expect(carriedArithmetic(settleTithe(createTitheState(), 90, 1))).toBeNull()
   })
 })
 

@@ -1,4 +1,4 @@
-// src/game-engine/quota/projection.assignment.test.ts
+// src/game-engine/tithe/projection.assignment.test.ts
 // Split from projection.test.ts (200-line rule): the assignment-sensitivity
 // describe block. Shared fixture helpers duplicated deliberately — each test
 // file stays self-contained per the house test style.
@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest'
 import { projectIncome } from './projection'
 import { extractionTier } from '../troops/types'
-import type { SpiceField, TroopGroup, Equipment } from '../troops/types'
+import type { GlassField, TroopGroup, Equipment } from '../troops/types'
 
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
@@ -14,7 +14,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
     homeWreckId: 'saint_ebba',
     locationId: 'saint_ebba',
     size: 30,
-    skills: { spice: 40, prospect: 20, military: 20, ecology: 20 },
+    skills: { glass: 40, prospect: 20, military: 20, ecology: 20 },
     morale: 70,
     task: 'harvest',
     taskTargetId: 'f1',
@@ -23,7 +23,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   }
 }
 
-function field(overrides: Partial<SpiceField> = {}): SpiceField {
+function field(overrides: Partial<GlassField> = {}): GlassField {
   return {
     id: 'f1',
     regionId: 'r1',

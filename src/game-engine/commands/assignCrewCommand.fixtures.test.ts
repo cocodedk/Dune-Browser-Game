@@ -16,7 +16,7 @@ import { applyCasualty } from '../troops/casualty'
 import { runHarvestDay } from '../economy/harvestRun'
 import { CHANGEOVER_DAYS } from '../troops/types'
 import { FIRST_HARVEST_FLAG } from '../acts/openingObjectives'
-import type { TroopGroup, SpiceField } from '../troops/types'
+import type { TroopGroup, GlassField } from '../troops/types'
 
 vi.mock('../../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -25,13 +25,13 @@ vi.mock('../../EventBus', () => ({
 function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1', homeWreckId: 'wreck_a', locationId: 'wreck_a', size: 30,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
   }
 }
 
-function field(overrides: Partial<SpiceField> = {}): SpiceField {
+function field(overrides: Partial<GlassField> = {}): GlassField {
   return {
     id: 'field_1', regionId: 'wreck_a', position: { x: 0, y: 0 },
     discovered: true, density: 60, capacity: 1000, remaining: 1000,
@@ -42,7 +42,7 @@ function field(overrides: Partial<SpiceField> = {}): SpiceField {
 function freshWithCrew(): void {
   const state = createInitialState()
   state.troopGroups = [crew()]
-  state.spiceFields = [field()]
+  state.glassFields = [field()]
   // canOrderCrewRemotely (EconomySystem.ts) requires presence before
   // Farspeech — stand the player with the crew so these fixtures exercise
   // the assignment rules, not the remote-order gate.
@@ -140,7 +140,7 @@ describe('assign-crew refusals', () => {
 // boundaries pass with no player order, and nothing at any layer (dayRunner
 // systems, assign-crew command) ever writes a task onto an idle crew.
 describe('no auto-assignment: an idle pledged crew stays idle across day boundaries', () => {
-  it('never gets a task, a target, or any spice on its own', () => {
+  it('never gets a task, a target, or any glass on its own', () => {
     freshWithCrew()
     expect(world.troopGroups[0].task).toBe('idle')
 
@@ -148,7 +148,7 @@ describe('no auto-assignment: an idle pledged crew stays idle across day boundar
 
     expect(world.troopGroups[0].task).toBe('idle')
     expect(world.troopGroups[0].taskTargetId).toBeNull()
-    expect(world.player.spice).toBe(60) // starting contract's seed, untouched
+    expect(world.player.glass).toBe(60) // starting contract's seed, untouched
   })
 })
 

@@ -49,7 +49,7 @@ export function checkAssignCrew(groupId: string, task: TroopTask, targetId: stri
 
   if (!canOrderCrewRemotely(groupId)) return 'too-far'
 
-  const target = targetId ? world.spiceFields.find(f => f.id === targetId) : undefined
+  const target = targetId ? world.glassFields.find(f => f.id === targetId) : undefined
   const hasThopter = carriedKinds(groupId).includes('thopter')
 
   const check = checkAssign({ group, task, target, hasThopter })
@@ -66,7 +66,7 @@ export function runAssignCrewCommand(
 
   const index = world.troopGroups.findIndex(g => g.id === groupId)
   const group = world.troopGroups[index]
-  const target = targetId ? world.spiceFields.find(f => f.id === targetId) : undefined
+  const target = targetId ? world.glassFields.find(f => f.id === targetId) : undefined
   world.troopGroups[index] = applyAssign(group, task, targetId)
 
   // Blind-play finding C5: the raw field id used to leak straight into

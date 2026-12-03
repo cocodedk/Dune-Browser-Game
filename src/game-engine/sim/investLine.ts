@@ -9,7 +9,7 @@
 // story/tabr_dilemma tree to its own end (closes it exactly the way a
 // player choosing either final reply would — no different from
 // opening3.spec.ts's early '×' close for economic purposes: the dilemma's
-// effects are solidarity/transaction flags for WP05, not spice or loyalty —
+// effects are solidarity/transaction flags for WP05, not glass or loyalty —
 // progress.md Round 11's own scope reading), two gifts, second pledge,
 // second crew.
 //
@@ -21,9 +21,9 @@
 // for the measured figure.
 
 import type { CampaignRunner } from './runner'
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
 
-export { GIFT_SPICE_COST, PLEDGE_THRESHOLD }
+export { GIFT_GLASS_COST, PLEDGE_THRESHOLD }
 
 /**
  * Beat 6: Red Wall -> Tabr, the dilemma dialogue walked to its own end

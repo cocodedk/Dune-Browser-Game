@@ -22,7 +22,7 @@ import { getGuidanceEnabled } from './settings/localSettings'
 import { type as typo, space, panelShell, divider } from './theme'
 
 // Mount gated in App.tsx (destinationsDisclosed), same pattern as
-// QuotaLedger — OrnamentFrame draws chrome around whatever child it gets,
+// TitheLedger — OrnamentFrame draws chrome around whatever child it gets,
 // including null, so gating only here would still show an empty frame.
 export default function DestinationList() {
   const { world } = useGameStore()

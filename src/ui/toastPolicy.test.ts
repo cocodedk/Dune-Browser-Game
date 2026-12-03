@@ -13,7 +13,7 @@ const ALL: GameEventType[] = [
   'alliance_offer', 'attack', 'dialogue_start', 'dialogue_end',
   'village_selected', 'travel_start', 'travel_complete',
   'tribute_refused', 'poc_goal_achieved',
-  'wreck_pledged', 'wreck_task_assigned', 'spice_shipment_received',
+  'wreck_pledged', 'wreck_task_assigned', 'glass_shipment_received',
   'fedaykin_ready', 'story_reward',
 ]
 

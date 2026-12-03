@@ -1,18 +1,18 @@
 // src/game-engine/EconomySystem.ts
-// Day-boundary economy: harvest accrual and quota settlement.
+// Day-boundary economy: harvest accrual and tithe settlement.
 //
-// The pure rules live in troops/ and quota/; this module is the thin mutation
+// The pure rules live in troops/ and tithe/; this module is the thin mutation
 // layer that applies them to `world`, in the same shape as the other *System
 // files. Keeping it thin is what lets the rules stay testable.
 
 import { world } from './GameState'
 import { currentDay } from './TimeSystem'
-import { isDue, totalDue } from './quota/quota'
+import { isDue, totalDue } from './tithe/tithe'
 import { canUseDragonfly } from './dragonfly/canUseDragonfly'
 import {
   buildPendingSettlement, AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG, AUTO_SHIP_AMOUNT_FLAG,
   SETTLEMENT_PENDING_AUTOSAVE_FLAG,
-} from './quota/settlement'
+} from './tithe/settlement'
 import { applySettlement } from './economy/settlementRun'
 import { evaluateEndingAuthority } from './economy/actRun'
 
@@ -33,8 +33,8 @@ export { runWreckLoyaltyDay } from './economy/wreckLoyaltyRun'
  * automatically (auto-shipment, once unlocked and opted in) or create the
  * pending settlement decision and let simulation pause for it
  * (docs/PRD/game-completion/02-runtime-consolidation.md "Tribute" and
- * "Day-boundary order"). Retires the old `runQuotaCheck` auto-settle-from-
- * -stock behavior (progress.md Round 7: "runQuotaCheck's auto-settle
+ * "Day-boundary order"). Retires the old `runTitheCheck` auto-settle-from-
+ * -stock behavior (progress.md Round 7: "runTitheCheck's auto-settle
  * dies") — a due deadline no longer pays itself; a player command
  * (commands/settleCommand.ts) or an explicit opt-in must act on it.
  *
@@ -46,7 +46,7 @@ export { runWreckLoyaltyDay } from './economy/wreckLoyaltyRun'
  */
 export function runTributeCheck(): void {
   if (world.ending !== null) return
-  if (!isDue(world.quota, currentDay())) return
+  if (!isDue(world.tithe, currentDay())) return
   if (world.pendingSettlement !== null) return
 
   const autoShipReady =
@@ -59,8 +59,8 @@ export function runTributeCheck(): void {
     // auto-shipment amount").
     const configured = typeof world.flags[AUTO_SHIP_AMOUNT_FLAG] === 'number'
       ? (world.flags[AUTO_SHIP_AMOUNT_FLAG] as number)
-      : totalDue(world.quota)
-    applySettlement(Math.max(0, Math.min(configured, world.player.spice)))
+      : totalDue(world.tithe)
+    applySettlement(Math.max(0, Math.min(configured, world.player.glass)))
     // Shared ending authority (economy/actRun.ts): if this payment drops
     // patience to 0, the ending is assigned here, same day, no pause ever
     // created — matching the settle command's "before simulation can
@@ -69,8 +69,8 @@ export function runTributeCheck(): void {
     return
   }
 
-  world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
-  // Recovery row (f)'s autosave signal — see quota/settlement.ts's own doc
+  world.pendingSettlement = buildPendingSettlement(world.tithe, world.player.glass)
+  // Recovery row (f)'s autosave signal — see tithe/settlement.ts's own doc
   // for why this is a flag write, not a direct saveGame() call: game-engine/
   // must never touch IndexedDB itself.
   world.flags[SETTLEMENT_PENDING_AUTOSAVE_FLAG] = true

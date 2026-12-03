@@ -1,5 +1,5 @@
-// src/game-engine/quota/projection.ts
-// PURE income projection for the quota ledger.
+// src/game-engine/tithe/projection.ts
+// PURE income projection for the tithe ledger.
 //
 // This drives the single most important number on screen: whether the player
 // is on track. If it is wrong, every decision they make is made on bad
@@ -8,11 +8,11 @@
 
 import { harvestYield } from '../troops/harvest'
 import { effectiveDensity, extractionTier } from '../troops/types'
-import type { SpiceField, TroopGroup, Equipment } from '../troops/types'
+import type { GlassField, TroopGroup, Equipment } from '../troops/types'
 
 export interface ProjectionInputs {
   groups: readonly TroopGroup[]
-  fields: readonly SpiceField[]
+  fields: readonly GlassField[]
   equipment: readonly Equipment[]
   daysRemaining: number
   currentStock: number
@@ -20,7 +20,7 @@ export interface ProjectionInputs {
 }
 
 export interface Projection {
-  /** Spice expected to accrue before the deadline. */
+  /** Glass expected to accrue before the deadline. */
   projectedIncome: number
   /** Stock plus projected income. */
   projectedTotal: number
@@ -54,7 +54,7 @@ function equipmentKindsFor(
  * Deliberately accounts for field depletion day by day rather than
  * extrapolating today's rate: a crew working a nearly-empty field will not
  * keep paying today's number, and a projection that ignores that would tell
- * the player they are safe right up until they miss the quota.
+ * the player they are safe right up until they miss the tithe.
  */
 export function projectIncome(inputs: ProjectionInputs): Projection {
   const { groups, fields, equipment, daysRemaining, currentStock, amountDue } = inputs
@@ -83,7 +83,7 @@ export function projectIncome(inputs: ProjectionInputs): Projection {
         tier: equipmentKindsFor(group, equipment),
         density,
         size: group.size,
-        spiceSkill: group.skills.spice,
+        glassSkill: group.skills.glass,
         morale: group.morale,
       })
 

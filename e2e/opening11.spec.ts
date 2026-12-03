@@ -4,14 +4,14 @@ import {
 } from './helpers'
 
 // Centre-screen guidance: the browser proof that the next action is legible
-// where the player is actually looking, and that both spice-earning verbs
+// where the player is actually looking, and that both glass-earning verbs
 // can be performed from there without touching the command column.
 //
 // The defect this answers is the owner's own M1 verdict — "as a player I
-// have no idea how to harvest or collect spice or anything useful except
+// have no idea how to harvest or collect glass or anything useful except
 // flying around and losing the game" — against his standing art direction,
 // "my focus is on the center of the screen and I don't read the sidebar".
-// Pledging a wreck and putting a crew on a field produce ALL spice income
+// Pledging a wreck and putting a crew on a field produce ALL glass income
 // and both existed only as sidebar controls.
 //
 // Geometry is asserted numerically, not by screenshot: every surface here

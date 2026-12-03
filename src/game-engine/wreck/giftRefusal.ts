@@ -18,7 +18,7 @@ export function giftRefusalMessage(reason: GiftRefusal): string {
       return 'There is no clan here to gift.'
     case 'gift-cap-reached':
       return 'They have accepted all they will take from you this visit.'
-    case 'insufficient-spice':
+    case 'insufficient-glass':
       return 'You do not have enough saltglass to offer.'
   }
 }

@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { visitPlayerWreck, giftPlayerWreck } from './WreckVisitSystem'
 import { world, setWorld, createInitialState } from './GameState'
-import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from './wreck/loyalty'
+import { GIFT_GLASS_COST, GIFT_PER_VISIT_CAP } from './wreck/loyalty'
 
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
@@ -41,38 +41,38 @@ describe('giftPlayerWreck', () => {
   beforeEach(() => {
     const state = createInitialState()
     state.player.location = 'saint_ebba'
-    state.player.spice = 100
+    state.player.glass = 100
     setWorld(state)
   })
 
-  it('spends spice for loyalty and reports the gifted code', () => {
-    const spiceBefore = world.player.spice
+  it('spends glass for loyalty and reports the gifted code', () => {
+    const glassBefore = world.player.glass
 
     const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'gifted' })
-    expect(world.player.spice).toBe(spiceBefore - GIFT_SPICE_COST)
+    expect(world.player.glass).toBe(glassBefore - GIFT_GLASS_COST)
     const wreck = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(wreck?.loyalty).toBeGreaterThan(45)
     expect(wreck?.giftedThisVisit).toBeGreaterThan(0)
   })
 
-  it('refuses not-present without spending spice', () => {
+  it('refuses not-present without spending glass', () => {
     world.player.location = 'morrow'
-    const spiceBefore = world.player.spice
+    const glassBefore = world.player.glass
 
     const outcome = giftPlayerWreck('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-present' })
-    expect(world.player.spice).toBe(spiceBefore)
+    expect(world.player.glass).toBe(glassBefore)
   })
 
-  it('refuses insufficient-spice', () => {
-    world.player.spice = GIFT_SPICE_COST - 1
+  it('refuses insufficient-glass', () => {
+    world.player.glass = GIFT_GLASS_COST - 1
 
     const outcome = giftPlayerWreck('saint_ebba')
 
-    expect(outcome).toEqual({ ok: false, reason: 'insufficient-spice' })
+    expect(outcome).toEqual({ ok: false, reason: 'insufficient-glass' })
   })
 
   it('refuses gift-cap-reached once the per-visit cap is exhausted', () => {

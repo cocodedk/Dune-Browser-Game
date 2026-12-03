@@ -69,10 +69,10 @@ describe('roster gating', () => {
 
   it('escalates Corvin as the Emperor loses patience', () => {
     const states = statesFor('venn')
-    expect(selectFirstMatch(states, { 'quota.patience': 3 })?.id).toBe('venn.formal')
-    expect(selectFirstMatch(states, { 'quota.patience': 2 })?.id).toBe('venn.displeased')
-    expect(selectFirstMatch(states, { 'quota.patience': 1 })?.id).toBe('venn.final_warning')
-    expect(selectFirstMatch(states, { 'quota.patience': 0 })?.id).toBe('venn.final_warning')
+    expect(selectFirstMatch(states, { 'tithe.patience': 3 })?.id).toBe('venn.formal')
+    expect(selectFirstMatch(states, { 'tithe.patience': 2 })?.id).toBe('venn.displeased')
+    expect(selectFirstMatch(states, { 'tithe.patience': 1 })?.id).toBe('venn.final_warning')
+    expect(selectFirstMatch(states, { 'tithe.patience': 0 })?.id).toBe('venn.final_warning')
   })
 
   it('moves Shadir from wary to considering to pledged', () => {
@@ -93,9 +93,9 @@ describe('roster gating', () => {
   it('advances the Duke through the story', () => {
     const states = statesFor('aurel')
     expect(selectFirstMatch(states, {})?.id).toBe('duke.briefing')
-    expect(selectFirstMatch(states, { 'quota.cycle': 1 })?.id).toBe('duke.first_quota_due')
+    expect(selectFirstMatch(states, { 'tithe.cycle': 1 })?.id).toBe('duke.first_tithe_due')
     expect(selectFirstMatch(states, {
-      'quota.cycle': 1,
+      'tithe.cycle': 1,
       'beat.duke_revelation': true,
     })?.id).toBe('duke.after_revelation')
   })

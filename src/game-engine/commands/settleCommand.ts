@@ -15,7 +15,7 @@ import {
   Q1_DEBRIEF_PENDING_FLAG, Q1_DEBRIEF_BAND_FLAG,
   Q1_DEBRIEF_NEARLY_FULL_FLAG, Q1_DEBRIEF_NEARLY_FULL_FRACTION,
   type SettleAmountRefusal,
-} from '../quota/settlement'
+} from '../tithe/settlement'
 import { applySettlement } from '../economy/settlementRun'
 import { evaluateEndingAuthority } from '../economy/actRun'
 import { OPENING_COMPLETE_FLAG } from '../acts/openingObjectives'
@@ -24,7 +24,7 @@ export type SettleCommandCode = 'settled'
 export type SettleRefusal = 'no-pending-settlement' | SettleAmountRefusal
 
 /**
- * Run the settle command for `amount` spice against the currently pending
+ * Run the settle command for `amount` glass against the currently pending
  * decision.
  *
  * Refuses `'no-pending-settlement'` with no decision waiting — including a
@@ -44,7 +44,7 @@ export function runSettleCommand(
   if (refusal) return fail(refusal)
 
   // Captured before applySettlement clears world.pendingSettlement — cycle 0
-  // is Q1 (quota.ts's cycleIndex starts at 0). 03-opening-experience.md
+  // is Q1 (tithe.ts's cycleIndex starts at 0). 03-opening-experience.md
   // "Beat 7": settling Q1, any payment band, closes the opening — the
   // command's own SettleCommandCode stays a single 'settled' either way so
   // every existing fixture pinning that code needs no change.
@@ -57,14 +57,14 @@ export function runSettleCommand(
   if (isOpeningSettlement) {
     world.flags[OPENING_COMPLETE_FLAG] = true
     // Beat 7's debrief signal (03 "Teaching sequence" Beat 7) — see
-    // quota/settlement.ts's own doc for why this is a flag, not a direct
+    // tithe/settlement.ts's own doc for why this is a flag, not a direct
     // startDialogue call from here.
     world.flags[Q1_DEBRIEF_PENDING_FLAG] = true
     world.flags[Q1_DEBRIEF_BAND_FLAG] = encodeSettlementBand(outcome.band)
     // W3h: which of the 'partial' band's two Fenring variants to open —
     // see Q1_DEBRIEF_NEARLY_FULL_FRACTION's own doc. Computed against
     // `pending.amountDue` (the snapshot the player was shown), not the
-    // post-settlement quota, which has already rolled to the next cycle.
+    // post-settlement tithe, which has already rolled to the next cycle.
     world.flags[Q1_DEBRIEF_NEARLY_FULL_FLAG] =
       outcome.paid >= pending.amountDue * Q1_DEBRIEF_NEARLY_FULL_FRACTION
   }

@@ -41,7 +41,7 @@ describe('shouldPause', () => {
 
   it('does not let a manual unpause resume time during dialogue', () => {
     // The reasons must not cancel each other out — this is the bug that would
-    // let the quota clock bleed while the player reads a conversation.
+    // let the tithe clock bleed while the player reads a conversation.
     expect(shouldPause(inputs({ manual: false, inDialogue: true }))).toBe(true)
   })
 

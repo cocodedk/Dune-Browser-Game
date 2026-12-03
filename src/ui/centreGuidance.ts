@@ -5,9 +5,9 @@
 // guidance/dismissal gating; this module only decides what is LIVE.
 //
 // Why it exists: the owner played the M1 build and reported "I have no idea
-// how to harvest or collect spice", having already said "my focus is on the
+// how to harvest or collect glass", having already said "my focus is on the
 // center of the screen and I don't read the sidebar". Both verbs that
-// produce spice income — pledge a wreck, put a crew on a field — existed
+// produce glass income — pledge a wreck, put a crew on a field — existed
 // only as command-column controls.
 //
 // Every rule here is REUSED, never re-derived:
@@ -86,7 +86,7 @@ function harvestPrompt(world: WorldState): LivePrompt | null {
   // CrewCard.tsx's own origin, character for character — the ★ and this
   // prompt must always name the same field.
   const from = world.villages.find(v => v.id === crew.locationId)?.position ?? { x: 0, y: 0 }
-  const field = recommendedField(from, world.spiceFields)
+  const field = recommendedField(from, world.glassFields)
   if (!field) return null
   return {
     kind: 'first-harvest',

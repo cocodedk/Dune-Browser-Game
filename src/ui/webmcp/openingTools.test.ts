@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { EventBus } from '../../EventBus'
 import { world, setWorld, createInitialState } from '../../game-engine/GameState'
-import { buildPendingSettlement } from '../../game-engine/quota/settlement'
+import { buildPendingSettlement } from '../../game-engine/tithe/settlement'
 import type { TroopGroup } from '../../game-engine/troops/types'
 import { describePage } from './tools'
 import {
@@ -20,7 +20,7 @@ function atRedWall(loyalty: number): void {
 
 const idleCrew = (): TroopGroup => ({
   id: CREW_ID, homeWreckId: RED_WALL, locationId: RED_WALL, size: 24,
-  skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+  skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
   morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
 })
 
@@ -68,7 +68,7 @@ describe('WebMCP opening tools', () => {
 
   it('pay_tithe sends player:settle_tribute for a legal amount only, and describe shows the decision', () => {
     expect(payTithe({ amount: 1 })).toEqual({ ok: false, reason: 'No tithe is waiting to be paid.' })
-    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    world.pendingSettlement = buildPendingSettlement(world.tithe, world.player.glass)
     const pending = world.pendingSettlement
     expect(describePage(world, 'location').decision).toEqual({
       kind: 'tithe', due: pending.amountDue, stock: pending.stock,

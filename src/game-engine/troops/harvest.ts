@@ -1,6 +1,6 @@
 // src/game-engine/troops/harvest.ts
 // PURE harvest maths. The economic core — every downstream balance decision
-// (quota amounts, equipment prices, how many wrecks a player needs) is
+// (tithe amounts, equipment prices, how many wrecks a player needs) is
 // calibrated against these numbers, so they are pinned by tests.
 
 import { moraleMultiplier } from '../wreck/morale'
@@ -9,7 +9,7 @@ import {
   effectiveDensity,
   MIN_TASK_SIZE,
 } from './types'
-import type { ExtractionTier, SpiceField, TroopGroup } from './types'
+import type { ExtractionTier, GlassField, TroopGroup } from './types'
 
 /** Reference crew size; larger crews scale up, smaller down, both clamped. */
 const REFERENCE_SIZE = 30
@@ -24,12 +24,12 @@ export interface HarvestInputs {
   tier: ExtractionTier
   density: number
   size: number
-  spiceSkill: number
+  glassSkill: number
   morale: number
 }
 
 /**
- * Spice per day for one crew.
+ * Glass per day for one crew.
  *
  *   yield = E x (density/60) x clamp(size/30, 0.3, 2) x (0.5 + skill/100) x M
  *
@@ -37,7 +37,7 @@ export interface HarvestInputs {
  * not useless, which keeps an early-game player from being unable to start.
  */
 export function harvestYield(inputs: HarvestInputs): number {
-  const { tier, density, size, spiceSkill, morale } = inputs
+  const { tier, density, size, glassSkill, morale } = inputs
 
   if (size < MIN_TASK_SIZE) return 0
   if (density <= 0) return 0
@@ -48,15 +48,15 @@ export function harvestYield(inputs: HarvestInputs): number {
     SIZE_SCALE_MIN,
     Math.min(SIZE_SCALE_MAX, size / REFERENCE_SIZE),
   )
-  const skillFactor = 0.5 + Math.max(0, spiceSkill) / 100
+  const skillFactor = 0.5 + Math.max(0, glassSkill) / 100
 
   return extraction * densityFactor * sizeFactor * skillFactor * moraleMultiplier(morale)
 }
 
 export interface HarvestOutcome {
-  /** Spice actually extracted — never more than the field still holds. */
+  /** Glass actually extracted — never more than the field still holds. */
   extracted: number
-  field: SpiceField
+  field: GlassField
 }
 
 /**
@@ -67,7 +67,7 @@ export interface HarvestOutcome {
  */
 export function harvestDay(
   group: TroopGroup,
-  field: SpiceField,
+  field: GlassField,
   tier: ExtractionTier,
 ): HarvestOutcome {
   if (group.changeoverDaysLeft > 0) return { extracted: 0, field }
@@ -77,7 +77,7 @@ export function harvestDay(
     tier,
     density: effectiveDensity(field),
     size: group.size,
-    spiceSkill: group.skills.spice,
+    glassSkill: group.skills.glass,
     morale: group.morale,
   })
 
@@ -87,7 +87,7 @@ export function harvestDay(
 
   // Because effective density tapers with remaining/capacity, yield approaches
   // zero asymptotically and a field would never actually exhaust — it would
-  // trickle spice forever. Sweep up the last dregs so a worked-out field
+  // trickle glass forever. Sweep up the last dregs so a worked-out field
   // genuinely ends, and the player has to go find another one.
   if (remaining > 0 && remaining < EXHAUSTION_THRESHOLD) {
     return {

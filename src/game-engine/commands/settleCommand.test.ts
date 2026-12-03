@@ -7,12 +7,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { runSettleCommand } from './settleCommand'
 import { world, setWorld, createInitialState } from '../GameState'
-import { buildPendingSettlement, AUTO_SHIP_UNLOCKED_FLAG } from '../quota/settlement'
+import { buildPendingSettlement, AUTO_SHIP_UNLOCKED_FLAG } from '../tithe/settlement'
 
 function withPendingSettlement(stock: number): void {
   const state = createInitialState()
-  state.player.spice = stock
-  state.pendingSettlement = buildPendingSettlement(state.quota, stock)
+  state.player.glass = stock
+  state.pendingSettlement = buildPendingSettlement(state.tithe, stock)
   setWorld(state)
 }
 
@@ -26,19 +26,19 @@ describe('runSettleCommand', () => {
     expect(outcome).toEqual({ ok: false, reason: 'no-pending-settlement' })
   })
 
-  it('applies a full payment exactly once: deducts spice, clears the decision, advances the deadline', () => {
+  it('applies a full payment exactly once: deducts glass, clears the decision, advances the deadline', () => {
     withPendingSettlement(200) // amount 90, so full payment is affordable
     const dueBefore = world.pendingSettlement!.amountDue
-    const cycleBefore = world.quota.cycleIndex
-    const dueDayBefore = world.quota.nextDueDay
+    const cycleBefore = world.tithe.cycleIndex
+    const dueDayBefore = world.tithe.nextDueDay
 
     const outcome = runSettleCommand(dueBefore)
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.player.spice).toBe(200 - dueBefore)
+    expect(world.player.glass).toBe(200 - dueBefore)
     expect(world.pendingSettlement).toBeNull()
-    expect(world.quota.cycleIndex).toBe(cycleBefore + 1)
-    expect(world.quota.nextDueDay).toBeGreaterThan(dueDayBefore)
+    expect(world.tithe.cycleIndex).toBe(cycleBefore + 1)
+    expect(world.tithe.nextDueDay).toBeGreaterThan(dueDayBefore)
   })
 
   it('unlocks auto-shipment on the first completed settlement', () => {
@@ -54,14 +54,14 @@ describe('runSettleCommand', () => {
     withPendingSettlement(200)
     const first = runSettleCommand(90)
     expect(first.ok).toBe(true)
-    const spiceAfterFirst = world.player.spice
-    const cycleAfterFirst = world.quota.cycleIndex
+    const glassAfterFirst = world.player.glass
+    const cycleAfterFirst = world.tithe.cycleIndex
 
     const second = runSettleCommand(90)
 
     expect(second).toEqual({ ok: false, reason: 'no-pending-settlement' })
-    expect(world.player.spice).toBe(spiceAfterFirst)
-    expect(world.quota.cycleIndex).toBe(cycleAfterFirst)
+    expect(world.player.glass).toBe(glassAfterFirst)
+    expect(world.tithe.cycleIndex).toBe(cycleAfterFirst)
   })
 
   it('refuses a negative amount without mutating the pending decision', () => {
@@ -71,7 +71,7 @@ describe('runSettleCommand', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'amount-negative' })
     expect(world.pendingSettlement).not.toBeNull()
-    expect(world.player.spice).toBe(200)
+    expect(world.player.glass).toBe(200)
   })
 
   it('refuses an amount beyond the legal range without mutating anything', () => {
@@ -81,20 +81,20 @@ describe('runSettleCommand', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'amount-exceeds-available' })
     expect(world.pendingSettlement).not.toBeNull()
-    expect(world.player.spice).toBe(50)
+    expect(world.player.glass).toBe(50)
   })
 
   it('assigns loss_patience as the settle command, not the day boundary, when payment empties patience', () => {
     const state = createInitialState()
-    state.quota.patience = 1
-    state.player.spice = 0
-    state.pendingSettlement = buildPendingSettlement(state.quota, 0)
+    state.tithe.patience = 1
+    state.player.glass = 0
+    state.pendingSettlement = buildPendingSettlement(state.tithe, 0)
     setWorld(state)
 
     const outcome = runSettleCommand(0) // 'short' band -> patience 1 -> 0
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.quota.patience).toBe(0)
+    expect(world.tithe.patience).toBe(0)
     expect(world.ending).toBe('loss_patience')
     expect(world.goalAchieved).toBe(true)
     expect(world.pendingSettlement).toBeNull()

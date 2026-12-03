@@ -10,8 +10,8 @@
 // income at all", so that bootstrap lives inside the shortfall tier rather
 // than as a separate special case.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
-import { STARTING_PATIENCE } from '../../quota/quota'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
+import { STARTING_PATIENCE } from '../../tithe/tithe'
 import {
   canPledgeNow, canGiftNow, idleCrewsHere, threatenedPledges, fullAvailable, travelToward,
   bestPledgeTarget,
@@ -67,7 +67,7 @@ export const reactiveAgent: Agent = {
     }
 
     // Tier 3: patience loss — protect a threatened pledge.
-    if (view.quota.patience < STARTING_PATIENCE) {
+    if (view.tithe.patience < STARTING_PATIENCE) {
       const threatened = threatenedPledges(view, THREAT_MARGIN)
       if (threatened.length > 0) {
         const t = travelToward(view, threatened[0].villageId)
@@ -85,7 +85,7 @@ export const reactiveAgent: Agent = {
       if (target.loyalty >= PLEDGE_THRESHOLD && canPledgeNow(view, target.villageId)) {
         return { kind: 'pledge', villageId: target.villageId }
       }
-      if (canGiftNow(view, target.villageId) && view.player.spice >= GIFT_SPICE_COST) {
+      if (canGiftNow(view, target.villageId) && view.player.glass >= GIFT_GLASS_COST) {
         return { kind: 'gift', villageId: target.villageId }
       }
     }

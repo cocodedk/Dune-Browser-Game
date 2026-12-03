@@ -28,8 +28,8 @@ export function isVictory(ending: EndingId | null): boolean {
 
 export interface ActWorldView {
   act: ActId
-  /** Quota cycles fully paid. */
-  quotasPaid: number
+  /** Tithe cycles fully paid. */
+  tithesPaid: number
   pledgedCount: number
   charisma: number
   patience: number
@@ -53,7 +53,7 @@ export function evaluateEnding(view: ActWorldView): EndingId | null {
   if (view.patience <= 0) return 'loss_patience'
   if (!view.palaceHeld) return 'loss_palace'
   // Only a loss once the player has actually had something to lose.
-  if (view.pledgedCount === 0 && view.quotasPaid > 0) return 'loss_abandoned'
+  if (view.pledgedCount === 0 && view.tithesPaid > 0) return 'loss_abandoned'
 
   if (view.act === 'act4') {
     if (view.greenRegions >= 3 && view.averagePledgedLoyalty >= 80) return 'win_ecology'
@@ -67,8 +67,8 @@ export function evaluateActTransition(view: ActWorldView): ActId | null {
   switch (view.act) {
     case 'act1':
       // Three tributes paid and three wrecks sworn — the player has proved
-      // they can run a spice operation before the story widens.
-      return view.quotasPaid >= 3 && view.pledgedCount >= 3 ? 'act2' : null
+      // they can run a glass operation before the story widens.
+      return view.tithesPaid >= 3 && view.pledgedCount >= 3 ? 'act2' : null
 
     case 'act2':
       return view.raidsRepelled >= 2 &&
@@ -119,8 +119,8 @@ export function actNumber(act: ActId): number {
   }
 }
 
-/** Quota multiplier applied on entering an act — the escalation curve. */
-export function actQuotaMultiplier(act: ActId): number {
+/** Tithe multiplier applied on entering an act — the escalation curve. */
+export function actTitheMultiplier(act: ActId): number {
   switch (act) {
     case 'act1': return 1
     case 'act2': return 1

@@ -5,7 +5,7 @@
 
 import { SOURCE_WIDTH } from '../../data/mapSize'
 import { advanceStorm, STORM_RADIUS, type Storm } from './storms'
-import type { SpiceField } from '../troops/types'
+import type { GlassField } from '../troops/types'
 
 export interface Point {
   x: number
@@ -26,7 +26,7 @@ export const STORM_FIELD_DAYS = 6
  */
 export const STORM_FIELD_DENSITY = 67
 
-/** Capacity per point of density, as every authored field (data/spiceFields.ts). */
+/** Capacity per point of density, as every authored field (data/glassFields.ts). */
 export const FIELD_CAPACITY_PER_DENSITY = 8
 
 /**
@@ -99,15 +99,15 @@ function nearestId(point: Point, places: readonly { id: string; position: Point 
  * the nearest place. `places` are the villages, whose ids are region ids.
  */
 export function stormFieldsDay(
-  fields: readonly SpiceField[],
+  fields: readonly GlassField[],
   storms: readonly Storm[],
   places: readonly { id: string; position: Point }[],
   day: number,
-): { fields: SpiceField[]; added: SpiceField[] } {
+): { fields: GlassField[]; added: GlassField[] } {
   const faded = fields.map(f => f.bornDay === undefined
     ? f
     : { ...f, remaining: Math.min(f.remaining, f.capacity * stormFieldStrength(f.bornDay, day)) })
-  const added: SpiceField[] = []
+  const added: GlassField[] = []
   for (const storm of storms) {
     const position = glassDrop(storm)
     if (!position) continue

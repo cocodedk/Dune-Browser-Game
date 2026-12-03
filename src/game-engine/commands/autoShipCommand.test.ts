@@ -7,7 +7,7 @@ import { runSetAutoShipCommand } from './autoShipCommand'
 import { world, setWorld, createInitialState } from '../GameState'
 import {
   AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG, AUTO_SHIP_AMOUNT_FLAG,
-} from '../quota/settlement'
+} from '../tithe/settlement'
 
 describe('runSetAutoShipCommand', () => {
   beforeEach(() => {

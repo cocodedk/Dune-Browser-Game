@@ -1,27 +1,27 @@
-// src/game-engine/quota/settlement.ts
+// src/game-engine/tithe/settlement.ts
 // PURE pending-settlement construction and amount validation — the data side
 // of docs/PRD/game-completion/02-runtime-consolidation.md "Tribute" and
 // 03-opening-experience.md Beat 7's settlement modal. No world, no mutation:
 // dayRunner.ts (creation) and commands/settleCommand.ts (validation) are the
 // mutation layers that call these against live state.
 
-import { PARTIAL_PAYMENT_FRACTION, ARREARS_SURCHARGE, totalDue } from './quota'
-import type { QuotaState, PendingSettlement, PaymentBand } from './quota'
+import { PARTIAL_PAYMENT_FRACTION, ARREARS_SURCHARGE, totalDue } from './tithe'
+import type { TitheState, PendingSettlement, PaymentBand } from './tithe'
 
 /**
  * Build the pending decision for a deadline that has just come due.
  *
  * Every field is a snapshot at THIS moment — `stock` in particular, not a
- * live read of `player.spice` — so reload-safety (02's `settlement-reload`
- * fixture) holds even if something else could change spice while paused:
+ * live read of `player.glass` — so reload-safety (02's `settlement-reload`
+ * fixture) holds even if something else could change glass while paused:
  * the decision the player sees is the one taken at the deadline, not
  * whatever the balance happens to be when they next look.
  */
-export function buildPendingSettlement(quota: QuotaState, stock: number): PendingSettlement {
-  const due = totalDue(quota)
+export function buildPendingSettlement(tithe: TitheState, stock: number): PendingSettlement {
+  const due = totalDue(tithe)
   return {
-    cycleIndex: quota.cycleIndex,
-    dueDay: quota.nextDueDay,
+    cycleIndex: tithe.cycleIndex,
+    dueDay: tithe.nextDueDay,
     amountDue: due,
     stock,
     minPartialPayment: Math.round(due * PARTIAL_PAYMENT_FRACTION),
@@ -41,7 +41,7 @@ export type SettleAmountRefusal = 'amount-negative' | 'amount-exceeds-available'
  * Legal-range check for a candidate settle amount. `Number.isNaN` guards NaN
  * explicitly — `NaN < min` and `NaN > max` are both false, so without this
  * check a NaN amount would silently pass both range comparisons and flow
- * into settleQuota's arithmetic. Infinity/-Infinity need no special case:
+ * into settleTithe's arithmetic. Infinity/-Infinity need no special case:
  * the ordinary comparisons below already route them to the correct refusal.
  */
 export function validateSettleAmount(
@@ -56,7 +56,7 @@ export function validateSettleAmount(
 
 /**
  * Auto-shipment flags, stored in `world.flags` (dotted-key story state,
- * types.ts) rather than typed WorldState fields — the same mechanism quota
+ * types.ts) rather than typed WorldState fields — the same mechanism tithe
  * cycle/patience/arrears already mirror through. "Unlocked" flips true on
  * the FIRST completed settlement of any band, ever (02 "Tribute": auto-
  * shipment is "unavailable before the first settlement tutorial"). "Enabled"

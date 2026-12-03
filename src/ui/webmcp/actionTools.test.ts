@@ -12,7 +12,7 @@ import { currentNode } from '../../game-engine/DialogueSystem'
 import { travelCheckTo } from '../../game-engine/TravelSystem'
 import { dispatchPick } from '../../runtime/pickDispatch'
 import { INITIAL_CHARACTERS } from '../../data/characters'
-import { buildPendingSettlement } from '../../game-engine/quota/settlement'
+import { buildPendingSettlement } from '../../game-engine/tithe/settlement'
 import type { DialogueNode } from '../../types'
 import {
   ACTION_TOOL_NAMES, NO_CONVERSATION, NO_SUCH_REPLY, SPEED_NOT_OFFERED, TITHE_HOLDS_CLOCK,
@@ -91,7 +91,7 @@ describe('WebMCP action tools', () => {
   })
 
   it('set_speed refuses while the tribute decision holds the clock', () => {
-    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    world.pendingSettlement = buildPendingSettlement(world.tithe, world.player.glass)
     expect(setSpeed({ speed: 2 })).toEqual({ ok: false, reason: TITHE_HOLDS_CLOCK })
     expect(emit).not.toHaveBeenCalled()
   })

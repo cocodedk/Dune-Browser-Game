@@ -16,7 +16,7 @@ import { runAssignCrewCommand } from './assignCrewCommand'
 import { runSettleCommand } from './settleCommand'
 import { giftPlayerWreck } from '../WreckVisitSystem'
 import { pledgedCount } from '../wreck/assignTask'
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../wreck/loyalty'
 import { DAY_SECONDS } from '../TimeSystem'
 import { BRIEFING_COMPLETE_FLAG, OPENING_COMPLETE_FLAG } from '../acts/openingObjectives'
 
@@ -48,7 +48,7 @@ describe('opening-reserve-line: pledge Red Wall, harvest, keep the reserve, sett
     setWorld(state)
     initLoop()
 
-    const startingSpice = world.player.spice // 60 — "keep the reserve": never spent on a gift
+    const startingGlass = world.player.glass // 60 — "keep the reserve": never spent on a gift
 
     expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
     expect(pledgedCount(world.wrecks)).toBe(1) // no second pledge — "less capacity"
@@ -59,12 +59,12 @@ describe('opening-reserve-line: pledge Red Wall, harvest, keep the reserve, sett
     for (let d = 0; d <= 12; d++) advanceToDay(d)
 
     expect(world.pendingSettlement).not.toBeNull()
-    expect(world.player.spice).toBeGreaterThanOrEqual(startingSpice) // reserve intact, harvest only adds
+    expect(world.player.glass).toBeGreaterThanOrEqual(startingGlass) // reserve intact, harvest only adds
     // Measured (not assumed): one crew from day 0 on the denser terns_keel_pan
     // field lands in the FULL band by day 12 — at or above the 90 due. Pre-
     // WP04-chunk-W4e this fixture measured 78.89 (PARTIAL) — see this
     // file's own git history and progress.md's round record. Round 1 (data/
-    // troopGroups.ts's MIN_PLEDGE_CREW_SIZE 15->30 plus data/spiceFields.ts's
+    // troopGroups.ts's MIN_PLEDGE_CREW_SIZE 15->30 plus data/glassFields.ts's
     // density raise) brought it to 123.97; round 2 (floor 30->40, both
     // field densities to the authored ceiling, EXTRACTION_RATE.hand 6->7 —
     // needed to clear the recovery probe, T3) raises it further to 157.33 —
@@ -98,12 +98,12 @@ describe('opening-invest-line: pledge Red Wall, gift and pledge Tabr, both crews
     runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan')
 
     world.player.location = 'saint_ebba' // Tabr seeds at loyalty 45 (data/wrecks.ts) — needs a gift
-    const spiceBeforeGifts = world.player.spice
+    const glassBeforeGifts = world.player.glass
     expect(giftPlayerWreck('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
     expect(giftPlayerWreck('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
     // "Both costs visible before Q1" — the engine-level half of that: the
-    // gift's cost has already left player.spice by the time of the pledge.
-    expect(world.player.spice).toBe(spiceBeforeGifts - 2 * GIFT_SPICE_COST)
+    // gift's cost has already left player.glass by the time of the pledge.
+    expect(world.player.glass).toBe(glassBeforeGifts - 2 * GIFT_GLASS_COST)
     const tabr = world.wrecks.find(s => s.villageId === 'saint_ebba')!
     expect(tabr.loyalty).toBeGreaterThanOrEqual(PLEDGE_THRESHOLD)
 

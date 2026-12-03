@@ -2,9 +2,9 @@ import type { WorldState, Village, Region, Difficulty } from '../types';
 import { INITIAL_VILLAGES } from '../data/villages';
 import { INITIAL_WRECKS } from '../data/wrecks';
 import regionsData from '../data/regions.json';
-import { createQuotaState } from './quota/quota';
+import { createTitheState } from './tithe/tithe';
 import { getDifficultyConfig } from './difficulty';
-import { INITIAL_SPICE_FIELDS } from '../data/spiceFields';
+import { INITIAL_GLASS_FIELDS } from '../data/glassFields';
 import { INITIAL_FORTS } from '../data/forts';
 import { generateSites } from './desert/sites';
 import { actNumber } from './acts/transitions';
@@ -25,8 +25,8 @@ export let world: WorldState = createInitialState();
 /**
  * The canonical campaign opening (docs/PRD/game-completion/00-index.md
  * "Opening state"; 02-runtime-consolidation.md "Crew lifecycle"): Arrakeen,
- * day 0, 60 spice (a deliberate change from the prior 0), no pledged
- * wrecks, no operational crew before the first pledge, and Q1 of 90 spice
+ * day 0, 60 glass (a deliberate change from the prior 0), no pledged
+ * wrecks, no operational crew before the first pledge, and Q1 of 90 glass
  * due day 12 on Normal. `seed` drives the campaign's single seeded RNG —
  * never Date.now() or Math.random() — so a production caller can pass one
  * from outside once that wiring exists; every call site not yet doing so
@@ -34,9 +34,9 @@ export let world: WorldState = createInitialState();
  *
  * `difficulty` (03-opening-experience.md "Title and run setup": "Difficulty
  * is written once into campaign state") is this function's ONE write site —
- * see difficulty.ts's DIFFICULTY_CONFIG. It also drives the seeded quota
+ * see difficulty.ts's DIFFICULTY_CONFIG. It also drives the seeded tithe
  * multiplier below, so Q1 is genuinely 68 on Easy / 90 on Normal / 117 on
- * Hard from the first frame (createQuotaState rounds 90 * quotaMultiplier),
+ * Hard from the first frame (createTitheState rounds 90 * titheMultiplier),
  * not merely a label applied after the fact —
  * see the New Campaign setup panel (ui/title/NewCampaignPanel.tsx), the
  * chunk that made this a real constructor parameter instead of a post-hoc
@@ -52,7 +52,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
       state: 'idle',
       travelTarget: null,
       arrivalTime: 0,
-      spice: 60,
+      glass: 60,
     },
     dialogue: null,
     events: [],
@@ -76,13 +76,13 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     // well as written on transition, or every act-gated conversation would be
     // unreadable until the story first turned. See actNumber in acts/transitions.
     flags: { act: actNumber('act1') },
-    quota: createQuotaState(getDifficultyConfig(difficulty).quotaMultiplier),
+    tithe: createTitheState(getDifficultyConfig(difficulty).titheMultiplier),
     pendingSettlement: null,
     // No operational crew before the first pledge (02-runtime-consolidation.md
     // "Crew lifecycle"; 00-index.md "Opening state"). The first valid pledge
     // creates exactly one — see WreckSystem's pledge chain.
     troopGroups: [],
-    spiceFields: INITIAL_SPICE_FIELDS.map(f => ({ ...f })),
+    glassFields: INITIAL_GLASS_FIELDS.map(f => ({ ...f })),
     equipment: [],
     charisma: 20,
     act: 'act1',

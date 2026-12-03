@@ -15,8 +15,8 @@
 
 import { world } from '../GameState'
 import { currentDay } from '../TimeSystem'
-import { totalDue, daysRemaining } from '../quota/quota'
-import { projectIncome } from '../quota/projection'
+import { totalDue, daysRemaining } from '../tithe/tithe'
+import { projectIncome } from '../tithe/projection'
 import { travelCheckTo } from '../TravelSystem'
 import { currentNode } from '../DialogueSystem'
 import { activeOpeningObjective } from '../acts/openingObjectives'
@@ -25,7 +25,7 @@ import type { VisibleState, VisibleDialogue } from './visibleTypes'
 
 /** The player-visible view of the live singleton `world` — see module header. */
 export function visibleState(): VisibleState {
-  const due = totalDue(world.quota)
+  const due = totalDue(world.tithe)
   const day = currentDay()
 
   return {
@@ -34,24 +34,24 @@ export function visibleState(): VisibleState {
     player: {
       location: world.player.location,
       state: world.player.state,
-      spice: world.player.spice,
+      glass: world.player.glass,
       charisma: world.charisma,
     },
     activeObjective: activeOpeningObjective(world),
     pendingSettlement: world.pendingSettlement,
     projection: projectIncome({
       groups: world.troopGroups,
-      fields: world.spiceFields,
+      fields: world.glassFields,
       equipment: world.equipment,
-      daysRemaining: daysRemaining(world.quota, day),
-      currentStock: world.player.spice,
+      daysRemaining: daysRemaining(world.tithe, day),
+      currentStock: world.player.glass,
       amountDue: due,
     }),
-    quota: {
-      patience: world.quota.patience,
-      arrears: world.quota.arrears,
+    tithe: {
+      patience: world.tithe.patience,
+      arrears: world.tithe.arrears,
       amountDue: due,
-      daysRemaining: daysRemaining(world.quota, day),
+      daysRemaining: daysRemaining(world.tithe, day),
     },
     equipment: world.equipment.map(e => ({ id: e.id, kind: e.kind, groupId: e.groupId })),
     crews: world.troopGroups.map(g => ({
@@ -79,7 +79,7 @@ export function visibleState(): VisibleState {
     recommendedFieldId: locationId => {
       const village = world.villages.find(v => v.id === locationId)
       if (!village) return null
-      return recommendedField(village.position, world.spiceFields)?.id ?? null
+      return recommendedField(village.position, world.glassFields)?.id ?? null
     },
   }
 }
