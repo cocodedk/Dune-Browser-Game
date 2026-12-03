@@ -32,7 +32,7 @@ import { is2DView } from './ui/viewFlag'
 const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
 const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
 
-/** ?view=2d swaps the 3D renderer for the plain 2D map. */
+/** The plain 2D map by default; ?view=3d opens the old 3D renderer (S27). */
 const GameContainer = is2DView(window.location.search) ? Map2DContainer : ThreeContainer
 
 /**

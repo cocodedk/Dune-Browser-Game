@@ -96,7 +96,7 @@ npm run build
 npm run test:unit
 npm test
 npx playwright test --project=chromium
-npx playwright test --project=view-2d
+npx playwright test --project=view-3d
 npm run test:play
 
 # scaffold a new asset workshop — not part of the verification gate above
@@ -123,9 +123,9 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview`, every spec twice: the
-  `chromium` project as each spec opens the game, and the `view-2d` project, which enters the
-  game with `?view=2d` (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`; the title screen is
-  the same in both views). `--project=<name>` runs one
+  `chromium` project on the default 2D view, and the `view-3d` project, which enters the
+  game with `?view=3d` until S28 removes the 3D path (`e2e/helpers.ts`: `enterGameFromTitle`,
+  `projectUrl`; the title screen is the same in both views). `--project=<name>` runs one
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too

@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { VIEW_2D_PROJECT } from './e2e/viewProject'
+import { VIEW_3D_PROJECT } from './e2e/viewProject'
 
 // Keep the loopback address off any HTTP proxy.
 //
@@ -58,14 +58,16 @@ export default defineConfig({
   projects: [
     {
       // launchOptions inherit from the top-level `use` block above — do not
-      // re-spread devices here or the GPU args get clobbered.
+      // re-spread devices here or the GPU args get clobbered. Runs the
+      // app's default view, 2D (Saltglass S27).
       name: 'chromium',
       use: { headless: true },
     },
     {
-      // Saltglass S17: every spec again with ?view=2d, appended by
-      // e2e/helpers.ts's enterGameFromTitle and projectUrl.
-      name: VIEW_2D_PROJECT,
+      // Saltglass S27: every spec again with ?view=3d, appended by
+      // e2e/helpers.ts's enterGameFromTitle and projectUrl, until S28
+      // removes the 3D path.
+      name: VIEW_3D_PROJECT,
       use: { headless: true },
     },
   ],

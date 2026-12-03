@@ -23,10 +23,11 @@ describe('hintFor', () => {
 })
 
 describe('is2DView', () => {
-  it('reads ?view=2d and nothing else', () => {
+  it('is the default; only ?view=3d opens the 3D view', () => {
+    expect(is2DView('')).toBe(true)
     expect(is2DView('?view=2d')).toBe(true)
-    expect(is2DView('?seed=4&view=2d')).toBe(true)
+    expect(is2DView('?seed=4')).toBe(true)
     expect(is2DView('?view=3d')).toBe(false)
-    expect(is2DView('')).toBe(false)
+    expect(is2DView('?seed=4&view=3d')).toBe(false)
   })
 })
