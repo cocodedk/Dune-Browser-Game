@@ -63,8 +63,8 @@ export default function DestinationList() {
             }}
           >
             <div style={styles.rowHead}>
-              <span style={styles.name}>{v.name}{isObjective ? ' ★' : ''}</span>
-              <span style={styles.reason}>
+              <span style={{ ...styles.name, ...(check.ok ? {} : styles.nameDisabled) }}>{v.name}{isObjective ? ' ★' : ''}</span>
+              <span style={styles.reason} data-testid="destination-note">
                 {check.ok ? `${check.durationSeconds} sec away` : rejectionMessage(check.reason)}
               </span>
             </div>
@@ -92,7 +92,9 @@ const styles = {
     cursor: 'pointer' as const,
     ...divider,
   },
-  rowDisabled: { cursor: 'not-allowed' as const, opacity: 0.55 },
+  rowDisabled: { cursor: 'not-allowed' as const },
+  // Saltglass S135: only the name dims, so the reason why stays readable.
+  nameDisabled: { opacity: 0.55 },
   rowObjective: { background: 'rgba(212,160,23,0.08)' },
   // Saltglass S129: the name never wraps, and a long refusal drops onto its
   // own line instead of squeezing the name into a column beside it.
@@ -101,6 +103,6 @@ const styles = {
     alignItems: 'baseline', columnGap: space.sm,
   },
   name: { ...typo.value, fontWeight: 600 as const, whiteSpace: 'nowrap' as const },
-  reason: { ...typo.note, fontStyle: 'normal' as const, marginLeft: 'auto' },
+  reason: { ...typo.readable, marginLeft: 'auto' },
   residents: { ...typo.note, marginTop: 2 },
 }

@@ -20,7 +20,7 @@
 import { useGameStore } from './store'
 import { completedOpeningObjectives } from '../game-engine/acts/openingObjectives'
 import { OBJECTIVE_COPY } from './objectiveCopy'
-import { palette } from './theme'
+import { type, textPlate } from './theme'
 
 export default function ObjectivePanel() {
   // NOT `useGameStore(s => s.world)` — see CoachMark.tsx:52-61 for why a
@@ -34,7 +34,7 @@ export default function ObjectivePanel() {
   if (history.length === 0) return null
 
   return (
-    <div style={styles.box}>
+    <div style={styles.box} data-testid="step-checklist">
       {history.map(r => (
         <div key={r.id} style={styles.historyItem}>✓ {OBJECTIVE_COPY[r.id].title}</div>
       ))}
@@ -42,13 +42,7 @@ export default function ObjectivePanel() {
   )
 }
 
-/** Tight opaque halo plus a wide soft one — legible over sand or sky. */
-const HALO = [
-  '0 0 2px rgba(8,5,2,0.95)',
-  '0 1px 3px rgba(8,5,2,0.9)',
-  '0 2px 12px rgba(8,5,2,0.75)',
-].join(', ')
-
+// Saltglass S135: the list sits on a dark plate; dark text on sand was unreadable.
 const styles = {
   box: {
     position: 'absolute' as const,
@@ -59,6 +53,7 @@ const styles = {
     flexDirection: 'column' as const,
     gap: 2,
     pointerEvents: 'none' as const,
+    ...textPlate,
   },
-  historyItem: { color: palette.textFaint, fontSize: 10, textShadow: HALO },
+  historyItem: type.readable,
 }

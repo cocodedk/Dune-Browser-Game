@@ -27,10 +27,10 @@ const MAP_BOTTOM_RESERVE_PX = 90
 
 /**
  * The completed-step list's floor (ObjectivePanel.tsx: top 72px, at most six
- * 16px rows) plus a marker's radius. On a short window the banner, whose top
- * is 10vh, ends above it.
+ * 20px rows of body text on a 6px plate, S135) plus a marker's radius. On a
+ * short window the banner, whose top is 10vh, ends above it.
  */
-const STEP_LIST_FLOOR_PX = 180
+const STEP_LIST_FLOOR_PX = 210
 
 /** The top of the area places are drawn in, on a canvas `height` pixels tall. */
 function mapTopPx(height: number): number {
