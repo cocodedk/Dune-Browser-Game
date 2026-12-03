@@ -8,7 +8,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'sietch',
     discovered: true,
     regionId: 'hagg',
-    name: 'Hagg',
+    name: 'The Morrow',
     position: { x: 130, y: 80 },
     population: 320,
     spice: 8,
@@ -22,7 +22,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'palace',
     discovered: true,
     regionId: 'arrakeen',
-    name: 'Arrakeen',
+    name: 'Port Lumen',
     position: { x: 430, y: 120 },
     population: 800,
     spice: 5,
@@ -36,7 +36,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'station',
     discovered: false,
     regionId: 'imperial_basin',
-    name: 'Imperial Basin',
+    name: 'Pale Cistern',
     position: { x: 700, y: 100 },
     population: 1200,
     spice: 15,
@@ -50,7 +50,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'sietch',
     discovered: true,
     regionId: 'red_wall_sietch',
-    name: 'Red Wall Sietch',
+    name: "The Tern's Keel",
     position: { x: 70, y: 240 },
     population: 280,
     spice: 4,
@@ -67,13 +67,13 @@ export const INITIAL_VILLAGES: Village[] = [
     // production writer that discovers a location is prospecting's sietch
     // find — which itself refuses without an ornithopter bought at this
     // market. Seeded hidden, that is a closed loop: fifteen locations,
-    // Wind Pass among them, were permanently unreachable (user report,
+    // Sixth Bell among them, were permanently unreachable (user report,
     // 2026-08-16). A Duke knows where the smugglers deal; what he does not
     // know is where the Fremen hide. Entering it is still required to trade
     // — see acts/openingDisclosure.ts's marketDisclosed.
     discovered: true,
     regionId: 'tsimpo',
-    name: 'Tsimpo',
+    name: 'Ninefathom',
     position: { x: 380, y: 285 },
     population: 350,
     spice: 7,
@@ -87,7 +87,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'sietch',
     discovered: true,
     regionId: 'sietch_tabr',
-    name: 'Sietch Tabr',
+    name: 'Saint Ebba',
     position: { x: 140, y: 390 },
     population: 450,
     spice: 10,
@@ -100,14 +100,14 @@ export const INITIAL_VILLAGES: Village[] = [
     id: 'carthag',
     kind: 'fort',
     // W3a (03-opening-experience.md "Starting contract"): known destinations
-    // at new-campaign are Arrakeen, Red Wall Sietch and Sietch Tabr only,
-    // plus Hagg as the sole waypoint their routes require (see
-    // regionAdjacency.ts — Arrakeen and Red Wall are not directly adjacent).
-    // Carthag is not on any opening route; discovery now comes later, the
+    // at new-campaign are Port Lumen, The Tern's Keel and Saint Ebba only,
+    // plus The Morrow as the sole waypoint their routes require (see
+    // regionAdjacency.ts — Port Lumen and the Tern's Keel are not directly adjacent).
+    // Cinderhold is not on any opening route; discovery now comes later, the
     // same way every other non-opening location already worked.
     discovered: false,
     regionId: 'carthag',
-    name: 'Carthag',
+    name: 'Cinderhold',
     position: { x: 640, y: 350 },
     population: 600,
     spice: 2,
@@ -121,7 +121,7 @@ export const INITIAL_VILLAGES: Village[] = [
     kind: 'field_camp',
     discovered: false,
     regionId: 'cielago_depression',
-    name: 'Cielago Depression',
+    name: 'Rakehold',
     position: { x: 520, y: 460 },
     population: 180,
     spice: 20,

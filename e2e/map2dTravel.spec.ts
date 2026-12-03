@@ -7,7 +7,7 @@ import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 // the player marker follows the engine's travel progress, and the trip ends
 // when the engine says the player arrived. `?debug=1` attaches __DUNE__.
 
-/** Hagg is the one place in walking range of Arrakeen at the start. */
+/** The Morrow is the one place in walking range of Port Lumen at the start. */
 const TARGET_ID = 'hagg'
 
 test('?view=2d: pick a reachable village on the map and the player reaches it', async ({ page }) => {

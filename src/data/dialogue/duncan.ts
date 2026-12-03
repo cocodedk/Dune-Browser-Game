@@ -1,5 +1,5 @@
 // src/data/dialogue/duncan.ts
-// Kit Sorrel at Wind Pass. Writing original to this project.
+// Kit Sorrel at Sixth Bell. Writing original to this project.
 //
 // He is the one Atreides the Fremen let inside, which makes him the bridge
 // between the two halves of the cast — and the person who can tell the player
@@ -15,7 +15,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
       'You found me. Good — I was starting to think the household had forgotten ' +
       'where they sent me. I have been three months in the sietches and I have ' +
       'learned one useful thing, which is that everything we were told about ' +
-      'this planet was told to us by people who never left Arrakeen.',
+      'this planet was told to us by people who never left Port Lumen.',
     choices: [
       { id: 'dun_a1', text: 'What did they get wrong?', nextId: 'duncan_wrong' },
       { id: 'dun_a2', text: 'Can the Fremen be brought to us?',
@@ -29,7 +29,7 @@ export const DUNCAN_NODES: DialogueNode[] = [
     text:
       'The numbers. The Imperium counts maybe a few hundred thousand Fremen ' +
       'because that is how many it can see. I have walked through sietches that ' +
-      'are not on any map holding more than Arrakeen does. If you can hold them ' +
+      'are not on any map holding more than Port Lumen does. If you can hold them ' +
       'you do not need the Emperor. That is not a strategy yet. It is an ' +
       'arithmetic problem nobody has done.',
     choices: [

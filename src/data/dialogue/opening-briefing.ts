@@ -28,8 +28,8 @@ export const BRIEFING_NODES: DialogueNode[] = [
       'here to fail where he can watch it happen, and the price of failing ' +
       'starts with the first tribute — spice we have no way to raise ' +
       'ourselves yet. The Fremen have raised it for generations without our ' +
-      'help. Learn what the ledger demands of us, then go earn Red Wall ' +
-      'Sietch’s trust; without them, we dig nothing at all.',
+      'help. Learn what the ledger demands of us, then go earn the trust of ' +
+      'the Tern’s Keel; without them, we dig nothing at all.',
     choices: [
       { id: 'briefing_understand', text: 'Then I should understand the numbers first.', nextId: 'briefing_ack_practical' },
       { id: 'briefing_doubt', text: 'The Fremen won’t simply hand it to us.', nextId: 'briefing_ack_skeptical' },

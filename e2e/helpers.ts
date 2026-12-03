@@ -115,7 +115,7 @@ export async function clickButton(page: Page, text: string, exact = true, nth = 
 }
 
 /**
- * Walks Beats 3-5 for real through production UI: travel Arrakeen -> Hagg
+ * Walks Beats 3-5 for real through production UI: travel Port Lumen -> The Morrow
  * -> Red Wall, Beat 4's auto-opened trust dialogue (transaction branch),
  * pledge confirm, and the first crew's harvest order — the common prefix
  * opening2.spec.ts and opening3.spec.ts (chunk W3e) both need, extracted
@@ -124,10 +124,10 @@ export async function clickButton(page: Page, text: string, exact = true, nth = 
  * and the page was entered with `?debug=1`.
  */
 export async function reachFirstCrew(page: Page): Promise<void> {
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
 
-  const redWallAtHagg = page.getByRole('button', { name: /Red Wall Sietch/ })
+  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
 

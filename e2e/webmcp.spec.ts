@@ -12,7 +12,7 @@ const TOOLS = [
   'pause', 'select_place', 'set_speed', 'speak', 'travel',
 ]
 
-/** Long enough for the real-time trip from Arrakeen to Hagg. */
+/** Long enough for the real-time trip from Port Lumen to The Morrow. */
 const TRIP_TIMEOUT_MS = 30000
 
 test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'] } })
@@ -68,7 +68,7 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   expect(here.map(p => p.id)).toEqual(['arrakeen'])
   expect((await callTool(page, 'location_hotspots')).available).toBe(false)
 
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   // The 2D debug handle has no setTime, so the trip runs in real time.
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location', undefined, { timeout: TRIP_TIMEOUT_MS })
   const spots = await callTool(page, 'location_hotspots')

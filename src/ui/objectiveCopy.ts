@@ -31,8 +31,8 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
       'what a crew-less house can and cannot cover before the deadline.',
   },
   'act1.travel_red_wall': {
-    title: 'Travel to Red Wall Sietch',
-    substeps: ['Reachable on foot from Arrakeen, by way of Hagg'],
+    title: "Travel to The Tern's Keel",
+    substeps: ['Reachable on foot from Port Lumen, by way of The Morrow'],
     why: 'Meeting quota needs a working crew, and every crew starts with a ' +
       'sietch that trusts you enough to pledge one.',
   },
@@ -61,7 +61,7 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
     // fixtures, WP03e).
     substeps: [
       'Reserve: keep the field worked, spend nothing further',
-      'Invest: visit Sietch Tabr, build trust, and gain a second crew',
+      'Invest: visit Saint Ebba, build trust, and gain a second crew',
     ],
     why: 'Q1 is due on day 12. Falling short costs patience, not the run ' +
       '— but only if the ledger is watched before the deadline arrives.',

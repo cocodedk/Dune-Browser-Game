@@ -33,7 +33,7 @@ export const REGION_ADJACENCY: Readonly<Record<string, readonly string[]>> = {
   bight_of_cliff: ['old_gap', 'imperial_basin', 'great_flat'],
 
   // The far side. Longitude wraps, so this closes the ring: travelling east
-  // from the Bight or west from Habbanya both eventually arrive here, and the
+  // from the Cormorant or west from Old Ballast both eventually arrive here, and the
   // map stops being a rectangle with edges.
   great_flat: ['bight_of_cliff', 'sihaya_ridge', 'red_chasm'],
   sihaya_ridge: ['great_flat', 'red_chasm', 'gara_kulon'],

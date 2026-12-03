@@ -37,7 +37,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // scene band (src/ui/ObjectiveBanner.tsx). Still exactly one element with
   // this text — opening.spec.ts:47 asserts the same string strictly, and a
   // duplicate in the corner would break it.
-  const banner = page.locator('text=Travel to Red Wall Sietch')
+  const banner = page.locator("text=Travel to The Tern's Keel")
   await expect(banner).toBeVisible()
   const bannerBox = await banner.boundingBox()
   if (!bannerBox) throw new Error('the objective banner has no box')
@@ -48,9 +48,9 @@ test('the objective line and both decision cards sit over the scene, and the ope
 
   // Beats 3-4, walked the ordinary way — the centre card is an addition to
   // this path, never a replacement for it.
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /Red Wall Sietch/ })
+  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
@@ -58,7 +58,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
 
   // The pledge card, bottom of the scene band — the same place the dialogue
   // box just was, deliberately: that is the habit the opening trained.
-  const pledgeFromCentre = page.getByRole('button', { name: 'Pledge Red Wall Sietch', exact: true })
+  const pledgeFromCentre = page.getByRole('button', { name: "Pledge The Tern's Keel", exact: true })
   await expect(pledgeFromCentre).toBeVisible()
   const cardBox = await pledgeFromCentre.boundingBox()
   if (!cardBox) throw new Error('the pledge card has no box')
@@ -67,7 +67,7 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // Pledging FROM the card goes through the same confirmation the sidebar
   // raises (03 Beat 4: "not an unlabelled ownership button") — shared
   // wording, src/ui/confirmCopy.ts.
-  await clickButton(page, 'Pledge Red Wall Sietch')
+  await clickButton(page, "Pledge The Tern's Keel")
   await expect(page.locator('text=/one crew/')).toBeVisible()
   await clickButton(page, 'Pledge')
 
@@ -112,19 +112,19 @@ test('Not yet dismisses the card and leaves the command-column route intact', as
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
 
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  await page.getByRole('button', { name: /Red Wall Sietch/ }).dispatchEvent('click')
+  await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 
-  const pledgeFromCentre = page.getByRole('button', { name: 'Pledge Red Wall Sietch', exact: true })
+  const pledgeFromCentre = page.getByRole('button', { name: "Pledge The Tern's Keel", exact: true })
   await expect(pledgeFromCentre).toBeVisible()
   await clickButton(page, 'Not yet')
   await expect(pledgeFromCentre).toHaveCount(0)
 
   // The panel path is untouched — the same proof opening4's dismissal test
   // makes for coach marks.
-  await expect(page.getByRole('button', { name: /Pledge the Fremen of Red Wall Sietch/ })).toBeEnabled()
+  await expect(page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })).toBeEnabled()
 })

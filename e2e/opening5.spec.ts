@@ -22,14 +22,14 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // Checkpoint 1: act1.travel_red_wall is active — with guidance on this is
   // exactly when the Red Wall row gets a ★ and a "Travel here" mark. The row
   // itself (name, travel time, residents) must still be there and clickable.
-  const redWallAtArrakeen = page.getByRole('button', { name: /Red Wall Sietch/ })
+  const redWallAtArrakeen = page.getByRole('button', { name: /The Tern's Keel/ })
   await expect(redWallAtArrakeen).toBeVisible()
   await expect(redWallAtArrakeen).not.toContainText('★')
   await expect(page.locator('text=Travel here')).toHaveCount(0)
 
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  const redWallAtHagg = page.getByRole('button', { name: /Red Wall Sietch/ })
+  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
 
@@ -43,7 +43,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // discoverability never depended on the mark.
   await expect(page.locator('text=Pledge here')).toHaveCount(0)
   await expect(page.locator('text=Loyalty 60 / need 60')).toBeVisible()
-  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of Red Wall Sietch/ })
+  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })
   await expect(pledgeBtn).toBeEnabled()
 
   // The centre-screen decision card (src/ui/ActionPrompt.tsx) is guidance
@@ -51,7 +51,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // its primary button must be genuinely ABSENT here, not merely hidden.
   // This is exactly where it would offer the pledge with guidance on
   // (e2e/opening11.spec.ts asserts the positive case).
-  await expect(page.getByRole('button', { name: 'Pledge Red Wall Sietch', exact: true }))
+  await expect(page.getByRole('button', { name: "Pledge The Tern's Keel", exact: true }))
     .toHaveCount(0)
 
   await clickButton(page, 'Pledge the Fremen', false)
@@ -66,7 +66,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await clickButton(page, 'Issue order')
 
   // Investment line through to Q1, same balance shape as opening3.spec.ts.
-  const tabrAtRedWall = page.getByRole('button', { name: /Sietch Tabr/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /Saint Ebba/ })
   await tabrAtRedWall.dispatchEvent('click')
   await advanceUntilArrived(page, 'sietch_tabr')
   await expect(page.locator('text=Isra').first()).toBeVisible()

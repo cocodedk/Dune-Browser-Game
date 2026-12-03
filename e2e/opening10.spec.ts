@@ -20,7 +20,7 @@ test('travel is refused while a mandatory dialogue is open, with a visible reaso
 
   // Beat 2 (Thufir's ledger) auto-chained open; Beat 1 already unlocked the
   // destination list (destinationsDisclosed keys on BRIEFING_COMPLETE_FLAG)
-  // — exactly the "Hagg enabled, still mid-Thufir" state the re-check found.
+  // — exactly the "The Morrow enabled, still mid-Thufir" state the re-check found.
   await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await expect(page.locator('text=Known destinations')).toBeVisible()
 
@@ -29,13 +29,13 @@ test('travel is refused while a mandatory dialogue is open, with a visible reaso
   await pauseBtn.click()
   await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true')
 
-  const hagg = page.getByRole('button', { name: /Hagg/ })
+  const hagg = page.getByRole('button', { name: /The Morrow/ })
   await expect(hagg).toBeVisible()
   await expect(hagg).toBeDisabled()
   await expect(hagg).toContainText(/finish this conversation/i)
 
   // Engine-level confirmation, not just the disabled control: the player
-  // never actually left Arrakeen.
+  // never actually left Port Lumen.
   const midPlayer = await page.evaluate(() => window.__DUNE__?.player?.())
   expect(midPlayer?.state).toBe('idle')
   expect(midPlayer?.location).toBe('arrakeen')
@@ -72,7 +72,7 @@ test('mid-session New (StatusBar) starts a fresh campaign, auto-opens the briefi
   // clearest sign this is a genuinely fresh campaign's own auto-open, not
   // leftover DOM from before. Assert on the LEDGER DIALOGUE's own copy,
   // never on Thufir's bare name: his name legitimately appears in the
-  // Arrakeen resident list whenever the dialogue auto-select lands, so a
+  // Port Lumen resident list whenever the dialogue auto-select lands, so a
   // page-wide name count raced real UI and flipped on scheduler luck
   // (measured: same tree, same fresh server — pass then fail).
   await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()

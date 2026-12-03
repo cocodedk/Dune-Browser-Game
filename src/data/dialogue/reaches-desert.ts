@@ -2,7 +2,7 @@
 // The deep south: the people who live where the maps stop.
 // All writing original to this project.
 //
-// Imperial Basin and Cielago Depression had nobody in them — a player who
+// Pale Cistern and Rakehold had nobody in them — a player who
 // travelled there arrived somewhere with no one to talk to. These six also
 // give the systems added recently a voice each: worms, the deep desert, and
 // the fact that Harkonnen strength has a direction it arrives from.
@@ -93,7 +93,7 @@ export const REACHES_DESERT_NODES: DialogueNode[] = [
     speaker: 'Ober',
     text:
       'Off-worlder. The last man who said that to me is under the sand at ' +
-      'Habbanya, and he is still wrong.',
+      'Old Ballast, and he is still wrong.',
     choices: [{ id: 'orr_p1', text: 'I withdraw it.', nextId: 'orrin_ask' }],
   },
 ]

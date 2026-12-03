@@ -30,7 +30,7 @@ describe('opening-q1-debrief content integrity', () => {
     expect(dangling).toEqual([])
   })
 
-  it('carries NO effect anywhere — pure context, like the Tabr dilemma tree', () => {
+  it('carries NO effect anywhere — pure context, like the Saint Ebba dilemma tree', () => {
     const withEffect: string[] = []
     for (const node of Q1_DEBRIEF_NODES) {
       for (const choice of node.choices) {

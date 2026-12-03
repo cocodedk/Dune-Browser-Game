@@ -45,10 +45,10 @@ test('keyboard-only traversal reaches every required opening control with no mou
   for (const reply of briefingReplies) await tabToButtonAndActivate(page, reply)
   await page.getByRole('button', { name: /go earn one/i }).waitFor({ state: 'detached' })
 
-  // Destination list: Arrakeen -> Hagg -> Red Wall Sietch.
-  await tabToButtonAndActivate(page, /Hagg/)
+  // Destination list: Port Lumen -> The Morrow -> The Tern's Keel.
+  await tabToButtonAndActivate(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
-  await tabToButtonAndActivate(page, /Red Wall Sietch/)
+  await tabToButtonAndActivate(page, /The Tern's Keel/)
   await advanceUntilArrived(page, 'red_wall_sietch')
 
   // Beat 4's auto-opened Harrow dialogue (transaction branch).

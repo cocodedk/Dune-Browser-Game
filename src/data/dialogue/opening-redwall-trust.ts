@@ -41,7 +41,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     speaker: 'Harrow',
     text:
       'You crossed two hops of open sand to stand in my sietch, son of ' +
-      'Atreides. Tell me plainly — why should Red Wall put its water and ' +
+      'Atreides. Tell me plainly — why should the Tern’s Keel put its water and ' +
       'its hands behind your name?',
     choices: [
       {
@@ -64,7 +64,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     text:
       'Then we are already speaking one language — Fremen have said as ' +
       'much to each other longer than your house has held this planet. ' +
-      'Prove it in the work, not the words, and Red Wall stands with you.',
+      'Prove it in the work, not the words, and the Tern’s Keel stands with you.',
     choices: [
       {
         id: 'redwall_trust_ack_solidarity_1',
@@ -79,7 +79,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     speaker: 'Harrow',
     text:
       'Fair. That word carries weight here — the desert punishes anyone ' +
-      'who breaks a bargain, us included. Keep to it, and Red Wall keeps ' +
+      'who breaks a bargain, us included. Keep to it, and the Tern’s Keel keeps ' +
       'to its side.',
     choices: [
       {

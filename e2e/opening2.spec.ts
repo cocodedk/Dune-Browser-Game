@@ -23,9 +23,9 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
 
   // Beat 3: the destination list appears once the briefing completes, and
   // renders travelCheckTo's own answer per entry — Red Wall is two hops
-  // away (Hagg is the required waypoint), so it starts unreachable.
+  // away (The Morrow is the required waypoint), so it starts unreachable.
   await expect(page.locator('text=Known destinations')).toBeVisible()
-  const redWallAtArrakeen = page.getByRole('button', { name: /Red Wall Sietch/ })
+  const redWallAtArrakeen = page.getByRole('button', { name: /The Tern's Keel/ })
   await expect(redWallAtArrakeen).toBeVisible()
   await expect(redWallAtArrakeen).toBeDisabled()
   // W3h: the old "Too far without a long-range ornithopter" copy read as an
@@ -33,12 +33,12 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   await expect(redWallAtArrakeen).toContainText(/Out of walking range/)
   await expect(redWallAtArrakeen).toContainText('Harrow') // "who is known there"
 
-  // First leg: Arrakeen -> Hagg, the required waypoint.
-  await chooseReply(page, /Hagg/)
+  // First leg: Port Lumen -> The Morrow, the required waypoint.
+  await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
 
-  // Second leg: Hagg -> Red Wall, now in range.
-  const redWallAtHagg = page.getByRole('button', { name: /Red Wall Sietch/ })
+  // Second leg: The Morrow -> Red Wall, now in range.
+  const redWallAtHagg = page.getByRole('button', { name: /The Tern's Keel/ })
   await expect(redWallAtHagg).toBeEnabled()
   await expect(redWallAtHagg).toContainText(/\d+s/)
   await redWallAtHagg.dispatchEvent('click')
@@ -53,7 +53,7 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   // PLEDGE_THRESHOLD — the pledge control is enabled with no gift needed.
   await expect(page.locator('text=Loyalty 60 / need 60')).toBeVisible()
   await expect(page.locator('text=Pledges 0/2')).toBeVisible()
-  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of Red Wall Sietch/ })
+  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })
   await expect(pledgeBtn).toBeEnabled()
   await clickButton(page, 'Pledge the Fremen', false) // opens the confirm step
 
@@ -80,5 +80,5 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   // Objective advances to act1.prepare_q1 and presents both valid plans.
   await expect(page.locator('text=Prepare to meet the first tribute')).toBeVisible()
   await expect(page.locator('text=/Reserve: keep the field worked/')).toBeVisible()
-  await expect(page.locator('text=/Invest: visit Sietch Tabr/')).toBeVisible()
+  await expect(page.locator('text=/Invest: visit Saint Ebba/')).toBeVisible()
 })

@@ -108,7 +108,7 @@ export function purchaseRefusalMessage(reason: PurchaseRefusal): string {
       // at the den (02's ownership contract: "every mutating command
       // validates its current preconditions even if the UI disabled the
       // control").
-      return 'Meko deals in person, at Tsimpo.'
+      return 'Meko deals in person, at Ninefathom.'
   }
 }
 

@@ -95,14 +95,14 @@ test('speed buttons change active state on click', async ({ page }) => {
 // (runtime/openingBriefing.ts) via startDialogue('story/briefing', 'arrakeen'),
 // and DialogueSystem's own 'dialogue:started' event (ui/store.ts) selects
 // that villageId the same way any other conversation's opening always did —
-// so a fresh campaign now starts with Arrakeen selected, not nothing. The
+// so a fresh campaign now starts with Port Lumen selected, not nothing. The
 // placeholder text this test asserted is real UI (VillagePanel.tsx still
 // shows it whenever selectedVillage is null); it is just not the state a
 // fresh campaign lands in any more.
-test('village panel shows the auto-selected Arrakeen on a fresh campaign', async ({ page }) => {
+test('village panel shows the auto-selected Port Lumen on a fresh campaign', async ({ page }) => {
   await enterGame(page)
 
-  await expect(page.getByRole('heading', { name: 'Arrakeen', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Port Lumen', exact: true })).toBeVisible()
   await expect(
     page.locator('text=Click a village on the map to inspect it.')
   ).not.toBeVisible()
@@ -139,9 +139,9 @@ test('event log renders with empty state', async ({ page }) => {
 // production action instead of waiting and hoping.
 //
 // window.__DUNE__.pick(id) is "the same path a raycast hit will take"
-// (DebugHandle.ts's own comment). Picking Arrakeen resolves through
+// (DebugHandle.ts's own comment). Picking Port Lumen resolves through
 // decideVisit to a 'dialogue' action (VisitPolicy.ts) — corrected from this
-// test's own earlier (unverified) comment: Arrakeen has three named
+// test's own earlier (unverified) comment: Port Lumen has three named
 // residents and residentsAt() lists Duke Leto first, so decideVisit's
 // resident branch wins over treeForOwner('neutral') — it opens the ongoing
 // 'story' tree's duke_briefing_root. Either way startDialogue unconditionally

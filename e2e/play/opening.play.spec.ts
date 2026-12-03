@@ -4,8 +4,8 @@ import { enterGameFromTitle } from '../helpers'
 import { act, callTool, listTools } from './playThroughTools'
 
 // Saltglass S115: the opening loop played through the page's WebMCP tools
-// only — briefing, the trip to the first clan (Red Wall Sietch, by way of
-// Hagg), Harrow's conversation and his first trust. Playwright opens the
+// only — briefing, the trip to the first clan (The Tern's Keel, by way of
+// The Morrow), Harrow's conversation and his first trust. Playwright opens the
 // page, takes one screenshot per step and clicks the title screen, which
 // declares no tools (they register with the 2D game page). Playwright's
 // bundled Chromium has no WebMCP, so this runs the installed Chrome.
@@ -80,7 +80,7 @@ test('the opening loop plays through WebMCP tools alone', async ({ page }, info)
   await expect.poll(async () => (await describe(page)).mode).toBe('strategic')
   expect((await describe(page)).playerLocation?.id).toBe('arrakeen')
 
-  // Two hops to the first clan; Hagg is the waypoint in walking range.
+  // Two hops to the first clan; The Morrow is the waypoint in walking range.
   await act(page, 'set_speed', { speed: FAST_SPEED })
   await travelTo(page, WAYPOINT_ID)
   await shot(page, info, '03-waypoint')
@@ -94,7 +94,7 @@ test('the opening loop plays through WebMCP tools alone', async ({ page }, info)
   await reply(page, /fair exchange/i)
   const acknowledgement = await reply(page, /agreed/i)
   expect(acknowledgement.speaker).toBe(CLAN_LEADER)
-  expect(acknowledgement.text).toMatch(/Red Wall keeps to its side/)
+  expect(acknowledgement.text).toMatch(/Tern’s Keel keeps to its side/)
   await expect.poll(async () => (await conversation(page)).available).toBe(false)
   await shot(page, info, '05-first-trust')
 })

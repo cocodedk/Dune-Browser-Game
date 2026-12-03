@@ -15,9 +15,9 @@ test('reload during flight restores the same travel, and the flight completes no
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
 
-  // First leg: Arrakeen -> Hagg, via the destination list's real button
+  // First leg: Port Lumen -> The Morrow, via the destination list's real button
   // (reachFirstCrew's own established first step — e2e/helpers.ts).
-  await chooseReply(page, /Hagg/)
+  await chooseReply(page, /The Morrow/)
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.player?.().state)).toBe('traveling')
   const travelTargetBefore = await page.evaluate(() => window.__DUNE__?.player?.().travelTarget)
   expect(travelTargetBefore).toBe('hagg')
