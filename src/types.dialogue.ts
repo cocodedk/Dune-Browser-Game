@@ -5,7 +5,7 @@
 // Conversations are the interface to every other system in the game, so this
 // is the largest single cluster of types and the natural seam.
 
-import type { FactionId, VillageId } from './types'
+import type { VillageId } from './types'
 
 export interface DialogueNode {
   id: string;
@@ -21,20 +21,10 @@ export interface DialogueChoice {
   effect?: DialogueEffect;
 }
 
-export type PlayerAction =
-  | { type: 'help_village'; factionAffinity: FactionId }
-  | { type: 'hoard_spice'; amount: number }
-  | { type: 'ignore_attack'; victimFaction: FactionId }
-  | { type: 'attack_faction'; target: FactionId }
-  | { type: 'honor_agreement'; partner: FactionId }
-  | { type: 'break_agreement'; partner: FactionId }
-  | { type: 'trade_with_faction'; target: FactionId; amount: number };
-
 export interface DialogueEffect {
   loyaltyDelta?: number;
   influenceDelta?: number;
   spiceDelta?: number;
-  reputationAction?: PlayerAction;
   /** Story flags written when this choice is taken. */
   setFlags?: Record<string, boolean | number>;
   /** Numeric flag increments, applied after setFlags. */

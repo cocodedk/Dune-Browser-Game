@@ -6,7 +6,6 @@ describe('getDifficultyConfig', () => {
   it('returns easy config with expected multipliers', () => {
     const config = getDifficultyConfig('easy');
     expect(config.playerSpiceMultiplier).toBe(1.5);
-    expect(config.aiActionChanceMultiplier).toBe(0.7);
     expect(config.unrestMultiplier).toBe(0.7);
     expect(config.aiAggressionMultiplier).toBe(0.7);
     expect(config.reputationDecayMultiplier).toBe(0.5);
@@ -15,7 +14,6 @@ describe('getDifficultyConfig', () => {
   it('returns normal config with all 1.0 multipliers', () => {
     const config = getDifficultyConfig('normal');
     expect(config.playerSpiceMultiplier).toBe(1.0);
-    expect(config.aiActionChanceMultiplier).toBe(1.0);
     expect(config.unrestMultiplier).toBe(1.0);
     expect(config.aiAggressionMultiplier).toBe(1.0);
     expect(config.reputationDecayMultiplier).toBe(1.0);
@@ -24,7 +22,6 @@ describe('getDifficultyConfig', () => {
   it('returns hard config with player multiplier < 1 and AI multipliers > 1', () => {
     const config = getDifficultyConfig('hard');
     expect(config.playerSpiceMultiplier).toBeLessThan(1);
-    expect(config.aiActionChanceMultiplier).toBeGreaterThan(1);
     expect(config.unrestMultiplier).toBeGreaterThan(1);
     expect(config.aiAggressionMultiplier).toBeGreaterThan(1);
     expect(config.reputationDecayMultiplier).toBeGreaterThan(1);

@@ -2,14 +2,12 @@ import { useGameStore } from './store'
 
 const EVENT_ICONS: Record<string, string> = {
   alliance_offer: '🤝',
-  betrayal: '💀',
   attack: '⚔',
   dialogue_start: '💬',
   dialogue_end: '💬',
   village_selected: '📍',
   travel_start: '🐪',
   travel_complete: '✅',
-  faction_decision: '🔴',
   poc_goal_achieved: '🏆',
   story_reward: '✦',
 }

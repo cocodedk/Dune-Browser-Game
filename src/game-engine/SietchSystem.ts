@@ -62,8 +62,7 @@ export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', Ple
  * once, creates exactly one crew sized from the sietch's fremenWorkers
  * (data/troopGroups.ts's groupsForPledgedSietch) with a stable id derived
  * from villageId — never a counter — attaches that id to sietch.crewIds,
- * derives world.flags['pledged.count'] from the full sietch list, and
- * publishes ONE event.
+ * and publishes ONE event.
  *
  * Win-back: a sietch that decayed out of its pledge (sietch/loyalty.ts's
  * decayLoyalty, wired at the day boundary) can be re-pledged once its
@@ -94,9 +93,6 @@ export function pledgePlayerSietch(villageId: VillageId): void {
   )
 
   world.charisma += CHARISMA_PER_PLEDGE
-  // Derived from the list rather than incremented — a loaded save must
-  // report the true number pledged, not how many pledge calls happened in this session.
-  world.flags['pledged.count'] = pledgedCount(world.sietches)
   pushEvent(
     'sietch_pledged',
     `The clan at ${village.name} pledges its loyalty to you.`,

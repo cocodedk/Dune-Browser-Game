@@ -10,9 +10,9 @@ import type { GameEventType } from '../types'
 // The full union, written out so a new event type added to types.ts without a
 // decision here shows up as a failure rather than silently defaulting.
 const ALL: GameEventType[] = [
-  'alliance_offer', 'betrayal', 'attack', 'dialogue_start', 'dialogue_end',
+  'alliance_offer', 'attack', 'dialogue_start', 'dialogue_end',
   'village_selected', 'travel_start', 'travel_complete',
-  'faction_decision', 'tribute_refused', 'poc_goal_achieved',
+  'tribute_refused', 'poc_goal_achieved',
   'sietch_pledged', 'sietch_task_assigned', 'spice_shipment_received',
   'fedaykin_ready', 'story_reward',
 ]
@@ -33,7 +33,6 @@ describe('toastDurationMs', () => {
 
   it('holds consequences a little longer', () => {
     expect(toastDurationMs('attack')).toBe(WEIGHTY_MS)
-    expect(toastDurationMs('betrayal')).toBe(WEIGHTY_MS)
     expect(toastDurationMs('poc_goal_achieved')).toBe(WEIGHTY_MS)
     expect(WEIGHTY_MS).toBeGreaterThan(BRIEF_MS)
   })

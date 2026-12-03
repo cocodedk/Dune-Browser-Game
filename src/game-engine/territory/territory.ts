@@ -5,10 +5,6 @@ import type { FactionId, Region, RegionId, TerritoryEvent } from '../../types';
 // Minimal world view for territory operations
 export interface TerritoryWorld {
   regions: Region[];
-  factions: Array<{
-    id: FactionId;
-    relations: Record<string, { trust: number; trade: boolean; war: boolean }>;
-  }>;
 }
 
 // Capture a region — transfer ownership, spike unrest by 20
@@ -40,52 +36,6 @@ export function captureRegion(
   };
 
   return { world: updatedWorld, event };
-}
-
-// Count war relations for a faction
-function countWarRelations(
-  factionId: FactionId,
-  world: TerritoryWorld,
-): number {
-  const faction = world.factions.find(f => f.id === factionId);
-  if (!faction) return 0;
-  return Object.values(faction.relations).filter(r => r.war).length;
-}
-
-// Check if faction has any trade relation
-function hasTradeRelation(
-  factionId: FactionId,
-  world: TerritoryWorld,
-): boolean {
-  const faction = world.factions.find(f => f.id === factionId);
-  if (!faction) return false;
-  return Object.values(faction.relations).some(r => r.trade);
-}
-
-// Accumulate unrest per cycle based on conditions
-// +2 if owner != null (base occupation pressure)
-// +3 if owner is at war with >2 factions
-// +2 if spice > 70 (high extraction pressure)
-// -2 if owner has any trade relation
-// Clamp result to [0, 100]
-export function accumulateUnrest(region: Region, world: TerritoryWorld, unrestMultiplier: number = 1): Region {
-  let delta = 0;
-
-  if (region.owner !== null) {
-    delta += 2;
-    if (countWarRelations(region.owner, world) > 2) delta += 3;
-  }
-
-  if (region.spice > 70) delta += 2;
-
-  if (region.owner !== null && hasTradeRelation(region.owner, world)) {
-    delta -= 2;
-  }
-
-  delta = delta * unrestMultiplier;
-
-  const newUnrest = Math.max(0, Math.min(100, region.unrest + delta));
-  return { ...region, unrest: newUnrest };
 }
 
 // Spice production per cycle: region.spice * (1 - region.unrest/100) * 0.1

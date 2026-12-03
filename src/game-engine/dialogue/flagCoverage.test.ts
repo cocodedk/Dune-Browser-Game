@@ -23,7 +23,7 @@ import { STORY_NODES } from '../../data/dialogue'
  *
  *   - 'pledged.terns_keel' / 'loyalty.terns_keel'
  *     (harrow.pledged, harrow.considering): no per-sietch pledge or loyalty
- *     flag is ever written; only the aggregate pledged.count is (this fix).
+ *     flag is ever written.
  *   - 'recruited.isra' (isra.recruited): no Chani dialogue choice sets it.
  *   - 'beat.duke_departed' (odile.alone): nothing sets this beat flag.
  *   - 'beat.duke_revelation' (duke.after_revelation): nothing sets this beat
@@ -68,15 +68,11 @@ describe('dialogue flag coverage', () => {
     // This catches a gate added against a flag nobody writes — the shape the
     // pledged.count bug arrived in. It does NOT catch deleting an existing
     // engine write: the key would still be listed in ENGINE_WRITTEN_FLAGS and
-    // still count as written. Measured, not assumed — commenting out the
-    // pledged.count assignment in SietchSystem leaves this test green. The
-    // allowlist is checked against the source separately, below.
+    // still count as written. The allowlist is checked against the source
+    // separately, below.
     expect([...unwritten]).toEqual([])
   })
 
-  it('does not let the pledged.count fix hide on the pre-existing-gaps list', () => {
-    expect(PRE_EXISTING_UNREACHABLE_GATES.has('pledged.count')).toBe(false)
-  })
 })
 
 /**

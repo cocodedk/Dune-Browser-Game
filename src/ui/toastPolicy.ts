@@ -25,7 +25,6 @@ export const WEIGHTY_MS = 5000
 
 const WEIGHTY: ReadonlySet<GameEventType> = new Set([
   'attack',
-  'betrayal',
   'tribute_refused',
   'alliance_offer',
   'poc_goal_achieved',

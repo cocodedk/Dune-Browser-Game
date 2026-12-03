@@ -22,7 +22,6 @@ const GENERIC_SPEAKERS = new Set([
   'Malvane Overseer',
   'Clan Elder',
   'Orrin Envoy',
-  'Imperial Delegate',
   'Settlement Leader',
   'A voice',
 ])

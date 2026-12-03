@@ -110,8 +110,8 @@ export function applyFlagEffects(
  * depth.
  *
  * Exists so a coverage test can ask "does anything ever write this?" for
- * every gate in the roster, rather than by eye — pledged.count was read here
- * and written nowhere, and nothing caught it until a player did.
+ * every gate in the roster, rather than by eye — a gate once read a flag
+ * written nowhere, and nothing caught it until a player did.
  */
 export function collectConditionKeys(condition: FlagCondition): string[] {
   switch (condition.op) {

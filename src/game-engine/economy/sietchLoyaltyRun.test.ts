@@ -52,17 +52,6 @@ describe('runSietchLoyaltyDay', () => {
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 
-  it('derives pledged.count from the post-decay list every call', () => {
-    world.time = 1 * 60 // inside the neglect window — no decay fires
-    world.sietches = world.sietches.map(s =>
-      s.villageId === 'terns_keel' ? { ...s, pledgedToPlayer: true } : s,
-    )
-
-    runSietchLoyaltyDay()
-
-    expect(world.flags['pledged.count']).toBe(1)
-  })
-
   it('publishes one event naming the sietch when a pledge is released', () => {
     world.time = NEGLECT_DAYS * 60
     world.sietches = world.sietches.map(s =>

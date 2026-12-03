@@ -10,13 +10,13 @@ export const smugglerOutpost: DialogueNode[] = [
         id: 'smug_trade_offer',
         text: 'I want to trade. I have resources, you have routes. Let us make a deal.',
         nextId: 'smug_deal',
-        effect: { influenceDelta: 5, reputationAction: { type: 'trade_with_faction', target: 'runners', amount: 5 } },
+        effect: { influenceDelta: 5 },
       },
       {
         id: 'smug_demand_cut',
         text: 'I need your spice routes. Name your price, or I take them.',
         nextId: 'smug_threaten',
-        effect: { loyaltyDelta: -10, reputationAction: { type: 'attack_faction', target: 'runners' } },
+        effect: { loyaltyDelta: -10 },
       },
       {
         id: 'smug_ask_info',
@@ -34,7 +34,7 @@ export const smugglerOutpost: DialogueNode[] = [
         id: 'smug_accept_terms',
         text: 'Done. A smaller share of a reliable trade beats nothing.',
         nextId: 'smug_settled',
-        effect: { spiceDelta: 15, loyaltyDelta: 5, influenceDelta: 5, reputationAction: { type: 'trade_with_faction', target: 'runners', amount: 15 } },
+        effect: { spiceDelta: 15, loyaltyDelta: 5, influenceDelta: 5 },
       },
       {
         id: 'smug_negotiate',
@@ -53,7 +53,7 @@ export const smugglerOutpost: DialogueNode[] = [
         id: 'smug_shake_on_it',
         text: 'Agreed. Profit to us both.',
         nextId: null,
-        effect: { spiceDelta: 20, influenceDelta: 8, reputationAction: { type: 'trade_with_faction', target: 'runners', amount: 20 } },
+        effect: { spiceDelta: 20, influenceDelta: 8 },
       },
     ],
   },

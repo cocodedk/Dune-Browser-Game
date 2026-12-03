@@ -10,13 +10,13 @@ export const villageLeader: DialogueNode[] = [
         id: 'offer_help',
         text: 'I want to help your people. The Malvanes are your true enemy.',
         nextId: 'offer_accepted',
-        effect: { loyaltyDelta: 15, influenceDelta: 5, reputationAction: { type: 'help_village', factionAffinity: 'clans' } },
+        effect: { loyaltyDelta: 15, influenceDelta: 5 },
       },
       {
         id: 'demand_spice',
         text: 'I need your spice production. The Company demands it.',
         nextId: 'demand_rejected',
-        effect: { loyaltyDelta: -10, reputationAction: { type: 'attack_faction', target: 'clans' } },
+        effect: { loyaltyDelta: -10 },
       },
       {
         id: 'just_passing',
@@ -34,7 +34,7 @@ export const villageLeader: DialogueNode[] = [
         id: 'swear_protection',
         text: 'I swear my protection to this village.',
         nextId: 'sworn',
-        effect: { loyaltyDelta: 20, influenceDelta: 10, reputationAction: { type: 'honor_agreement', partner: 'clans' } },
+        effect: { loyaltyDelta: 20, influenceDelta: 10 },
       },
       {
         id: 'learn_more',
@@ -71,7 +71,7 @@ export const villageLeader: DialogueNode[] = [
         id: 'commit',
         text: 'I will stop them.',
         nextId: 'sworn',
-        effect: { loyaltyDelta: 15, influenceDelta: 8, reputationAction: { type: 'help_village', factionAffinity: 'clans' } },
+        effect: { loyaltyDelta: 15, influenceDelta: 8 },
       },
       {
         id: 'end_info',
@@ -105,13 +105,13 @@ export const harkonnenStronghold: DialogueNode[] = [
         id: 'hk_trade',
         text: 'I carry spice credits. I seek safe passage and perhaps a mutually profitable arrangement.',
         nextId: 'hk_bribed',
-        effect: { loyaltyDelta: 8, spiceDelta: -5, reputationAction: { type: 'trade_with_faction', target: 'malvane', amount: 5 } },
+        effect: { loyaltyDelta: 8, spiceDelta: -5 },
       },
       {
         id: 'hk_challenge',
         text: 'I answer to no Malvane dog. Step aside.',
         nextId: 'hk_dismissed',
-        effect: { loyaltyDelta: -15, reputationAction: { type: 'attack_faction', target: 'malvane' } },
+        effect: { loyaltyDelta: -15 },
       },
       {
         id: 'hk_observe',
@@ -129,7 +129,7 @@ export const harkonnenStronghold: DialogueNode[] = [
         id: 'hk_offer_info',
         text: 'I have seen clan movement two dunes north. That information might interest your garrison.',
         nextId: 'hk_bribed',
-        effect: { loyaltyDelta: 10, influenceDelta: -3, reputationAction: { type: 'help_village', factionAffinity: 'malvane' } },
+        effect: { loyaltyDelta: 10, influenceDelta: -3 },
       },
       {
         id: 'hk_retreat_quiet',
