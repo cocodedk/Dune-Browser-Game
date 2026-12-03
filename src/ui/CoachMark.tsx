@@ -3,8 +3,8 @@
 // behavior", all five rules):
 //
 // 1. Targets exactly one control, never blocks the rest of the screen —
-//    the wrapper is `pointerEvents: 'none'`, no backdrop; only the small ×
-//    is clickable.
+//    the outline and tag are `pointerEvents: 'none'`, no backdrop; only the
+//    small ✕ takes clicks.
 // 2. Disappears when the player performs the action, not a timer — the
 //    mark is DERIVED from `activeOpeningObjective(world)` every render, so
 //    the instant the objective advances (the real signal) the key changes
@@ -23,29 +23,30 @@
 // (the command column scrolls independently — theme.ts's COMMAND_COLUMN_WIDTH
 // panel). No canvas marker anywhere (03: "No guidance relies only on...a
 // canvas marker") — this is a plain positioned DOM overlay.
+//
+// Where the tag sits is coachMarkPlacement.ts's one rule (S121): beside the
+// target where it covers no control, else the whole mark hides. A disabled
+// target gets no mark at all (coachMarkDom.ts).
 
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { useGameStore } from './store'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
 import { coachMarkKey } from './coachMarkTarget'
 import { coachMarkLabel } from './coachMarkCopy'
 import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/localSettings'
-import { findCoachAnchor, COACH_OUTLINE_PAD_PX, COACH_TAG_RISE_PX } from './coachAnchor'
+import { placeCoachTag, type Rect, type Point } from './coachMarkPlacement'
+import { measureOutline, controlBoxes, sizeOf, viewportSize } from './coachMarkDom'
 import { palette } from './theme'
 
-interface Rect { top: number; left: number; width: number; height: number }
+/** The outline's box, and the tag's spot (null: no clear side, so hidden). */
+interface View { outline: Rect; tag: Point | null }
 
-function measure(key: string): Rect | null {
-  const el = findCoachAnchor(key)
-  if (!el) return null
-  const r = el.getBoundingClientRect()
-  return { top: r.top, left: r.left, width: r.width, height: r.height }
-}
-
-function rectsEqual(a: Rect | null, b: Rect | null): boolean {
+function viewsEqual(a: View | null, b: View | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
-  return a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
+  const o = a.outline, p = b.outline
+  return o.top === p.top && o.left === p.left && o.width === p.width && o.height === p.height &&
+    a.tag?.top === b.tag?.top && a.tag?.left === b.tag?.left
 }
 
 export default function CoachMark() {
@@ -59,7 +60,10 @@ export default function CoachMark() {
   // other panel here already uses (DestinationList.tsx, QuotaLedger.tsx,
   // ObjectivePanel.tsx, ...) for exactly this reason.
   const { world } = useGameStore()
-  const [rect, setRect] = useState<Rect | null>(null)
+  const [view, setView] = useState<View | null>(null)
+  const [, reflow] = useReducer((n: number) => n + 1, 0)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const tagRef = useRef<HTMLDivElement>(null)
 
   const active = getGuidanceEnabled() ? activeOpeningObjective(world) : null
   const rawKey = coachMarkKey(active, world)
@@ -67,12 +71,17 @@ export default function CoachMark() {
 
   // Remeasure after every render, not a dependency array naming `world` —
   // that reference never changes (see above), so an effect keyed on it
-  // would never re-run either. Guarded against an infinite loop: setRect
-  // only fires when the measured rect actually differs from what is
-  // already shown, so a render that measures the same rect is a no-op.
+  // would never re-run either. Guarded against an infinite loop: setView
+  // only fires when the measured view actually differs from what is
+  // already shown, so a render that measures the same view is a no-op. The
+  // tag renders hidden first, so its size is known before it is placed.
   useLayoutEffect(() => {
-    const next = key ? measure(key) : null
-    setRect(prev => (rectsEqual(prev, next) ? prev : next))
+    const outline = key ? measureOutline(key) : null
+    const tag = outline && tagRef.current
+      ? placeCoachTag(outline, sizeOf(tagRef.current), controlBoxes(rootRef.current), viewportSize())
+      : null
+    const next = outline ? { outline, tag } : null
+    setView(prev => (viewsEqual(prev, next) ? prev : next))
   })
 
   // Resize/scroll are real DOM events, not store ticks — kept in their own
@@ -82,35 +91,26 @@ export default function CoachMark() {
   // to window in the bubble phase.
   useEffect(() => {
     if (!key) return
-    const onReflow = () => setRect(measure(key))
-    window.addEventListener('resize', onReflow)
-    window.addEventListener('scroll', onReflow, true)
+    window.addEventListener('resize', reflow)
+    window.addEventListener('scroll', reflow, true)
     return () => {
-      window.removeEventListener('resize', onReflow)
-      window.removeEventListener('scroll', onReflow, true)
+      window.removeEventListener('resize', reflow)
+      window.removeEventListener('scroll', reflow, true)
     }
   }, [key])
 
-  if (!key || !rect) return null
+  if (!key || !view) return null
+  const { outline, tag } = view
+  const visibility = tag ? 'visible' as const : 'hidden' as const
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        // Above SettlementModal's overlay (150), below ConfirmModal's (200)
-        // — a mark must be visible even while the pending-settlement modal
-        // is open (it can target 'settle-button', inside that modal), but a
-        // confirm step is never itself interrupted.
-        zIndex: 160,
-        pointerEvents: 'none',
-        top: rect.top - COACH_OUTLINE_PAD_PX,
-        left: rect.left - COACH_OUTLINE_PAD_PX,
-        width: rect.width + 2 * COACH_OUTLINE_PAD_PX,
-        height: rect.height + 2 * COACH_OUTLINE_PAD_PX,
-      }}
-    >
-      <div style={styles.outline} />
-      <div style={styles.tag}>
+    <div ref={rootRef}>
+      <div style={{ ...styles.layer, ...styles.outline, ...outline, visibility }} />
+      <div
+        ref={tagRef}
+        data-coach-tag={key}
+        style={{ ...styles.layer, ...styles.tag, top: (tag ?? outline).top, left: (tag ?? outline).left, visibility }}
+      >
         <span style={styles.label}>{coachMarkLabel(key)}</span>
         {/* U+2715 (✕), not DialoguePanel.tsx's U+00D7 (×): e2e/helpers.ts's
             clickButton('×') matches raw textContent app-wide, and a real
@@ -126,21 +126,27 @@ export default function CoachMark() {
 }
 
 const styles = {
+  layer: {
+    position: 'fixed' as const,
+    // Above SettlementModal's overlay (150), below ConfirmModal's (200)
+    // — a mark must be visible even while the pending-settlement modal
+    // is open (it can target 'settle-button', inside that modal), but a
+    // confirm step is never itself interrupted.
+    zIndex: 160,
+  },
   outline: {
-    position: 'absolute' as const,
-    inset: 0,
+    pointerEvents: 'none' as const,
+    boxSizing: 'border-box' as const,
     border: `2px solid ${palette.amberGlass}`,
     borderRadius: 4,
     boxShadow: `0 0 0 3px ${palette.amberGlass}40`,
   },
   tag: {
-    position: 'absolute' as const,
-    top: -COACH_TAG_RISE_PX,
-    left: 0,
     display: 'flex',
     alignItems: 'center',
     gap: 4,
-    pointerEvents: 'auto' as const,
+    // The tag can sit over the map canvas: only its ✕ takes clicks.
+    pointerEvents: 'none' as const,
   },
   label: {
     background: palette.ink,
@@ -162,5 +168,6 @@ const styles = {
     lineHeight: 1,
     padding: '2px 5px',
     cursor: 'pointer' as const,
+    pointerEvents: 'auto' as const,
   },
 }

@@ -19,14 +19,16 @@ test('a coach mark appears at the active objective\'s target and disappears once
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
 
-  // act1.travel_red_wall is active — the ★ and the mark both sit on the Red
-  // Wall row.
+  // act1.travel_red_wall is active — the ★ sits on the Red Wall row. Out of
+  // walking range from Port Lumen the row is disabled, so no mark points at
+  // it (S121); from The Morrow it is reachable and the mark shows.
   const redWallAtArrakeen = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(redWallAtArrakeen).toContainText('★')
-  await expect(page.locator('text=Travel here')).toBeVisible()
+  await expect(page.locator('text=Travel here')).toHaveCount(0)
 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
+  await expect(page.locator('text=Travel here')).toBeVisible()
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
@@ -48,6 +50,8 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
 
+  await chooseReply(page, /The Morrow/)
+  await advanceUntilArrived(page, 'hagg')
   await expect(page.locator('text=Travel here')).toBeVisible()
   await clickButton(page, '✕') // the mark's own dismiss — not DialoguePanel's × (U+00D7)
   await expect(page.locator('text=Travel here')).toHaveCount(0)
@@ -63,8 +67,9 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 
-  // Beat 4's own mark (pledge-button) shows normally — the earlier
-  // dismissal never touched it.
+  // Beat 4's own mark (pledge-button) shows normally once its target is in
+  // view — the earlier dismissal never touched it.
+  await page.locator('[data-coach="pledge-button"]').scrollIntoViewIfNeeded()
   await expect(page.locator('text=Pledge here')).toBeVisible()
 })
 

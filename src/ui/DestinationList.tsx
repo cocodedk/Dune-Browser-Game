@@ -18,8 +18,7 @@ import { rejectionMessage } from '../game-engine/travel/rules'
 import { residentsAt } from '../game-engine/dialogue/residents'
 import { INITIAL_CHARACTERS } from '../data/characters'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
-import { getGuidanceEnabled, isMarkDismissed } from './settings/localSettings'
-import { COACH_TAG_CLEARANCE_PX } from './coachAnchor'
+import { getGuidanceEnabled } from './settings/localSettings'
 import { type as typo, space, panelShell, divider } from './theme'
 
 // Mount gated in App.tsx (destinationsDisclosed), same pattern as
@@ -51,21 +50,16 @@ export default function DestinationList() {
         const check = travelCheckTo(v.id)
         const residents = residentsAt(INITIAL_CHARACTERS, v.id)
         const isObjective = guidance && v.id === objectiveTargetId
-        // CoachMark's "Travel here" tag sits above the marked row; leave it
-        // room so it never covers the row above.
-        const coachKey = `destination-${v.id}`
-        const marked = isObjective && !isMarkDismissed(coachKey)
         return (
           <button
             key={v.id}
             disabled={!check.ok}
             onClick={() => travel(v.id)}
-            data-coach={coachKey}
+            data-coach={`destination-${v.id}`}
             style={{
               ...styles.row,
               ...(check.ok ? {} : styles.rowDisabled),
               ...(isObjective ? styles.rowObjective : {}),
-              ...(marked ? styles.rowMarked : {}),
             }}
           >
             <div style={styles.rowHead}>
@@ -100,7 +94,6 @@ const styles = {
   },
   rowDisabled: { cursor: 'not-allowed' as const, opacity: 0.55 },
   rowObjective: { background: 'rgba(212,160,23,0.08)' },
-  rowMarked: { marginTop: COACH_TAG_CLEARANCE_PX },
   rowHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' },
   name: { ...typo.value, fontWeight: 600 as const },
   reason: { ...typo.note, fontStyle: 'normal' as const },
