@@ -28,7 +28,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_pledge',
     speaker: 'Orrin Envoy',
-    text: 'Lord Aurel placed his trust in the salt and its people. If you share that conviction, we will stand by you. But beware -- loyalty to House Orrin carries a price.',
+    text: 'Lord Aurel placed his trust in the salt and its people. If you share that conviction, we will stand by you. But beware -- standing with House Orrin carries a price.',
     choices: [
       {
         id: 'atk_accept_price',

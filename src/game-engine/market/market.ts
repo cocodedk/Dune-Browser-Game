@@ -98,17 +98,17 @@ export function checkPurchase(kind: EquipmentKind, ctx: MarketContext): Purchase
 export function purchaseRefusalMessage(reason: PurchaseRefusal): string {
   switch (reason) {
     case 'unknown-item':
-      return 'Meko does not deal in that.'
+      return 'The market does not sell that.'
     case 'cannot-afford':
       return 'Not enough saltglass.'
     case 'tier-locked':
-      return 'Meko keeps that for buyers he trusts.'
+      return 'The market keeps that for buyers it trusts.'
     case 'not-at-market':
       // The command validates presence even though the panel is only mounted
       // at the den (02's ownership contract: "every mutating command
       // validates its current preconditions even if the UI disabled the
       // control").
-      return 'Meko deals in person, at Ninefathom.'
+      return 'Go to Ninefathom to buy from its market.'
   }
 }
 

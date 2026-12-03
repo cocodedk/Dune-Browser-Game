@@ -26,7 +26,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
     text:
       'This concession is not a gift, whatever the Company calls it. It has placed us ' +
       'here to fail where it can watch it happen, and the price of failing ' +
-      'starts with the first tribute — saltglass we have no way to raise ' +
+      'starts with the first tithe — saltglass we have no way to raise ' +
       'ourselves yet. The clans have raised it for generations without our ' +
       'help. Learn what the ledger demands of us, then go earn the trust of ' +
       'the Tern’s Keel; without them, we dig nothing at all.',

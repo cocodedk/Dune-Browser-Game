@@ -2,6 +2,7 @@ import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { useState, useEffect } from 'react'
 import { palette, type as typo, button } from './theme'
+import { dayLabel } from './dayWords'
 
 /** Shown beside Load when there is no save, or the save cannot be read. */
 const NO_READABLE_SAVE_TEXT = 'No saved campaign could be loaded.'
@@ -61,9 +62,6 @@ export default function StatusBar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const minutes = Math.floor(time / 60)
-  const seconds = Math.floor(time % 60)
-
   function setSpeed(s: number) {
     EventBus.emit('game:speed', { speed: s })
   }
@@ -107,8 +105,7 @@ export default function StatusBar() {
         <button style={button.base} onClick={handleNew}>New</button>
         {loadNote && <span role="status" style={styles.saveTime}> {loadNote}</span>}
       </span>
-      <Readout label="day" value={`${Math.floor(time / 60)}`} />
-      <Readout label="time" value={`${minutes}:${seconds.toString().padStart(2, '0')}`} />
+      <Readout label="day" value={dayLabel(time)} />
       <Readout label="your saltglass" value={player.glass.toFixed(1)} />
       {!goalAchieved && (
         <span style={styles.item}>

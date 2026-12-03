@@ -44,7 +44,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     id: 'q1_debrief_full_thufir',
     speaker: 'Castellan Brannock',
     text:
-      'The ledger’s clean: the first tribute is closed with nothing ' +
+      'The ledger’s clean: the first tithe is closed with nothing ' +
       'carried forward, and the Company’s patience stands at its full ' +
       'measure again. Our crews keep working the fields they’re already ' +
       'assigned — watch the ledger for the next deadline, same as this ' +
@@ -75,7 +75,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     id: 'q1_debrief_partial_thufir',
     speaker: 'Castellan Brannock',
     text:
-      'The first tribute is closed, but not cleanly — what we didn’t pay ' +
+      'The first tithe is closed, but not cleanly — what we didn’t pay ' +
       'is carried forward as arrears, with the usual surcharge added on ' +
       'top, so the next demand will ask for more than this one did. Our ' +
       'crews keep working; the ledger will show you exactly how much ' +
@@ -97,7 +97,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     id: 'q1_debrief_short_thufir',
     speaker: 'Castellan Brannock',
     text:
-      'The first tribute is closed the hard way — the Company’s patience ' +
+      'The first tithe is closed the hard way — the Company’s patience ' +
       'took a real loss, and the shortfall carries forward in full, no ' +
       'surcharge needed to make the point. Our crews are still working, ' +
       'and there is still time before the next deadline, but the ledger ' +

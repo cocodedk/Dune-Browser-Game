@@ -15,6 +15,7 @@ import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { travelCheckTo } from '../game-engine/TravelSystem'
 import { rejectionMessage } from '../game-engine/travel/rules'
+import { durationLabel } from './dayWords'
 import { residentsAt } from '../game-engine/dialogue/residents'
 import { INITIAL_CHARACTERS } from '../data/characters'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
@@ -65,7 +66,7 @@ export default function DestinationList() {
             <div style={styles.rowHead}>
               <span style={{ ...styles.name, ...(check.ok ? {} : styles.nameDisabled) }}>{v.name}{isObjective ? ' ★' : ''}</span>
               <span style={styles.reason} data-testid="destination-note">
-                {check.ok ? `${check.durationSeconds} sec away` : rejectionMessage(check.reason)}
+                {check.ok ? `${durationLabel(check.durationSeconds)} away` : rejectionMessage(check.reason)}
               </span>
             </div>
             {residents.length > 0 && (

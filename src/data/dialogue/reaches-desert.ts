@@ -58,7 +58,7 @@ export const REACHES_DESERT_NODES: DialogueNode[] = [
     text:
       'Then your crews will walk two days out and two days back and find the ' +
       'same sand every time. Range is the whole thing. On foot the deep desert ' +
-      'is a rumour. In the air it is a map.',
+      'is a rumour. From a skiff it is a map.',
     choices: [{ id: 'sab_c1', text: 'Then I need skiffs.', nextId: null }],
   },
 

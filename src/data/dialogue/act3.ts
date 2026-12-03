@@ -159,7 +159,7 @@ export const ACT3_NODES: DialogueNode[] = [
     choices: [
       { id: 'final_1', text: 'Then I will pay what I can and keep my head down.',
         nextId: 'final_submit', effect: { setFlags: { 'act4.choice_submit': true } } },
-      { id: 'final_2', text: 'Tell them the tribute stops.', nextId: 'final_defy',
+      { id: 'final_2', text: 'Tell them the tithe stops.', nextId: 'final_defy',
         effect: { setFlags: { 'act4.choice_defy': true }, influenceDelta: 6 } },
       { id: 'final_3', text: 'What happens to you when you carry that back?',
         nextId: 'final_corvin' },
@@ -191,7 +191,7 @@ export const ACT3_NODES: DialogueNode[] = [
     choices: [
       { id: 'fc1', text: 'I will pay what I can.', nextId: 'final_submit',
         effect: { setFlags: { 'act4.choice_submit': true } } },
-      { id: 'fc2', text: 'The tribute stops.', nextId: 'final_defy',
+      { id: 'fc2', text: 'The tithe stops.', nextId: 'final_defy',
         effect: { setFlags: { 'act4.choice_defy': true }, influenceDelta: 6 } },
     ],
   },

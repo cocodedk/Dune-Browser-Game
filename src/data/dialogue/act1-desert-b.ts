@@ -43,8 +43,8 @@ export const DESERT_NODES_B: DialogueNode[] = [
     id: 'pell_teach',
     speaker: 'Joss',
     text:
-      'Good. They need a skiff — you cannot read the dunes from the ground, ' +
-      'you can only read the one you are standing on.',
+      'Good. They need a skiff — on foot a crew sees one ridge and the ' +
+      'next; a skiff carries them past the horizon.',
     choices: [{ id: 'pell_t1', text: 'I will get one.', nextId: null }],
   },
   {

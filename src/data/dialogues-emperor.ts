@@ -4,7 +4,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_summon',
     speaker: 'Company Agent',
-    text: 'By order of the Lumen Charter Company, this territory is subject to Company oversight. You will present your saltglass tribute. Am I understood?',
+    text: 'By order of the Lumen Charter Company, this territory is subject to Company oversight. You will present your saltglass tithe. Am I understood?',
     choices: [
       {
         id: 'emp_comply',
@@ -14,7 +14,7 @@ export const emperorDelegation: DialogueNode[] = [
       },
       {
         id: 'emp_negotiate',
-        text: 'The tribute is steep. I wish to negotiate terms.',
+        text: 'The tithe is steep. I wish to negotiate terms.',
         nextId: 'emp_negotiate',
         effect: { loyaltyDelta: -3 },
       },
@@ -52,7 +52,7 @@ export const emperorDelegation: DialogueNode[] = [
     choices: [
       {
         id: 'emp_offer_alliance',
-        text: 'I offer my services as a local informer. Knowledge for a lighter tribute.',
+        text: 'I offer my services as a local informer. Knowledge for a lighter tithe.',
         nextId: 'emp_concede',
         effect: { glassDelta: -10, influenceDelta: 5 },
       },
@@ -84,7 +84,7 @@ export const emperorDelegation: DialogueNode[] = [
     choices: [
       {
         id: 'emp_retreat',
-        text: 'Perhaps I was hasty. I will pay the tribute.',
+        text: 'Perhaps I was hasty. I will pay the tithe.',
         nextId: 'emp_paid',
         effect: { glassDelta: -20, loyaltyDelta: -5 },
       },

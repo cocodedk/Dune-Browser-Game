@@ -1,7 +1,7 @@
 // src/data/dialogue/opening-tabr-dilemma.ts
 // Beat 6 — the Saint Ebba gift dilemma (docs/PRD/game-completion/
 // 03-opening-experience.md "Teaching sequence" Beat 6: "The Tabr route
-// teaches that relationships can cost the same resource used for tribute.
+// teaches that relationships can cost the same resource used for tithe.
 // Isra and Ramallo provide the context; a gift has a previewed cost and
 // loyalty gain... The opening must not script the decision."). Its own
 // dedicated tree (TABR_DILEMMA_TREE_ID), for the same cross-location
@@ -38,9 +38,9 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
     speaker: 'Old Wenna',
     text:
       'A gift of saltglass earns trust here, the way it earns trust anywhere — ' +
-      'twenty measures spent for eight measures of loyalty gained, each ' +
+      'twenty measures spent for eight measures of trust gained, each ' +
       'time you offer it. That is the same saltglass the ledger in Port Lumen is ' +
-      'counting toward your tribute. Spend it here, and you spend it ' +
+      'counting toward your tithe. Spend it here, and you spend it ' +
       'nowhere else.',
     choices: [
       { id: 'tabr_dilemma_ramallo_1', text: 'And if I don’t?', nextId: 'tabr_dilemma_close' },

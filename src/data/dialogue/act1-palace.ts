@@ -34,7 +34,7 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'duke_briefing_time',
     speaker: 'Lord Aurel Orrin',
     text:
-      'Twelve days before the first tribute. After that, eight between each. ' +
+      'Twelve days before the first tithe. After that, eight between each. ' +
       'They chose those numbers before they had seen the ground.',
     choices: [{ id: 'duke_bt1', text: 'Understood.', nextId: null }],
   },

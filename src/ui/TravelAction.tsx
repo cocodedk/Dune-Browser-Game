@@ -12,6 +12,7 @@ import { travelCheckTo } from '../game-engine/TravelSystem'
 import { rejectionMessage } from '../game-engine/travel/rules'
 import type { VillageId } from '../types'
 import { palette, type } from './theme'
+import { durationLabel } from './dayWords'
 
 export interface TravelActionProps {
   id: VillageId
@@ -30,7 +31,7 @@ export default function TravelAction({ id, name, isTraveling, onTravel }: Travel
   if (check.ok) {
     return (
       <button onClick={onTravel} style={styles.btn}>
-        🐪 Travel to {name} · {check.durationSeconds} sec away
+        🐪 Travel to {name} · {durationLabel(check.durationSeconds)} away
       </button>
     )
   }

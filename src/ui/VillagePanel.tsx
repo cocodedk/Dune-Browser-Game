@@ -65,7 +65,7 @@ export default function VillagePanel() {
         <span style={styles.value}>{selectedVillage.population}</span>
       </div>
       <div style={styles.row}>
-        <span style={styles.label}>Saltglass stock</span>
+        <span style={styles.label}>Saltglass they hold</span>
         <span style={styles.value}>{selectedVillage.glass.toFixed(1)}</span>
       </div>
       <div style={styles.row}>

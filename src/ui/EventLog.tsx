@@ -1,4 +1,5 @@
 import { useGameStore } from './store'
+import { dayLabel } from './dayWords'
 
 const EVENT_ICONS: Record<string, string> = {
   alliance_offer: '🤝',
@@ -26,7 +27,7 @@ export default function EventLog() {
             <div key={event.id} style={styles.entry}>
               <span style={styles.icon}>{EVENT_ICONS[event.type] ?? '•'}</span>
               <span style={styles.msg}>{event.message}</span>
-              <span style={styles.time}>{Math.floor(event.timestamp)}s</span>
+              <span style={styles.time}>day {dayLabel(event.timestamp)}</span>
             </div>
           ))
         )}

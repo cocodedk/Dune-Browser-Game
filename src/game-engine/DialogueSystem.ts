@@ -46,7 +46,7 @@ export function startDialogue(treeId: string, villageId: VillageId, nodeId?: str
   const firstNode = nodeId ? tree.find(n => n.id === nodeId) : tree[0];
   if (!firstNode) return;
   world.dialogue = { treeId, currentNodeId: firstNode.id, villageId };
-  pushEvent('dialogue_start', `💬 Speaking with ${firstNode.speaker}...`);
+  pushEvent('dialogue_start', `Speaking with ${firstNode.speaker}...`);
   EventBus.emit('dialogue:started', { nodeId: firstNode.id, villageId });
 }
 
@@ -114,7 +114,7 @@ export function endDialogue(): void {
   const closingTreeId = world.dialogue.treeId;
   const location = world.player.location;
   world.dialogue = null;
-  pushEvent('dialogue_end', '💬 Conversation ended.');
+  pushEvent('dialogue_end', 'Conversation ended.');
   EventBus.emit('dialogue:ended');
 
   // Beat 2 opens the instant Beat 1 closes (03-opening-experience.md
