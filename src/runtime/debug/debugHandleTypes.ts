@@ -43,11 +43,11 @@ export interface DebugHandle {
    */
   setTime?: (seconds: number) => void
   /**
-   * Populated by debugSources.ts. Forces every region's vegetation, so the
-   * long ecology game can be inspected without playing sixty game-days for
+   * Populated by debugSources.ts. Forces every region's water, so the
+   * long Return game can be inspected without playing sixty game-days for
    * each check.
    */
-  setVegetation?: (value: number) => void
+  setWater?: (value: number) => void
   /** Populated by debugSources.ts. Reveals every deep-desert site at once. */
   /** Populated by ThreeContainer. Reveals every deep-desert site at once. */
   revealSites?: () => void

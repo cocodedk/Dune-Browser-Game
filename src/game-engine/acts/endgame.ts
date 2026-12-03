@@ -107,7 +107,7 @@ export function tickCountdown(state: Act4State): Act4State {
  *
  * Submitting must not be a disguised loss — a choice that cannot win is not a
  * choice, and the player will feel it. It buys time at the cost of the
- * military win, and the ecology ending remains reachable.
+ * military win, and the Return ending remains reachable.
  */
 export function submissionSurvivable(patience: number): boolean {
   return patience >= SUBMISSION_PATIENCE_FLOOR

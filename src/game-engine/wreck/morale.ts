@@ -2,7 +2,7 @@
 // PURE morale rules and the output multiplier every task depends on.
 //
 // The multiplier lives here and ONLY here. Harvest, prospect, train and
-// ecology all scale by it, and a duplicated formula would drift silently until
+// the Return all scale by it, and a duplicated formula would drift silently until
 // the economy no longer matched its own balance tests.
 
 export const MORALE_NEUTRAL = 50

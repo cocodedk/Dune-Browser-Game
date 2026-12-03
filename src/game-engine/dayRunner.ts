@@ -19,7 +19,7 @@ import { createRng } from './rng/rng'
 import { stepStorms } from './grey/storms'
 import {
   runHarvestDay, runProspectDay, runTributeCheck, runActCheck,
-  runTrainingDay, runRaidCheck, runEcologyDay, runWreckLoyaltyDay,
+  runTrainingDay, runRaidCheck, runReturnDay, runWreckLoyaltyDay,
 } from './EconomySystem'
 
 /** Run every campaign day-boundary system for exactly one day, in order. */
@@ -51,8 +51,8 @@ export function runDay(): void {
   // Step 3: Apply prospecting/discovery.
   runProspectDay(rng)
 
-  // Step 4: Apply training and ecology.
-  runEcologyDay()
+  // Step 4: Apply training and the Return.
+  runReturnDay()
   runTrainingDay()
 
   // Step 6: Resolve scheduled authored events and raids.

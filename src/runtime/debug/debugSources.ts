@@ -25,8 +25,8 @@ export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): 
   Object.assign(debug, {
     audio: audio?.debugState,
     setTime: seconds => { world.time = seconds },
-    setVegetation: value => {
-      for (const region of world.ecology) region.vegetation = value
+    setWater: value => {
+      for (const region of world.returnState) region.water = value
     },
     revealSites: () => {
       world.desertSites = world.desertSites.map(s => ({ ...s, discovered: true }))

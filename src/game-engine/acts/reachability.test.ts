@@ -25,7 +25,7 @@ const view = (over: Partial<ActWorldView> = {}): ActWorldView => ({
   charisma: STARTING_CHARISMA,
   patience: 3,
   raidsRepelled: 0,
-  maxRegionVegetation: 0,
+  maxRegionWater: 0,
   fortsDestroyed: 0,
   capitalFortDestroyed: false,
   palaceHeld: true,
@@ -55,7 +55,7 @@ describe('act progression is reachable', () => {
       + 2 * CHARISMA_PER_RAID
     expect(evaluateActTransition(view({
       act: 'act2', tithesPaid: 5, pledgedCount: 4, charisma: earned,
-      raidsRepelled: 2, maxRegionVegetation: 30,
+      raidsRepelled: 2, maxRegionWater: 30,
     }))).toBe('act3')
   })
 
