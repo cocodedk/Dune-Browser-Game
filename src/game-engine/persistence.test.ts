@@ -40,12 +40,12 @@ describe('persistence serialization', () => {
     const state = createInitialState();
     state.time = 500;
     state.speed = 5;
-    state.player.spice = 100;
+    state.player.glass = 100;
     const json = serializeWorld(state);
     const restored = deserializeWorld(json);
     expect(restored.time).toBe(500);
     expect(restored.speed).toBe(5);
-    expect(restored.player.spice).toBe(100);
+    expect(restored.player.glass).toBe(100);
     // docs/PRD/game-completion/02-runtime-consolidation.md "Campaign
     // status": goalAchieved "must not be serialized ... independently" —
     // it is excluded from the canonical save (state/canonical.ts) and

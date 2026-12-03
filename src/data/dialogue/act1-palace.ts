@@ -13,7 +13,7 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'duke_briefing_root',
     speaker: 'Lord Aurel Orrin',
     text:
-      'Spice is the only reason anyone tolerates this planet, and the Company ' +
+      'Saltglass is the only reason anyone tolerates this planet, and the Company ' +
       'has decided we are the ones who will dig it. The clans have been doing ' +
       'it for generations without our help. Go and ask them for theirs.',
     choices: [

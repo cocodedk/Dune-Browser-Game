@@ -61,7 +61,7 @@ export interface DebugHandle {
   /**
    * Populated by debugSources.ts. Issues a harvester to every crew.
    *
-   * Buying one takes an act's worth of spice, and checking that the machine
+   * Buying one takes an act's worth of glass, and checking that the machine
    * draws on the sand should not.
    */
   giveHarvester?: () => void
@@ -78,7 +78,7 @@ export interface DebugHandle {
     state: string
     location: string
     travelTarget: string | null
-    spice: number
+    glass: number
     inDialogue: boolean
     /**
      * Written once at campaign creation (03-opening-experience.md "Title

@@ -1,5 +1,5 @@
 // src/game-engine/troops/types.ts
-// Troop groups, equipment and spice fields — the entities the economy runs on.
+// Troop groups, equipment and glass fields — the entities the economy runs on.
 
 import type { LocationId } from '../../types'
 
@@ -39,7 +39,7 @@ export interface Equipment {
 }
 
 export interface TroopSkills {
-  spice: number
+  glass: number
   prospect: number
   military: number
   ecology: number
@@ -71,7 +71,7 @@ export interface TroopGroup {
   changeoverDaysLeft: number
 }
 
-export interface SpiceField {
+export interface GlassField {
   id: string
   regionId: string
   position: { x: number; y: number }
@@ -111,7 +111,7 @@ export const EXTRACTION_RATE = {
 export type ExtractionTier = keyof typeof EXTRACTION_RATE
 
 /** A field's effective density tapers as it empties, so yields fade rather than cliff. */
-export function effectiveDensity(field: SpiceField): number {
+export function effectiveDensity(field: GlassField): number {
   if (field.capacity <= 0) return 0
   const fraction = Math.max(0, Math.min(1, field.remaining / field.capacity))
   return field.density * fraction

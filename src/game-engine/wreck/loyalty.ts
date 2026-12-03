@@ -8,7 +8,7 @@
 
 export const PLEDGE_THRESHOLD = 60
 export const UNPLEDGE_THRESHOLD = 30
-export const GIFT_SPICE_COST = 20
+export const GIFT_GLASS_COST = 20
 export const GIFT_LOYALTY_GAIN = 8
 export const GIFT_PER_VISIT_CAP = 24
 export const NEGLECT_DAYS = 10
@@ -94,22 +94,22 @@ export function pledgeRefusalMessage(reason: PledgeRefusal): string {
 
 export interface GiftResult {
   state: LoyaltyState
-  spiceSpent: number
+  glassSpent: number
   loyaltyGained: number
   accepted: boolean
 }
 
 /**
- * Offer spice for loyalty.
+ * Offer glass for loyalty.
  *
  * Capped per visit so the player cannot simply buy a wreck outright the
  * moment they can afford it — they have to come back, which is what makes
  * travel time a real cost.
  */
-export function giveGift(state: LoyaltyState, availableSpice: number): GiftResult {
+export function giveGift(state: LoyaltyState, availableGlass: number): GiftResult {
   const remainingCap = GIFT_PER_VISIT_CAP - state.giftedThisVisit
-  if (remainingCap <= 0 || availableSpice < GIFT_SPICE_COST) {
-    return { state, spiceSpent: 0, loyaltyGained: 0, accepted: false }
+  if (remainingCap <= 0 || availableGlass < GIFT_GLASS_COST) {
+    return { state, glassSpent: 0, loyaltyGained: 0, accepted: false }
   }
 
   const gain = Math.min(GIFT_LOYALTY_GAIN, remainingCap)
@@ -119,7 +119,7 @@ export function giveGift(state: LoyaltyState, availableSpice: number): GiftResul
       loyalty: clampLoyalty(state.loyalty + gain),
       giftedThisVisit: state.giftedThisVisit + gain,
     },
-    spiceSpent: GIFT_SPICE_COST,
+    glassSpent: GIFT_GLASS_COST,
     loyaltyGained: gain,
     accepted: true,
   }

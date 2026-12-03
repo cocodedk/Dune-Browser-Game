@@ -2,7 +2,7 @@
 // Per-character portrait direction.
 //
 // Style follows docs/PRD/dune92/02-architecture-3d.md: apricot and amber,
-// deep blue-violet shadows, spice-blue as the single accent. Portraits are
+// deep blue-violet shadows, glass-blue as the single accent. Portraits are
 // composed procedurally rather than generated, so the whole cast is guaranteed
 // to look like one hand — the failure mode with twenty separately generated
 // images is that they do not.

@@ -17,7 +17,7 @@ import { wireCommands } from './CommandWiring'
 import { world, setWorld, createInitialState } from '../game-engine/GameState'
 import { runPledgeCommand } from '../game-engine/commands/pledgeCommand'
 import { visitPlayerWreck } from '../game-engine/WreckVisitSystem'
-import { PLEDGE_THRESHOLD, GIFT_SPICE_COST, GIFT_LOYALTY_GAIN, CHARISMA_PER_PLEDGE } from '../game-engine/wreck/loyalty'
+import { PLEDGE_THRESHOLD, GIFT_GLASS_COST, GIFT_LOYALTY_GAIN, CHARISMA_PER_PLEDGE } from '../game-engine/wreck/loyalty'
 
 describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gift commands', () => {
   let unwire: () => void
@@ -42,7 +42,7 @@ describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gi
     // Visit 1: one gift. 45 + GIFT_LOYALTY_GAIN(8) = 53 — still short of 60.
     EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(tabr().loyalty).toBe(45 + GIFT_LOYALTY_GAIN)
-    expect(world.player.spice).toBe(60 - GIFT_SPICE_COST)
+    expect(world.player.glass).toBe(60 - GIFT_GLASS_COST)
     expect(runPledgeCommand('saint_ebba')).toEqual({ ok: false, reason: 'not-loyal-enough' })
 
     // Depart and return: a real second visit resets the per-visit gift
@@ -56,7 +56,7 @@ describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gi
     EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(tabr().loyalty).toBe(61)
     expect(tabr().loyalty).toBeGreaterThanOrEqual(PLEDGE_THRESHOLD)
-    expect(world.player.spice).toBe(60 - 2 * GIFT_SPICE_COST) // 20 spice left
+    expect(world.player.glass).toBe(60 - 2 * GIFT_GLASS_COST) // 20 glass left
 
     const outcome = runPledgeCommand('saint_ebba')
     expect(outcome).toEqual({ ok: true, code: 'pledged' })

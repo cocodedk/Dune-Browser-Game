@@ -61,7 +61,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'rook',
     name: 'Tamsin Rook',
-    role: 'Sent to make soldiers of your spice crews',
+    role: 'Sent to make soldiers of your saltglass crews',
     locationId: 'port_lumen',
     recruited: false,
   },

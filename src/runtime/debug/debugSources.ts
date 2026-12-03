@@ -66,7 +66,7 @@ export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): 
       state: world.player.state,
       location: world.player.location,
       travelTarget: world.player.travelTarget,
-      spice: world.player.spice,
+      glass: world.player.glass,
       inDialogue: world.dialogue !== null,
       difficulty: world.difficulty,
     }),

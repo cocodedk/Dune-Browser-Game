@@ -12,7 +12,7 @@ const createRegion = (overrides?: Partial<Region>): Region => ({
   id: 'test-region',
   name: 'Test Region',
   owner: null,
-  spice: 50,
+  glass: 50,
   unrest: 0,
   ...overrides,
 });

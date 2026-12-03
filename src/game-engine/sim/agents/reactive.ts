@@ -10,7 +10,7 @@
 // income at all", so that bootstrap lives inside the shortfall tier rather
 // than as a separate special case.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { STARTING_PATIENCE } from '../../quota/quota'
 import {
   canPledgeNow, canGiftNow, idleCrewsHere, threatenedPledges, fullAvailable, travelToward,
@@ -85,7 +85,7 @@ export const reactiveAgent: Agent = {
       if (target.loyalty >= PLEDGE_THRESHOLD && canPledgeNow(view, target.villageId)) {
         return { kind: 'pledge', villageId: target.villageId }
       }
-      if (canGiftNow(view, target.villageId) && view.player.spice >= GIFT_SPICE_COST) {
+      if (canGiftNow(view, target.villageId) && view.player.glass >= GIFT_GLASS_COST) {
         return { kind: 'gift', villageId: target.villageId }
       }
     }

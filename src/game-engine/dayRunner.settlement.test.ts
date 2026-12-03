@@ -35,7 +35,7 @@ function withProspectingCrew(seed: number): WorldState {
   state.flags[BRIEFING_COMPLETE_FLAG] = true
   state.troopGroups = [{
     id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-    size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
   }]
   return state
@@ -46,7 +46,7 @@ describe('runTributeCheck: creates the pending decision at the deadline', () => 
     const state = createInitialState(2)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
     state.quota.nextDueDay = 3
-    state.player.spice = 40
+    state.player.glass = 40
     setWorld(state)
     initLoop()
 
@@ -66,11 +66,11 @@ describe('runTributeCheck: creates the pending decision at the deadline', () => 
 })
 
 describe('auto-shipment: settles automatically at the deadline, never pausing', () => {
-  it('deducts spice and advances the deadline with no pending decision ever appearing', () => {
+  it('deducts glass and advances the deadline with no pending decision ever appearing', () => {
     const state = createInitialState(4)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
     state.quota.nextDueDay = 3
-    state.player.spice = 200
+    state.player.glass = 200
     state.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
     state.flags[AUTO_SHIP_ENABLED_FLAG] = 1
     setWorld(state)
@@ -80,7 +80,7 @@ describe('auto-shipment: settles automatically at the deadline, never pausing', 
 
     expect(world.pendingSettlement).toBeNull()
     expect(world.quota.cycleIndex).toBe(1)
-    expect(world.player.spice).toBe(110) // 200 - 90 (full due, the default configured amount)
+    expect(world.player.glass).toBe(110) // 200 - 90 (full due, the default configured amount)
   })
 
   it('can end the run same day via the shared ending authority, with no decision ever created', () => {
@@ -88,7 +88,7 @@ describe('auto-shipment: settles automatically at the deadline, never pausing', 
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
     state.quota.nextDueDay = 3
     state.quota.patience = 1
-    state.player.spice = 0
+    state.player.glass = 0
     state.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
     state.flags[AUTO_SHIP_ENABLED_FLAG] = 1
     setWorld(state)

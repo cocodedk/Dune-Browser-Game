@@ -5,7 +5,7 @@ import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
 import type { FortState } from './game-engine/acts/endgame'
-import type { TroopGroup, SpiceField, Equipment } from './game-engine/troops/types'
+import type { TroopGroup, GlassField, Equipment } from './game-engine/troops/types'
 import type { RngState } from './game-engine/rng/rng'
 import type { Storm } from './game-engine/grey/storms'
 
@@ -21,11 +21,11 @@ export interface Village {
   name: string;
   position: { x: number; y: number };  // canvas-space coordinates (see markerLayout)
   population: number;
-  spice: number;
+  glass: number;
   loyalty: number;        // 0–100; <30 = rebelling risk
   owner: FactionId;
   status: 'neutral' | 'friendly' | 'rebelling';
-  productionRate: number; // spice per game-second
+  productionRate: number; // glass per game-second
   kind: LocationKind;
   /** Undiscovered places cannot be travelled to — enforced in the engine. */
   discovered: boolean;
@@ -47,15 +47,15 @@ export interface Player {
   state: 'idle' | 'traveling';
   travelTarget: VillageId | null;
   arrivalTime: number;    // game-time (seconds) when travel completes
-  spice: number;
+  glass: number;
 }
 
 export type GameEventType =
   | 'alliance_offer' | 'attack' | 'dialogue_start' | 'dialogue_end'
   | 'village_selected' | 'travel_start' | 'travel_complete'
   | 'tribute_refused' | 'poc_goal_achieved'
-  | 'wreck_pledged' | 'wreck_task_assigned' | 'spice_shipment_received' | 'fedaykin_ready'
-  /** Dialogue spiceDelta effects — distinct from harvest income (02 "Crew lifecycle"). */
+  | 'wreck_pledged' | 'wreck_task_assigned' | 'glass_shipment_received' | 'fedaykin_ready'
+  /** Dialogue glassDelta effects — distinct from harvest income (02 "Crew lifecycle"). */
   | 'story_reward';
 
 export interface GameEvent {
@@ -93,7 +93,7 @@ export interface WorldState {
   // game-completion/02-runtime-consolidation.md "Campaign status") is fully
   // removed as of WP02f: GameLoop's PoC win check that used to read it died
   // in WP01 (dayRunner.ts / legacy-authority-inventory.md category 3).
-  // The spiceTripleCredit/wreckPayoutLoop baseline characterization tests
+  // The glassTripleCredit/wreckPayoutLoop baseline characterization tests
   // that used to pin the last non-test constructors were themselves deleted
   // in WP02e, closing the reason the field stayed optional instead of gone.
   regions: Region[];
@@ -111,7 +111,7 @@ export interface WorldState {
   /** null outside a due deadline; one decision at a time (02 "Tribute"). */
   pendingSettlement: PendingSettlement | null;
   troopGroups: TroopGroup[];
-  spiceFields: SpiceField[];
+  glassFields: GlassField[];
   equipment: Equipment[];
   /** 20 at the start; gates how many wrecks the player may hold. */
   charisma: number;
@@ -143,7 +143,7 @@ export interface Region {
   id: RegionId;
   name: string;
   owner: FactionId | null;  // null = unclaimed / contested
-  spice: number;            // base extraction yield per cycle (0–100)
+  glass: number;            // base extraction yield per cycle (0–100)
   unrest: number;           // 0–100; at 100, defection triggers
 }
 

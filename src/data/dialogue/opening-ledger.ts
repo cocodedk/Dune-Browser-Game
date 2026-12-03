@@ -15,7 +15,7 @@
 // other figure is left to the ledger panel itself (gated onto screen by this
 // tree's own completion — see App.tsx), which already reads live state.
 //
-// No spiceDelta/charismaDelta/loyaltyDelta anywhere in this file, matching
+// No glassDelta/charismaDelta/loyaltyDelta anywhere in this file, matching
 // opening-briefing.ts's constraint. Completing sets `ledger.read`, the same
 // way and for the same reason (canCloseDialogue in DialogueSystem.ts refuses
 // to close this tree early).

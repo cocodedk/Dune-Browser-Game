@@ -31,7 +31,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     text:
       'Makers, mostly. We work without thopter cover because cover costs more ' +
       'than crews do. You are welcome to think that says something about us. ' +
-      'It says something about the price of spice.',
+      'It says something about the price of saltglass.',
     choices: [
       { id: 'kra_w1', text: 'It says something about you.', nextId: null,
         effect: { influenceDelta: -1 } },
@@ -59,7 +59,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     speaker: 'Factor Dessin',
     text:
       'I keep accounts. I do not keep opinions, and I would ask you not to ' +
-      'leave any here. What the Company will tell you is this: spice moves, and ' +
+      'leave any here. What the Company will tell you is this: saltglass moves, and ' +
       'the Company does not care whose hands it passes through on the way.',
     choices: [
       { id: 'des_a1', text: 'Then you will trade with me.', nextId: 'dessin_trade' },
@@ -143,7 +143,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'hallock_price',
     speaker: 'Sergeant Brask',
     text:
-      'Water for my section. Not spice — spice buys me a knife in the ration ' +
+      'Water for my section. Not saltglass — saltglass buys me a knife in the ration ' +
       'queue. Water, quietly, and I will tell you when the garrison is thin ' +
       'and when it is not. That is worth more than the wall.',
     choices: [

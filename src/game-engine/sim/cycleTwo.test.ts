@@ -67,7 +67,7 @@ describe('opening-invest-line through cycle-2, with a reload checkpoint at the c
     // Measured (not assumed). Pre-round-1 this landed at ~51.5, SHORT (below
     // the 54 minimum) — see this test's own git history and progress.md's
     // round record for that number. WP04 chunk W4e round 1 (data/
-    // troopGroups.ts's MIN_PLEDGE_CREW_SIZE 15->30 plus data/spiceFields.ts's
+    // troopGroups.ts's MIN_PLEDGE_CREW_SIZE 15->30 plus data/glassFields.ts's
     // density raise) nearly quadruples both crews' combined yield: two crews
     // land at 127.17 by day 12 — ABOVE the 90 amountDue, i.e. the FULL band.
     // legalRange.max therefore caps at amountDue itself (you cannot pay more

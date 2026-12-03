@@ -27,7 +27,7 @@ export interface Storm {
  * findChance(skill 25, mean region richness 44.47, no tutor) =
  * 0.08 + 25 * 0.002 + 44.47 * 0.001 = 0.1745 a day, times the 0.7 field share
  * of resolveFind = 0.1221 new fields a day, about one every 8.2 days. Skill 25
- * is the starting crew's (data/troopGroups.ts); 44.47 is the mean spice of the
+ * is the starting crew's (data/troopGroups.ts); 44.47 is the mean glass of the
  * 19 regions in data/regions.json. storms.test.ts recomputes it from those.
  */
 export const STORM_SPAWN_CHANCE = 0.1221

@@ -24,7 +24,7 @@ export type SettleCommandCode = 'settled'
 export type SettleRefusal = 'no-pending-settlement' | SettleAmountRefusal
 
 /**
- * Run the settle command for `amount` spice against the currently pending
+ * Run the settle command for `amount` glass against the currently pending
  * decision.
  *
  * Refuses `'no-pending-settlement'` with no decision waiting — including a

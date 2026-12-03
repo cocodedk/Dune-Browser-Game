@@ -96,8 +96,8 @@ describe('stepStorms', () => {
 
   it("spawns storms, one glass field each, at today's new-field rate", () => {
     const skill = INITIAL_TROOP_GROUPS[0].skills.prospect
-    const regions = regionsData as { spice: number }[]
-    const meanRichness = regions.reduce((sum, r) => sum + r.spice, 0) / regions.length
+    const regions = regionsData as { glass: number }[]
+    const meanRichness = regions.reduce((sum, r) => sum + r.glass, 0) / regions.length
     const todayRate = findChance(skill, meanRichness, false) * FIELD_FIND_SHARE
     expect(STORM_SPAWN_CHANCE).toBeCloseTo(todayRate, 4)
 

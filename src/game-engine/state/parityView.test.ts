@@ -28,10 +28,10 @@ describe('parityHash', () => {
     expect(parityHash(a)).not.toBe(parityHash(b))
   })
 
-  it('differs when spice differs (a real content change is never hidden)', () => {
+  it('differs when glass differs (a real content change is never hidden)', () => {
     const a = createInitialState(5)
     const b = createInitialState(5)
-    b.player.spice += 1
+    b.player.glass += 1
 
     expect(parityHash(a)).not.toBe(parityHash(b))
   })

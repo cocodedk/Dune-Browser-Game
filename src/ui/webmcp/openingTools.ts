@@ -87,12 +87,12 @@ export function openingToolDefs(host: OpeningHost): ToolDef[] {
       'Asks the clan where the player stands to pledge to them, as the pledge button does. describe shows when a pledge is ready.',
       {}, pledge),
     actionTool(OPENING_TOOL_NAMES.orderCrew,
-      'Sends one crew to harvest one spice field, as the crew card does. describe gives the ids when a first harvest is ready.',
-      { crewId: str('A crew id from describe.'), fieldId: str('A spice field id from describe.') },
+      'Sends one crew to harvest one glass field, as the crew card does. describe gives the ids when a first harvest is ready.',
+      { crewId: str('A crew id from describe.'), fieldId: str('A glass field id from describe.') },
       orderCrew, ['crewId', 'fieldId']),
     actionTool(OPENING_TOOL_NAMES.payTithe,
       'Pays the waiting tribute, as the Settle button does. describe shows the decision and the most you can pay.',
-      { amount: { type: 'number', description: 'Spice to pay, from 0 up to maxPayable in describe.' } },
+      { amount: { type: 'number', description: 'Saltglass to pay, from 0 up to maxPayable in describe.' } },
       payTithe, ['amount']),
   ]
 }

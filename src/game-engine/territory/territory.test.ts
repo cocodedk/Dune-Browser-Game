@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import type { Region } from '../../types';
 import {
   captureRegion,
-  produceSpice,
+  produceGlass,
   processRegionDefection,
   type TerritoryWorld,
 } from './territory';
@@ -14,7 +14,7 @@ const createRegion = (overrides?: Partial<Region>): Region => ({
   id: 'test-region',
   name: 'Test Region',
   owner: null,
-  spice: 50,
+  glass: 50,
   unrest: 0,
   ...overrides,
 });
@@ -65,20 +65,20 @@ describe('captureRegion', () => {
   });
 });
 
-describe('produceSpice', () => {
+describe('produceGlass', () => {
   it('returns 0 when unrest >= 80', () => {
-    expect(produceSpice(createRegion({ spice: 100, unrest: 80 }))).toBe(0);
-    expect(produceSpice(createRegion({ spice: 100, unrest: 90 }))).toBe(0);
+    expect(produceGlass(createRegion({ glass: 100, unrest: 80 }))).toBe(0);
+    expect(produceGlass(createRegion({ glass: 100, unrest: 90 }))).toBe(0);
   });
 
-  it('uses formula spice * (1 - unrest/100) * 0.1', () => {
-    const r = createRegion({ spice: 100, unrest: 50 });
-    expect(produceSpice(r)).toBe(100 * (1 - 50 / 100) * 0.1);
+  it('uses formula glass * (1 - unrest/100) * 0.1', () => {
+    const r = createRegion({ glass: 100, unrest: 50 });
+    expect(produceGlass(r)).toBe(100 * (1 - 50 / 100) * 0.1);
   });
 
   it('produces correct yield with various unrest values', () => {
-    expect(produceSpice(createRegion({ spice: 50, unrest: 0 }))).toBe(5);
-    expect(produceSpice(createRegion({ spice: 100, unrest: 79 }))).toBe(
+    expect(produceGlass(createRegion({ glass: 50, unrest: 0 }))).toBe(5);
+    expect(produceGlass(createRegion({ glass: 100, unrest: 79 }))).toBe(
       100 * (1 - 79 / 100) * 0.1
     );
   });

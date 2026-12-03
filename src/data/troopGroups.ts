@@ -13,7 +13,7 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
     size: 30,
     // Deliberately green. Skill grows by doing, so the opening crew is slow
     // rather than incapable — and the player feels them improve.
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
     task: 'idle',
     taskTargetId: null,
@@ -69,7 +69,7 @@ export function groupsForPledgedWreck(
     homeWreckId: wreckId,
     locationId: wreckId,
     size: Math.max(MIN_PLEDGE_CREW_SIZE, Math.round(population / 6)),
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 55,
     task: 'idle',
     taskTargetId: null,

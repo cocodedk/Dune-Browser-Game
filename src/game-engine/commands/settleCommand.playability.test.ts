@@ -55,7 +55,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     expect(world.flags[LEDGER_READ_FLAG]).toBe(true)
     expect(world.dialogue).toBeNull()
 
-    const startingSpice = world.player.spice // 60 — the opening balance
+    const startingGlass = world.player.glass // 60 — the opening balance
 
     // Two production hops — Arrakeen and Red Wall are not directly
     // adjacent (data/regionAdjacency.ts); Hagg is the required waypoint
@@ -93,7 +93,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     const crew = world.troopGroups.find(g => g.id === 'group_terns_keel')
     expect(crew?.task).toBe('harvest')
 
-    // single-harvest-authority (02 "Deterministic fixtures": "spice equals
+    // single-harvest-authority (02 "Deterministic fixtures": "glass equals
     // the crew rule's accumulated yield; no legacy threshold payout
     // occurs"). Sum every harvest-delivery event (economy/harvestRun.ts's
     // 'Crews deliver X saltglass.' message, the crew rule's own event) seen
@@ -114,16 +114,16 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     }
 
     expect(world.pendingSettlement).not.toBeNull()
-    // pendingSettlement.stock is a snapshot of world.player.spice at the
+    // pendingSettlement.stock is a snapshot of world.player.glass at the
     // moment tribute came due (quota/settlement.ts's buildPendingSettlement)
     // — taken AFTER that same day's harvest, before any settlement payment.
     // With VillageSystem's legacy village-production skim and the wreck
     // threshold payout loop both deleted (WP02e), the crew rule is the only
-    // thing that could have moved player.spice between day 0 and day 12; if
-    // anything else silently credited spice, this sum would fall short of
+    // thing that could have moved player.glass between day 0 and day 12; if
+    // anything else silently credited glass, this sum would fall short of
     // the snapshot.
     expect(harvestedTotal).toBeGreaterThan(0) // proves the sum actually measured something
-    expect(world.pendingSettlement!.stock).toBeCloseTo(startingSpice + harvestedTotal, 0)
+    expect(world.pendingSettlement!.stock).toBeCloseTo(startingGlass + harvestedTotal, 0)
     const amount = world.pendingSettlement!.legalRange.max
 
     const outcome = runSettleCommand(amount)

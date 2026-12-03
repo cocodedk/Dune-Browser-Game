@@ -103,7 +103,7 @@ describe('stormFieldsDay', () => {
 
 describe('the combined new-field rate (for S111)', () => {
   it('is prospecting finds plus one field per storm, about one every 4.1 days', () => {
-    const meanRichness = regionsData.reduce((sum, r) => sum + r.spice, 0) / regionsData.length
+    const meanRichness = regionsData.reduce((sum, r) => sum + r.glass, 0) / regionsData.length
     const skill = INITIAL_TROOP_GROUPS[0].skills.prospect
     const prospectRate = findChance(skill, meanRichness, false) * FIELD_FIND_SHARE
     const combined = prospectRate + STORM_SPAWN_CHANCE

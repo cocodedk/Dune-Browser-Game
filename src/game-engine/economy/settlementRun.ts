@@ -20,11 +20,11 @@ import { settleQuota } from '../quota/quota'
 import type { PaymentOutcome } from '../quota/quota'
 import { AUTO_SHIP_UNLOCKED_FLAG } from '../quota/settlement'
 
-/** Apply a settlement payment of `paid` spice against `world.quota`. */
+/** Apply a settlement payment of `paid` glass against `world.quota`. */
 export function applySettlement(paid: number): PaymentOutcome {
   const config = getDifficultyConfig(world.difficulty)
   const outcome = settleQuota(world.quota, paid, config.quotaMultiplier)
-  world.player.spice -= outcome.paid
+  world.player.glass -= outcome.paid
   world.quota = outcome.quota
 
   world.flags['quota.cycle'] = outcome.quota.cycleIndex

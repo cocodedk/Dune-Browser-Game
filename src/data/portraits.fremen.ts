@@ -38,7 +38,7 @@ export const FREMEN_PORTRAITS: Record<string, PortraitDef> = {
   },
 
   // --- The far reaches -----------------------------------------------------
-  // Fremen of the deep south: harder light, closer framing, spice-blue rim.
+  // Fremen of the deep south: harder light, closer framing, glass-blue rim.
   // Nima: reads the sand, marked as a diviner.
   nima: {
     backTop: '#a86a42', backBottom: '#38200f',

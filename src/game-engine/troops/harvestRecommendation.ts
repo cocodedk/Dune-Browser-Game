@@ -4,10 +4,10 @@
 // and what it might yield there before any order is confirmed.
 
 import { harvestYield } from './harvest'
-import type { SpiceField, ExtractionTier } from './types'
+import type { GlassField, ExtractionTier } from './types'
 
 /**
- * The two ends of `SpiceField.density`'s own authored bound (types.ts:
+ * The two ends of `GlassField.density`'s own authored bound (types.ts:
  * "Initial richness, 10-95"). previewYieldRange uses these — never a
  * field's real density — so the range never leaks the exact number, which
  * the game keeps hidden.
@@ -33,8 +33,8 @@ function distance(a: Position, b: Position): number {
  */
 export function recommendedField(
   from: Position,
-  fields: readonly SpiceField[],
-): SpiceField | null {
+  fields: readonly GlassField[],
+): GlassField | null {
   const candidates = fields.filter(f => f.discovered && f.remaining > 0)
   if (candidates.length === 0) return null
 
@@ -53,7 +53,7 @@ export function recommendedField(
 export interface YieldRangeInputs {
   tier: ExtractionTier
   size: number
-  spiceSkill: number
+  glassSkill: number
   morale: number
   /**
    * `field.remaining / field.capacity` — the one part of effective density
@@ -77,9 +77,9 @@ export interface YieldRange {
  * effectiveDensity shape (troops/types.ts) minus the one hidden input.
  */
 export function previewYieldRange(inputs: YieldRangeInputs): YieldRange {
-  const { tier, size, spiceSkill, morale, remainingFraction } = inputs
+  const { tier, size, glassSkill, morale, remainingFraction } = inputs
   const fraction = Math.max(0, Math.min(1, remainingFraction))
-  const base = { tier, size, spiceSkill, morale }
+  const base = { tier, size, glassSkill, morale }
 
   return {
     min: harvestYield({ ...base, density: MIN_AUTHORED_DENSITY * fraction }),

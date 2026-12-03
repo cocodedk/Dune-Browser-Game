@@ -10,7 +10,7 @@ export const styles = {
     position: 'fixed' as const,
     // Stops short of the command column: a flat 75% black over the whole
     // viewport dimmed the instruments too, so during a conversation the
-    // player could not read their own spice, deadline or crew.
+    // player could not read their own glass, deadline or crew.
     top: 0,
     left: 0,
     bottom: 0,

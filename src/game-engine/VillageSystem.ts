@@ -3,10 +3,10 @@ import { pushEvent } from './EventSystem';
 import type { Village } from '../types';
 
 // The day-boundary player-crediting half of this module (updateVillages,
-// collectPlayerSpice) was removed in WP02e (legacy-authority-inventory.md
+// collectPlayerGlass) was removed in WP02e (legacy-authority-inventory.md
 // category 2; dayRunner.ts's removed LEGACY PRODUCTION SEAM comment): every
-// day, village.spice += village.productionRate fed collectPlayerSpice's 10%
-// skim straight into world.player.spice, duplicating crew harvest. The
+// day, village.glass += village.productionRate fed collectPlayerGlass's 10%
+// skim straight into world.player.glass, duplicating crew harvest. The
 // functions below have live production callers OUTSIDE the day loop
 // (TravelSystem.checkTravelArrival, DialogueSystem.applyEffect).
 

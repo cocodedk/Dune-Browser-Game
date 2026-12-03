@@ -52,7 +52,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
       },
       {
         id: 'redwall_trust_transaction',
-        text: 'Because I need a working crew, and you need spice moved off ground you already hold. That is a fair exchange.',
+        text: 'Because I need a working crew, and you need saltglass moved off ground you already hold. That is a fair exchange.',
         nextId: 'redwall_trust_ack_transaction',
         effect: { loyaltyDelta: 5 },
       },

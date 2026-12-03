@@ -1,7 +1,7 @@
 // src/game-engine/economy/upkeepRun.ts
 // The two quiet daily runs: planting and drill.
 //
-// Neither produces spice. Both are the player choosing to spend crews on
+// Neither produces glass. Both are the player choosing to spend crews on
 // something other than income, which is the decision the whole middle game
 // is built around.
 
@@ -34,11 +34,11 @@ export function runEcologyDay(): void {
 
     // Announce the thresholds, since their effects are otherwise invisible.
     if (before < SETTLED_THRESHOLD && after.vegetation >= SETTLED_THRESHOLD) {
-      pushEvent('spice_shipment_received', `Water returns to ${place}.`)
+      pushEvent('glass_shipment_received', `Water returns to ${place}.`)
     }
     if (before < GREEN_THRESHOLD && after.vegetation >= GREEN_THRESHOLD) {
       pushEvent(
-        'spice_shipment_received',
+        'glass_shipment_received',
         `${place} holds water now. No glass will grow here again.`,
       )
     }

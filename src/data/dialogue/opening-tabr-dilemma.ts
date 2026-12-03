@@ -8,9 +8,9 @@
 // reward-budget reason opening-briefing.ts's header states.
 //
 // UNLIKE every other opening beat tree, this one carries NO effect of any
-// kind — no loyaltyDelta/spiceDelta/charismaDelta, and no setFlags either.
+// kind — no loyaltyDelta/glassDelta/charismaDelta, and no setFlags either.
 // It only explains the numbers; the actual gift stays the GiftPanel command
-// (GIFT_SPICE_COST/GIFT_LOYALTY_GAIN in wreck/loyalty.ts), which this
+// (GIFT_GLASS_COST/GIFT_LOYALTY_GAIN in wreck/loyalty.ts), which this
 // content previews in prose but never touches. It is also NOT in
 // DialogueSystem.ts's canCloseDialogue mandatory set — 03 explicitly
 // forbids scripting this decision, so the player may Escape/× out at any
@@ -37,9 +37,9 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
     id: 'tabr_dilemma_ramallo',
     speaker: 'Old Wenna',
     text:
-      'A gift of spice earns trust here, the way it earns trust anywhere — ' +
+      'A gift of saltglass earns trust here, the way it earns trust anywhere — ' +
       'twenty measures spent for eight measures of loyalty gained, each ' +
-      'time you offer it. That is the same spice the ledger in Port Lumen is ' +
+      'time you offer it. That is the same saltglass the ledger in Port Lumen is ' +
       'counting toward your tribute. Spend it here, and you spend it ' +
       'nowhere else.',
     choices: [
@@ -56,7 +56,7 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
       'yours to answer for.',
     choices: [
       { id: 'tabr_dilemma_close_consider', text: 'I’ll think on it.', nextId: null },
-      { id: 'tabr_dilemma_close_commit', text: 'I’ll come back with spice.', nextId: null },
+      { id: 'tabr_dilemma_close_commit', text: 'I’ll come back with saltglass.', nextId: null },
     ],
   },
 ]

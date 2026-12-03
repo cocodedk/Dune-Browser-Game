@@ -12,7 +12,7 @@
 // `projection.surplus` rather than always taken, which is the one thing
 // distinguishing this agent from `capacity`.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { canPledgeNow, canGiftNow, idleCrewsHere, fullAvailable, travelToward } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
 import type { VisibleState } from '../visibleTypes'
@@ -22,7 +22,7 @@ const SECOND_TARGET = 'saint_ebba'
 /** A second pledge costs up to two gifts (Tabr's own PLEDGE_THRESHOLD gap,
  * investLine.ts's own citation) plus the crew's own upkeep headroom — only
  * pursued once the forecast clears cost-plus-a-margin, not merely cost. */
-const INVEST_SURPLUS_MARGIN = 2 * GIFT_SPICE_COST + 20
+const INVEST_SURPLUS_MARGIN = 2 * GIFT_GLASS_COST + 20
 
 export const reserveAgent: Agent = {
   name: 'reserve',

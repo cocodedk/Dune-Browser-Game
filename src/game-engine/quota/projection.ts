@@ -8,11 +8,11 @@
 
 import { harvestYield } from '../troops/harvest'
 import { effectiveDensity, extractionTier } from '../troops/types'
-import type { SpiceField, TroopGroup, Equipment } from '../troops/types'
+import type { GlassField, TroopGroup, Equipment } from '../troops/types'
 
 export interface ProjectionInputs {
   groups: readonly TroopGroup[]
-  fields: readonly SpiceField[]
+  fields: readonly GlassField[]
   equipment: readonly Equipment[]
   daysRemaining: number
   currentStock: number
@@ -20,7 +20,7 @@ export interface ProjectionInputs {
 }
 
 export interface Projection {
-  /** Spice expected to accrue before the deadline. */
+  /** Glass expected to accrue before the deadline. */
   projectedIncome: number
   /** Stock plus projected income. */
   projectedTotal: number
@@ -83,7 +83,7 @@ export function projectIncome(inputs: ProjectionInputs): Projection {
         tier: equipmentKindsFor(group, equipment),
         density,
         size: group.size,
-        spiceSkill: group.skills.spice,
+        glassSkill: group.skills.glass,
         morale: group.morale,
       })
 

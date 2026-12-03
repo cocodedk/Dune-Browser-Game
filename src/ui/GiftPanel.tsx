@@ -8,7 +8,7 @@
 
 import { EventBus } from '../EventBus'
 import type { WreckState } from '../game-engine/wreck/types'
-import { GIFT_SPICE_COST, GIFT_LOYALTY_GAIN } from '../game-engine/wreck/loyalty'
+import { GIFT_GLASS_COST, GIFT_LOYALTY_GAIN } from '../game-engine/wreck/loyalty'
 import { giftButtonVisible } from './giftButtonVisibility'
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
   villageOwner: string
   wreck: WreckState | null
   playerIsHere: boolean
-  playerSpice: number
+  playerGlass: number
 }
 
 export default function GiftPanel({
@@ -26,9 +26,9 @@ export default function GiftPanel({
   villageOwner,
   wreck,
   playerIsHere,
-  playerSpice,
+  playerGlass,
 }: Props) {
-  if (!giftButtonVisible({ villageOwner, wreck, playerIsHere, playerSpice })) return null
+  if (!giftButtonVisible({ villageOwner, wreck, playerIsHere, playerGlass })) return null
 
   function gift() {
     EventBus.emit('player:gift_wreck', { villageId })
@@ -40,13 +40,13 @@ export default function GiftPanel({
         Offer saltglass to the clan of {villageName} to earn their trust.
       </p>
       {/* Beat 6 (03-opening-experience.md): "a gift has a previewed cost and
-          loyalty gain" — GIFT_SPICE_COST/GIFT_LOYALTY_GAIN, the same
+          loyalty gain" — GIFT_GLASS_COST/GIFT_LOYALTY_GAIN, the same
           constants the command itself reads (wreck/loyalty.ts). */}
       <p style={styles.preview}>
-        Costs {GIFT_SPICE_COST} saltglass · +{GIFT_LOYALTY_GAIN} trust
+        Costs {GIFT_GLASS_COST} saltglass · +{GIFT_LOYALTY_GAIN} trust
       </p>
       <button onClick={gift} style={styles.btn}>
-        Gift saltglass ({GIFT_SPICE_COST})
+        Gift saltglass ({GIFT_GLASS_COST})
       </button>
     </div>
   )

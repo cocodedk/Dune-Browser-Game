@@ -16,7 +16,7 @@ vi.mock('../../EventBus', () => ({
 function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1', homeWreckId: 'wreck_a', locationId: 'port_lumen', size: 30,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
   }

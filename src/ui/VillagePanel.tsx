@@ -65,7 +65,7 @@ export default function VillagePanel() {
       </div>
       <div style={styles.row}>
         <span style={styles.label}>Saltglass stock</span>
-        <span style={styles.value}>{selectedVillage.spice.toFixed(1)}</span>
+        <span style={styles.value}>{selectedVillage.glass.toFixed(1)}</span>
       </div>
       <div style={styles.row}>
         <span style={styles.label}>Trust</span>
@@ -83,7 +83,7 @@ export default function VillagePanel() {
           <div style={styles.divider} />
           <div style={styles.row}>
             <span style={styles.label}>Glass yield</span>
-            <span style={styles.value}>{region.spice}</span>
+            <span style={styles.value}>{region.glass}</span>
           </div>
           <div style={styles.row}>
             <span style={styles.label}>Unrest</span>
@@ -107,7 +107,7 @@ export default function VillagePanel() {
         villageOwner={selectedVillage.owner}
         wreck={wreck}
         playerIsHere={isHere}
-        playerSpice={world.player.spice}
+        playerGlass={world.player.glass}
       />
 
       <div style={{ marginTop: 12 }}>

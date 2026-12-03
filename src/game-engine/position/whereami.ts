@@ -2,7 +2,7 @@
 // PURE: the one line that says where you are.
 //
 // Nothing in the interface ever named the player's location. The status bar
-// carries day, time, spice, troops and influence; the village panel describes
+// carries day, time, glass, troops and influence; the village panel describes
 // whichever village you last *clicked*, which is an inspection, not a fact
 // about you. So with 19 settlements across a whole globe, "I don't know where
 // I am on the planet" was simply true.

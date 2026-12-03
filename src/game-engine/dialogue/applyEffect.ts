@@ -17,7 +17,7 @@ import { readLoyaltyState, writeLoyaltyState } from '../wreck/loyaltyState';
 
 /**
  * The once-only reward guard (docs/PRD/game-completion/
- * baseline/wp02-critic-verdict.md §5: "unbounded repeatable dialogue spice
+ * baseline/wp02-critic-verdict.md §5: "unbounded repeatable dialogue glass
  * income"). Keyed on `treeId` + `node.id`: those are the two identifiers a
  * dialogue node actually carries in this runtime — `treeId` is the key
  * TREES is built from (DialogueSystem.ts), `node.id` is the addressable unit
@@ -41,10 +41,10 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   // extended to positive loyaltyDelta here"). Computed before any effect is
   // applied, because the loyalty write below now needs to consult it too —
   // a NEGATIVE loyaltyDelta (a rebuke, a refusal, decay) is a cost, never
-  // gated, exactly like a negative spiceDelta already wasn't.
+  // gated, exactly like a negative glassDelta already wasn't.
   const key = rewardKey(treeId, nodeId);
   const isReward =
-    (effect.spiceDelta ?? 0) > 0 || (effect.charismaDelta ?? 0) > 0 || (effect.loyaltyDelta ?? 0) > 0;
+    (effect.glassDelta ?? 0) > 0 || (effect.charismaDelta ?? 0) > 0 || (effect.loyaltyDelta ?? 0) > 0;
   const rewardAlreadyPaid = isReward && world.flags[key] === true;
 
   if (village && effect.loyaltyDelta && !(effect.loyaltyDelta > 0 && rewardAlreadyPaid)) {
@@ -69,21 +69,21 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   // "Gate search result" already proved no engine-reachable code gates
   // content on influence, so dropping the write changes no reachable
   // behavior (02 migration step 5 is a documented no-op for this reason).
-  // A positive spiceDelta/charismaDelta/loyaltyDelta is a reward for
+  // A positive glassDelta/charismaDelta/loyaltyDelta is a reward for
   // reaching this node — gated to fire once per (treeId, node.id) ever, see
-  // rewardKey above. A NEGATIVE spiceDelta (a cost — e.g. smug_info's buy-in)
+  // rewardKey above. A NEGATIVE glassDelta (a cost — e.g. smug_info's buy-in)
   // is not a reward and is never gated: it re-applies on every repeat visit.
-  if (effect.spiceDelta && !(effect.spiceDelta > 0 && rewardAlreadyPaid)) {
-    world.player.spice = Math.max(0, world.player.spice + effect.spiceDelta);
+  if (effect.glassDelta && !(effect.glassDelta > 0 && rewardAlreadyPaid)) {
+    world.player.glass = Math.max(0, world.player.glass + effect.glassDelta);
     // Typed and logged distinct from harvest income (02 "Crew lifecycle":
     // "Story effects, trade, and one-time rewards are individually typed
-    // and logged") — 'spice_shipment_received' stays reserved for crew
+    // and logged") — 'glass_shipment_received' stays reserved for crew
     // harvest/market/upkeep events; dialogue rewards get their own type.
     pushEvent(
       'story_reward',
-      effect.spiceDelta > 0
-        ? `You receive ${effect.spiceDelta} saltglass.`
-        : `You give up ${Math.abs(effect.spiceDelta)} saltglass.`,
+      effect.glassDelta > 0
+        ? `You receive ${effect.glassDelta} saltglass.`
+        : `You give up ${Math.abs(effect.glassDelta)} saltglass.`,
     );
   }
   // Story flags and renown. These were declared on the effect type, authored

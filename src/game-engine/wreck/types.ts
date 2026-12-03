@@ -16,8 +16,8 @@ export interface WreckState {
    * Optional, not required: several test fixtures across the codebase still
    * construct WreckState object literals without these fields. (The three
    * baseline characterization tests that originally motivated this —
-   * spiceTripleCredit/wreckPayoutLoop/combatPledgePath, under baseline/ —
-   * are gone: combatPledgePath was deleted in W2b, spiceTripleCredit and
+   * glassTripleCredit/wreckPayoutLoop/combatPledgePath, under baseline/ —
+   * are gone: combatPledgePath was deleted in W2b, glassTripleCredit and
    * wreckPayoutLoop in W2e, each citing the pinned legacy behavior their
    * deletion removes.) Every production reader falls back to a documented
    * default (see loyalty.ts's PLEDGE_THRESHOLD-adjacent 0 and morale.ts's

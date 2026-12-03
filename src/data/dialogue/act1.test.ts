@@ -89,11 +89,11 @@ describe('dialogue integrity', () => {
     }
   })
 
-  it('keeps every spice cost affordable as an opening move', () => {
+  it('keeps every glass cost affordable as an opening move', () => {
     // A choice that silently overdraws the player would read as a bug.
     for (const node of ALL) {
       for (const choice of node.choices) {
-        const delta = choice.effect?.spiceDelta
+        const delta = choice.effect?.glassDelta
         if (delta !== undefined && delta < 0) {
           expect(Math.abs(delta), `${node.id}/${choice.id}`).toBeLessThanOrEqual(60)
         }
@@ -102,11 +102,11 @@ describe('dialogue integrity', () => {
   })
 
   it('offers a refusal wherever a choice costs something', () => {
-    // Any node that spends spice must also let the player walk away.
+    // Any node that spends glass must also let the player walk away.
     for (const node of ALL) {
-      const costs = node.choices.some(c => (c.effect?.spiceDelta ?? 0) < 0)
+      const costs = node.choices.some(c => (c.effect?.glassDelta ?? 0) < 0)
       if (!costs) continue
-      const canDecline = node.choices.some(c => (c.effect?.spiceDelta ?? 0) >= 0)
+      const canDecline = node.choices.some(c => (c.effect?.glassDelta ?? 0) >= 0)
       expect(canDecline, node.id).toBe(true)
     }
   })

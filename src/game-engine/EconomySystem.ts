@@ -60,7 +60,7 @@ export function runTributeCheck(): void {
     const configured = typeof world.flags[AUTO_SHIP_AMOUNT_FLAG] === 'number'
       ? (world.flags[AUTO_SHIP_AMOUNT_FLAG] as number)
       : totalDue(world.quota)
-    applySettlement(Math.max(0, Math.min(configured, world.player.spice)))
+    applySettlement(Math.max(0, Math.min(configured, world.player.glass)))
     // Shared ending authority (economy/actRun.ts): if this payment drops
     // patience to 0, the ending is assigned here, same day, no pause ever
     // created — matching the settle command's "before simulation can
@@ -69,7 +69,7 @@ export function runTributeCheck(): void {
     return
   }
 
-  world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+  world.pendingSettlement = buildPendingSettlement(world.quota, world.player.glass)
   // Recovery row (f)'s autosave signal — see quota/settlement.ts's own doc
   // for why this is a flag write, not a direct saveGame() call: game-engine/
   // must never touch IndexedDB itself.

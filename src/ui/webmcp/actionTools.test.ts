@@ -91,7 +91,7 @@ describe('WebMCP action tools', () => {
   })
 
   it('set_speed refuses while the tribute decision holds the clock', () => {
-    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.glass)
     expect(setSpeed({ speed: 2 })).toEqual({ ok: false, reason: TITHE_HOLDS_CLOCK })
     expect(emit).not.toHaveBeenCalled()
   })

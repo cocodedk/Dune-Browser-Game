@@ -18,17 +18,17 @@ const AUTO_PAY_NOTE = 'When a tithe falls due, the full amount is paid without a
 
 export default function QuotaLedger() {
   const { world } = useGameStore()
-  const { quota, player, troopGroups, spiceFields, equipment } = world
+  const { quota, player, troopGroups, glassFields, equipment } = world
 
   const due = totalDue(quota)
   const days = daysRemaining(quota, currentDay())
 
   const projection = projectIncome({
     groups: troopGroups,
-    fields: spiceFields,
+    fields: glassFields,
     equipment,
     daysRemaining: days,
-    currentStock: player.spice,
+    currentStock: player.glass,
     amountDue: due,
   })
 
@@ -89,7 +89,7 @@ export default function QuotaLedger() {
       )}
       <div style={row}>
         <span style={type.label}>your saltglass</span>
-        <span style={type.value}>{player.spice.toFixed(1)}</span>
+        <span style={type.value}>{player.glass.toFixed(1)}</span>
       </div>
       <div style={row}>
         <span style={type.label}>expected by the due day</span>

@@ -57,7 +57,7 @@ describe('patience-0: the settle command is the ending authority for a payment t
     state.quota.nextDueDay = 0 // due immediately, on day 0
     state.quota.amount = 100
     state.quota.arrears = 0
-    state.player.spice = 0 // nothing to pay -> 'short' band -> patience 1 -> 0
+    state.player.glass = 0 // nothing to pay -> 'short' band -> patience 1 -> 0
     setWorld(state)
     initLoop()
 
@@ -66,7 +66,7 @@ describe('patience-0: the settle command is the ending authority for a payment t
     expect(world.ending).toBeNull()
     expect(world.pendingSettlement).not.toBeNull()
     expect(world.pendingSettlement?.amountDue).toBe(100)
-    expect(world.pendingSettlement?.legalRange).toEqual({ min: 0, max: 0 }) // 0 spice in stock
+    expect(world.pendingSettlement?.legalRange).toEqual({ min: 0, max: 0 }) // 0 glass in stock
 
     const outcome = runSettleCommand(0)
 

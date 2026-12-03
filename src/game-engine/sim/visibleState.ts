@@ -34,17 +34,17 @@ export function visibleState(): VisibleState {
     player: {
       location: world.player.location,
       state: world.player.state,
-      spice: world.player.spice,
+      glass: world.player.glass,
       charisma: world.charisma,
     },
     activeObjective: activeOpeningObjective(world),
     pendingSettlement: world.pendingSettlement,
     projection: projectIncome({
       groups: world.troopGroups,
-      fields: world.spiceFields,
+      fields: world.glassFields,
       equipment: world.equipment,
       daysRemaining: daysRemaining(world.quota, day),
-      currentStock: world.player.spice,
+      currentStock: world.player.glass,
       amountDue: due,
     }),
     quota: {
@@ -79,7 +79,7 @@ export function visibleState(): VisibleState {
     recommendedFieldId: locationId => {
       const village = world.villages.find(v => v.id === locationId)
       if (!village) return null
-      return recommendedField(village.position, world.spiceFields)?.id ?? null
+      return recommendedField(village.position, world.glassFields)?.id ?? null
     },
   }
 }

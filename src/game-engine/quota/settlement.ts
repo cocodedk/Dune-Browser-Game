@@ -12,8 +12,8 @@ import type { QuotaState, PendingSettlement, PaymentBand } from './quota'
  * Build the pending decision for a deadline that has just come due.
  *
  * Every field is a snapshot at THIS moment — `stock` in particular, not a
- * live read of `player.spice` — so reload-safety (02's `settlement-reload`
- * fixture) holds even if something else could change spice while paused:
+ * live read of `player.glass` — so reload-safety (02's `settlement-reload`
+ * fixture) holds even if something else could change glass while paused:
  * the decision the player sees is the one taken at the deadline, not
  * whatever the balance happens to be when they next look.
  */
