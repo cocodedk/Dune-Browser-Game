@@ -53,7 +53,7 @@ export const NAMED_STARS: NamedStar[] = [
   },
   {
     name: 'Caladan',
-    note: 'House Atreides',
+    note: 'House Orrin',
     direction: [0.66, 0.18, 0.73],
     color: '#7fb8d8',
   },
