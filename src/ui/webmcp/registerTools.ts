@@ -14,6 +14,7 @@ import type { EngineSignal } from '../../scene/SceneModes'
 import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces, listStorms } from './tools'
 import { actionToolDefs } from './actionTools'
 import { openingToolDefs } from './openingTools'
+import { tradeToolDef } from './tradeTool'
 
 export interface ToolDef {
   name: string
@@ -58,7 +59,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
       'Lists the discovered places on the map with id, name, kind and whether the player is there, the routes the map draws between them (from and to place ids), plus how many places are still undiscovered.',
       () => listPlaces(world)),
     readTool(TOOL_NAMES.hotspots,
-      'In location mode, lists the spots the player can use where they stand; in any other mode answers available false with an empty list.',
+      'In location mode, lists the spots the player can use where they stand (Pledge and Gift only while the game allows them); in any other mode answers available false with an empty list.',
       () => listHotspots(world, mode)),
     readTool(TOOL_NAMES.options,
       'In conversation mode, gives the speaker, their line and the replies the player can pick; in any other mode answers available false.',
@@ -71,6 +72,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
       () => listStorms(world)),
     ...actionToolDefs(),
     ...openingToolDefs({ mode: () => mode, apply }),
+    tradeToolDef(),
   ]
   for (const def of defs) {
     // One refusal must not stop the rest, and must never reach the page.

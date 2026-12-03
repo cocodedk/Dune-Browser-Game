@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { EventBus } from '../../EventBus'
-import { createInitialState } from '../../game-engine/GameState'
-import { LEAVE_SPOT, TALK_SPOT, TRADE_SPOT } from '../../scene/location/locationDefs'
+import { createInitialState, setWorld, world as liveWorld } from '../../game-engine/GameState'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../game-engine/wreck/loyalty'
+import { GIFT_SPOT, LEAVE_SPOT, PLEDGE_SPOT, TALK_SPOT, TRADE_SPOT } from '../../scene/location/locationDefs'
 import type { Hotspot } from '../../scene/location/locationDefs'
 import { activateHotspot, showsLocationScene, spotsAt } from './locationScene'
 import { HOTSPOT_RADIUS_PX, hotspotAtPoint, hotspotToCanvas } from './hotspotHit'
@@ -58,6 +59,16 @@ describe('2D location hotspot actions', () => {
     expect(apply).not.toHaveBeenCalled()
   })
 
+  it('pledge opens the pledge confirm, and gift gives to the clan where the player stands', () => {
+    const emit = vi.spyOn(EventBus, 'emit')
+    const apply = vi.fn()
+    activateHotspot(PLEDGE_SPOT, apply)
+    expect(emit).toHaveBeenCalledWith('scene:open_pledge')
+    activateHotspot(GIFT_SPOT, apply)
+    expect(emit).toHaveBeenCalledWith('player:gift_wreck', { villageId: liveWorld.player.location })
+    expect(apply).not.toHaveBeenCalled()
+  })
+
   it('any other spot does nothing', () => {
     const emit = vi.spyOn(EventBus, 'emit')
     const apply = vi.fn()
@@ -92,5 +103,34 @@ describe('spotsAt', () => {
     const world = createInitialState()
     world.player.location = 'nowhere'
     expect(spotsAt(world)).toEqual([])
+  })
+})
+
+describe('spotsAt pledge and gift', () => {
+  const CLAN = 'terns_keel'
+  /** The live world at the first clan, with its trust and the player's glass set (pledge reads the live world). */
+  function atClan(loyalty: number, glass: number): string[] {
+    setWorld(createInitialState())
+    liveWorld.player.location = CLAN
+    liveWorld.player.glass = glass
+    liveWorld.wrecks = liveWorld.wrecks.map(w => (w.villageId === CLAN ? { ...w, loyalty } : w))
+    return spotsAt(liveWorld).map(s => s.id)
+  }
+
+  it('shows Pledge only once the clan trusts the player enough', () => {
+    expect(atClan(PLEDGE_THRESHOLD - 1, 0)).not.toContain(PLEDGE_SPOT)
+    expect(atClan(PLEDGE_THRESHOLD, 0)).toContain(PLEDGE_SPOT)
+  })
+
+  it('shows Gift only while the player can afford one', () => {
+    expect(atClan(0, GIFT_GLASS_COST - 1)).not.toContain(GIFT_SPOT)
+    expect(atClan(0, GIFT_GLASS_COST)).toContain(GIFT_SPOT)
+  })
+
+  it('shows neither away from a clan', () => {
+    setWorld(createInitialState())
+    const ids = spotsAt(liveWorld).map(s => s.id)
+    expect(ids).not.toContain(PLEDGE_SPOT)
+    expect(ids).not.toContain(GIFT_SPOT)
   })
 })

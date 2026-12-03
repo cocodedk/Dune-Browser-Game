@@ -7,6 +7,7 @@
 // both cheaper and more consistent.
 
 import type { LocationKind } from '../../types'
+import { GIFT_GLASS_COST } from '../../game-engine/wreck/loyalty'
 
 export interface DioramaDef {
   /** Sky/backdrop gradient, top to bottom. */
@@ -63,6 +64,14 @@ export const TALK_SPOT = 'talk'
 export const TRADE_SPOT = 'trade'
 /** The spot that steps back out to the desert. */
 export const LEAVE_SPOT = 'leave'
+/** The spot that asks the clan here to pledge to the player. */
+export const PLEDGE_SPOT = 'pledge'
+/** The spot that gives the clan here a gift of saltglass. */
+export const GIFT_SPOT = 'gift'
+
+/** Which clan actions the game allows here right now; the side panel's own rules decide. */
+export interface ClanActions { pledge: boolean; gift: boolean }
+const NO_CLAN_ACTIONS: ClanActions = { pledge: false, gift: false }
 
 export interface Hotspot {
   id: string
@@ -75,13 +84,15 @@ export interface Hotspot {
 /**
  * Hotspots offered at a location.
  *
- * Deliberately few: the diorama is for atmosphere and orientation, not a
- * second control surface competing with the panels. Anything the panels
- * already do well is not duplicated here.
+ * Deliberately few: the common actions only. Pledge and Gift sit left of
+ * Speak only while the game allows them (Saltglass S133c), clear of the
+ * centre card that may cover Speak; the side panel keeps its own buttons.
  */
-export function hotspotsFor(kind: LocationKind, hasSpeaker: boolean): Hotspot[] {
+export function hotspotsFor(kind: LocationKind, hasSpeaker: boolean, clan: ClanActions = NO_CLAN_ACTIONS): Hotspot[] {
   const spots: Hotspot[] = []
   if (hasSpeaker) spots.push({ id: TALK_SPOT, label: 'Speak', x: 0.5, y: 0.42 })
+  if (clan.pledge) spots.push({ id: PLEDGE_SPOT, label: 'Pledge', x: 0.3, y: 0.42 })
+  if (clan.gift) spots.push({ id: GIFT_SPOT, label: `Gift (${GIFT_GLASS_COST})`, x: 0.3, y: 0.24 })
   if (kind === 'smuggler_den') {
     spots.push({ id: TRADE_SPOT, label: 'Trade', x: 0.74, y: 0.36 })
   }

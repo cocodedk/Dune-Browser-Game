@@ -3,14 +3,15 @@
 // the open dialogue node (describe's pledge check reads the live world). registerTools.ts wires them to the
 // page; nothing here touches the DOM or changes the world.
 
-import { hotspotsFor } from '../../scene/location/locationDefs'
 import { INITIAL_CHARACTERS } from '../../data/characters'
 import { residentsAt } from '../../game-engine/dialogue/residents'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
 import { livePrompt } from '../centreGuidance'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
+import { TRADE_TOOL_NAME } from './tradeTool'
 import { knownRoutes, type Route } from '../map2d/mapRoutes'
+import { spotsAt } from '../scene2d/locationScene'
 
 /** Every read tool the game page declares, by name. */
 export const TOOL_NAMES = {
@@ -113,7 +114,9 @@ export function describePage(world: WorldState, mode: SceneModeId): DescribeAnsw
     playerLocation: playerPlace(world),
     traveling: world.player.state === 'traveling',
     decision: pendingDecision(world),
-    tools: [...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES)],
+    tools: [
+      ...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES), TRADE_TOOL_NAME,
+    ],
   }
 }
 
@@ -139,18 +142,17 @@ export function listStorms(world: WorldState): StormsAnswer {
   return { storms: world.storms.map(s => ({ id: s.id, x: s.x, y: s.y, heading: s.heading })) }
 }
 
-/** The spots offered where the player stands, the same list the 3D location scene shows. */
+/** The spots offered where the player stands, the same list the 2D location scene draws. */
 export function listHotspots(world: WorldState, mode: SceneModeId): HotspotsAnswer {
   const here = world.villages.find(v => v.id === world.player.location)
   if (mode !== HOTSPOTS_MODE || !here) {
     return { available: false, mode, location: null, hotspots: [] }
   }
-  const hasSpeaker = INITIAL_CHARACTERS.some(c => c.locationId === here.id)
   return {
     available: true,
     mode,
     location: { id: here.id, name: here.name },
-    hotspots: hotspotsFor(here.kind, hasSpeaker).map(s => ({ id: s.id, label: s.label })),
+    hotspots: spotsAt(world).map(s => ({ id: s.id, label: s.label })),
   }
 }
 
