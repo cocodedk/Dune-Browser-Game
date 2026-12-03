@@ -1,41 +1,72 @@
-# Dune Browser Game
+# Saltglass
 
-> A browser-based strategy game set in Frank Herbert's Dune universe — harvest spice, forge alliances, and rule Arrakis.
+> A free strategy and adventure game you play in your browser. You lead a small trading house on a dried-up sea floor: harvest saltglass, earn the trust of the wreck clans, and pay the Lumen Charter Company its tithe.
 
-Built with React 18, TypeScript 5, and Vite. Runs entirely in the browser — no installation required.
+Built with React 18, TypeScript 5, Vite 6 and a 2D canvas. Runs entirely in the browser; nothing to install. The repository and web address keep their old names.
+
+## Play
+
+- [Play Saltglass](https://dune.cocode.dk/app/): the game page
+- [Website](https://dune.cocode.dk/): the game's website, in English and [Persian](https://dune.cocode.dk/fa/)
+
+## WebMCP tools on the game page
+
+The game page (https://dune.cocode.dk/app/) declares WebMCP tools with `document.modelContext.registerTool`, so an agent in the visitor's browser can read and play the game without scraping the screen. Call `describe` first.
+
+Read tools:
+
+- `describe`: says what the page shows: the scene, where the player is, any decision waiting, and the tool names.
+- `map_places`: lists the discovered places on the map, and how many are still undiscovered.
+- `location_hotspots`: inside a place, lists the spots the player can use.
+- `conversation_options`: in a conversation, gives the speaker, their line and the replies to pick from.
+- `people_here`: lists the people where the player stands.
+- `map_storms`: lists the storms on the map with position and heading.
+
+Action tools:
+
+- `select_place`: picks a place on the map, as a click does.
+- `travel`: starts the journey to a place.
+- `speak`: opens a conversation with a person where the player stands.
+- `choose_option`: picks one reply in the open conversation.
+- `depart`: leaves the place the player is inside and returns to the map.
+- `pledge`: asks the clan where the player stands to pledge to them.
+- `order_crew`: sends one crew to harvest one glass field.
+- `pay_tithe`: pays the Company tithe that is due.
+- `set_speed`: runs game time at speed 1, 2 or 5.
+- `pause`: pauses game time.
 
 ## Documentation
 
-- [README](README.md): Project overview, features, build instructions
-- [CONTRIBUTING](CONTRIBUTING.md): Development setup, branch naming, commit conventions
-- [CLAUDE.md](CLAUDE.md): AI session instructions, architecture, coding conventions
-- [SECURITY](SECURITY.md): Security policy and vulnerability reporting
-- [Secrets Guide](docs/secrets-guide.md): CI/CD secrets setup — which tokens are auto-provided vs manually configured
+- [README](README.md): project overview, how to play, build instructions
+- [CONTRIBUTING](CONTRIBUTING.md): development setup, branch naming, commit conventions
+- [CODEX.md](CODEX.md): repository guide: architecture, rules, size limits, checks
+- [CLAUDE.md](CLAUDE.md): rules for AI coding sessions
+- [SECURITY](SECURITY.md): security policy and how to report a vulnerability
+- [Secrets Guide](docs/secrets-guide.md): CI/CD secrets setup: which tokens are provided automatically and which are set by hand
 
 ## Automation
 
-- [Release workflow](.github/workflows/release.yml): Semver bump, build, GitHub Release
-- [Pages deployment](.github/workflows/deploy-pages.yml): Bilingual marketing site deploy
-- [Container publish](.github/workflows/publish-container.yml): Docker image → GHCR
+- [Release workflow](.github/workflows/release.yml): version bump, build, GitHub Release
+- [Pages deployment](.github/workflows/deploy-pages.yml): builds the game and deploys it with the website
+- [Container publish](.github/workflows/publish-container.yml): Docker image to GHCR
 
 ## Website
 
-- [English site](website/index.html): Landing page (deployed to GitHub Pages)
-- [Persian site](website/fa/index.html): Persian/RTL landing page
-- [Stylesheet](website/styles.css): Shared Dune-themed CSS
+- [English site](website/index.html): landing page (deployed to GitHub Pages)
+- [Persian site](website/fa/index.html): Persian, right-to-left landing page
+- [Stylesheet](website/styles.css): shared site styles
 
 ## Infrastructure
 
-- [Dockerfile](Dockerfile): Multi-stage build — Node 20 build → nginx serve
-- [nginx config](nginx.conf): SPA routing + static asset caching
-- [Hook installer](scripts/install-hooks.sh): Sets up pre-commit and commit-msg hooks
-- [Repo setup](scripts/setup-repo.sh): Branch protection and merge strategy (run once)
-- [version.txt](version.txt): Current semantic version (MAJOR.MINOR.PATCH)
+- [Dockerfile](Dockerfile): multi-stage build: Node 20 build, then nginx serves it
+- [nginx config](nginx.conf): single-page app routing and static file caching
+- [Hook installer](scripts/install-hooks.sh): sets up the pre-commit and commit-msg hooks
+- [Repo setup](scripts/setup-repo.sh): branch protection and merge strategy (run once)
+- [version.txt](version.txt): current version (MAJOR.MINOR.PATCH)
 - [License](LICENSE): Apache License 2.0
 
 ## Links
 
-- [GitHub Repository](https://github.com/cocodedk/Dune-Browser-Game): Source code, issues, and releases
-- [Play the Game](https://dune.cocode.dk/): Live deployment on GitHub Pages
-- [Cocode](https://cocode.dk): Developer studio behind the project
-- [Author: Babak Bandpey](https://linkedin.com/in/babakbandpey): LinkedIn profile of the project author
+- [GitHub Repository](https://github.com/cocodedk/Dune-Browser-Game): source code, issues and releases
+- [Cocode](https://cocode.dk): the studio behind the project
+- [Author: Babak Bandpey](https://linkedin.com/in/babakbandpey): LinkedIn profile of the author
