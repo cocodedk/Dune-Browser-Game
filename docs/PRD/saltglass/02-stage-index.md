@@ -75,7 +75,7 @@ tests) live in the plan; this board holds only status.
 | S50 | Saltglass title in game | P5 | S18, S03 | session |  | **BUILT** |
 | S51 | Rename character ids | P6 | S42, S33 | oc-agent |  | **BUILT** |
 | S52 | Rename faction ids | P6 | S51, S34, S45 | oc-agent |  | **BUILT** |
-| S53 | Rename place ids | P6 | S44, S52 | oc-agent |  | IN PROGRESS |
+| S53 | Rename place ids | P6 | S44, S52 | oc-agent |  | **BUILT** |
 | S54 | Free the word wreck in desert sites | P6 | S38 | oc-agent |  | TODO |
 | S55 | sietch to wreck: state and types | P6 | S53, S54 | oc-agent |  | TODO |
 | S56 | sietch to wreck: modules and files | P6 | S55 | oc-agent |  | TODO |
@@ -142,10 +142,12 @@ tests) live in the plan; this board holds only status.
 | S117 | Split Map2DContainer | P1 | S19 | session |  | **BUILT** |
 | S118 | 2D readiness pass | P1 | S117, S50, S33 | session |  | **BUILT** |
 | S119 | WebMCP tools for every opening action | P1 | S118 | session |  | **BUILT** |
-| S120 | 2D-only screen defects from the S118 play | P1 | S118 | session |  | IN PROGRESS |
-| S121 | Coach marks never cover controls | P1 | S118 | session |  | IN PROGRESS |
+| S120 | 2D-only screen defects from the S118 play | P1 | S118 | session |  | **BUILT** |
+| S121 | Coach marks never cover controls | P1 | S118 | session |  | **BUILT** |
 | S122 | Tithe modal input and arithmetic shown | P1 | S118 | session |  | **BUILT** |
-| S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | TODO |
-| S124 | No duplicate 2D runs in the view-3d project | P1 | S27 | session |  | IN PROGRESS |
+| S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | IN PROGRESS |
+| S124 | No duplicate 2D runs in the view-3d project | P1 | S27 | session |  | **BUILT** |
 | S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | TODO |
-| S126 | Reduced motion for the opening | P9 | S94 | session |  | IN PROGRESS |
+| S126 | Reduced motion for the opening | P9 | S94 | session |  | **BUILT** |
+| S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | IN PROGRESS |
+| S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | IN PROGRESS |
