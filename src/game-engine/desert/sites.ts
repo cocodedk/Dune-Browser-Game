@@ -49,9 +49,9 @@ const KIND_YIELD: Record<SiteKind, Omit<SiteYield, 'message'>> = {
 }
 
 const MESSAGES: Record<SiteKind, string> = {
-  glass_seam: 'A blow, still steaming. Take it fast or not at all.',
-  hulk: 'A harvester, half-swallowed. The crew did not get out.',
-  outcrop: 'Bare rock in an ocean of sand. A crew can sleep here.',
+  glass_seam: 'A fresh glass seam, still warm from the storm. Take it fast or not at all.',
+  hulk: 'A harvester, half-buried in salt. The crew did not get out.',
+  outcrop: 'Bare rock in a sea of salt. A crew can camp here.',
   cache: 'A sealed cache. Clan water, and someone will miss it.',
 }
 

@@ -55,9 +55,9 @@ export function assignRefusalMessage(reason: AssignRefusal): string {
     case 'too-small':
       return 'Too few hands left in this crew to work.'
     case 'no-target':
-      return 'Choose a spice field first.'
+      return 'Choose a glass field first.'
     case 'target-undiscovered':
-      return 'That sand has not been found yet.'
+      return 'That field has not been found yet.'
     case 'target-exhausted':
       return 'That field is worked out.'
     case 'already-assigned':
@@ -68,7 +68,7 @@ export function assignRefusalMessage(reason: AssignRefusal): string {
       // villages.ts's ninefathom) sells them, not Arrakeen itself; it starts
       // undiscovered, so "once his den is found" names the real path rather
       // than a destination the player cannot yet reach.
-      return 'Prospecting needs an ornithopter — buy one from the smuggler once his den is found.'
+      return 'Prospecting needs a skiff. Buy one from the smuggler once you find his camp.'
   }
 }
 

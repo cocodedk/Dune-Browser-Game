@@ -87,13 +87,13 @@ export function regionExhausted(findsSoFar: number): boolean {
 export function findMessage(outcome: FindOutcome): string {
   switch (outcome.kind) {
     case 'field':
-      return `Your prospectors find spice sand, density ${outcome.density}.`
+      return `Your prospectors find a new glass field, density ${outcome.density}.`
     case 'skill':
-      return 'No spice, but your crew reads the dunes better for it.'
+      return 'No glass, but your crew learns to read the salt better.'
     case 'cache':
       return 'Your crew turns up a buried equipment cache.'
     case 'sietch':
-      return 'Your prospectors find a sietch no map records.'
+      return 'Your prospectors find a wreck no map records.'
     case 'nothing':
       return ''
   }

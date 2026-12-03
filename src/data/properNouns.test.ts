@@ -11,7 +11,17 @@ import {
 } from './dialogue'
 import { INITIAL_CHARACTERS } from './characters'
 import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
-import type { DialogueNode } from '../types'
+import type { DialogueNode, GameEvent } from '../types'
+import { EventBus } from '../EventBus'
+import { runAgentCampaign } from '../game-engine/sim/agents/harness'
+import { pathfinderAgent } from '../game-engine/sim/agents/pathfinder'
+import { CAMPAIGN_THROUGH_DAY } from '../game-engine/sim/sweep/runOne'
+import { rejectionMessage, type TravelRejection } from '../game-engine/travel/rules'
+import { assaultRefusalMessage, type AssaultRefusal } from '../game-engine/acts/endgame'
+import { assignRefusalMessage, type AssignRefusal } from '../game-engine/troops/assign'
+import { purchaseRefusalMessage, type PurchaseRefusal, MARKET_STOCK } from '../game-engine/market/market'
+import { findMessage, type FindKind } from '../game-engine/troops/prospect'
+import { siteYield, type SiteKind } from '../game-engine/desert/sites'
 
 /** S123's and S130's listed nouns; each is replaced by a world-bible name or a plain word. */
 const DUNE_NOUNS = new RegExp('\\b(' + [
@@ -19,6 +29,15 @@ const DUNE_NOUNS = new RegExp('\\b(' + [
   'Harkonnens?', 'Imperial', 'Imperium', 'Empire', 'Kaitain', 'Giedi Prime', 'heighliners?',
   'Shai-Hulud', 'Usul', 'Baron', 'Guild',
 ].join('|') + ')\\b', 'i')
+
+/** S49: old engine words the bible replaced (saltglass, wreck, tithe, skiff, the Grey). */
+const OLD_TERMS = new RegExp('\\b(' + [
+  'spice', 'sietch(es)?', 'tribute', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
+  'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes',
+].join('|') + ')\\b', 'i')
+
+/** Pathfinder seed 1 reaches act 2 (sim/agents/pathfinder.test.ts). */
+const SIM_SEED = 1
 
 const TREES: DialogueNode[][] = [
   ...Object.values(DIALOGUES), STORY_NODES, BRIEFING_NODES, LEDGER_NODES,
@@ -49,5 +68,49 @@ describe('proper nouns in visible text', () => {
 
   it('keeps every listed Dune noun out of roster and objective copy', () => {
     expect(copyStrings().filter(s => DUNE_NOUNS.test(s))).toEqual([])
+  })
+})
+
+const TRAVEL: TravelRejection[] = ['same-location', 'already-traveling', 'unknown-location', 'undiscovered', 'out-of-range', 'finish-the-conversation']
+const ASSAULT: AssaultRefusal[] = ['already-destroyed', 'untrained', 'too-few', 'capital-locked']
+const ASSIGN: AssignRefusal[] = ['too-small', 'no-target', 'target-undiscovered', 'target-exhausted', 'already-assigned', 'needs-thopter']
+const PURCHASE: PurchaseRefusal[] = ['unknown-item', 'cannot-afford', 'tier-locked', 'not-at-market']
+const FINDS: FindKind[] = ['field', 'skill', 'cache', 'sietch']
+const SITES: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']
+
+function refusalStrings(): string[] {
+  return [
+    ...TRAVEL.map(rejectionMessage), ...ASSAULT.map(assaultRefusalMessage),
+    ...ASSIGN.map(assignRefusalMessage), ...PURCHASE.map(purchaseRefusalMessage),
+    ...FINDS.map(kind => findMessage({ kind, density: 1 })),
+    ...SITES.map(kind => siteYield(kind).message),
+    ...MARKET_STOCK.flatMap(item => [item.label, item.description]),
+  ]
+}
+
+/** Every event message a headless pathfinder campaign emits; world.events keeps only the last few. */
+function simEventStrings(): string[] {
+  const messages: string[] = []
+  const collect = ({ event }: { event: GameEvent }) => { messages.push(event.message) }
+  EventBus.on('event:fired', collect)
+  try {
+    runAgentCampaign(pathfinderAgent, SIM_SEED, 'normal', { throughDay: CAMPAIGN_THROUGH_DAY })
+  } finally {
+    EventBus.off('event:fired', collect)
+  }
+  return messages
+}
+
+describe('proper nouns and old terms in engine messages', () => {
+  it('keeps them out of refusal, find and market text', () => {
+    const strings = refusalStrings()
+    expect(strings.length).toBeGreaterThan(25)
+    expect(strings.filter(s => DUNE_NOUNS.test(s) || OLD_TERMS.test(s))).toEqual([])
+  })
+
+  it('keeps them out of every event a sim campaign emits', () => {
+    const messages = simEventStrings()
+    expect(messages.length).toBeGreaterThan(50)
+    expect([...new Set(messages.filter(s => DUNE_NOUNS.test(s) || OLD_TERMS.test(s)))]).toEqual([])
   })
 })

@@ -30,7 +30,7 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   await expect(redWallAtArrakeen).toBeDisabled()
   // W3h: the old "Too far without a long-range ornithopter" copy read as an
   // equipment gate; the real rule is region adjacency on foot (rules.ts).
-  await expect(redWallAtArrakeen).toContainText(/Out of walking range/)
+  await expect(redWallAtArrakeen).toContainText(/Too far to walk/)
   await expect(redWallAtArrakeen).toContainText('Harrow') // "who is known there"
 
   // First leg: Port Lumen -> The Morrow, the required waypoint.

@@ -30,14 +30,14 @@ export const MARKET_STOCK: readonly MarketItem[] = [
   },
   {
     kind: 'thopter',
-    label: 'Ornithopter',
+    label: 'Skiff',
     price: 80,
     tier: 2,
-    description: 'Lets a crew prospect, and outruns worms.',
+    description: 'Lets a crew prospect, and outruns the Grey.',
   },
   {
     kind: 'krys',
-    label: 'Krys blades',
+    label: 'Cutlasses',
     price: 40,
     tier: 1,
     description: 'Arms a crew for the fighting to come.',
@@ -100,7 +100,7 @@ export function purchaseRefusalMessage(reason: PurchaseRefusal): string {
     case 'unknown-item':
       return 'Meko does not deal in that.'
     case 'cannot-afford':
-      return 'Not enough spice.'
+      return 'Not enough saltglass.'
     case 'tier-locked':
       return 'Meko keeps that for buyers he trusts.'
     case 'not-at-market':

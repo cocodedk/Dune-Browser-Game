@@ -124,8 +124,8 @@ export function rejectionMessage(reason: TravelRejection): string {
       // on foot (checkTravel above) — a first-timer could read it as
       // "buy a vehicle" when the actual fix is a closer waypoint. Names
       // the real rule and both remedies instead.
-      return 'Out of walking range from here — travel through a closer place first, ' +
-        'or wait for a long-range ornithopter to go directly.'
+      return 'Too far to walk from here. Travel through a closer place first, ' +
+        'or go straight there once you have a long-range skiff.'
     case 'finish-the-conversation':
       // W3i: the destination rows render this verbatim (DestinationList.tsx)
       // while a mandatory beat is open — the player must resolve it before

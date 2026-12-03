@@ -40,7 +40,7 @@ export function runRaidCheck(rng: RngService): void {
     const warning = RAID_NOTICE_DAYS
     if (warning > 0 && nextRaid - day === warning && !world.flags[`warned.${nextRaid}`]) {
       world.flags[`warned.${nextRaid}`] = true
-      pushEvent('attack', `You see it before it forms: raiders in ${warning} days.`)
+      pushEvent('attack', `Your scouts spot Malvane raiders. They will strike in ${warning} days.`)
     }
     return
   }

@@ -77,7 +77,7 @@ export function assaultFort(fortId: string, roll: number): void {
   if (outcome.attackerWins) {
     world.forts[index] = { ...fort, destroyed: true }
     world.flags['forts.destroyed'] = destroyedCount(world.forts)
-    pushEvent('attack', `${name} falls. ${outcome.attackerLosses} Fedaykin bought it.`)
+    pushEvent('attack', `${name} falls. ${outcome.attackerLosses} of your fighters died taking it.`)
   } else {
     pushEvent('attack', `The assault on ${name} breaks. ${outcome.attackerLosses} lost.`)
   }

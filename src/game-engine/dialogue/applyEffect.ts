@@ -82,8 +82,8 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
     pushEvent(
       'story_reward',
       effect.spiceDelta > 0
-        ? `You receive ${effect.spiceDelta} spice.`
-        : `You give up ${Math.abs(effect.spiceDelta)} spice.`,
+        ? `You receive ${effect.spiceDelta} saltglass.`
+        : `You give up ${Math.abs(effect.spiceDelta)} saltglass.`,
     );
   }
   // Story flags and renown. These were declared on the effect type, authored

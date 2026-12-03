@@ -12,6 +12,7 @@ import {
   ecologyDay, SETTLED_THRESHOLD, GREEN_THRESHOLD,
 } from '../ecology/ecology'
 import { carriedKinds } from './carried'
+import { fieldDisplayName } from '../troops/fieldDisplayName'
 
 /** One day of planting for every region with crews on ecology work. */
 export function runEcologyDay(): void {
@@ -33,12 +34,12 @@ export function runEcologyDay(): void {
 
     // Announce the thresholds, since their effects are otherwise invisible.
     if (before < SETTLED_THRESHOLD && after.vegetation >= SETTLED_THRESHOLD) {
-      pushEvent('spice_shipment_received', `Green takes hold at ${region.regionId}.`)
+      pushEvent('spice_shipment_received', `Water returns to ${fieldDisplayName(region.regionId)}.`)
     }
     if (before < GREEN_THRESHOLD && after.vegetation >= GREEN_THRESHOLD) {
       pushEvent(
         'spice_shipment_received',
-        `${region.regionId} is green. No spice will blow here again.`,
+        `${fieldDisplayName(region.regionId)} holds water now. No glass will grow here again.`,
       )
     }
     return after

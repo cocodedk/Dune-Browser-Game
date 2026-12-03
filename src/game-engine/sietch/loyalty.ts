@@ -86,7 +86,7 @@ export function pledgeRefusalMessage(reason: PledgeRefusal): string {
     case 'not-loyal-enough':
       return 'They do not trust you enough yet.'
     case 'charisma-cap':
-      return 'Your name does not carry far enough to hold another sietch.'
+      return 'Your name does not carry far enough to win another clan.'
     case 'already-pledged':
       return 'They have already pledged to you.'
   }
