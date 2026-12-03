@@ -3,7 +3,7 @@ import { EventBus } from '../../EventBus'
 import { createInitialState } from '../../game-engine/GameState'
 import { LEAVE_SPOT, TALK_SPOT } from '../../scene/location/locationDefs'
 import type { Hotspot } from '../../scene/location/locationDefs'
-import { activateHotspot, spotsAt } from './locationScene'
+import { activateHotspot, showsLocationScene, spotsAt } from './locationScene'
 import { HOTSPOT_RADIUS_PX, hotspotAtPoint, hotspotToCanvas } from './hotspotHit'
 
 // A wide canvas, so a mix-up between width and height shows.
@@ -56,6 +56,20 @@ describe('2D location hotspot actions', () => {
     activateHotspot('trade', apply)
     expect(emit).not.toHaveBeenCalled()
     expect(apply).not.toHaveBeenCalled()
+  })
+})
+
+describe('showsLocationScene', () => {
+  it('shows in location mode once the player has arrived', () => {
+    const world = createInitialState()
+    expect(showsLocationScene(world, 'location')).toBe(true)
+    expect(showsLocationScene(world, 'strategic')).toBe(false)
+  })
+
+  it('keeps the map up while a skipped flight is still travelling', () => {
+    const world = createInitialState()
+    world.player.state = 'traveling'
+    expect(showsLocationScene(world, 'location')).toBe(false)
   })
 })
 

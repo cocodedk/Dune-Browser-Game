@@ -27,7 +27,7 @@ import { drawPlayerMarker } from './map2d/drawPlayerMarker'
 import { wireDebugSources } from '../runtime/debug/debugSources'
 import { registerWebMcpTools } from './webmcp/registerTools'
 import type { SceneModeId, Village, WorldState } from '../types'
-import { activateHotspot, drawLocationScene, spotsAt } from './scene2d/locationScene'
+import { activateHotspot, drawLocationScene, showsLocationScene, spotsAt } from './scene2d/locationScene'
 import { hotspotAtPoint } from './scene2d/hotspotHit'
 
 /** A click this close to a marker's centre picks it. */
@@ -50,7 +50,7 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 
 /** A location shows its own scene; every other mode shows the map. */
 function paint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId): void {
-  if (mode === 'location') return drawLocationScene(canvas, world)
+  if (showsLocationScene(world, mode)) return drawLocationScene(canvas, world)
   drawMap(canvas, world.villages, world.time)
   drawPlayerMarker(canvas, world)
 }
@@ -69,7 +69,9 @@ export default function Map2DContainer() {
   useEffect(() => {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
-    wireDebugExtras2d(debug, () => canvasRef.current, () => world.villages)
+    // No map markers are drawn while the location scene shows.
+    wireDebugExtras2d(debug, () => canvasRef.current,
+      () => (showsLocationScene(world, modeRef.current) ? [] : world.villages))
     wireDebugSources(debug)
     initLoop()
     const audio = startAmbientAudio()
@@ -130,7 +132,7 @@ export default function Map2DContainer() {
       const x = event.clientX - rect.left
       const y = event.clientY - rect.top
       const { world } = useGameStore.getState()
-      if (modeRef.current === 'location') {
+      if (showsLocationScene(world, modeRef.current)) {
         const spot = hotspotAtPoint(spotsAt(world), x, y, canvas.width, canvas.height)
         if (spot) activateHotspot(spot.id, applyRef.current)
         return

@@ -10,8 +10,11 @@ import { dioramaFor, hotspotsFor, LEAVE_SPOT, TALK_SPOT } from '../../scene/loca
 import type { Hotspot } from '../../scene/location/locationDefs'
 import type { EngineSignal } from '../../game-render/core/SceneModes'
 import { HOTSPOT_RADIUS_PX, hotspotToCanvas } from './hotspotHit'
-import type { WorldState } from '../../types'
+import type { SceneModeId, WorldState } from '../../types'
 import { palette } from '../theme'
+
+const LOCATION_MODE: SceneModeId = 'location'
+const TRAVELING_STATE = 'traveling'
 
 /** The floor's height, as a share of the canvas height. */
 const FLOOR_SHARE = 0.22
@@ -23,6 +26,15 @@ const LABEL_FONT = '600 14px system-ui, sans-serif'
 const LABEL_GAP_PX = 8
 const RING_PX = 2
 const SPOT_FILL = 'rgba(13, 9, 6, 0.6)'
+
+/**
+ * Whether the location scene shows. A skipped flight enters location mode
+ * while the engine is still travelling (skip is view-only), so the map stays
+ * up until the player has really arrived.
+ */
+export function showsLocationScene(world: WorldState, mode: SceneModeId): boolean {
+  return mode === LOCATION_MODE && world.player.state !== TRAVELING_STATE
+}
 
 /** The hotspots where the player stands; empty when they are nowhere known. */
 export function spotsAt(world: WorldState): Hotspot[] {
