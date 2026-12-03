@@ -63,7 +63,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   // Pledge Tabr — second crew.
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
-  await expect(page.locator('text=Saint Ebba').first()).toBeVisible() // CrewCard's home village name
+  await expect(page.getByText('Saint Ebba', { exact: true }).first()).toBeVisible() // CrewCard's home village name
 
   // Order the second crew to its own recommended field — nth=1: both crews'
   // cards list every discovered field, and this one is the Tabr crew's
