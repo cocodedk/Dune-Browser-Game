@@ -1,4 +1,4 @@
-// src/game-render/modes/location/pointerRouter.ts
+// src/scene/location/pointerRouter.ts
 // Turns canvas pointer events into hotspot hits.
 //
 // This deliberately does not implement SceneMode.pickAt(). ThreeContainer

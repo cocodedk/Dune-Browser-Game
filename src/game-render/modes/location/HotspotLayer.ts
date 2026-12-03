@@ -10,7 +10,7 @@ import {
   Group, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, LinearFilter,
   SRGBColorSpace,
 } from 'three'
-import type { Hotspot } from './locationDefs'
+import type { Hotspot } from '../../../scene/location/locationDefs'
 import { paintHeightFor, paintWidthFor } from './paintResolution'
 
 export interface HotspotLayer {

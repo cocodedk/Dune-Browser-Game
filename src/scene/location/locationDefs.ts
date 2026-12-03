@@ -1,4 +1,4 @@
-// src/game-render/modes/location/locationDefs.ts
+// src/scene/location/locationDefs.ts
 // PURE per-location diorama definitions.
 //
 // Each location kind gets a palette and a horizon treatment rather than its own
@@ -6,7 +6,7 @@
 // cannot pay; a small set of well-differentiated moods, tinted by the hour, is
 // both cheaper and more consistent.
 
-import type { LocationKind } from '../../../types'
+import type { LocationKind } from '../../types'
 
 export interface DioramaDef {
   /** Sky/backdrop gradient, top to bottom. */
@@ -57,6 +57,11 @@ export function dioramaFor(kind: LocationKind): DioramaDef {
   return DEFS[kind] ?? DEFS.field_camp
 }
 
+/** The spot that starts a conversation with someone here. */
+export const TALK_SPOT = 'talk'
+/** The spot that steps back out to the desert. */
+export const LEAVE_SPOT = 'leave'
+
 export interface Hotspot {
   id: string
   label: string
@@ -74,10 +79,10 @@ export interface Hotspot {
  */
 export function hotspotsFor(kind: LocationKind, hasSpeaker: boolean): Hotspot[] {
   const spots: Hotspot[] = []
-  if (hasSpeaker) spots.push({ id: 'talk', label: 'Speak', x: 0.5, y: 0.42 })
+  if (hasSpeaker) spots.push({ id: TALK_SPOT, label: 'Speak', x: 0.5, y: 0.42 })
   if (kind === 'smuggler_den') {
     spots.push({ id: 'trade', label: 'Trade', x: 0.74, y: 0.36 })
   }
-  spots.push({ id: 'leave', label: 'Depart', x: 0.5, y: 0.12 })
+  spots.push({ id: LEAVE_SPOT, label: 'Depart', x: 0.5, y: 0.12 })
   return spots
 }

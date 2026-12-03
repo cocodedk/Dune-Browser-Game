@@ -26,7 +26,9 @@ import type { EngineSignal } from '../game-render/core/SceneModes'
 import { drawPlayerMarker } from './map2d/drawPlayerMarker'
 import { wireDebugSources } from '../runtime/debug/debugSources'
 import { registerWebMcpTools } from './webmcp/registerTools'
-import type { Village } from '../types'
+import type { SceneModeId, Village, WorldState } from '../types'
+import { activateHotspot, drawLocationScene, spotsAt } from './scene2d/locationScene'
+import { hotspotAtPoint } from './scene2d/hotspotHit'
 
 /** A click this close to a marker's centre picks it. */
 export const PICK_RADIUS_PX = 18
@@ -46,8 +48,18 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
   return best
 }
 
+/** A location shows its own scene; every other mode shows the map. */
+function paint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId): void {
+  if (mode === 'location') return drawLocationScene(canvas, world)
+  drawMap(canvas, world.villages, world.time)
+  drawPlayerMarker(canvas, world)
+}
+
 export default function Map2DContainer() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  // The scene mode and its step, shared with the pointer and redraw handlers.
+  const modeRef = useRef<SceneModeId>(INITIAL_MODE_2D.current)
+  const applyRef = useRef<(signal: EngineSignal) => void>(() => {})
 
   // WebMCP read tools; first, so they hear the lifecycle's first scene:mode.
   useEffect(() => registerWebMcpTools(), [])
@@ -67,15 +79,16 @@ export default function Map2DContainer() {
       const stepped = stepMode(mode, signal)
       if (stepped !== mode) EventBus.emit('scene:mode', { mode: stepped.current })
       mode = stepped
+      modeRef.current = mode.current
     }
+    applyRef.current = apply
     const detachInput = attachInput2D(apply)
     EventBus.emit('scene:mode', { mode: mode.current })
 
     const loop = startFrameLoop(() => {
       // The engine changes villages in place, so repaint every frame.
-      if (canvasRef.current) drawMap(canvasRef.current, world.villages, world.time)
+      if (canvasRef.current) paint(canvasRef.current, world, mode.current)
       audio.update(world.time)
-      if (canvasRef.current) drawPlayerMarker(canvasRef.current, world)
       const next = readModeState(world)
       for (const signal of modeSignals(modeState, next)) apply(signal)
       modeState = next
@@ -103,9 +116,7 @@ export default function Map2DContainer() {
     // rather than on a selected value that may keep the same reference.
     function redraw(): void {
       if (!canvas) return
-      const { world } = useGameStore.getState()
-      drawMap(canvas, world.villages, world.time)
-      drawPlayerMarker(canvas, world)
+      paint(canvas, useGameStore.getState().world, modeRef.current)
     }
     function resize(): void {
       if (!canvas) return
@@ -116,8 +127,15 @@ export default function Map2DContainer() {
     function onPointerDown(event: PointerEvent): void {
       if (!canvas) return
       const rect = canvas.getBoundingClientRect()
-      const { villages } = useGameStore.getState().world
-      const id = pickNearest(canvas, villages, event.clientX - rect.left, event.clientY - rect.top)
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+      const { world } = useGameStore.getState()
+      if (modeRef.current === 'location') {
+        const spot = hotspotAtPoint(spotsAt(world), x, y, canvas.width, canvas.height)
+        if (spot) activateHotspot(spot.id, applyRef.current)
+        return
+      }
+      const id = pickNearest(canvas, world.villages, x, y)
       if (id) dispatchPick(id)
     }
 

@@ -14,7 +14,7 @@ import { PerspectiveCamera, PointLight, AmbientLight, Vector3, MeshStandardMater
 import type { Group, Scene } from 'three'
 import { createSietch } from '@land/sietch/src/model/Sietch'
 import { CAMERA_RIG, LIGHTING, DRESSING } from '@land/sietch/src/spec'
-import type { Hotspot } from './locationDefs'
+import type { Hotspot } from '../../../scene/location/locationDefs'
 import { createSietchHud } from './sietchHud'
 import { driftOffset } from './sietchRig'
 

@@ -3,7 +3,7 @@
 // scene mode and the open dialogue node. registerTools.ts wires them to the
 // page; nothing here touches the DOM or changes the world.
 
-import { hotspotsFor } from '../../game-render/modes/location/locationDefs'
+import { hotspotsFor } from '../../scene/location/locationDefs'
 import { INITIAL_CHARACTERS } from '../../data/characters'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
 import { ACTION_TOOL_NAMES } from './actionTools'

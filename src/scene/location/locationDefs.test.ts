@@ -1,8 +1,8 @@
-// src/game-render/modes/location/locationDefs.test.ts
+// src/scene/location/locationDefs.test.ts
 
 import { describe, it, expect } from 'vitest'
 import { dioramaFor, hotspotsFor } from './locationDefs'
-import type { LocationKind } from '../../../types'
+import type { LocationKind } from '../../types'
 
 const ALL_KINDS: LocationKind[] = [
   'palace', 'sietch', 'smuggler_den', 'fort', 'field_camp', 'station',
