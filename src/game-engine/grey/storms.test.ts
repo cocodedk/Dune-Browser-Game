@@ -60,10 +60,11 @@ describe('stepStorms', () => {
     expect(moved.y).toBeCloseTo(250 + Math.tan(Math.PI / 8) * STORM_SPEED, 9)
   })
 
-  it('holds a drifting storm at the south edge instead of losing it', () => {
-    const storm: Storm = { id: 'storm_a', x: 100, y: SOURCE_HEIGHT - 1, heading: Math.PI / 4 }
-    const [moved] = stepStorms([storm], createRng({ seed: SEED, step: 0 }))
-    expect(moved.y).toBe(SOURCE_HEIGHT)
+  it('rarely puts a storm on the north or south edge', () => {
+    const storms = run(SEED, 1000).log.flat()
+    const onEdge = storms.filter(s => s.y <= 0 || s.y >= SOURCE_HEIGHT)
+    // Only an entry or exit roll of exactly 0 or 1 can; none does in 1000 days.
+    expect(onEdge).toHaveLength(0)
   })
 
   it('keeps every storm on the map for exactly the crossing days', () => {
