@@ -52,7 +52,7 @@ export default function SettlementModal() {
   const fullPreview = settleQuota(world.quota, pending.legalRange.max, config.quotaMultiplier)
   const minPreview = settleQuota(world.quota, minAmount, config.quotaMultiplier)
   const chosenPreview = settleQuota(world.quota, chosen, config.quotaMultiplier)
-  const carriedLine = carriedArithmetic(chosenPreview, pending.arrearsSurchargeRate)
+  const carriedLine = carriedArithmetic(chosenPreview)
 
   // W3h / evidence finding F3: `legalRange.max` is capped at `stock`, so
   // when stock falls short of the full due it is "all you hold", not "the

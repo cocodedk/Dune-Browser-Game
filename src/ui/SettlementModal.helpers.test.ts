@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest'
 import { flooredDefault, bandMessage, carriedArithmetic, clampAmount } from './SettlementModal.helpers'
 import { buildPendingSettlement, validateSettleAmount } from '../game-engine/quota/settlement'
-import { ARREARS_SURCHARGE, createQuotaState, settleQuota } from '../game-engine/quota/quota'
+import { createQuotaState, settleQuota } from '../game-engine/quota/quota'
 
 describe('flooredDefault', () => {
   it('floors the evidence-report float (66.1774507469833) down to 66.1, not up to 66.2', () => {
@@ -44,24 +44,29 @@ describe('bandMessage', () => {
 describe('carriedArithmetic', () => {
   it('shows the partial-band surcharge sum: 36 short x 1.25 = 45', () => {
     const outcome = settleQuota(createQuotaState(), 54, 1)
-    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+    expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 36 short × 1.25 (a 25% late charge) = 45.')
   })
 
   it('says rounded when the sum is not whole, and keeps a fractional shortfall', () => {
     const outcome = settleQuota(createQuotaState(), 55.4, 1)
-    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+    expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 34.6 short × 1.25 (a 25% late charge) = 43, rounded.')
   })
 
   it('shows the short band with no multiplier', () => {
     const outcome = settleQuota(createQuotaState(), 50, 1)
-    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+    expect(carriedArithmetic(outcome))
       .toBe('How this is worked out: 40 short, carried with no late charge.')
   })
 
+  it('shows a fractional short-band shortfall whole, matching bandMessage', () => {
+    const outcome = settleQuota(createQuotaState(), 33.3, 1)
+    expect(carriedArithmetic(outcome)).toBe('How this is worked out: 57 short, carried with no late charge.')
+  })
+
   it('shows nothing for a full payment', () => {
-    expect(carriedArithmetic(settleQuota(createQuotaState(), 90, 1), ARREARS_SURCHARGE)).toBeNull()
+    expect(carriedArithmetic(settleQuota(createQuotaState(), 90, 1))).toBeNull()
   })
 })
 

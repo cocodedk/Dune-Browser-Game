@@ -3,7 +3,7 @@
 // file to 211/200 lines) — no JSX, no store access, so these need no DOM to
 // test and no reason to live inside the component module itself.
 
-import { MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/quota/quota'
+import { ARREARS_SURCHARGE, MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/quota/quota'
 import { defaultSettleAmount } from '../game-engine/quota/settlement'
 
 /**
@@ -44,20 +44,21 @@ function oneDecimal(n: number): string {
 
 /**
  * How the carried amount is worked out, read off settleQuota's own outcome
- * (shortfall, band, arrears) and the pending surcharge rate — never a second
- * estimate of the rule. Partial band: shortfall x (1 + rate), rounded.
- * Short band: the shortfall is carried with no surcharge. Full band: nothing
- * is carried, so there is no sum to show (null).
+ * (shortfall, band, arrears) and the same ARREARS_SURCHARGE settleQuota
+ * applies — never a second estimate of the rule. Partial band: shortfall x
+ * (1 + rate), rounded. Short band: the shortfall is carried with no
+ * surcharge, shown whole like bandMessage's figure. Full band: nothing is
+ * carried, so there is no sum to show (null).
  */
-export function carriedArithmetic(outcome: PaymentOutcome, surchargeRate: number): string | null {
+export function carriedArithmetic(outcome: PaymentOutcome): string | null {
   if (outcome.band === 'full') return null
-  const short = oneDecimal(outcome.shortfall)
-  if (outcome.band === 'short') return `How this is worked out: ${short} short, carried with no late charge.`
-  const factor = 1 + surchargeRate
-  const exact = outcome.shortfall * factor
-  const rounded = Number.isInteger(exact) ? '' : ', rounded'
   const owed = outcome.quota.arrears.toFixed(0)
-  const pct = Math.round(surchargeRate * PERCENT)
+  if (outcome.band === 'short') return `How this is worked out: ${owed} short, carried with no late charge.`
+  const short = oneDecimal(outcome.shortfall)
+  const factor = 1 + ARREARS_SURCHARGE
+  const exact = oneDecimal(outcome.shortfall * factor)
+  const rounded = Number.isInteger(Number(exact)) ? '' : ', rounded'
+  const pct = Math.round(ARREARS_SURCHARGE * PERCENT)
   return `How this is worked out: ${short} short × ${factor} (a ${pct}% late charge) = ${owed}${rounded}.`
 }
 
