@@ -33,3 +33,36 @@ export function bandMessage(outcome: PaymentOutcome): string {
 export function flooredDefault(pending: PendingSettlement): number {
   return Math.floor(defaultSettleAmount(pending) * 10) / 10
 }
+
+/** Percent per whole, for showing the engine's surcharge rate as "25%". */
+const PERCENT = 100
+
+/** One decimal at most, trailing ".0" dropped — matches flooredDefault's precision. */
+function oneDecimal(n: number): string {
+  return String(Math.round(n * 10) / 10)
+}
+
+/**
+ * How the carried amount is worked out, read off settleQuota's own outcome
+ * (shortfall, band, arrears) and the pending surcharge rate — never a second
+ * estimate of the rule. Partial band: shortfall x (1 + rate), rounded.
+ * Short band: the shortfall is carried with no surcharge. Full band: nothing
+ * is carried, so there is no sum to show (null).
+ */
+export function carriedArithmetic(outcome: PaymentOutcome, surchargeRate: number): string | null {
+  if (outcome.band === 'full') return null
+  const short = oneDecimal(outcome.shortfall)
+  if (outcome.band === 'short') return `How this is worked out: ${short} short, carried with no late charge.`
+  const factor = 1 + surchargeRate
+  const exact = outcome.shortfall * factor
+  const rounded = Number.isInteger(exact) ? '' : ', rounded'
+  const owed = outcome.quota.arrears.toFixed(0)
+  const pct = Math.round(surchargeRate * PERCENT)
+  return `How this is worked out: ${short} short × ${factor} (a ${pct}% late charge) = ${owed}${rounded}.`
+}
+
+/** Keeps a typed amount inside the legal range; an empty or invalid entry reads as the minimum. */
+export function clampAmount(value: number, range: PendingSettlement['legalRange']): number {
+  if (Number.isNaN(value)) return range.min
+  return Math.min(range.max, Math.max(range.min, value))
+}

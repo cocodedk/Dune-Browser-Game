@@ -86,6 +86,11 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   const { due, stock } = await settlementFigures(page)
   expect(stock).toBeGreaterThanOrEqual(due) // canary: covers Q1 in full (two real crews, no debug bridge)
 
+  // S122: a typed amount above the maximum is clamped to it (stock >= due, so max = due).
+  const amountInput = page.locator('input[type="number"]')
+  await amountInput.fill('200')
+  await expect(amountInput).toHaveValue(String(due))
+
   // The patience preview varies with the selected amount, BEFORE confirming.
   await clickButton(page, 'Pay in full (', false)
   const fullText = await page.getByText(/^Your amount —/).textContent()

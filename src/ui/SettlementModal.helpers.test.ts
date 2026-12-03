@@ -7,9 +7,9 @@
 // re-check's evidence.
 
 import { describe, it, expect } from 'vitest'
-import { flooredDefault, bandMessage } from './SettlementModal.helpers'
+import { flooredDefault, bandMessage, carriedArithmetic, clampAmount } from './SettlementModal.helpers'
 import { buildPendingSettlement, validateSettleAmount } from '../game-engine/quota/settlement'
-import { createQuotaState, settleQuota } from '../game-engine/quota/quota'
+import { ARREARS_SURCHARGE, createQuotaState, settleQuota } from '../game-engine/quota/quota'
 
 describe('flooredDefault', () => {
   it('floors the evidence-report float (66.1774507469833) down to 66.1, not up to 66.2', () => {
@@ -39,4 +39,36 @@ describe('bandMessage', () => {
     const outcome = settleQuota(createQuotaState(), 90, 1)
     expect(bandMessage(outcome)).toBe("The Company's patience is restored and nothing is left owing.")
   })
+})
+
+describe('carriedArithmetic', () => {
+  it('shows the partial-band surcharge sum: 36 short x 1.25 = 45', () => {
+    const outcome = settleQuota(createQuotaState(), 54, 1)
+    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+      .toBe('How this is worked out: 36 short × 1.25 (a 25% late charge) = 45.')
+  })
+
+  it('says rounded when the sum is not whole, and keeps a fractional shortfall', () => {
+    const outcome = settleQuota(createQuotaState(), 55.4, 1)
+    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+      .toBe('How this is worked out: 34.6 short × 1.25 (a 25% late charge) = 43, rounded.')
+  })
+
+  it('shows the short band with no multiplier', () => {
+    const outcome = settleQuota(createQuotaState(), 50, 1)
+    expect(carriedArithmetic(outcome, ARREARS_SURCHARGE))
+      .toBe('How this is worked out: 40 short, carried with no late charge.')
+  })
+
+  it('shows nothing for a full payment', () => {
+    expect(carriedArithmetic(settleQuota(createQuotaState(), 90, 1), ARREARS_SURCHARGE)).toBeNull()
+  })
+})
+
+describe('clampAmount', () => {
+  const range = { min: 0, max: 90 }
+  it('caps above the max', () => expect(clampAmount(200, range)).toBe(90))
+  it('raises below the min', () => expect(clampAmount(-5, range)).toBe(0))
+  it('keeps an amount inside the range', () => expect(clampAmount(41.5, range)).toBe(41.5))
+  it('reads NaN as the min', () => expect(clampAmount(Number.NaN, range)).toBe(0))
 })
