@@ -1,48 +1,12 @@
 // src/game-engine/economy/endgameOps.ts
-// The two acts that end things: taking the water of life, and storming a fort.
+// The act that ends things: storming a fort.
 
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
-import {
-  checkGrant, grantRefusalMessage, levelDescription,
-} from '../prescience/prescience'
 import { checkAssault, assaultRefusalMessage, destroyedCount } from '../acts/endgame'
 import { resolveCombat, weaponTier } from '../combat/resolve'
 import { applyCasualty } from '../troops/casualty'
 import { carriedKinds } from './carried'
-
-/**
- * Attempt the spice ritual, advancing prescience one step.
- *
- * Refusals are surfaced so the player learns what is still missing rather than
- * repeating a ritual that silently does nothing.
- */
-export function attemptRitual(): void {
-  const ritualsUsed = typeof world.flags['ritual.count'] === 'number'
-    ? (world.flags['ritual.count'] as number) : 0
-
-  const check = checkGrant({
-    level: world.player.prescience,
-    charisma: world.charisma,
-    ritualsUsed,
-    fortsDestroyed: typeof world.flags['forts.destroyed'] === 'number'
-      ? (world.flags['forts.destroyed'] as number) : 0,
-    act: world.act,
-  })
-
-  if (!check.ok) {
-    pushEvent('dialogue_start', grantRefusalMessage(check.reason))
-    return
-  }
-
-  world.player.prescience = check.level
-  world.flags['prescience'] = check.level
-  // Only a successful grant spends one of the three uses — a refusal already
-  // costs the player spice via the dialogue effect, and should not also
-  // burn down the cap that wenna.ritual_available checks.
-  world.flags['ritual.count'] = ritualsUsed + 1
-  pushEvent('poc_goal_achieved', levelDescription(check.level))
-}
 
 /** The attacking force a fort assault would field right now. Shared by the
  * command's pre-check (commands/assaultCommand.ts) and this module's own

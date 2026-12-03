@@ -5,7 +5,6 @@ import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
 import type { FortState } from './game-engine/acts/endgame'
-import type { PrescienceLevel } from './game-engine/prescience/prescience'
 import type { TroopGroup, SpiceField, Equipment } from './game-engine/troops/types'
 import type { RngState } from './game-engine/rng/rng'
 import type { Storm } from './game-engine/grey/storms'
@@ -49,8 +48,6 @@ export interface Player {
   travelTarget: VillageId | null;
   arrivalTime: number;    // game-time (seconds) when travel completes
   spice: number;
-  /** 0 none, 1 awareness, 2 farspeech, 3 foresight. */
-  prescience: PrescienceLevel;
 }
 
 export type GameEventType =

@@ -3,18 +3,16 @@
 // "Deterministic fixtures" table names for the pledge chain, plus the extra
 // proofs chunk W2b's brief calls for: crew id determinism across a real
 // save/load round-trip, the win-back (decay-then-re-pledge) crew-dedup
-// case, the Water-of-Life dialogue gate this chain feeds, and one
-// production-entry-point proof that a fresh campaign can still pledge.
+// case, and one production-entry-point proof that a fresh campaign can
+// still pledge.
 
 import { describe, it, expect } from 'vitest'
 import { runPledgeCommand } from './pledgeCommand'
 import { runSietchLoyaltyDay } from '../economy/sietchLoyaltyRun'
 import { world, setWorld, createInitialState } from '../GameState'
 import { serializeWorld, deserializeWorld } from '../persistence'
-import { rootNodeForCharacter } from '../dialogue/select'
 import { startDialogue, chooseDialogue } from '../DialogueSystem'
 import { REDWALL_TRUST_TREE_ID } from '../../data/dialogue'
-import { INITIAL_DIALOGUE_STATES } from '../../data/dialogueStates'
 import { PLEDGE_THRESHOLD, NEGLECT_DAYS, CHARISMA_PER_PLEDGE } from '../sietch/loyalty'
 import { EARNED_TRUST_FLAG } from '../acts/openingObjectives'
 
@@ -138,23 +136,6 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     expect(world.troopGroups).toHaveLength(1) // not 2
     expect(world.troopGroups[0].id).toBe(originalCrewId)
     expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([originalCrewId])
-  })
-})
-
-describe('Water of Life: pledging through the canonical chain satisfies its reader', () => {
-  it('opens sova_ritual_root once pledged.count >= 1, via the real dialogue selector', () => {
-    const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
-    setWorld(state)
-
-    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
-      .toBe('sova_greeting_root') // before any pledge
-
-    const outcome = runPledgeCommand('saint_ebba')
-
-    expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
-      .toBe('sova_ritual_root')
   })
 })
 

@@ -5,7 +5,7 @@
 import type { DialogueNode } from '../../types'
 
 export const DESERT_NODES_B: DialogueNode[] = [
-  // --- Old Wenna, the rituals --------------------------------------------
+  // --- Old Wenna -----------------------------------------------------------
   {
     id: 'sova_greeting_root',
     speaker: 'Old Wenna',
@@ -13,26 +13,6 @@ export const DESERT_NODES_B: DialogueNode[] = [
       'You are loud. Not your voice — the rest of you. Come back when fewer ' +
       'people are waiting on your decisions.',
     choices: [{ id: 'sova_g1', text: 'That may be a while.', nextId: null }],
-  },
-  {
-    id: 'sova_ritual_root',
-    speaker: 'Old Wenna',
-    text:
-      'There is a thing we do with spice that is not commerce. It shows you the ' +
-      'shape of what you already know, which is worse than a surprise. It costs ' +
-      'twenty measures and you may not like what it makes of you.',
-    choices: [
-      { id: 'sova_r1', text: 'Do it.', nextId: 'sova_after',
-        effect: { spiceDelta: -20, influenceDelta: 5, ritual: true } },
-      { id: 'sova_r2', text: 'Not yet.', nextId: null },
-    ],
-  },
-  {
-    id: 'sova_after',
-    speaker: 'Old Wenna',
-    text:
-      'There. You are wider than you were. Do not mistake that for being right.',
-    choices: [{ id: 'sova_a1', text: 'I will try not to.', nextId: null }],
   },
 
   // --- Joss, the prospector ------------------------------------------------

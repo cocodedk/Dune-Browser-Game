@@ -39,25 +39,11 @@ describe('rootNodeForCharacter', () => {
   })
 })
 
-describe('rootNodeForCharacter: wenna.ritual_available', () => {
-  // pledged.count was read by this gate and written by nothing, so Ramallo
-  // could only ever open on wenna.greeting — the written ritual conversation
-  // was unreachable through this exact function. This is the reachability
-  // check for that fix, at the level a player actually experiences it.
-  it('opens the ritual conversation once a sietch is pledged and uses remain', () => {
-    const root = rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, {
-      'pledged.count': 1,
-      'ritual.count': 0,
-    })
-    expect(root).toBe('sova_ritual_root')
-  })
-
-  it('falls back to the greeting when no sietch is pledged yet', () => {
-    const root = rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, {
-      'pledged.count': 0,
-      'ritual.count': 0,
-    })
-    expect(root).toBe('sova_greeting_root')
+describe('rootNodeForCharacter: wenna', () => {
+  it('opens the greeting whatever has been pledged', () => {
+    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, {})).toBe('sova_greeting_root')
+    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, { 'pledged.count': 1 }))
+      .toBe('sova_greeting_root')
   })
 })
 

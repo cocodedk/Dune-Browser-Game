@@ -1,7 +1,7 @@
 // src/game-engine/dialogue/flagCoverage.test.ts
 //
 // Generalised guard for the bug class this task closes: pledged.count was
-// read by a gate (wenna.ritual_available) and written by nothing, and no test
+// read by a gate (a since-cut Wenna conversation) and written by nothing, and no test
 // noticed until a player did. This walks every condition in the live roster
 // and checks each flag key it reads is written somewhere — either by a
 // dialogue effect's setFlags/addFlags, or by the engine (see
@@ -17,8 +17,7 @@ import { STORY_NODES } from '../../data/dialogue'
  * Flag keys read by a live gate that are, right now, written nowhere at all
  * — separate, pre-existing content bugs surfaced while building this guard,
  * each closing off a written conversation the exact way pledged.count did
- * for Ramallo. Fixing them is outside this task's scope (prescience/ritual
- * only), so they are named here rather than silently passing: removing an
+ * for Wenna. Fixing them is outside this guard's scope, so they are named here rather than silently passing: removing an
  * entry has to happen alongside actually wiring up its write path, not by
  * accident.
  *
@@ -77,7 +76,6 @@ describe('dialogue flag coverage', () => {
 
   it('does not let the pledged.count fix hide on the pre-existing-gaps list', () => {
     expect(PRE_EXISTING_UNREACHABLE_GATES.has('pledged.count')).toBe(false)
-    expect(PRE_EXISTING_UNREACHABLE_GATES.has('ritual.count')).toBe(false)
   })
 })
 

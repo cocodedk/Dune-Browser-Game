@@ -25,7 +25,7 @@ export { runProspectDay } from './economy/prospectRun'
 export { runActCheck } from './economy/actRun'
 export { runEcologyDay, runTrainingDay } from './economy/upkeepRun'
 export { buyEquipment } from './economy/marketOps'
-export { attemptRitual, assaultFort } from './economy/endgameOps'
+export { assaultFort } from './economy/endgameOps'
 export { runSietchLoyaltyDay } from './economy/sietchLoyaltyRun'
 
 /**
