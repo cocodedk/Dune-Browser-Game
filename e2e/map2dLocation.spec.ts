@@ -43,6 +43,8 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
   // Someone lives at Hagg, so it offers a talk spot; placed as the page draws it.
   const talk = hotspotsFor(target.kind, true).find(s => s.id === TALK_SPOT)
   if (!talk) throw new Error(`no talk hotspot at ${TARGET_ID}`)
+  // The mode flips after that frame's paint; wait two frames for the scene.
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
   const litBrightness = await cornerBrightness(page)
   await canvas.click({ position: hotspotToCanvas(talk, box.width, box.height) })
 
@@ -51,6 +53,7 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
 
   // The portrait slot shows a resident's name box (or their PNG, alt = name).
   const names = INITIAL_CHARACTERS.filter(c => c.locationId === TARGET_ID).map(c => c.name.toUpperCase())
+  expect(names.length).toBeGreaterThan(0)
   const portrait = page.getByText(new RegExp(`^(${names.join('|')})$`))
     .or(page.getByRole('img', { name: new RegExp(names.join('|')) }))
   await expect(portrait.first()).toBeVisible()
