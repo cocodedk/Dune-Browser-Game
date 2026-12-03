@@ -14,7 +14,6 @@ import { world, setWorld, createInitialState } from '../GameState'
 import { runAssignCrewCommand } from './assignCrewCommand'
 import { applyCasualty } from '../troops/casualty'
 import { runHarvestDay } from '../economy/harvestRun'
-import { createRng } from '../rng/rng'
 import { CHANGEOVER_DAYS } from '../troops/types'
 import { FIRST_HARVEST_FLAG } from '../acts/openingObjectives'
 import type { TroopGroup, SpiceField } from '../troops/types'
@@ -66,7 +65,7 @@ describe('changeover-once: assign, advance a day mid-changeover, reassign attemp
     expect(world.troopGroups[0].changeoverDaysLeft).toBe(CHANGEOVER_DAYS) // unchanged, not stacked
 
     // Advance one day: the pending changeover settles.
-    runHarvestDay(createRng(world.rng))
+    runHarvestDay()
     expect(world.troopGroups[0].changeoverDaysLeft).toBe(0)
     expect(world.troopGroups[0].task).toBe('harvest')
 
@@ -145,7 +144,7 @@ describe('no auto-assignment: an idle pledged crew stays idle across day boundar
     freshWithCrew()
     expect(world.troopGroups[0].task).toBe('idle')
 
-    for (let day = 0; day < 5; day++) runHarvestDay(createRng(world.rng))
+    for (let day = 0; day < 5; day++) runHarvestDay()
 
     expect(world.troopGroups[0].task).toBe('idle')
     expect(world.troopGroups[0].taskTargetId).toBeNull()

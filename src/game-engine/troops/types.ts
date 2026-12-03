@@ -80,6 +80,8 @@ export interface SpiceField {
   density: number
   capacity: number
   remaining: number
+  /** Set on a field a Grey storm left: the day it formed. It fades from then on (grey/stormEffects.ts). */
+  bornDay?: number
 }
 
 export const MIN_TASK_SIZE = 15

@@ -32,8 +32,7 @@ vi.mock('../EventBus', () => ({
  * collectPlayerSpice, legacy-authority-inventory.md category 2). A prospect
  * crew alone earns no spice, so it cannot by itself distinguish "day
  * boundaries fire" from "day boundaries are inert". No equipment (hand-tier
- * extraction) avoids worm rolls, which would otherwise make rng.step
- * comparisons across the control/actual branches path-dependent. Quota
+ * extraction) keeps storm burials out (a hand crew shelters). Quota
  * pushed out so tribute settlement never interferes with these bookkeeping
  * checks.
  */

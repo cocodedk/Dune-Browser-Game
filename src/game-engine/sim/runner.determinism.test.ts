@@ -73,8 +73,8 @@ describe('runner determinism: same seed replays byte-identical, a different seed
 
     // Act 1 has no raids (combat/resolve.ts's raidInterval('act1') is null)
     // and this line has no prospecting crew, so the rng consumers are
-    // runHarvestDay's one resolveWorm() draw per active-harvest day and
-    // grey/storms.ts's STORM_DRAWS_PER_DAY draws every day — a fixed count
+    // grey/storms.ts's STORM_DRAWS_PER_DAY draws every day (storm burials
+    // and storm fields draw nothing; the storm's path decides) — a fixed count
     // per day regardless of any roll's own value (no branch calls rng.next()
     // again based on a prior result).
     // Same commands, same days, therefore the same number of draws.

@@ -1,5 +1,6 @@
 // src/game-engine/economy/harvestRun.ts
-// One day of spice extraction, and the worms that interrupt it.
+// One day of spice extraction, and the Grey storms that bury crews and leave
+// new glass.
 //
 // Split out of EconomySystem, which had grown past the repository's file
 // limit. The pure maths lives in troops/harvest.ts;
@@ -8,24 +9,24 @@
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import { getDifficultyConfig } from '../difficulty'
-import { harvestDay, resolveWorm } from '../troops/harvest'
+import { harvestDay, resolveBurial } from '../troops/harvest'
 import { extractionTier } from '../troops/types'
 import { applyCasualty } from '../troops/casualty'
 import { carriedKinds } from './carried'
-import type { RngService } from '../rng/rng'
+import { currentDay } from '../TimeSystem'
+import { fieldDisplayName } from '../troops/fieldDisplayName'
+import { STORM_FIELD_DAYS, hasMapPlace, stormFieldsDay, underStorm } from '../grey/stormEffects'
 
 /**
  * Run one day of harvesting for every assigned crew.
  * Spice accrues continuously to the player's stock — the shipment event is
- * kept as the player-facing notification.
- *
- * `rng` is one seeded service instance for the whole day (see
- * dayRunner.ts's header) — the worm roll below draws from it instead of
- * Math.random(), per 02-runtime-consolidation.md "Randomness".
+ * kept as the player-facing notification. Storms are read where they stand
+ * at the start of the day: grey/storms.ts moves them later in the day, along
+ * the same path checked here. No dice: the storm's path decides.
  */
-export function runHarvestDay(rng: RngService): void {
+export function runHarvestDay(): void {
   let dayTotal = 0
-  // Snapshot ids, not group objects: a worm casualty this same pass can
+  // Snapshot ids, not group objects: a storm casualty this same pass can
   // dissolve or merge a crew (troops/casualty.ts), which replaces
   // world.troopGroups with a new array — any `group` reference captured
   // before that call would go stale. Every group below is looked up fresh
@@ -50,38 +51,28 @@ export function runHarvestDay(rng: RngService): void {
       dayTotal += extracted
     }
 
-    // Worms. The rules for this were written and tested long ago and then
-    // never called, so in practice no crew on Arrakis had ever been taken.
-    // Rolls come from the day's seeded rng at this mutation layer; the
-    // rules stay pure.
+    // The Grey: a storm passing the field today buries the crew
+    // (grey/stormEffects.ts decides the overlap, troops/harvest.ts the outcome).
     const hasHarvester = kinds.includes('harvester') || kinds.includes('heavy_harvester')
     const hasThopter = kinds.includes('thopter') || kinds.includes('lr_thopter')
-    const worm = resolveWorm(hasHarvester, hasThopter, rng.next())
+    const hit = hasMapPlace(field.position) && underStorm(world.storms, field.position)
+    const burial = resolveBurial(hasHarvester, hasThopter, hit)
 
-    if (worm.attacked) {
-      if (worm.casualtyFraction > 0) {
-        // Equipment condition is out of scope (docs/PRD/game-completion/
-        // 02-runtime-consolidation.md "Equipment"): resolveWorm still
-        // reports `equipmentDamage` (its pure shape is pinned by
-        // harvest.test.ts and stays useful narrative color for the event
-        // text below), but nothing applies it to Equipment.condition
-        // anymore — see troops/types.ts's Equipment doc for the decision.
-        const lost = Math.max(1, Math.round(group.size * worm.casualtyFraction))
+    if (burial.hit) {
+      if (burial.casualtyFraction > 0) {
+        const lost = Math.max(1, Math.round(group.size * burial.casualtyFraction))
         const result = applyCasualty(world.troopGroups, world.equipment, world.sietches, group.id, lost)
         world.troopGroups = result.groups
         world.equipment = result.equipment
         world.sietches = result.sietches
 
-        pushEvent(
-          'attack',
-          `A maker takes the crew at ${field.id}. ${lost} lost, the harvester mauled.`,
-        )
+        const lostText = `A Grey storm buried your crew at ${fieldDisplayName(field.id)}. ${lost} lost.`
+        pushEvent('attack', result.outcome === 'shrunk' ? `${lostText} The rest wait for new orders.` : lostText)
 
-        // A crew that has just watched a worm eat their machine does not
-        // carry on working that field — but only the surviving, still-
-        // standalone crew: a dissolved crew has no task left to clear, and
-        // a merged crew keeps the absorbing crew's own task rather than
-        // being force-idled into it.
+        // A crew that has just dug itself out does not carry on working that
+        // field — but only the surviving, still-standalone crew: a dissolved
+        // crew has no task left to clear, and a merged crew keeps the
+        // absorbing crew's own task rather than being force-idled into it.
         if (result.outcome === 'shrunk' && result.survivorId) {
           const survivorIndex = world.troopGroups.findIndex(g => g.id === result.survivorId)
           if (survivorIndex >= 0) {
@@ -92,10 +83,7 @@ export function runHarvestDay(rng: RngService): void {
         }
         continue
       } else {
-        pushEvent(
-          'attack',
-          `Wormsign at ${field.id}. The thopter lifts the crew clear in time.`,
-        )
+        pushEvent('attack', `A Grey storm passed over ${fieldDisplayName(field.id)}. Your thopter lifted the crew out in time, and they keep working.`)
       }
     }
 
@@ -108,6 +96,8 @@ export function runHarvestDay(rng: RngService): void {
     }
   }
 
+  runStormFields()
+
   // Changeover ticks down after production, so the day a crew is reassigned
   // genuinely costs them a day.
   for (const group of world.troopGroups) {
@@ -118,5 +108,14 @@ export function runHarvestDay(rng: RngService): void {
     const scaled = dayTotal * getDifficultyConfig(world.difficulty).playerSpiceMultiplier
     world.player.spice += scaled
     pushEvent('spice_shipment_received', `Crews deliver ${scaled.toFixed(1)} spice`)
+  }
+}
+
+/** Storm fields fade, and each storm crossing the middle of the map today leaves one. */
+function runStormFields(): void {
+  const { fields, added } = stormFieldsDay(world.spiceFields, world.storms, world.villages, currentDay())
+  world.spiceFields = fields
+  for (const field of added) {
+    pushEvent('sietch_task_assigned', `A Grey storm left a new glass field: ${fieldDisplayName(field.id)}. It fades within ${STORM_FIELD_DAYS} days, so send a crew soon.`)
   }
 }

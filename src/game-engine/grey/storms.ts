@@ -3,8 +3,8 @@
 //
 // The Grey replaces the worms (world bible). A storm enters at a point on the
 // west edge, heads for a point on the east edge, moves east a fixed distance a
-// day and is dropped once it reaches the east edge. Effects
-// on crews and the glass a storm leaves behind are S39's.
+// day and is dropped once it reaches the east edge. What a storm does to
+// crews and the glass it leaves behind are in grey/stormEffects.ts.
 
 import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
 import type { RngService } from '../rng/rng'
@@ -42,8 +42,24 @@ export const STORM_CROSSING_DAYS = 6
 /** Canvas units a storm moves east each day, whatever its heading. */
 export const STORM_SPEED = SOURCE_WIDTH / STORM_CROSSING_DAYS
 
+/**
+ * A storm's reach in source units (the 800 x 500 map): it buries crews this
+ * close to its path. The map draws it this wide; drawn round in pixels, the
+ * patch reaches further north and south than it buries.
+ */
+export const STORM_RADIUS = 40
+
 /** Rng draws stepStorms takes every day, whether a storm spawns or not. */
 export const STORM_DRAWS_PER_DAY = 3
+
+/** Where a storm stands one day on: STORM_SPEED east, along its heading. */
+export function advanceStorm(storm: Storm): Storm {
+  return {
+    ...storm,
+    x: storm.x + STORM_SPEED,
+    y: storm.y + Math.tan(storm.heading) * STORM_SPEED,
+  }
+}
 
 /**
  * Move every storm one day east along its heading, so each crosses in
@@ -58,13 +74,7 @@ export function stepStorms(storms: readonly Storm[], rng: RngService): Storm[] {
   const [spawnRoll, entryRoll, exitRoll] =
     Array.from({ length: STORM_DRAWS_PER_DAY }, () => rng.next())
 
-  const moved = storms
-    .map(s => ({
-      ...s,
-      x: s.x + STORM_SPEED,
-      y: s.y + Math.tan(s.heading) * STORM_SPEED,
-    }))
-    .filter(s => s.x < SOURCE_WIDTH)
+  const moved = storms.map(advanceStorm).filter(s => s.x < SOURCE_WIDTH)
 
   if (spawnRoll >= STORM_SPAWN_CHANCE) return moved
   const entryY = entryRoll * SOURCE_HEIGHT

@@ -3,8 +3,8 @@
 // "Deterministic fixtures": multi-day-catch-up and seeded-prospect. Both go
 // through the production GameLoop.update()/initLoop() entry points, driving
 // a prospecting crew so the day's one seeded RngService (dayRunner.ts) is
-// actually exercised — a prospect task keeps harvestRun's worm roll and its
-// crew losses out of these fixtures (see advanceToDay below).
+// actually exercised — a prospect task keeps harvestRun's storm burials and
+// their crew losses out of these fixtures (see advanceToDay below).
 
 import { describe, it, expect, vi } from 'vitest'
 import { update, initLoop } from './GameLoop'
