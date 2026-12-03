@@ -25,12 +25,12 @@ import type { FindOutcome } from '../troops/prospect'
 /**
  * How far a crew can range, in days.
  *
- * On foot the deep desert is out of reach entirely; a thopter is what opens
+ * On foot the deep desert is out of reach entirely; a skiff is what opens
  * it. That is the point of the vehicle, and the reason the far side of the
  * planet is worth anything.
  */
-function prospectRange(hasThopter: boolean): number {
-  return hasThopter ? 7 : 2
+function prospectRange(hasSkiff: boolean): number {
+  return hasSkiff ? 7 : 2
 }
 
 /**
@@ -115,12 +115,12 @@ function revealDesertSite(rng: RngService): void {
   if (crews.length === 0) return
   if (rng.next() >= DEEP_DESERT_CHANCE) return
 
-  const hasThopter = world.equipment.some(
+  const hasSkiff = world.equipment.some(
     e => crews.some(c => c.id === e.groupId) &&
-         (e.kind === 'thopter' || e.kind === 'lr_thopter'),
+         (e.kind === 'skiff' || e.kind === 'dragonfly'),
   )
 
-  const site = nextFind(world.desertSites, prospectRange(hasThopter), rng.next())
+  const site = nextFind(world.desertSites, prospectRange(hasSkiff), rng.next())
   if (!site) return
 
   const index = world.desertSites.findIndex(s => s.id === site.id)

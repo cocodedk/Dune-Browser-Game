@@ -117,10 +117,10 @@ describe('assign-crew refusals', () => {
       .toEqual({ ok: false, reason: 'no-target' })
   })
 
-  it('refuses prospecting without an ornithopter', () => {
+  it('refuses prospecting without a skiff', () => {
     freshWithCrew()
     expect(runAssignCrewCommand('g1', 'prospect', null))
-      .toEqual({ ok: false, reason: 'needs-thopter' })
+      .toEqual({ ok: false, reason: 'needs-skiff' })
   })
 
   it('refuses already-on-task without touching state', () => {

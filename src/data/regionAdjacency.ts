@@ -3,7 +3,7 @@
 // the designer controls connectivity — Arrakis is not a Voronoi diagram, and
 // the shape of the map is a pacing decision.
 //
-// Adjacency is used to gate travel: without a long-range ornithopter the
+// Adjacency is used to gate travel: without the dragonfly the
 // player may only reach the current region and its neighbours.
 
 export const REGION_ADJACENCY: Readonly<Record<string, readonly string[]>> = {

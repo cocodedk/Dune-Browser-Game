@@ -52,7 +52,7 @@ function statusText(group: TroopGroup, field: GlassField | undefined): string {
 export default function CrewCard({ group, glassFields, equipment, villages }: Props) {
   const [pending, setPending] = useState<PendingOrder | null>(null)
   // 03-opening-experience.md "Recovery and refusal behavior": "Orders
-  // prospecting without a thopter | Refuse before confirmation." An inline
+  // prospecting without a skiff | Refuse before confirmation." An inline
   // message, not the ConfirmModal — that modal is reserved for a legal
   // order actually about to fire (its own changeover consequence), not a
   // refusal the player cannot proceed past.
@@ -68,11 +68,11 @@ export default function CrewCard({ group, glassFields, equipment, villages }: Pr
   // The same read-only check the assign-crew command itself runs
   // (commands/assignCrewCommand.ts), so this is never a second guess at the
   // rule — precedented by PledgePanel.tsx's own checkPledgeChain call.
-  const hasThopter = carriedKinds(group.id).includes('thopter')
+  const hasSkiff = carriedKinds(group.id).includes('skiff')
 
   function order(task: PendingOrder['task'], targetId: string | null, label: string, rangeText: string | null) {
-    if (task === 'prospect' && !hasThopter) {
-      setRefusal(assignRefusalMessage('needs-thopter'))
+    if (task === 'prospect' && !hasSkiff) {
+      setRefusal(assignRefusalMessage('needs-skiff'))
       return
     }
     setRefusal(null)

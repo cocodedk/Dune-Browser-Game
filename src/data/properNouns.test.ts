@@ -84,7 +84,7 @@ describe('proper nouns in visible text', () => {
 
 const TRAVEL: TravelRejection[] = ['same-location', 'already-traveling', 'unknown-location', 'undiscovered', 'out-of-range', 'finish-the-conversation']
 const ASSAULT: AssaultRefusal[] = ['already-destroyed', 'untrained', 'too-few', 'capital-locked']
-const ASSIGN: AssignRefusal[] = ['too-small', 'no-target', 'target-undiscovered', 'target-exhausted', 'already-assigned', 'needs-thopter']
+const ASSIGN: AssignRefusal[] = ['too-small', 'no-target', 'target-undiscovered', 'target-exhausted', 'already-assigned', 'needs-skiff']
 const PURCHASE: PurchaseRefusal[] = ['unknown-item', 'cannot-afford', 'tier-locked', 'not-at-market']
 const FINDS: FindKind[] = ['field', 'skill', 'cache', 'wreck']
 const SITES: SiteKind[] = ['glass_seam', 'hulk', 'outcrop', 'cache']

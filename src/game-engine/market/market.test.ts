@@ -15,11 +15,11 @@ function ctx(overrides: Partial<MarketContext> = {}): MarketContext {
 }
 
 describe('market stock', () => {
-  it('prices the harvester and thopter within reach of an early cycle', () => {
+  it('prices the harvester and skiff within reach of an early cycle', () => {
     const harvester = MARKET_STOCK.find(i => i.kind === 'harvester')!
-    const thopter = MARKET_STOCK.find(i => i.kind === 'thopter')!
+    const skiff = MARKET_STOCK.find(i => i.kind === 'skiff')!
     expect(harvester.price).toBe(100)
-    expect(thopter.price).toBe(80)
+    expect(skiff.price).toBe(80)
   })
 
   it('gives every item a label and a description', () => {

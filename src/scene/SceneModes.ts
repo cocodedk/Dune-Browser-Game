@@ -54,7 +54,7 @@ export function nextMode(
       // so arriving anywhere was a dead end: no click did anything, and the
       // only ways out of the mode were starting a trip — which needs a map
       // click to choose a destination — or opening a conversation. The player
-      // was simply stuck where the ornithopter put them.
+      // was simply stuck where the skiff put them.
       if (current === 'surface') return 'strategic'
       return current === 'location' ? 'surface' : current
 

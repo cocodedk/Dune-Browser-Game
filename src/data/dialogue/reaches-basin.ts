@@ -29,7 +29,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'krail_wastage',
     speaker: 'Overseer Dunmore',
     text:
-      'Makers, mostly. We work without thopter cover because cover costs more ' +
+      'Makers, mostly. We work without skiff cover because cover costs more ' +
       'than crews do. You are welcome to think that says something about us. ' +
       'It says something about the price of saltglass.',
     choices: [

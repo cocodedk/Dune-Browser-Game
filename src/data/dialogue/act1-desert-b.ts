@@ -33,7 +33,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
     id: 'pell_teach',
     speaker: 'Joss',
     text:
-      'Good. They need a thopter — you cannot read the dunes from the ground, ' +
+      'Good. They need a skiff — you cannot read the dunes from the ground, ' +
       'you can only read the one you are standing on.',
     choices: [{ id: 'pell_t1', text: 'I will get one.', nextId: null }],
   },
@@ -71,7 +71,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
     id: 'meko_stock',
     speaker: 'Pell Varga',
     text:
-      'A harvester, if you have a hundred. A thopter for eighty — worth more ' +
+      'A harvester, if you have a hundred. A skiff for eighty — worth more ' +
       'than the harvester if you cannot find sand to put it on. Blades, cheap.',
     choices: [{ id: 'meko_s1', text: 'Let me look.', nextId: null }],
   },

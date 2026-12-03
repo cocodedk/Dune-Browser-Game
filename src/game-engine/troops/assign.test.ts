@@ -36,30 +36,30 @@ function field(overrides: Partial<GlassField> = {}): GlassField {
 
 describe('checkAssign: harvest', () => {
   it('accepts a valid harvest assignment', () => {
-    expect(checkAssign({ group: group(), task: 'harvest', target: field(), hasThopter: false }))
+    expect(checkAssign({ group: group(), task: 'harvest', target: field(), hasSkiff: false }))
       .toEqual({ ok: true })
   })
 
   it('refuses a crew below the minimum size', () => {
     expect(checkAssign({
-      group: group({ size: MIN_TASK_SIZE - 1 }), task: 'harvest', target: field(), hasThopter: false,
+      group: group({ size: MIN_TASK_SIZE - 1 }), task: 'harvest', target: field(), hasSkiff: false,
     })).toEqual({ ok: false, reason: 'too-small' })
   })
 
   it('refuses harvest with no field chosen', () => {
-    expect(checkAssign({ group: group(), task: 'harvest', target: undefined, hasThopter: false }))
+    expect(checkAssign({ group: group(), task: 'harvest', target: undefined, hasSkiff: false }))
       .toEqual({ ok: false, reason: 'no-target' })
   })
 
   it('refuses an undiscovered field', () => {
     expect(checkAssign({
-      group: group(), task: 'harvest', target: field({ discovered: false }), hasThopter: false,
+      group: group(), task: 'harvest', target: field({ discovered: false }), hasSkiff: false,
     })).toEqual({ ok: false, reason: 'target-undiscovered' })
   })
 
   it('refuses a worked-out field', () => {
     expect(checkAssign({
-      group: group(), task: 'harvest', target: field({ remaining: 0 }), hasThopter: false,
+      group: group(), task: 'harvest', target: field({ remaining: 0 }), hasSkiff: false,
     })).toEqual({ ok: false, reason: 'target-exhausted' })
   })
 
@@ -67,26 +67,26 @@ describe('checkAssign: harvest', () => {
     // Otherwise the player pays a changeover day for clicking the button twice.
     expect(checkAssign({
       group: group({ task: 'harvest', taskTargetId: 'f1' }),
-      task: 'harvest', target: field(), hasThopter: false,
+      task: 'harvest', target: field(), hasSkiff: false,
     })).toEqual({ ok: false, reason: 'already-assigned' })
   })
 
   it('allows switching to a different field', () => {
     expect(checkAssign({
       group: group({ task: 'harvest', taskTargetId: 'f1' }),
-      task: 'harvest', target: field({ id: 'f2' }), hasThopter: false,
+      task: 'harvest', target: field({ id: 'f2' }), hasSkiff: false,
     })).toEqual({ ok: true })
   })
 })
 
 describe('checkAssign: prospect', () => {
-  it('requires an ornithopter', () => {
-    expect(checkAssign({ group: group(), task: 'prospect', target: undefined, hasThopter: false }))
-      .toEqual({ ok: false, reason: 'needs-thopter' })
+  it('requires a skiff', () => {
+    expect(checkAssign({ group: group(), task: 'prospect', target: undefined, hasSkiff: false }))
+      .toEqual({ ok: false, reason: 'needs-skiff' })
   })
 
-  it('accepts prospecting with a thopter and no field target', () => {
-    expect(checkAssign({ group: group(), task: 'prospect', target: undefined, hasThopter: true }))
+  it('accepts prospecting with a skiff and no field target', () => {
+    expect(checkAssign({ group: group(), task: 'prospect', target: undefined, hasSkiff: true }))
       .toEqual({ ok: true })
   })
 })
@@ -95,7 +95,7 @@ describe('assignRefusalMessage', () => {
   it('gives a distinct non-empty message per reason', () => {
     const reasons: AssignRefusal[] = [
       'too-small', 'no-target', 'target-undiscovered',
-      'target-exhausted', 'already-assigned', 'needs-thopter',
+      'target-exhausted', 'already-assigned', 'needs-skiff',
     ]
     const messages = reasons.map(assignRefusalMessage)
     expect(new Set(messages).size).toBe(reasons.length)

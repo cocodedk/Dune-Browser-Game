@@ -115,7 +115,7 @@ describe('nextMode: descend and ascend', () => {
     // Arriving somewhere used to be a dead end: location has no pick handler,
     // so no click did anything, and the only exits were starting a trip —
     // which needs a map click to pick a destination — or a conversation. The
-    // player was stuck wherever the ornithopter put them.
+    // player was stuck wherever the skiff put them.
     expect(nextMode('location', { kind: 'ascend' })).toBe('surface')
   })
 

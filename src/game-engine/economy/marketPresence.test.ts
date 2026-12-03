@@ -2,7 +2,7 @@
 //
 // User report, 2026-08-16 ("Wind Pass — why can I not travel to it"): the
 // only path that discovers a location is prospecting's wreck find,
-// prospecting refuses without an ornithopter, the only ornithopter comes
+// prospecting refuses without a skiff, the only skiff comes
 // from the den's market, and the den was seeded undiscovered — a closed
 // loop that stranded fifteen locations for the whole game.
 
@@ -25,29 +25,29 @@ beforeEach(() => {
 
 describe('buying equipment', () => {
   it('refuses away from the den, and says where to go', () => {
-    buyEquipment('thopter')
+    buyEquipment('skiff')
     expect(world.equipment).toHaveLength(0)
     expect(world.events[0]?.message).toMatch(/Ninefathom/)
   })
 
   it('succeeds while standing at the den', () => {
     world.player.location = denId()
-    buyEquipment('thopter')
-    expect(world.equipment.map(e => e.kind)).toContain('thopter')
+    buyEquipment('skiff')
+    expect(world.equipment.map(e => e.kind)).toContain('skiff')
   })
 
   it('spends nothing on a refused purchase', () => {
     const before = world.player.glass
-    buyEquipment('thopter')
+    buyEquipment('skiff')
     expect(world.player.glass).toBe(before)
   })
 
-  it('the bootstrap chain is open: reach the den, then own a thopter', () => {
+  it('the bootstrap chain is open: reach the den, then own a skiff', () => {
     // The whole fix in one trace — no debug affordance, no hand-set flag.
     const den = world.villages.find(v => v.kind === 'smuggler_den')!
     expect(den.discovered).toBe(true) // travel will not refuse it
     world.player.location = den.id
-    buyEquipment('thopter')
-    expect(world.equipment.some(e => e.kind === 'thopter')).toBe(true)
+    buyEquipment('skiff')
+    expect(world.equipment.some(e => e.kind === 'skiff')).toBe(true)
   })
 })

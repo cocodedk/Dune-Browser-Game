@@ -14,7 +14,7 @@ export type AssignRefusal =
   | 'target-undiscovered'
   | 'target-exhausted'
   | 'already-assigned'
-  | 'needs-thopter'
+  | 'needs-skiff'
 
 export type AssignCheck =
   | { ok: true }
@@ -24,12 +24,12 @@ export interface AssignContext {
   group: TroopGroup
   task: TroopTask
   target: GlassField | undefined
-  /** Whether the group carries an ornithopter — required to prospect. */
-  hasThopter: boolean
+  /** Whether the group carries a skiff — required to prospect. */
+  hasSkiff: boolean
 }
 
 export function checkAssign(ctx: AssignContext): AssignCheck {
-  const { group, task, target, hasThopter } = ctx
+  const { group, task, target, hasSkiff } = ctx
 
   if (group.size < MIN_TASK_SIZE) return { ok: false, reason: 'too-small' }
 
@@ -43,8 +43,8 @@ export function checkAssign(ctx: AssignContext): AssignCheck {
     if (target.remaining <= 0) return { ok: false, reason: 'target-exhausted' }
   }
 
-  if (task === 'prospect' && !hasThopter) {
-    return { ok: false, reason: 'needs-thopter' }
+  if (task === 'prospect' && !hasSkiff) {
+    return { ok: false, reason: 'needs-skiff' }
   }
 
   return { ok: true }
@@ -62,7 +62,7 @@ export function assignRefusalMessage(reason: AssignRefusal): string {
       return 'That field is worked out.'
     case 'already-assigned':
       return 'They are already at that work.'
-    case 'needs-thopter':
+    case 'needs-skiff':
       // 03-opening-experience.md "Recovery and refusal behavior": "identify
       // the equipment/location path" — the smuggler's den (MarketPanel.tsx,
       // villages.ts's ninefathom) sells them, not Arrakeen itself; it starts

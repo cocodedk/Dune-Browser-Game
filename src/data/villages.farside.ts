@@ -8,7 +8,7 @@ export const FAR_SIDE_VILLAGES: Village[] = [
   //
   // Past 90 degrees of longitude: the hemisphere you cannot see from the
   // opening camera. All undiscovered, and all far enough that a foot crew will
-  // never reach one — this is what a long-range ornithopter is *for*, and the
+  // never reach one — this is what the dragonfly is *for*, and the
   // first reason the far side of the globe has ever been worth turning to.
   //
   // Canvas coordinates run outside the original 800x500 box on purpose. That

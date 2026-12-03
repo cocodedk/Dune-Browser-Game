@@ -25,7 +25,7 @@ import type { EquipmentKind } from '../troops/types'
 export function buyEquipment(kind: EquipmentKind): void {
   // Presence is the command's own precondition, not the panel's. The market
   // renders only at the den (acts/openingDisclosure.ts), but a bus dispatch
-  // does not go through the panel — and buying an ornithopter from the far
+  // does not go through the panel — and buying a skiff from the far
   // side of the planet was legal until this check existed.
   const here = world.villages.find(v => v.id === world.player.location)
   if (here?.kind !== 'smuggler_den') {
