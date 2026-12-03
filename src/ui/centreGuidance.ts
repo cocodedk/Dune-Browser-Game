@@ -16,9 +16,8 @@
 //   - the field is `recommendedField` (troops/harvestRecommendation.ts),
 //     the same helper behind CrewCard.tsx's ★, called with the SAME origin
 //     (the crew's current village position) so the two can never disagree;
-//   - "already given orders" is per crew, not a campaign flag: the UI marks
-//     every crew it has seen working (crewOrderMarks.ts), and passes that
-//     answer in as `isDismissed` — this module stays storage-free.
+//   - "Not yet" is per crew, not a campaign flag: ActionPrompt.tsx passes
+//     the dismissed map in as `isDismissed` — this module stays storage-free.
 //
 // NOTE ON `checkPledgeChain`: it reads game-engine/GameState.ts's live
 // `world` singleton rather than an argument. Callers must therefore pass
@@ -84,11 +83,12 @@ function pledgePrompt(world: WorldState): LivePrompt | null {
 }
 
 /**
- * A new crew standing idle with somewhere worth sending it. Each crew gets
- * the card once: its key is put away when the player says "Not yet" or once
- * the crew has had orders (crewOrderMarks.ts), so a crew that goes idle again
- * later is not nagged. `changeoverDaysLeft === 0` keeps the card away from a
- * crew that is already moving to new orders.
+ * A crew standing idle with somewhere worth sending it. Every crew gets the
+ * card, not just the first (Saltglass S133b: the second pledged crew got
+ * none); an idle crew earns nothing, so one that goes idle again later gets
+ * it again. "Not yet" puts it away for that crew only, and the next idle
+ * crew's card can show. `changeoverDaysLeft === 0` keeps the card away from
+ * a crew that is already moving to new orders.
  */
 function harvestPrompt(world: WorldState, isDismissed: IsDismissed): LivePrompt | null {
   const crew = world.troopGroups.find(g =>

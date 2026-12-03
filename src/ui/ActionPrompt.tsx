@@ -25,13 +25,12 @@
 // 'node'` has no access to — and prompt state must never reach WorldState,
 // whose `flags` are hashed by parityView.ts.
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { livePrompt, promptKey, type LivePrompt } from './centreGuidance'
 import { promptCopy, DEFER_LABEL } from './centreGuidanceCopy'
 import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/localSettings'
-import { markOrderedCrews } from './crewOrderMarks'
 import { pledgeConfirmCopy, orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
 import { rangeFor } from './crewCardHelpers'
 import ConfirmModal from './ConfirmModal'
@@ -73,10 +72,6 @@ export default function ActionPrompt() {
   // otherwise show the previous step's wording over the new prompt.
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
-
-  // Every render, before any early return: a crew seen working is no longer
-  // new, so its card never comes back (crewOrderMarks.ts).
-  useEffect(() => { markOrderedCrews(world.troopGroups) })
 
   // isMarkDismissed is the durable answer, read fresh every render (no cache
   // to invalidate); passing it in lets a put-away crew yield to the next one.
