@@ -116,7 +116,10 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   {
     id: 'joss.taught',
     characterId: 'joss',
-    condition: { op: 'eq', key: 'taught.prospecting', value: true },
+    condition: { op: 'and', terms: [
+      { op: 'eq', key: 'taught.prospecting', value: true },
+      { op: 'gte', key: 'crews.count', value: 1 },
+    ] },
     rootNodeId: 'pell_taught_root',
   },
   {

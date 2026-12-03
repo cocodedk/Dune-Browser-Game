@@ -36,6 +36,14 @@ describe('Joss and the player\'s crews', () => {
     expect(jossNode(world)).toBe('pell_offer_root')
   })
 
+  it('speaks of no crew once a taught player has lost every crew', () => {
+    const world = atJoss()
+    world.flags['taught.prospecting'] = true
+    expect(jossNode(world)).toBe('pell_opening_root')
+    world.troopGroups = [groupsForPledgedWreck(JOSS_HOME, CREW_WORKERS)]
+    expect(jossNode(world)).toBe('pell_taught_root')
+  })
+
   it('does not write the derived crew count into the saved flags', () => {
     const world = atJoss()
     world.troopGroups = [groupsForPledgedWreck(JOSS_HOME, CREW_WORKERS)]
