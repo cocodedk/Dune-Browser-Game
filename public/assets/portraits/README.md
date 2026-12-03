@@ -62,14 +62,10 @@ roster, from `src/data/characters.ts`:
 Example: to give Lord Aurel Orrin a portrait, add
 `public/assets/portraits/aurel.png`.
 
-A speaker who is a kind of person rather than a named character, with
-nobody from the roster behind them, uses the label in lower case with
-hyphens: `village-elder`, `clan-elder`, `orrin-envoy`,
-`malvane-overseer`, `company-agent`, `runner-chief`.
+## Generic speakers
 
-## Not covered by this slot
-
-The seven generic faction conversations (harkonnen stronghold, fremen
-sietch, and so on) draw an archetype box, not a named character's
-portrait — they represent "whoever is currently in charge here," which
-has no fixed face. This slot is for the named cast only.
+The seven generic conversations speak through a kind of person, not a
+named character ("Village Elder", "Clan Elder", and so on). Their file
+name is the speaker label in lower case with hyphens: `village-elder`,
+`clan-elder`, `orrin-envoy`, `malvane-overseer`, `company-agent`,
+`runner-chief`. One file serves every place that speaker appears.

@@ -44,8 +44,8 @@ export default function DialoguePanel() {
     ? speakerCharacter(INITIAL_CHARACTERS, currentDialogueNode.speaker, world.player.location)
     : undefined
   const residentPortrait = speaker ? portraitFor(speaker.id) : undefined
-  // A speaker with no roster card (an archetype nobody lives behind) still
-  // gets a portrait id, so its PNG slot works too.
+  // A generic tree's archetype speaker ("Village Elder") has no roster card,
+  // so it takes the archetype's own portrait id and PNG slot.
   const portraitId = speaker?.id ?? portraitIdFor(currentDialogueNode.speaker)
   const portraitColor = factionId
     ? FACTION_CSS_COLORS[factionId]
@@ -70,18 +70,12 @@ export default function DialoguePanel() {
           <button onClick={endDialogue} style={styles.closeBtn} aria-label="Close">×</button>
         )}
         <div style={{ ...styles.portraitRow, marginBottom: 8 }}>
-          {portraitKey ? (
-            <div style={{ ...styles.portrait, borderColor: portraitColor, color: portraitColor }}>
-              {portraitLabel}
-            </div>
-          ) : (
-            <DialoguePortrait
-              key={portraitId ?? portraitLabel}
-              portraitId={portraitId}
-              color={portraitColor}
-              label={portraitLabel}
-            />
-          )}
+          <DialoguePortrait
+            key={portraitId ?? portraitLabel}
+            portraitId={portraitId}
+            color={portraitColor}
+            label={portraitLabel}
+          />
           <div style={styles.portraitInfo}>
             <div style={styles.speaker}>{speakerName}</div>
           </div>

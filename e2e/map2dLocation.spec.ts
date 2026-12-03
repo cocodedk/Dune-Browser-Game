@@ -58,10 +58,12 @@ test('?view=2d: arrive at a place, click its talk hotspot, and the dialogue open
   expect(names.length).toBeGreaterThan(0)
   const portrait = page.getByRole('img', { name: new RegExp(names.join('|')) })
   await expect(portrait.first()).toBeVisible()
-  // No PNG ships, so the frame is drawn: its canvas has painted pixels.
-  const frame = page.locator('canvas[role="img"]')
-  await expect.poll(() => frame.evaluate((c: HTMLCanvasElement) => {
-    const data = c.getContext('2d')?.getImageData(0, 0, c.width, c.height).data ?? []
+  // Either a dropped-in PNG has loaded, or the frame is drawn: its canvas has painted pixels.
+  await expect.poll(() => page.evaluate(() => {
+    const image = document.querySelector<HTMLImageElement>('img[src*="assets/portraits/"]')
+    if (image?.complete && image.naturalWidth > 0) return true
+    const frame = document.querySelector<HTMLCanvasElement>('canvas[role="img"]')
+    const data = frame?.getContext('2d')?.getImageData(0, 0, frame.width, frame.height).data ?? []
     return Array.from(data).some((v, i) => i % 4 === 3 && v > 0)
   })).toBe(true)
   await page.screenshot({ path: info.outputPath('conversation.png') })
