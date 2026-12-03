@@ -1426,6 +1426,18 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: Live page loads with no outside hosts.
 - **Out of scope**: Further content.
 
+### S117 — Split Map2DContainer
+
+- **Goal**: src/ui/Map2DContainer.tsx becomes a thin shell, so parallel slices stop clashing in it.
+- **Builder**: session · **Gate**: simplicity 0.9 · **Depends on**: S19
+- **Steps**:
+  1. Move the game lifecycle effect (commands, loops, mode signals, debug handle, audio, input) into src/ui/map2d/useGameLifecycle.ts.
+  2. Move per-mode drawing and pointer picking (map, location, conversation) into src/ui/map2d/modeView.ts, one draw and one pick entry per mode.
+  3. Map2DContainer only wires the canvas, the resize observer and the two modules.
+- **Files**: `src/ui/Map2DContainer.tsx`, `src/ui/map2d/useGameLifecycle.ts`, `src/ui/map2d/modeView.ts`
+- **Tests**: Behaviour unchanged: unit and both Playwright projects green.
+- **Out of scope**: New behaviour.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.

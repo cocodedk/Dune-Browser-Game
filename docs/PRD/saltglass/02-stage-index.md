@@ -36,12 +36,12 @@ tests) live in the plan; this board holds only status.
 | S11 | 2D keyboard and skip input | P1 | S08 | oc-agent |  | **BUILT** |
 | S12 | 2D travel on the map | P1 | S08 | session |  | **BUILT** |
 | S13 | 2D map drawing | P1 | S12 | session |  | **BUILT** |
-| S14 | 2D location scene with hotspots | P1 | S13 | session |  | TODO |
-| S15 | 2D conversation view | P1 | S14 | oc-agent |  | TODO |
+| S14 | 2D location scene with hotspots | P1 | S13 | session |  | **BUILT** |
+| S15 | 2D conversation view | P1 | S14 | oc-agent |  | **BUILT** |
 | S16 | Audio in 2D | P1 | S08 | oc-agent |  | **BUILT** |
-| S17 | Whole e2e suite on 2D | P1 | S11, S12, S15, S16, S09, S10, S115 | session |  | TODO |
-| S18 | Bible palette tokens | P2 | S03 | oc-agent | ❓ | TODO |
-| S19 | Sprite registry with procedural placeholders | P2 | S13, S14, S18 | session |  | TODO |
+| S17 | Whole e2e suite on 2D | P1 | S11, S12, S15, S16, S09, S10, S115 | session |  | **BUILT** |
+| S18 | Bible palette tokens | P2 | S03 | oc-agent | ❓ | **BUILT** |
+| S19 | Sprite registry with procedural placeholders | P2 | S13, S14, S18 | session |  | **BUILT** |
 | S20 | PNG atlas overrides placeholders | P2 | S19 | session |  | TODO |
 | S21 | Art spec for Babak | P2 | S20 | session | ❓ | TODO |
 | S22 | Bake the Dragonfly sprite frames | P2 | S20, S18 | session | ❓ | TODO |
@@ -65,9 +65,9 @@ tests) live in the plan; this board holds only status.
 | S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | TODO |
 | S41 | Speaker guard test | P5 | S02 | oc-agent |  | **BUILT** |
 | S42 | Rename characters and speakers | P5 | S41, S03 | session |  | **BUILT** |
-| S43 | Place mapping table | P5 | S02 | session | ❓ | TODO |
-| S44 | Rename places | P5 | S42, S43 | session |  | TODO |
-| S45 | Rename factions shown to players | P5 | S42 | session |  | TODO |
+| S43 | Place mapping table | P5 | S02 | session | ❓ | **BUILT** |
+| S44 | Rename places | P5 | S42, S43 | session |  | IN PROGRESS |
+| S45 | Rename factions shown to players | P5 | S42 | session |  | **BUILT** |
 | S46 | Wording pass: guidance copy | P5 | S44, S45 | session |  | TODO |
 | S47 | Wording pass: pledge, gift, village and crew panels | P5 | S46 | session |  | TODO |
 | S48 | Wording pass: ledger, settlement, prompt, hint and status | P5 | S47 | session |  | TODO |
@@ -136,6 +136,6 @@ tests) live in the plan; this board holds only status.
 | S111 | Balance from playtest | P11 | S110 | session |  | TODO |
 | S112 | e2e for the endings | P11 | S111 | session |  | TODO |
 | S113 | Go live | P11 | S112 | babak | ❓ | TODO |
-| S114 | WebMCP action tools for play scripts | P1 | S10 | session |  | TODO |
-| S115 | Play scripts test the game through WebMCP | P1 | S114 | session |  | TODO |
+| S114 | WebMCP action tools for play scripts | P1 | S10 | session |  | **BUILT** |
+| S115 | Play scripts test the game through WebMCP | P1 | S114 | session |  | **BUILT** |
 | S116 | Retire the CI verify job | P0 | S00 | session |  | **BUILT** |
