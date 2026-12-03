@@ -94,8 +94,13 @@ const styles = {
   },
   rowDisabled: { cursor: 'not-allowed' as const, opacity: 0.55 },
   rowObjective: { background: 'rgba(212,160,23,0.08)' },
-  rowHead: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' },
-  name: { ...typo.value, fontWeight: 600 as const },
-  reason: { ...typo.note, fontStyle: 'normal' as const },
+  // Saltglass S129: the name never wraps, and a long refusal drops onto its
+  // own line instead of squeezing the name into a column beside it.
+  rowHead: {
+    display: 'flex', flexWrap: 'wrap' as const, justifyContent: 'space-between',
+    alignItems: 'baseline', columnGap: space.sm,
+  },
+  name: { ...typo.value, fontWeight: 600 as const, whiteSpace: 'nowrap' as const },
+  reason: { ...typo.note, fontStyle: 'normal' as const, marginLeft: 'auto' },
   residents: { ...typo.note, marginTop: 2 },
 }

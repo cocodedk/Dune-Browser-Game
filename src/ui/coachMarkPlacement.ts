@@ -14,12 +14,16 @@ export const COACH_TAG_GAP_PX = 2
 
 type Side = (outline: Rect, tag: Size) => Point
 
-/** The sides tried, in order: above, below, right, left. */
+/** The sides tried, in order: left, above, below, right. Left comes first
+ * (S129): every target sits in the packed command column or a modal, and
+ * above or below there the tag landed on a neighbour's plain text (the
+ * difficulty readout, a place heading at the window's bottom edge). To the
+ * left is the open scene. */
 const SIDES: readonly Side[] = [
+  (o, t) => ({ top: o.top, left: o.left - COACH_TAG_GAP_PX - t.width }),
   (o, t) => ({ top: o.top - COACH_TAG_GAP_PX - t.height, left: o.left }),
   (o) => ({ top: o.top + o.height + COACH_TAG_GAP_PX, left: o.left }),
   (o) => ({ top: o.top, left: o.left + o.width + COACH_TAG_GAP_PX }),
-  (o, t) => ({ top: o.top, left: o.left - COACH_TAG_GAP_PX - t.width }),
 ]
 
 /** True when the two boxes share any area (touching edges do not count). */

@@ -29,6 +29,10 @@ export default function PeopleHere({ villageId, playerIsHere }: Props) {
   // enforces "you cannot talk to someone across the planet". Gating the list
   // here too means the player is never shown a roster they cannot act on.
   if (!playerIsHere) return null
+  // Saltglass S129: under way, the player stands nowhere — the panel's
+  // place is the one just left, and nobody there can be spoken to (the
+  // people_here tool answers empty too).
+  if (world.player.state === 'traveling') return null
 
   const residents = residentsAt(INITIAL_CHARACTERS, villageId)
   if (residents.length === 0) return null
@@ -38,9 +42,7 @@ export default function PeopleHere({ villageId, playerIsHere }: Props) {
   // auto-opened briefing, which the player cannot dismiss. Every click here
   // was refused in silence. Show the refusal the way DestinationList shows
   // travel's: the control goes dead and says why, before the click.
-  const busy = world.dialogue !== null
-  const travelling = world.player.state === 'traveling'
-  const reason = busy ? 'in-dialogue' as const : travelling ? 'traveling' as const : null
+  const reason = world.dialogue !== null ? 'in-dialogue' as const : null
 
   function speakTo(characterId: string) {
     EventBus.emit('player:speak_to', { characterId })

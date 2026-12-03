@@ -32,7 +32,8 @@ import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
 import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
-import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
+import { PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
+import { bannerCopy } from './objectiveBannerCopy'
 import { findCoachAnchor } from './coachAnchor'
 import { COMMAND_COLUMN_WIDTH, palette, type as typo } from './theme'
 import { BANNER_TOP_CSS, BANNER_MAX_HEIGHT_PX } from './centreBand'
@@ -83,7 +84,7 @@ export default function ObjectiveBanner() {
 
   if (!displayActive && !pastOpening) return null
 
-  const copy = displayActive ? OBJECTIVE_COPY[displayActive.id] : undefined
+  const copy = displayActive ? bannerCopy(displayActive, world) : undefined
 
   return (
     <div style={styles.layer}>
