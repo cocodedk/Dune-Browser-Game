@@ -812,6 +812,7 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Builder**: session · **Gate**: simplicity 0.9 · **Depends on**: S61
 - ❓ **Decision**: Add a fifth act for the choice, rather than folding it into act 4 (recommended), yes?
 - **Steps**:
+  0. Decide whether act 1 still needs a prospected wreck (S36 left hidden-wreck finds ungated; S64 may take the gate back).
   1. Change ActId, ACT_ORDER and transition triggers per the decision; update act tests and openingObjectives.
   2. Raise SCHEMA_VERSION (saved state changed shape) and regenerate e2e parity fixtures in the same commit.
 - **Files**: `src/game-engine/acts/transitions.ts`, `src/game-engine/acts/transitions.test.ts`, `src/game-engine/acts/openingObjectives.ts`, `e2e/fixtures/`
@@ -1544,6 +1545,28 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Files**: `src/ui/parallax/ParallaxScene.tsx`, `e2e/openingScene.spec.ts`
 - **Tests**: Playwright with reducedMotion: 'reduce' sees no layer offset change.
 - **Out of scope**: Other animation.
+
+### S127 — Place scene opens when a trip starts as a dialogue closes
+
+- **Goal**: In 2D, a trip that starts in the same frame a dialogue closes still opens the place scene on arrival.
+- **Builder**: session · **Gate**: 1.0 · **Depends on**: S120
+- **Steps**:
+  1. Reproduce in a unit test of src/runtime/modeSignals.ts: close a dialogue and start travel in one frame, then arrive.
+  2. Fix the signal order so arrival emits the location mode; 3D behaviour unchanged.
+- **Files**: `src/runtime/modeSignals.ts`, `src/runtime/modeSignals.test.ts`
+- **Tests**: The new unit test fails before the fix; e2e green.
+- **Out of scope**: Other mode changes.
+
+### S128 — No 404s on load and a readable objective on the light map
+
+- **Goal**: The game loads with no 404 and the objective and title text are readable on the light sand map.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S120
+- **Steps**:
+  1. Request a portrait PNG or the ambient audio file only when the build has it (as S120 did for the atlas).
+  2. Give the objective banner and title text a dark backing or halo on the 2D map.
+- **Files**: `src/data/userPortrait.ts`, `src/ui/map2d/ambientAudio.ts`, `src/ui/ObjectiveBanner.tsx`, `vite.config.ts`
+- **Tests**: e2e: no 404 responses on load; the objective text contrast is at least 4.5:1.
+- **Out of scope**: New art or audio.
 
 ## Open questions
 

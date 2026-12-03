@@ -57,3 +57,14 @@ The "Waits for Babak" line above is replaced by:
 - **Order from here:** S22 (Dragonfly bake) runs alone after the current wave; then S38, S37 and S125 one
   at a time (each touches `types.ts`); S123 after S53. Then a fresh agent replays main, a git tag is pushed,
   and S28 may start.
+
+## Update (advisor, 2026-12-03, midday) — S36 revised, a reach rule
+
+- **Replaces the S36 entry above.** The day-based stand-in cannot be derived: no sim run gains
+  prescience or leaves act 1, even on main, and the S36 build left act 1 impossible to finish.
+- **Finding hidden wrecks: no gate.** Act 1 needs a third pledge that only prospecting can discover.
+  S62 decides whether act 1 still needs a prospected wreck; S64 may then take the gate back.
+- **Remote orders:** wait for the Dragonfly (`canUseDragonfly`, false until S64).
+- **Raid warning:** `RAID_NOTICE_DAYS` equals what the old formula gave at the top prescience level, the
+  only warning length the game has shown. Noted for S111.
+- **Holds on S28 now also include S127** (the place scene not opening when a trip starts as a dialogue closes).
