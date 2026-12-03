@@ -37,7 +37,7 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
   await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
-  await expect(page.locator('text=/Act 1 continues: to finish it/')).toBeVisible()
+  await expect(page.locator('text=/Act 1 continues: it ends once/')).toBeVisible()
 
   // Autosave proof (03 recovery row (f) + Beat 7: "Q1 completion sets
   // opening.complete, autosaves..."): reload straight to the title screen —
@@ -61,5 +61,5 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
 
   // Not stuck mid-decision, and the opening chain still reads complete.
   await expect(page.getByRole('button', { name: 'Settle' })).toHaveCount(0)
-  await expect(page.locator('text=/Act 1 continues: to finish it/')).toBeVisible()
+  await expect(page.locator('text=/Act 1 continues: it ends once/')).toBeVisible()
 })

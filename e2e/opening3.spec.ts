@@ -116,5 +116,5 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await chooseReply(page, /Understood/i)
 
   // The objective surface moves past the opening chain.
-  await expect(page.locator('text=/Act 1 continues: to finish it/')).toBeVisible()
+  await expect(page.locator('text=/Act 1 continues: it ends once/')).toBeVisible()
 })

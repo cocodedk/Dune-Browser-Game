@@ -109,6 +109,8 @@ describe('runProspectDay: dry spells and caches (S139)', () => {
   it('turns the next find into the first hidden clan place once the dry spell is long enough', () => {
     const target = firstHiddenClan()!
     world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 1
+    runProspectDay(hitWith(FIELD_ROLL)) // the last dry day: still a field
+    expect(target.discovered).toBe(false)
     runProspectDay(hitWith(FIELD_ROLL))
     expect(target.discovered).toBe(true)
     expect(world.flags[DAYS_WITHOUT_WRECK_FLAG]).toBe(0)
@@ -118,9 +120,17 @@ describe('runProspectDay: dry spells and caches (S139)', () => {
   it('still finds the due clan place in a region already closed by its find cap', () => {
     const target = firstHiddenClan()!
     world.flags['finds.saint_ebba'] = FINDS_PER_REGION
-    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 1
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK
     runProspectDay(hitWith(FIELD_ROLL))
     expect(target.discovered).toBe(true)
+  })
+
+  it('after act 1 the find table stays as rolled', () => {
+    const target = firstHiddenClan()!
+    world.act = 'act2'
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK
+    runProspectDay(hitWith(FIELD_ROLL))
+    expect(target.discovered).toBe(false)
   })
 
   it('a closed region with no wreck due yields nothing, but the day still counts', () => {

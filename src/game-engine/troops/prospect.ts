@@ -15,12 +15,13 @@ export const FINDS_PER_REGION = 3
 /**
  * Crew-days of prospecting with no wreck find after which the next find is
  * the first hidden clan place (S139). Act 1 needs a third pledge, and only
- * two clan places start on the map, so this keeps act 1 finishable. Half a
- * tithe cycle: with a find every six or seven days, one steady crew turns up
- * the clan about a cycle after it starts (sweep: 3 days 69, 4 days 66,
- * 6 days 57, 10 days 15 of 100 pathfinder runs leave act 1).
+ * two clan places start on the map, so this keeps act 1 finishable; later
+ * acts keep the plain find table. With a find every six or seven days, one
+ * steady crew turns up the clan about a tithe cycle after it starts (sweep:
+ * 2 days 69, 3 days 66, 5 days 57, 9 days 15 of 100 pathfinder runs leave
+ * act 1).
  */
-export const PROSPECT_DAYS_TO_WRECK = 4
+export const PROSPECT_DAYS_TO_WRECK = 3
 /** world.flags key counting prospecting crew-days since the last wreck find. */
 export const DAYS_WITHOUT_WRECK_FLAG = 'prospect.daysWithoutWreck'
 /** Saltglass a buried cache holds: one gift's worth. */
@@ -87,7 +88,7 @@ export function resolveFind(
   return { kind: 'wreck' }
 }
 
-/** Whether enough dry crew-days have passed that the next find is a wreck. */
+/** Whether enough dry crew-days have already passed that the next find is a wreck. */
 export function wreckDue(daysWithoutWreck: number): boolean {
   return daysWithoutWreck >= PROSPECT_DAYS_TO_WRECK
 }

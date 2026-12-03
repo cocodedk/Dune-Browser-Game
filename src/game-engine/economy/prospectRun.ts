@@ -53,11 +53,11 @@ export function runProspectDay(rng: RngService): void {
     if (group.changeoverDaysLeft > 0) continue
 
     const regionId = group.taskTargetId ?? group.locationId
-    const dryDays = daysWithoutWreck() + 1
-    world.flags[DAYS_WITHOUT_WRECK_FLAG] = dryDays
+    const dryDays = daysWithoutWreck()
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = dryDays + 1
     const hiddenClan = world.villages.find(v => !v.discovered && v.owner === 'clans')
     // A due wreck is outside the region cap, so a closed region still yields it.
-    const due = wreckDue(dryDays) && hiddenClan !== undefined
+    const due = world.act === 'act1' && wreckDue(dryDays) && hiddenClan !== undefined
     if (!due && regionExhausted(regionFinds(regionId))) continue
 
     const region = world.regions.find(r => r.id === regionId)

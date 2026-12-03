@@ -100,4 +100,4 @@ export const PANEL_LABELS: Record<string, string> = {
  * by omission).
  */
 export const POST_OPENING_PLACEHOLDER =
-  'Act 1 continues: to finish it, pay three tithes in full and win three clan pledges. To find a new clan, give a crew a skiff and press prospect.'
+  'Act 1 continues: it ends once three tithes are paid in full and three clans have pledged to you. To find new clans, send a crew with a skiff to prospect.'
