@@ -56,6 +56,8 @@ export const CENTER_LAYER = {
   confirm: 200,
   /** Messages: an open box never hides them. They take no clicks. */
   message: 210,
+  /** The end of a run covers everything, messages included. */
+  ending: 220,
 } as const
 
 /** The dim laid over what sits behind an open box. */

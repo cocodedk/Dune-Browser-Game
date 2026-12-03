@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import { advanceUntilArrived, chooseReply, clickButton, completeOpeningBriefing, enterGameFromTitle } from './helpers'
 import { MESSAGE_CLEAR_MS } from '../src/ui/toastPolicy'
-import { CENTRE_TOLERANCE_PX, overlaps, settleFrames, type Box } from './screens2dHelpers'
+import { CENTER_LAYER } from '../src/ui/CenterFrame'
+import { CENTRE_TOLERANCE_PX, settleFrames } from './screens2dHelpers'
 
 // Saltglass S140: every message and the objective banner sit on the same
 // centre line as the S132 boxes, an open box never hides a message, and a
@@ -12,9 +13,9 @@ const CLEAR_SLACK_MS = 500
 /** How often the clear check looks. */
 const POLL_MS = 100
 
-interface Placed { dx: number; z: number; box: Box }
+interface Placed { dx: number; z: number }
 
-/** Every element matching `selector`: its centre's offset from the viewport centre, its layer and its box. */
+/** Every element matching `selector`: its centre's offset from the viewport centre and its layer. */
 async function placed(page: Page, selector: string): Promise<Placed[]> {
   return page.evaluate(sel => [...document.querySelectorAll(sel)].map(el => {
     const r = el.getBoundingClientRect()
@@ -23,7 +24,7 @@ async function placed(page: Page, selector: string): Promise<Placed[]> {
       const v = Number(getComputedStyle(n).zIndex)
       if (Number.isFinite(v)) z = v
     }
-    return { dx: r.x + r.width / 2 - window.innerWidth / 2, z, box: { x: r.x, y: r.y, width: r.width, height: r.height } }
+    return { dx: r.x + r.width / 2 - window.innerWidth / 2, z }
   }), selector)
 }
 
@@ -62,6 +63,9 @@ test('messages and the objective banner share the boxes\' centre; a message clea
   const [frame] = await placed(page, '[data-center-frame]')
   const messages = await placed(page, '[data-message]')
   expectOnCentreLine([frame, ...messages, ...await placed(page, '[data-objective-banner]')])
-  // Where a message and the box meet, the message is drawn on top.
-  for (const m of messages) if (overlaps(m.box, frame.box)) expect(m.z).toBeGreaterThan(frame.z)
+  // A message draws above the open box and above every other box layer.
+  for (const m of messages) {
+    expect(m.z).toBeGreaterThan(frame.z)
+    expect(m.z).toBeGreaterThan(CENTER_LAYER.confirm)
+  }
 })

@@ -1,5 +1,6 @@
 import { useGameStore } from './store'
 import { isVictory } from '../game-engine/acts/transitions'
+import { CENTER_LAYER } from './CenterFrame'
 
 /**
  * The end of a run.
@@ -48,7 +49,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 200,
+    zIndex: CENTER_LAYER.ending,
   },
   box: {
     background: '#12100a',
