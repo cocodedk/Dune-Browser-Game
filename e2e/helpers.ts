@@ -29,6 +29,7 @@ export async function enterGameFromTitle(
   await page.getByRole('button', { name: 'New Campaign' }).click()
   await page.getByRole('button', { name: difficulty, exact: true }).click()
   await page.getByRole('button', { name: 'Start Campaign' }).click()
+  await page.getByRole('button', { name: 'Skip', exact: true }).click() // S94's opening
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
   await page.waitForTimeout(2000)
 }
