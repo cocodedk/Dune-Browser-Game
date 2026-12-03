@@ -13,7 +13,7 @@ export const WIDER_VILLAGES: Village[] = [
   // of latitude to 40 — still nowhere near the poles, which is right: Arrakis
   // is supposed to be mostly empty. It should just be emptier than *this*.
   //
-  // All are canonical Dune place names.
+  // Names follow docs/PRD/saltglass/03-place-map.md.
   {
     id: 'habbanya_ridge',
     kind: 'sietch',

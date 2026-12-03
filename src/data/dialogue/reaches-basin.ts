@@ -9,12 +9,12 @@
 import type { DialogueNode } from '../../types'
 
 export const REACHES_BASIN_NODES: DialogueNode[] = [
-  // --- Overseer Dunmore — the Basin ------------------------------------------
+  // --- Overseer Dunmore — Pale Cistern ---------------------------------------
   {
     id: 'krail_root',
     speaker: 'Overseer Dunmore',
     text:
-      'Atreides. You are a long way from your father’s roof. The Basin runs ' +
+      'Atreides. You are a long way from your father’s roof. Pale Cistern runs ' +
       'eleven crews and loses two a season, which the ledger calls wastage and ' +
       'I call Tuesday. You want something or you would have flown over.',
     choices: [
