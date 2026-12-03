@@ -29,6 +29,11 @@ describe('placeCoachTag', () => {
     expect(placeCoachTag(atLeftEdge, TAG, [], VIEW)).toEqual({ ...ABOVE, left: 0 })
   })
 
+  it('keeps a left tag level with the visible part of a target scrolled past the top', () => {
+    const scrolled = { ...OUTLINE, top: -10 }
+    expect(placeCoachTag(scrolled, TAG, [], VIEW)).toEqual({ ...LEFT, top: 0 })
+  })
+
   it('hides (null) when every side covers a control', () => {
     const wall = { top: 0, left: 0, width: 1000, height: 800 }
     expect(placeCoachTag(OUTLINE, TAG, [wall], VIEW)).toBeNull()

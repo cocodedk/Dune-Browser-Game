@@ -10,7 +10,7 @@ import {
   TABR_DILEMMA_NODES, Q1_DEBRIEF_NODES,
 } from './dialogue'
 import { INITIAL_CHARACTERS } from './characters'
-import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER } from '../ui/objectiveCopy'
+import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
 import type { DialogueNode } from '../types'
 
 /** The slice's listed nouns; each has a world-bible counterpart. */
@@ -29,7 +29,7 @@ function dialogueStrings(): string[] {
 
 function copyStrings(): string[] {
   const roster = INITIAL_CHARACTERS.flatMap(c => [c.name, c.role])
-  const objectives = Object.values(OBJECTIVE_COPY).flatMap(o => [o.title, ...(o.substeps ?? []), o.why])
+  const objectives = [...Object.values(OBJECTIVE_COPY), TRUST_MET_COPY].flatMap(o => [o.title, ...(o.substeps ?? []), o.why])
   return [...roster, ...objectives, ...Object.values(PANEL_LABELS), POST_OPENING_PLACEHOLDER]
 }
 

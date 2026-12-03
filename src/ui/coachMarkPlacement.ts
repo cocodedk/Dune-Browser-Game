@@ -20,7 +20,9 @@ type Side = (outline: Rect, tag: Size) => Point
  * difficulty readout, a place heading at the window's bottom edge). To the
  * left is the open scene. */
 const SIDES: readonly Side[] = [
-  (o, t) => ({ top: o.top, left: o.left - COACH_TAG_GAP_PX - t.width }),
+  // Beside the outline's visible part: a column scrolled down past the
+  // target's top keeps the tag at the window's top, still level with it.
+  (o, t) => ({ top: Math.min(Math.max(o.top, 0), o.top + o.height - t.height), left: o.left - COACH_TAG_GAP_PX - t.width }),
   (o, t) => ({ top: o.top - COACH_TAG_GAP_PX - t.height, left: o.left }),
   (o) => ({ top: o.top + o.height + COACH_TAG_GAP_PX, left: o.left }),
   (o) => ({ top: o.top, left: o.left + o.width + COACH_TAG_GAP_PX }),

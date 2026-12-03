@@ -77,7 +77,7 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
  * (EARNED_TRUST_FLAG), so the banner names that next action instead. */
 export const TRUST_MET_COPY: ObjectiveCopy = {
   title: 'Ask Harrow’s clan to pledge to you',
-  substeps: ['Trust is at 60. Press Pledge the clan in the side panel.'],
+  substeps: ['Harrow trusts you enough now. Press Pledge the clan in the side panel.'],
   why: OBJECTIVE_COPY['act1.earn_trust'].why,
 }
 

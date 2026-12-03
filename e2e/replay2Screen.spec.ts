@@ -7,6 +7,8 @@ import { TRUST_MET_COPY } from '../src/ui/objectiveCopy'
 
 /** Matches coachMarks.spec.ts: the longest opening walk in the suite. */
 const WALK_TIMEOUT_MS = 60000
+/** Game minutes at which day 12's tribute decision opens (coachMarks.spec.ts). */
+const TITHE_TIME = 12 * 60 + 1
 
 async function twoFrames(page: Page): Promise<void> {
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
@@ -90,7 +92,8 @@ test('known destinations keep each name on one line, clear of its neighbours', a
       if (tops.size !== 1) found.push(`"${name.textContent}" wraps`)
       for (const child of row.querySelectorAll('span, div')) {
         const c = child.getBoundingClientRect()
-        if (c.top < r.top || c.bottom > r.bottom) found.push(`"${child.textContent}" spills out of its row`)
+        const out = c.top < r.top || c.bottom > r.bottom || c.left < r.left || c.right > r.right
+        if (out) found.push(`"${child.textContent}" spills out of its row`)
       }
     }
     return found
@@ -103,11 +106,22 @@ test('coach-mark tags stay inside the window and cover no text', async ({ page }
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
-  await walkToTernsKeelTrust(page)
+  await chooseReply(page, /The Morrow/)
+  await advanceUntilArrived(page, 'morrow')
+  await expect.poll(() => tagProblems(page, 'destination-terns_keel')).toEqual([])
+  await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
+  await advanceUntilArrived(page, 'terns_keel')
+  await chooseReply(page, /fair exchange/i)
+  await chooseReply(page, /Agreed/i)
+  await page.locator('[data-coach="pledge-button"]').scrollIntoViewIfNeeded()
+  await expect.poll(() => tagProblems(page, 'pledge-button')).toEqual([])
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
+  await page.locator('[data-coach="crew-panel"]').scrollIntoViewIfNeeded()
   await expect.poll(() => tagProblems(page, 'crew-panel')).toEqual([])
   await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
   await expect.poll(() => tagProblems(page, 'quota-ledger')).toEqual([])
+  await page.evaluate(t => window.__DUNE__?.setTime?.(t), TITHE_TIME)
+  await expect.poll(() => tagProblems(page, 'settle-button')).toEqual([])
 })
