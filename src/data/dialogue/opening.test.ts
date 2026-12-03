@@ -5,8 +5,8 @@
 // from it (see opening-briefing.ts's header). Enforces, programmatically,
 // the two hard constraints 03/progress.md place on this content: Beat 1's
 // replies carry no mechanical trap, and NOTHING in either tree pays a
-// positive spice/charisma/loyalty reward (progress.md Round 11: "NO new
-// positive spiceDelta anywhere in opening content").
+// positive glass/charisma/loyalty reward (progress.md Round 11: "NO new
+// positive glassDelta anywhere in opening content").
 
 import { describe, it, expect } from 'vitest'
 import { BRIEFING_NODES } from './opening-briefing'
@@ -44,13 +44,13 @@ describe.each([
     }
   })
 
-  it('carries no positive spiceDelta/charismaDelta/loyaltyDelta anywhere — no mechanical reward in opening content', () => {
+  it('carries no positive glassDelta/charismaDelta/loyaltyDelta anywhere — no mechanical reward in opening content', () => {
     const rewarded: string[] = []
     for (const node of nodes) {
       for (const choice of node.choices) {
         const e = choice.effect
         if (!e) continue
-        if ((e.spiceDelta ?? 0) > 0 || (e.charismaDelta ?? 0) > 0 || (e.loyaltyDelta ?? 0) > 0) {
+        if ((e.glassDelta ?? 0) > 0 || (e.charismaDelta ?? 0) > 0 || (e.loyaltyDelta ?? 0) > 0) {
           rewarded.push(`${node.id}/${choice.id}`)
         }
       }

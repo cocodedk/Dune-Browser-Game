@@ -11,7 +11,7 @@ import {
   adjustLoyalty,
   PLEDGE_THRESHOLD,
   GIFT_PER_VISIT_CAP,
-  GIFT_SPICE_COST,
+  GIFT_GLASS_COST,
   NEGLECT_DAYS,
 } from './loyalty'
 import type { LoyaltyState, PledgeRefusal } from './loyalty'
@@ -76,17 +76,17 @@ describe('checkPledge', () => {
 // ---------------------------------------------------------------------------
 
 describe('giveGift', () => {
-  it('trades spice for loyalty', () => {
+  it('trades glass for loyalty', () => {
     const result = giveGift(state({ loyalty: 40 }), 100)
     expect(result.accepted).toBe(true)
-    expect(result.spiceSpent).toBe(GIFT_SPICE_COST)
+    expect(result.glassSpent).toBe(GIFT_GLASS_COST)
     expect(result.state.loyalty).toBe(48)
   })
 
   it('refuses when the player cannot afford it', () => {
-    const result = giveGift(state(), GIFT_SPICE_COST - 1)
+    const result = giveGift(state(), GIFT_GLASS_COST - 1)
     expect(result.accepted).toBe(false)
-    expect(result.spiceSpent).toBe(0)
+    expect(result.glassSpent).toBe(0)
   })
 
   it('caps total gain per visit', () => {

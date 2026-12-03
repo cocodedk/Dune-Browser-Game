@@ -10,7 +10,7 @@
 // wreck, visit a pledge that is slipping, and — with no clan wreck left
 // to pledge — buy an ornithopter, hand it to a crew and send it prospecting.
 
-import { GIFT_SPICE_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
+import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { MARKET_STOCK } from '../../market/market'
 import { CYCLE_DAYS } from '../../quota/quota'
 import { MIN_TASK_SIZE } from '../../troops/types'
@@ -32,7 +32,7 @@ const BUY_WINDOW_DAYS = CYCLE_DAYS / 2
 
 /** Whether `cost` can be spent and the ledger still shows the next tithe paid in full. */
 function canSpare(view: VisibleState, cost: number): boolean {
-  return view.player.spice >= cost && view.projection.surplus >= cost
+  return view.player.glass >= cost && view.projection.surplus >= cost
 }
 
 /** Crews big enough to take an order (troops/assign.ts refuses smaller ones). */
@@ -76,7 +76,7 @@ function pledgeTarget(view: VisibleState): AgentAction | null {
   if (target.loyalty >= PLEDGE_THRESHOLD) {
     return canPledgeNow(view, target.villageId) ? { kind: 'pledge', villageId: target.villageId } : null
   }
-  const affordable = canSpare(view, GIFT_SPICE_COST)
+  const affordable = canSpare(view, GIFT_GLASS_COST)
   return canGiftNow(view, target.villageId) && affordable ? { kind: 'gift', villageId: target.villageId } : null
 }
 
@@ -88,7 +88,7 @@ function keepPledges(view: VisibleState): AgentAction | null {
   const weakest = threatened.reduce((a, b) => (b.loyalty < a.loyalty ? b : a))
   const travel = travelToward(view, weakest.villageId)
   if (travel) return travel
-  const affordable = canSpare(view, GIFT_SPICE_COST)
+  const affordable = canSpare(view, GIFT_GLASS_COST)
   return canGiftNow(view, weakest.villageId) && affordable ? { kind: 'gift', villageId: weakest.villageId } : null
 }
 
@@ -112,7 +112,7 @@ function prospect(view: VisibleState): AgentAction | null {
   // harvesting, so the ledger's projection would overstate what is left, and
   // a purchase just before a deadline leaves the next tithe unfunded.
   const earlyInCycle = view.quota.daysRemaining >= BUY_WINDOW_DAYS
-  if (!earlyInCycle || view.player.spice < THOPTER_PRICE + view.quota.amountDue) return null
+  if (!earlyInCycle || view.player.glass < THOPTER_PRICE + view.quota.amountDue) return null
   const travel = travelToward(view, SMUGGLER_DEN)
   if (travel) return travel
   return view.player.location === SMUGGLER_DEN ? { kind: 'buy', equipmentKind: THOPTER } : null

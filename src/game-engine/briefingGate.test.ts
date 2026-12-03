@@ -47,14 +47,14 @@ function completeBothBeats(): void {
 describe('briefingPending: a fresh campaign advances nothing until the briefing closes', () => {
   it('no raid, worm, faction or field-depletion event can fire — a rigged crew proves the freeze, not just an empty log', () => {
     // A crew already harvesting/prospecting from day 0 would, if the day
-    // boundary ran at all, move spice/rng/events well before day 12 (raids
+    // boundary ran at all, move glass/rng/events well before day 12 (raids
     // are separately act1-null and worms need a crew — see this test's own
     // citation — so this rig makes the invariant discriminating rather than
     // vacuously true).
     const state = createInitialState(5)
     state.troopGroups = [{
       id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-      size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+      size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
     }]
     setWorld(state)

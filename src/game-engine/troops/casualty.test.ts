@@ -15,7 +15,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
     homeWreckId: 'wreck_a',
     locationId: 'wreck_a',
     size: 30,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
     task: 'harvest',
     taskTargetId: 'field_1',
@@ -56,8 +56,8 @@ describe('casualty-dissolve: a crew driven to 0 is gone, not just empty', () => 
 
 describe('casualty-merge: a small survivor folds into another crew from the same wreck', () => {
   it('combines size and weights skills/morale by size, and moves equipment to the survivor', () => {
-    const small = group({ id: 'g1', size: 20, homeWreckId: 'wreck_a', skills: { spice: 40, prospect: 40, military: 40, ecology: 40 }, morale: 80 })
-    const big = group({ id: 'g2', size: 30, homeWreckId: 'wreck_a', skills: { spice: 20, prospect: 20, military: 20, ecology: 20 }, morale: 40 })
+    const small = group({ id: 'g1', size: 20, homeWreckId: 'wreck_a', skills: { glass: 40, prospect: 40, military: 40, ecology: 40 }, morale: 80 })
+    const big = group({ id: 'g2', size: 30, homeWreckId: 'wreck_a', skills: { glass: 20, prospect: 20, military: 20, ecology: 20 }, morale: 40 })
     const lost = 20 - (MERGE_HOME_SIZE - 1) // leaves newSize = MERGE_HOME_SIZE - 1, below the merge threshold
 
     const result = applyCasualty([small, big], [equip({ groupId: 'g1' })], [wreck({ crewIds: ['g1', 'g2'] })], 'g1', lost)
@@ -70,8 +70,8 @@ describe('casualty-merge: a small survivor folds into another crew from the same
     expect(merged.id).toBe('g2')
     expect(merged.size).toBe(big.size + (MERGE_HOME_SIZE - 1))
     // Weighted toward the larger crew (30) over the smaller remnant (9).
-    expect(merged.skills.spice).toBeLessThan(40)
-    expect(merged.skills.spice).toBeGreaterThan(20)
+    expect(merged.skills.glass).toBeLessThan(40)
+    expect(merged.skills.glass).toBeGreaterThan(20)
 
     expect(result.equipment[0].groupId).toBe('g2')
     expect(result.wrecks[0].crewIds).toEqual(['g2'])

@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest'
 import { harvestYield, harvestDay } from './harvest'
 import { effectiveDensity, MIN_TASK_SIZE } from './types'
-import type { SpiceField, TroopGroup, ExtractionTier } from './types'
+import type { GlassField, TroopGroup, ExtractionTier } from './types'
 
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
@@ -11,7 +11,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
     homeWreckId: 'saint_ebba',
     locationId: 'saint_ebba',
     size: 30,
-    skills: { spice: 40, prospect: 20, military: 20, ecology: 20 },
+    skills: { glass: 40, prospect: 20, military: 20, ecology: 20 },
     morale: 70,
     task: 'harvest',
     taskTargetId: 'field1',
@@ -20,7 +20,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   }
 }
 
-function field(overrides: Partial<SpiceField> = {}): SpiceField {
+function field(overrides: Partial<GlassField> = {}): GlassField {
   return {
     id: 'field1',
     regionId: 'saint_ebba',
@@ -47,7 +47,7 @@ function field(overrides: Partial<SpiceField> = {}): SpiceField {
 // this file's own header names ("a change here is a change to the whole
 // economy") — updating these three pins IS the authored retune.
 describe('harvestYield: calibration references', () => {
-  const reference = { size: 30, spiceSkill: 40, morale: 70, density: 60 }
+  const reference = { size: 30, glassSkill: 40, morale: 70, density: 60 }
 
   it('hand crew yields about 5.2/day (design target 5.25 = 4.5 x 7/6)', () => {
     const yieldPerDay = harvestYield({ ...reference, tier: 'hand' })
@@ -62,7 +62,7 @@ describe('harvestYield: calibration references', () => {
   })
 
   it('makes a harvester worth roughly 2.9x a hand crew', () => {
-    // This ratio is what justifies the 100-spice market price
+    // This ratio is what justifies the 100-glass market price
     // (market/market.ts's own citation of this same round).
     const hand = harvestYield({ ...reference, tier: 'hand' })
     const mech = harvestYield({ ...reference, tier: 'harvester' })
@@ -75,7 +75,7 @@ describe('harvestYield: calibration references', () => {
 // ---------------------------------------------------------------------------
 
 describe('harvestYield: factors', () => {
-  const base = { tier: 'hand' as ExtractionTier, size: 30, spiceSkill: 40, morale: 70, density: 60 }
+  const base = { tier: 'hand' as ExtractionTier, size: 30, glassSkill: 40, morale: 70, density: 60 }
 
   it('scales linearly with density', () => {
     expect(harvestYield({ ...base, density: 120 })).toBeCloseTo(harvestYield(base) * 2, 5)
@@ -99,9 +99,9 @@ describe('harvestYield: factors', () => {
   it('gives a green crew reduced but non-zero output', () => {
     // A zero-skill crew that produced nothing would make the opening
     // unplayable, since skill only grows by doing the task.
-    expect(harvestYield({ ...base, spiceSkill: 0 })).toBeGreaterThan(0)
-    expect(harvestYield({ ...base, spiceSkill: 0 }))
-      .toBeLessThan(harvestYield({ ...base, spiceSkill: 100 }))
+    expect(harvestYield({ ...base, glassSkill: 0 })).toBeGreaterThan(0)
+    expect(harvestYield({ ...base, glassSkill: 0 }))
+      .toBeLessThan(harvestYield({ ...base, glassSkill: 100 }))
   })
 
   it('scales with morale but never to zero', () => {
@@ -131,7 +131,7 @@ describe('effectiveDensity', () => {
 })
 
 describe('harvestDay', () => {
-  it('extracts spice and depletes the field', () => {
+  it('extracts glass and depletes the field', () => {
     const result = harvestDay(group(), field(), 'hand')
     expect(result.extracted).toBeGreaterThan(0)
     expect(result.field.remaining).toBeLessThan(480)

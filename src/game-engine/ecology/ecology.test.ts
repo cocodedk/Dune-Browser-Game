@@ -7,7 +7,7 @@ import {
   moraleFloorFor,
   loyaltyFloorFor,
   travelSafe,
-  spiceBlowsPossible,
+  glassBlowsPossible,
   greenRegionCount,
   maxVegetation,
   TEAM_SIZE,
@@ -104,11 +104,11 @@ describe('thresholds', () => {
     expect(travelSafe(region({ vegetation: SETTLED_THRESHOLD }))).toBe(true)
   })
 
-  it('permanently ends spice blows once green — the central trade', () => {
+  it('permanently ends glass blows once green — the central trade', () => {
     // Greening a region is a bet against your own future income. The game must
     // never soften this; it is the whole tension of the system.
-    expect(spiceBlowsPossible(region({ vegetation: GREEN_THRESHOLD - 1 }))).toBe(true)
-    expect(spiceBlowsPossible(region({ vegetation: GREEN_THRESHOLD }))).toBe(false)
+    expect(glassBlowsPossible(region({ vegetation: GREEN_THRESHOLD - 1 }))).toBe(true)
+    expect(glassBlowsPossible(region({ vegetation: GREEN_THRESHOLD }))).toBe(false)
   })
 })
 

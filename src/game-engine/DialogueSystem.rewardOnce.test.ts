@@ -1,9 +1,9 @@
 // src/game-engine/DialogueSystem.rewardOnce.test.ts
 // Chunk W2g — closes docs/PRD/game-completion/baseline/wp02-critic-verdict.md
-// §5, "the biggest remaining gap": unbounded repeatable dialogue spice
+// §5, "the biggest remaining gap": unbounded repeatable dialogue glass
 // income. Reproduces the audit's probe 6/7 scenario (smug_greet ->
 // smug_trade_offer -> smug_deal -> smug_accept_terms -> smug_settled ->
-// smug_depart, +25 spice per conversation, unbounded before this chunk) and
+// smug_depart, +25 glass per conversation, unbounded before this chunk) and
 // proves it now pays exactly once.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
@@ -15,7 +15,7 @@ vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
 }))
 
-/** One full smug_greet -> ... -> smug_depart conversation: +25 spice if unpaid. */
+/** One full smug_greet -> ... -> smug_depart conversation: +25 glass if unpaid. */
 function runSmugglerDeal(): void {
   startDialogue('smuggler_outpost', 'brine_well')
   chooseDialogue('smug_trade_offer') // -> smug_deal, no reward itself
@@ -29,11 +29,11 @@ describe('dialogue reward-once guard: smuggler_outpost trade', () => {
   })
 
   it('pays the full +25 through the production chooseDialogue path on first contact', () => {
-    const spiceBefore = world.player.spice
+    const glassBefore = world.player.glass
 
     runSmugglerDeal()
 
-    expect(world.player.spice).toBe(spiceBefore + 25)
+    expect(world.player.glass).toBe(glassBefore + 25)
     expect(world.flags['reward.smuggler_outpost.smug_deal']).toBe(true)
     expect(world.flags['reward.smuggler_outpost.smug_settled']).toBe(true)
     expect(world.events.filter(e => e.type === 'story_reward')).toHaveLength(2)
@@ -41,21 +41,21 @@ describe('dialogue reward-once guard: smuggler_outpost trade', () => {
 
   it('pays zero on a second conversation at the same location, and logs no second story_reward', () => {
     runSmugglerDeal()
-    const spiceAfterFirst = world.player.spice
+    const glassAfterFirst = world.player.glass
     const rewardEventsAfterFirst = world.events.filter(e => e.type === 'story_reward').length
 
     runSmugglerDeal() // player:talk again, same tree, same nodes
 
-    expect(world.player.spice).toBe(spiceAfterFirst) // pays nothing
+    expect(world.player.glass).toBe(glassAfterFirst) // pays nothing
     expect(world.events.filter(e => e.type === 'story_reward')).toHaveLength(rewardEventsAfterFirst)
   })
 
   it("the audit's exploit scenario — four repeat conversations — yields exactly one payment of 25, not 100", () => {
-    const spiceBefore = world.player.spice
+    const glassBefore = world.player.glass
 
     for (let i = 0; i < 4; i++) runSmugglerDeal()
 
-    expect(world.player.spice).toBe(spiceBefore + 25) // was +100 (probe 6/7) before this chunk
+    expect(world.player.glass).toBe(glassBefore + 25) // was +100 (probe 6/7) before this chunk
   })
 
   it('a revisited node still navigates the conversation through to its end', () => {
@@ -68,7 +68,7 @@ describe('dialogue reward-once guard: smuggler_outpost trade', () => {
 
   it('the consumption flag survives a serialize/deserialize round trip', () => {
     runSmugglerDeal()
-    const spiceAfterFirst = world.player.spice
+    const glassAfterFirst = world.player.glass
 
     const reloaded = deserializeWorld(serializeWorld(world))
     setWorld(reloaded)
@@ -77,19 +77,19 @@ describe('dialogue reward-once guard: smuggler_outpost trade', () => {
     expect(world.flags['reward.smuggler_outpost.smug_settled']).toBe(true)
 
     runSmugglerDeal() // replaying after reload still pays nothing
-    expect(world.player.spice).toBe(spiceAfterFirst)
+    expect(world.player.glass).toBe(glassAfterFirst)
   })
 
-  it('does not gate a negative spiceDelta — the smuggler buy-in cost stays repeatable', () => {
+  it('does not gate a negative glassDelta — the smuggler buy-in cost stays repeatable', () => {
     // A debit at a node must re-apply every time that node is reached,
     // unlike a credit.
     startDialogue('smuggler_outpost', 'brine_well', 'smug_info')
-    world.player.spice = 100
+    world.player.glass = 100
     chooseDialogue('smug_buy_in') // -5
-    expect(world.player.spice).toBe(95)
+    expect(world.player.glass).toBe(95)
 
     startDialogue('smuggler_outpost', 'brine_well', 'smug_info')
     chooseDialogue('smug_buy_in') // -5 again
-    expect(world.player.spice).toBe(90)
+    expect(world.player.glass).toBe(90)
   })
 })

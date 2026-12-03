@@ -11,7 +11,7 @@ import type { MarketContext, PurchaseRefusal } from './market'
 import { harvestYield } from '../troops/harvest'
 
 function ctx(overrides: Partial<MarketContext> = {}): MarketContext {
-  return { spice: 1000, standing: 0, act: 'act1', ...overrides }
+  return { glass: 1000, standing: 0, act: 'act1', ...overrides }
 }
 
 describe('market stock', () => {
@@ -32,12 +32,12 @@ describe('market stock', () => {
 
 describe('checkPurchase', () => {
   it('accepts an affordable tier-2 item', () => {
-    const result = checkPurchase('harvester', ctx({ spice: 100 }))
+    const result = checkPurchase('harvester', ctx({ glass: 100 }))
     expect(result.ok).toBe(true)
   })
 
-  it('refuses when a single spice short', () => {
-    expect(checkPurchase('harvester', ctx({ spice: 99 })))
+  it('refuses when a single glass short', () => {
+    expect(checkPurchase('harvester', ctx({ glass: 99 })))
       .toEqual({ ok: false, reason: 'cannot-afford' })
   })
 
@@ -85,7 +85,7 @@ describe('availableStock', () => {
 // ---------------------------------------------------------------------------
 
 describe('harvester economics', () => {
-  const crew = { size: 30, spiceSkill: 40, morale: 70, density: 60 }
+  const crew = { size: 30, glassSkill: 40, morale: 70, density: 60 }
 
   it('pays for itself well inside a quota cycle', () => {
     // 8 days per cycle. If the harvester could not repay its price within a

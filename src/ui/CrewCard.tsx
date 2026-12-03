@@ -16,7 +16,7 @@ import { EventBus } from '../EventBus'
 import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { carriedKinds } from '../game-engine/economy/carried'
 import { assignRefusalMessage } from '../game-engine/troops/assign'
-import type { TroopGroup, SpiceField, Equipment } from '../game-engine/troops/types'
+import type { TroopGroup, GlassField, Equipment } from '../game-engine/troops/types'
 import type { Village } from '../types'
 import { rangeFor } from './crewCardHelpers'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
@@ -26,7 +26,7 @@ import { palette, type as typo, space, button, divider } from './theme'
 
 interface Props {
   group: TroopGroup
-  spiceFields: SpiceField[]
+  glassFields: GlassField[]
   equipment: Equipment[]
   villages: Village[]
 }
@@ -38,7 +38,7 @@ type PendingOrder = {
   rangeText: string | null
 }
 
-function statusText(group: TroopGroup, field: SpiceField | undefined): string {
+function statusText(group: TroopGroup, field: GlassField | undefined): string {
   if (group.changeoverDaysLeft > 0) return 'Moving to new orders…'
   if (group.task === 'harvest' && field) {
     return `Cutting glass at ${fieldDisplayName(field.id)}`
@@ -49,7 +49,7 @@ function statusText(group: TroopGroup, field: SpiceField | undefined): string {
   return 'Idle'
 }
 
-export default function CrewCard({ group, spiceFields, equipment, villages }: Props) {
+export default function CrewCard({ group, glassFields, equipment, villages }: Props) {
   const [pending, setPending] = useState<PendingOrder | null>(null)
   // 03-opening-experience.md "Recovery and refusal behavior": "Orders
   // prospecting without a thopter | Refuse before confirmation." An inline
@@ -58,12 +58,12 @@ export default function CrewCard({ group, spiceFields, equipment, villages }: Pr
   // refusal the player cannot proceed past.
   const [refusal, setRefusal] = useState<string | null>(null)
 
-  const field = spiceFields.find(f => f.id === group.taskTargetId)
+  const field = glassFields.find(f => f.id === group.taskTargetId)
 
   const home = villages.find(v => v.id === group.homeWreckId)
   const current = villages.find(v => v.id === group.locationId)
-  const availableFields = spiceFields.filter(f => f.discovered && f.remaining > 0)
-  const best = recommendedField(current?.position ?? { x: 0, y: 0 }, spiceFields)
+  const availableFields = glassFields.filter(f => f.discovered && f.remaining > 0)
+  const best = recommendedField(current?.position ?? { x: 0, y: 0 }, glassFields)
   const bestRange = best ? rangeFor(group, best, equipment) : null
   // The same read-only check the assign-crew command itself runs
   // (commands/assignCrewCommand.ts), so this is never a second guess at the
@@ -93,7 +93,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages }: Pr
     <div style={styles.crew}>
       <div style={styles.crewHead}>
         <span style={styles.crewName}>{home?.name ?? group.homeWreckId}</span>
-        <span style={styles.crewMeta}>{group.size} hands · skill {group.skills.spice}</span>
+        <span style={styles.crewMeta}>{group.size} hands · skill {group.skills.glass}</span>
       </div>
       <div style={styles.meta}>
         home {home?.name ?? group.homeWreckId} · at {current?.name ?? group.locationId} · morale {group.morale.toFixed(0)}

@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest'
 import { checkAssign, assignRefusalMessage, applyAssign } from './assign'
 import { MIN_TASK_SIZE, CHANGEOVER_DAYS } from './types'
 import type { AssignRefusal } from './assign'
-import type { TroopGroup, SpiceField } from './types'
+import type { TroopGroup, GlassField } from './types'
 
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
@@ -12,7 +12,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
     homeWreckId: 'saint_ebba',
     locationId: 'saint_ebba',
     size: 30,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
     task: 'idle',
     taskTargetId: null,
@@ -21,7 +21,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   }
 }
 
-function field(overrides: Partial<SpiceField> = {}): SpiceField {
+function field(overrides: Partial<GlassField> = {}): GlassField {
   return {
     id: 'f1',
     regionId: 'r1',

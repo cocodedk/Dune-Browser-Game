@@ -138,11 +138,11 @@ function targetHint(id: ObjectiveId): ObjectiveTargetHint {
 }
 
 /** Only prepare_q1 has a numerically meaningful progress today (03: "where
- * numeric progress is meaningful") — spice in hand against the full amount
+ * numeric progress is meaningful") — glass in hand against the full amount
  * due, the same figures the tribute ledger already shows. */
 function progressFor(id: ObjectiveId, world: WorldState): ObjectiveProgress | null {
   if (id !== 'act1.prepare_q1') return null
-  return { current: world.player.spice, target: totalDue(world.quota) }
+  return { current: world.player.glass, target: totalDue(world.quota) }
 }
 
 /** The full seven-step opening chain, in order, each with its live completion state. */

@@ -1,7 +1,7 @@
 // src/game-engine/DialogueSystem.loyaltyOnce.test.ts
 // Chunk W3c — the loyalty-pump gate (progress.md Round 11: "the loyalty-pump
 // gate extended to positive loyaltyDelta here"). Proves the reward gate
-// (applyEffect.ts, extended from WP02g's spice/charisma-only version) now
+// (applyEffect.ts, extended from WP02g's glass/charisma-only version) now
 // also caps a positive loyaltyDelta at once per (treeId, node.id) ever, while
 // a negative loyaltyDelta (a rebuke, not a reward) keeps re-applying every
 // time, and the gift command — a wholly separate code path with its own
@@ -72,26 +72,26 @@ describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree
     expect(redWallLoyalty()).toBe(afterGift)
   })
 
-  it('a mixed-effect node (smug_deal: +15 spice, +5 loyalty) gates both under the one shared flag', () => {
+  it('a mixed-effect node (smug_deal: +15 glass, +5 loyalty) gates both under the one shared flag', () => {
     // Regression for the audit's own near-miss: WP02g gated smug_deal's
-    // spice but never touched its loyalty, which kept paying on every
-    // repeat even after the spice reward was capped.
+    // glass but never touched its loyalty, which kept paying on every
+    // repeat even after the glass reward was capped.
     startDialogue('smuggler_outpost', 'brine_well')
     const before = world.villages.find(v => v.id === 'brine_well')!.loyalty
-    const spiceBefore = world.player.spice
+    const glassBefore = world.player.glass
 
     chooseDialogue('smug_trade_offer') // -> smug_deal
     chooseDialogue('smug_accept_terms') // smug_deal's reward node
 
     const afterFirst = world.villages.find(v => v.id === 'brine_well')!.loyalty
     expect(afterFirst).toBe(before + 5)
-    expect(world.player.spice).toBe(spiceBefore + 15)
+    expect(world.player.glass).toBe(glassBefore + 15)
 
     startDialogue('smuggler_outpost', 'brine_well')
     chooseDialogue('smug_trade_offer')
     chooseDialogue('smug_accept_terms')
 
     expect(world.villages.find(v => v.id === 'brine_well')!.loyalty).toBe(afterFirst) // no second gain
-    expect(world.player.spice).toBe(spiceBefore + 15) // unchanged, as WP02g already proved
+    expect(world.player.glass).toBe(glassBefore + 15) // unchanged, as WP02g already proved
   })
 })

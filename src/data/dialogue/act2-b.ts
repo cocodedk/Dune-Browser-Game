@@ -16,14 +16,14 @@ export const ACT2_NODES_B: DialogueNode[] = [
     choices: [
       { id: 'vast_p1', text: 'What does it cost me?', nextId: 'vast_cost' },
       { id: 'vast_p2', text: 'What does it give me?', nextId: 'vast_gives' },
-      { id: 'vast_p3', text: 'I am owed spice, not gardens.', nextId: 'vast_gardens' },
+      { id: 'vast_p3', text: 'I am owed saltglass, not gardens.', nextId: 'vast_gardens' },
     ],
   },
   {
     id: 'vast_cost',
     speaker: 'Surveyor Elio Marr',
     text:
-      'Everything they would have dug, and it never comes back as spice. Worse: ' +
+      'Everything they would have dug, and it never comes back as saltglass. Worse: ' +
       'where the green takes properly, the sand stops giving at all. No blows, ' +
       'not ever again. I will not pretend otherwise to get your crews.',
     choices: [
@@ -50,7 +50,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
     id: 'vast_gardens',
     speaker: 'Surveyor Elio Marr',
     text:
-      'You are owed spice by a man who will be owed spice by someone else long ' +
+      'You are owed saltglass by a man who will be owed saltglass by someone else long ' +
       'after you are recalled. I am proposing the only thing here that outlasts ' +
       'the arrangement.',
     choices: [

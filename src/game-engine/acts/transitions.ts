@@ -67,7 +67,7 @@ export function evaluateActTransition(view: ActWorldView): ActId | null {
   switch (view.act) {
     case 'act1':
       // Three tributes paid and three wrecks sworn — the player has proved
-      // they can run a spice operation before the story widens.
+      // they can run a glass operation before the story widens.
       return view.quotasPaid >= 3 && view.pledgedCount >= 3 ? 'act2' : null
 
     case 'act2':

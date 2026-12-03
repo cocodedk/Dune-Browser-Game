@@ -1,5 +1,5 @@
 // src/ui/ActionPrompt.tsx
-// The decision card: the two verbs that produce ALL spice income, offered
+// The decision card: the two verbs that produce ALL glass income, offered
 // where the player is looking instead of only in the command column.
 //
 // Both — pledge a wreck, put a crew on a field — existed solely as sidebar
@@ -58,7 +58,7 @@ type HarvestPrompt = Extract<LivePrompt, { kind: 'first-harvest' }>
  * if either has gone (a crew dissolved between render and click). */
 function harvestRangeText(world: WorldState, prompt: HarvestPrompt): string | null {
   const crew = world.troopGroups.find(g => g.id === prompt.groupId)
-  const field = world.spiceFields.find(f => f.id === prompt.fieldId)
+  const field = world.glassFields.find(f => f.id === prompt.fieldId)
   if (!crew || !field) return null
   return yieldRangeText(rangeFor(crew, field, world.equipment))
 }

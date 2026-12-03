@@ -14,9 +14,9 @@ export const neutralSettlement: DialogueNode[] = [
       },
       {
         id: 'neutral_offer_trade',
-        text: 'I come with goods to trade. Spice for supplies.',
+        text: 'I come with goods to trade. Saltglass for supplies.',
         nextId: 'neutral_trade',
-        effect: { spiceDelta: -5 },
+        effect: { glassDelta: -5 },
       },
       {
         id: 'neutral_threaten',
@@ -39,9 +39,9 @@ export const neutralSettlement: DialogueNode[] = [
       },
       {
         id: 'neutral_offer_resources',
-        text: 'I can offer spice and soldiers. Practical aid, not promises.',
+        text: 'I can offer saltglass and soldiers. Practical aid, not promises.',
         nextId: 'neutral_decided',
-        effect: { spiceDelta: -10, loyaltyDelta: 8, influenceDelta: 10 },
+        effect: { glassDelta: -10, loyaltyDelta: 8, influenceDelta: 10 },
       },
     ],
   },
@@ -51,16 +51,16 @@ export const neutralSettlement: DialogueNode[] = [
     text: 'Trade we understand. Fair exchange keeps the desert at bay. What do you need, and what can you offer?',
     choices: [
       {
-        id: 'neutral_spice_for_loyalty',
-        text: 'Spice from my stores for your loyalty and manpower.',
+        id: 'neutral_glass_for_loyalty',
+        text: 'Saltglass from my stores for your loyalty and manpower.',
         nextId: 'neutral_decided',
-        effect: { spiceDelta: -15, loyaltyDelta: 15, influenceDelta: 5 },
+        effect: { glassDelta: -15, loyaltyDelta: 15, influenceDelta: 5 },
       },
       {
         id: 'neutral_even_exchange',
-        text: 'An even trade. Supplies for spice, nothing more.',
+        text: 'An even trade. Supplies for saltglass, nothing more.',
         nextId: 'neutral_decided',
-        effect: { spiceDelta: -5, loyaltyDelta: 5 },
+        effect: { glassDelta: -5, loyaltyDelta: 5 },
       },
     ],
   },

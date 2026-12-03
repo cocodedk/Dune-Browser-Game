@@ -1,5 +1,5 @@
 // src/game-engine/economy/prospectRun.ts
-// One day of prospecting for new spice fields.
+// One day of prospecting for new glass fields.
 
 /** Finds already made in a region, tracked on flags so it survives saves. */
 function regionFinds(regionId: string): number {
@@ -47,7 +47,7 @@ export function runProspectDay(rng: RngService): void {
     if (regionExhausted(regionFinds(regionId))) continue
 
     const region = world.regions.find(r => r.id === regionId)
-    const richness = region?.spice ?? 30
+    const richness = region?.glass ?? 30
 
     const chance = findChance(group.skills.prospect, richness, false)
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
@@ -64,8 +64,8 @@ export function runProspectDay(rng: RngService): void {
 
     if (outcome.kind === 'field' && outcome.density) {
       const capacity = outcome.density * 8
-      world.spiceFields.push({
-        id: `field_found_${regionId}_${world.spiceFields.length}`,
+      world.glassFields.push({
+        id: `field_found_${regionId}_${world.glassFields.length}`,
         regionId,
         position: region ? { x: 0, y: 0 } : { x: 0, y: 0 },
         discovered: true,

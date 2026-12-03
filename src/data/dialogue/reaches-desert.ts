@@ -31,7 +31,7 @@ export const REACHES_DESERT_NODES: DialogueNode[] = [
     id: 'sabiha_teach',
     speaker: 'Nima',
     text:
-      'A maker comes to noise and it comes to spice, and a blow is both at ' +
+      'A maker comes to noise and it comes to saltglass, and a blow is both at ' +
       'once. That is why the richest sand is the sand nobody is standing on. ' +
       'When your people mark wormsign, believe them and move. The sign holds ' +
       'for days and so does the maker.',

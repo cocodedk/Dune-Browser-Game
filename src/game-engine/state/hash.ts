@@ -23,7 +23,7 @@ export function fnv1a64(input: string): bigint {
 /**
  * Stable hash of campaign state: FNV-1a over its canonical serialization.
  * Two canonically-equal states (see ./canonical.ts) always hash equal; any
- * canonical difference — spice, rng step, act — changes the hash.
+ * canonical difference — glass, rng step, act — changes the hash.
  */
 export function hashState(world: WorldState): string {
   return fnv1a64(serializeCanonical(world)).toString(16).padStart(16, '0')

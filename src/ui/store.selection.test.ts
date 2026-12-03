@@ -14,7 +14,7 @@ import type { TroopGroup } from '../game-engine/troops/types'
 function crew(id: string): TroopGroup {
   return {
     id, homeWreckId: 'wreck_a', locationId: 'wreck_a', size: 30,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
   }
 }

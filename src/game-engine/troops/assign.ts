@@ -6,7 +6,7 @@
 // fastest way to make a player think the game is broken.
 
 import { MIN_TASK_SIZE, CHANGEOVER_DAYS } from './types'
-import type { TroopGroup, TroopTask, SpiceField } from './types'
+import type { TroopGroup, TroopTask, GlassField } from './types'
 
 export type AssignRefusal =
   | 'too-small'
@@ -23,7 +23,7 @@ export type AssignCheck =
 export interface AssignContext {
   group: TroopGroup
   task: TroopTask
-  target: SpiceField | undefined
+  target: GlassField | undefined
   /** Whether the group carries an ornithopter — required to prospect. */
   hasThopter: boolean
 }

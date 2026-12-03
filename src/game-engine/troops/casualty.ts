@@ -99,7 +99,7 @@ export function applyCasualty(
         ...target,
         size: target.size + newSize,
         skills: {
-          spice: weightedAverage(target.skills.spice, target.size, group.skills.spice, newSize),
+          glass: weightedAverage(target.skills.glass, target.size, group.skills.glass, newSize),
           prospect: weightedAverage(target.skills.prospect, target.size, group.skills.prospect, newSize),
           military: weightedAverage(target.skills.military, target.size, group.skills.military, newSize),
           ecology: weightedAverage(target.skills.ecology, target.size, group.skills.ecology, newSize),

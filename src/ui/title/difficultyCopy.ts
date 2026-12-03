@@ -5,7 +5,7 @@
 // setup": "Each option explains its player-facing effect in one sentence").
 //
 // Of DifficultyConfig's five multipliers, only two are reachable from the
-// production campaign day loop today: `playerSpiceMultiplier` scales crew
+// production campaign day loop today: `playerGlassMultiplier` scales crew
 // harvest yield (game-engine/economy/harvestRun.ts) and `quotaMultiplier`
 // scales the Company's tithe demand (game-engine/economy/settlementRun.ts
 // and GameState.ts's seeded initial quota — so this is literally true from
@@ -51,7 +51,7 @@ export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'normal', 'hard'
 /** Field-label pairs for the details expander's raw multiplier table, in a
  * fixed, readable order rather than `Object.entries`'s declaration order. */
 export const MULTIPLIER_LABELS: readonly (readonly [keyof DifficultyConfig, string])[] = [
-  ['playerSpiceMultiplier', 'rake crew saltglass yield'],
+  ['playerGlassMultiplier', 'rake crew saltglass yield'],
   ['quotaMultiplier', "Company's tithe demand"],
   ['aiAggressionMultiplier', 'raid strength (after the opening)'],
   ['unrestMultiplier', 'unrest in your lands (no effect yet)'],

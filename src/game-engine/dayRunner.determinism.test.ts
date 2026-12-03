@@ -28,7 +28,7 @@ function withProspectingCrew(seed: number): WorldState {
   state.flags[BRIEFING_COMPLETE_FLAG] = true
   state.troopGroups = [{
     id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
-    size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
   }]
   return state

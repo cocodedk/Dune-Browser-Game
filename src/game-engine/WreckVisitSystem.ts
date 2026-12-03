@@ -8,7 +8,7 @@
 import { world } from './GameState'
 import { currentDay } from './TimeSystem'
 import { pushEvent } from './EventSystem'
-import { onArrival, giveGift, GIFT_PER_VISIT_CAP, GIFT_SPICE_COST } from './wreck/loyalty'
+import { onArrival, giveGift, GIFT_PER_VISIT_CAP, GIFT_GLASS_COST } from './wreck/loyalty'
 import { readLoyaltyState, writeLoyaltyState } from './wreck/loyaltyState'
 import { ok, fail, type CommandOutcome } from './commands/outcome'
 import type { VillageId } from '../types'
@@ -31,10 +31,10 @@ export function visitPlayerWreck(villageId: VillageId): void {
   )
 }
 
-export type GiftRefusal = 'not-present' | 'no-wreck' | 'gift-cap-reached' | 'insufficient-spice'
+export type GiftRefusal = 'not-present' | 'no-wreck' | 'gift-cap-reached' | 'insufficient-glass'
 
 /**
- * Spend spice for loyalty at the wreck the player is standing at — the
+ * Spend glass for loyalty at the wreck the player is standing at — the
  * player-initiated command seam for wreck/loyalty.ts's giveGift (02
  * "Wrecks and loyalty": wired "as engine functions with command seams
  * where player-initiated"). Presence is required for the same reason
@@ -53,10 +53,10 @@ export function giftPlayerWreck(villageId: VillageId): CommandOutcome<'gifted', 
 
   const state = readLoyaltyState(world.wrecks[index])
   if (state.giftedThisVisit >= GIFT_PER_VISIT_CAP) return fail('gift-cap-reached')
-  if (world.player.spice < GIFT_SPICE_COST) return fail('insufficient-spice')
+  if (world.player.glass < GIFT_GLASS_COST) return fail('insufficient-glass')
 
-  const result = giveGift(state, world.player.spice)
-  world.player.spice -= result.spiceSpent
+  const result = giveGift(state, world.player.glass)
+  world.player.glass -= result.glassSpent
   world.wrecks = world.wrecks.map((s, i) =>
     i === index ? writeLoyaltyState(s, result.state) : s,
   )

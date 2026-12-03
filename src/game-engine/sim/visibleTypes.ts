@@ -66,7 +66,7 @@ export interface VisibleState {
   player: {
     location: VillageId
     state: 'idle' | 'traveling'
-    spice: number
+    glass: number
     /** PledgePanel.tsx's own "Pledges N/cap" row (`maxPledged(world
      * .charisma)`) and its charisma-cap refusal text — WP04 chunk W4c: a
      * policy needs this to know a pledge attempt is capped before trying,
@@ -111,7 +111,7 @@ export interface VisibleState {
    * policy computing its own route needs this set to avoid proposing a
    * hop `travelCheck` would refuse 'undiscovered'. */
   discoveredVillageIds: VillageId[]
-  /** CrewCard.tsx's own `recommendedField(current?.position, spiceFields)`
+  /** CrewCard.tsx's own `recommendedField(current?.position, glassFields)`
    * call, mirrored as a callback (the same shape `travelCheck` already
    * uses) rather than exposing raw field positions — the UI never renders
    * a position number either, only the ★-marked recommendation it derives

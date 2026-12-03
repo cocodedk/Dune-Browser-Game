@@ -11,7 +11,7 @@ import { buildPendingSettlement, AUTO_SHIP_UNLOCKED_FLAG } from '../quota/settle
 
 function withPendingSettlement(stock: number): void {
   const state = createInitialState()
-  state.player.spice = stock
+  state.player.glass = stock
   state.pendingSettlement = buildPendingSettlement(state.quota, stock)
   setWorld(state)
 }
@@ -26,7 +26,7 @@ describe('runSettleCommand', () => {
     expect(outcome).toEqual({ ok: false, reason: 'no-pending-settlement' })
   })
 
-  it('applies a full payment exactly once: deducts spice, clears the decision, advances the deadline', () => {
+  it('applies a full payment exactly once: deducts glass, clears the decision, advances the deadline', () => {
     withPendingSettlement(200) // amount 90, so full payment is affordable
     const dueBefore = world.pendingSettlement!.amountDue
     const cycleBefore = world.quota.cycleIndex
@@ -35,7 +35,7 @@ describe('runSettleCommand', () => {
     const outcome = runSettleCommand(dueBefore)
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
-    expect(world.player.spice).toBe(200 - dueBefore)
+    expect(world.player.glass).toBe(200 - dueBefore)
     expect(world.pendingSettlement).toBeNull()
     expect(world.quota.cycleIndex).toBe(cycleBefore + 1)
     expect(world.quota.nextDueDay).toBeGreaterThan(dueDayBefore)
@@ -54,13 +54,13 @@ describe('runSettleCommand', () => {
     withPendingSettlement(200)
     const first = runSettleCommand(90)
     expect(first.ok).toBe(true)
-    const spiceAfterFirst = world.player.spice
+    const glassAfterFirst = world.player.glass
     const cycleAfterFirst = world.quota.cycleIndex
 
     const second = runSettleCommand(90)
 
     expect(second).toEqual({ ok: false, reason: 'no-pending-settlement' })
-    expect(world.player.spice).toBe(spiceAfterFirst)
+    expect(world.player.glass).toBe(glassAfterFirst)
     expect(world.quota.cycleIndex).toBe(cycleAfterFirst)
   })
 
@@ -71,7 +71,7 @@ describe('runSettleCommand', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'amount-negative' })
     expect(world.pendingSettlement).not.toBeNull()
-    expect(world.player.spice).toBe(200)
+    expect(world.player.glass).toBe(200)
   })
 
   it('refuses an amount beyond the legal range without mutating anything', () => {
@@ -81,13 +81,13 @@ describe('runSettleCommand', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'amount-exceeds-available' })
     expect(world.pendingSettlement).not.toBeNull()
-    expect(world.player.spice).toBe(50)
+    expect(world.player.glass).toBe(50)
   })
 
   it('assigns loss_patience as the settle command, not the day boundary, when payment empties patience', () => {
     const state = createInitialState()
     state.quota.patience = 1
-    state.player.spice = 0
+    state.player.glass = 0
     state.pendingSettlement = buildPendingSettlement(state.quota, 0)
     setWorld(state)
 

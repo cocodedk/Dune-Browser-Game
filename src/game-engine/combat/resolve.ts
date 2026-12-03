@@ -143,7 +143,7 @@ export function raidInterval(act: string): number | null {
  * Strength of the next raid.
  *
  * Grows with days into the act so standing still is never safe — the pressure
- * that pushes a player to keep training rather than banking spice forever.
+ * that pushes a player to keep training rather than banking glass forever.
  */
 export function raidPower(daysIntoAct: number, aggressionMultiplier: number): number {
   const raw = RAID_BASE_POWER + Math.max(0, daysIntoAct) * RAID_POWER_PER_DAY

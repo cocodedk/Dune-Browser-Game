@@ -4,25 +4,25 @@
 // (vite.config.ts: environment 'node', no jsdom/testing-library, and the
 // test glob only matches *.test.ts — a rendered-component test is not the
 // established style here). CommandWiring.ts's onGift still re-validates
-// presence/cap/spice independently on dispatch (docs/PRD/game-completion/
+// presence/cap/glass independently on dispatch (docs/PRD/game-completion/
 // 02-runtime-consolidation.md: "Every mutating command validates its
 // current preconditions even if the UI disabled the control") — this
 // predicate only decides when offering the button is *useful*, not whether
 // the command is *safe*.
 
 import type { WreckState } from '../game-engine/wreck/types'
-import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/wreck/loyalty'
+import { GIFT_GLASS_COST, GIFT_PER_VISIT_CAP } from '../game-engine/wreck/loyalty'
 
 export interface GiftButtonState {
   villageOwner: string
   wreck: WreckState | null
   playerIsHere: boolean
-  playerSpice: number
+  playerGlass: number
 }
 
 /**
  * Visible at a Fremen wreck, while present, when a gift is both affordable
- * (enough spice for one GIFT_SPICE_COST) and allowed (this visit's budget —
+ * (enough glass for one GIFT_GLASS_COST) and allowed (this visit's budget —
  * wreck/loyalty.ts's GIFT_PER_VISIT_CAP — is not yet exhausted). Does NOT
  * gate on `pledgedToPlayer`, unlike PledgePanel: a gift stays useful after a
  * wreck is pledged too, as ongoing loyalty maintenance against the neglect
@@ -32,7 +32,7 @@ export function giftButtonVisible(state: GiftButtonState): boolean {
   if (!state.playerIsHere) return false
   if (state.villageOwner !== 'clans') return false
   if (!state.wreck) return false
-  if (state.playerSpice < GIFT_SPICE_COST) return false
+  if (state.playerGlass < GIFT_GLASS_COST) return false
   if ((state.wreck.giftedThisVisit ?? 0) >= GIFT_PER_VISIT_CAP) return false
   return true
 }

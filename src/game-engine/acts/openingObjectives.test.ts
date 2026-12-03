@@ -78,9 +78,9 @@ describe('progress: only prepare_q1 carries numeric progress', () => {
     }
   })
 
-  it('reads current spice against the full amount due for prepare_q1', () => {
+  it('reads current glass against the full amount due for prepare_q1', () => {
     const world = createInitialState()
-    world.player.spice = 60
+    world.player.glass = 60
     const record = openingObjectiveChain(world).find(r => r.id === 'act1.prepare_q1')!
     expect(record.progress).toEqual({ current: 60, target: 90 })
   })

@@ -4,7 +4,7 @@ import { INITIAL_WRECKS } from '../data/wrecks';
 import regionsData from '../data/regions.json';
 import { createQuotaState } from './quota/quota';
 import { getDifficultyConfig } from './difficulty';
-import { INITIAL_SPICE_FIELDS } from '../data/spiceFields';
+import { INITIAL_GLASS_FIELDS } from '../data/glassFields';
 import { INITIAL_FORTS } from '../data/forts';
 import { generateSites } from './desert/sites';
 import { actNumber } from './acts/transitions';
@@ -25,8 +25,8 @@ export let world: WorldState = createInitialState();
 /**
  * The canonical campaign opening (docs/PRD/game-completion/00-index.md
  * "Opening state"; 02-runtime-consolidation.md "Crew lifecycle"): Arrakeen,
- * day 0, 60 spice (a deliberate change from the prior 0), no pledged
- * wrecks, no operational crew before the first pledge, and Q1 of 90 spice
+ * day 0, 60 glass (a deliberate change from the prior 0), no pledged
+ * wrecks, no operational crew before the first pledge, and Q1 of 90 glass
  * due day 12 on Normal. `seed` drives the campaign's single seeded RNG —
  * never Date.now() or Math.random() — so a production caller can pass one
  * from outside once that wiring exists; every call site not yet doing so
@@ -52,7 +52,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
       state: 'idle',
       travelTarget: null,
       arrivalTime: 0,
-      spice: 60,
+      glass: 60,
     },
     dialogue: null,
     events: [],
@@ -82,7 +82,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     // "Crew lifecycle"; 00-index.md "Opening state"). The first valid pledge
     // creates exactly one — see WreckSystem's pledge chain.
     troopGroups: [],
-    spiceFields: INITIAL_SPICE_FIELDS.map(f => ({ ...f })),
+    glassFields: INITIAL_GLASS_FIELDS.map(f => ({ ...f })),
     equipment: [],
     charisma: 20,
     act: 'act1',

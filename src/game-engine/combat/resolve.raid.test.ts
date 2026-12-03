@@ -34,7 +34,7 @@ describe('raid clock', () => {
 describe('applyLosses', () => {
   const group = {
     id: 'g', homeWreckId: 's', locationId: 's', size: 30,
-    skills: { spice: 0, prospect: 0, military: 0, ecology: 0 },
+    skills: { glass: 0, prospect: 0, military: 0, ecology: 0 },
     morale: 50, task: 'garrison', taskTargetId: null,
     changeoverDaysLeft: 0,
   } as TroopGroup

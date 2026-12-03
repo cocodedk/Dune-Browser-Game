@@ -5,7 +5,7 @@
 // force-set), walked here for real through the runner API only: briefing
 // dialogue -> ledger dialogue -> two travel hops -> Beat 4's trust dialogue
 // (transaction branch) -> pledge -> assign -> day-by-day advance. Exactly
-// one crew, no second pledge — "reserve" names the spice never spent on a
+// one crew, no second pledge — "reserve" names the glass never spent on a
 // second wreck's gift.
 //
 // Shared by runner.smoke.test.ts and runner.determinism.test.ts so the

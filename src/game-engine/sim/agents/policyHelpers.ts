@@ -2,11 +2,11 @@
 // Shared pure read-helpers over VisibleState, reused by more than one of the
 // five WP04 chunk W4c agents. Every legality check here calls the SAME pure
 // production predicate the UI panel for that action calls (checkPledge:
-// PledgePanel.tsx; GIFT_SPICE_COST/GIFT_PER_VISIT_CAP: giftButtonVisibility
+// PledgePanel.tsx; GIFT_GLASS_COST/GIFT_PER_VISIT_CAP: giftButtonVisibility
 // .ts) — never a hand-derived reimplementation of "is this legal" (07's
 // may-not list is about formulas, but the same discipline applies to rules).
 
-import { checkPledge, GIFT_SPICE_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../wreck/loyalty'
+import { checkPledge, GIFT_GLASS_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../wreck/loyalty'
 import { defaultSettleAmount } from '../../quota/settlement'
 import { REGION_ADJACENCY } from '../../../data/regionAdjacency'
 import type { VisibleState, VisibleWreck, VisibleCrew } from '../visibleTypes'
@@ -87,7 +87,7 @@ export function canGiftNow(view: VisibleState, villageId: string): boolean {
   const s = view.wrecks.find(x => x.villageId === villageId)
   if (!s || s.owner !== 'clans') return false
   if (view.player.location !== villageId) return false
-  if (view.player.spice < GIFT_SPICE_COST) return false
+  if (view.player.glass < GIFT_GLASS_COST) return false
   return s.giftedThisVisit < GIFT_PER_VISIT_CAP
 }
 

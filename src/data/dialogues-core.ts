@@ -13,8 +13,8 @@ export const villageLeader: DialogueNode[] = [
         effect: { loyaltyDelta: 15, influenceDelta: 5 },
       },
       {
-        id: 'demand_spice',
-        text: 'I need your spice production. The Company demands it.',
+        id: 'demand_glass',
+        text: 'I need your saltglass production. The Company demands it.',
         nextId: 'demand_rejected',
         effect: { loyaltyDelta: -10 },
       },
@@ -65,7 +65,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'harkonnen_info',
     speaker: 'Village Elder',
-    text: 'The Malvanes bleed us dry. They take spice and leave hunger. Three villages remain free -- for now. If they fall, the salt is lost.',
+    text: 'The Malvanes bleed us dry. They take saltglass and leave hunger. Three villages remain free -- for now. If they fall, the salt is lost.',
     choices: [
       {
         id: 'commit',
@@ -103,9 +103,9 @@ export const harkonnenStronghold: DialogueNode[] = [
     choices: [
       {
         id: 'hk_trade',
-        text: 'I carry spice credits. I seek safe passage and perhaps a mutually profitable arrangement.',
+        text: 'I carry saltglass credits. I seek safe passage and perhaps a mutually profitable arrangement.',
         nextId: 'hk_bribed',
-        effect: { loyaltyDelta: 8, spiceDelta: -5 },
+        effect: { loyaltyDelta: 8, glassDelta: -5 },
       },
       {
         id: 'hk_challenge',

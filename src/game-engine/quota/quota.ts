@@ -20,7 +20,7 @@ export const CYCLE_DAYS = 8
  * settling-in period.
  *
  * This exists to solve a measured defect, not for flavour. At an 8-day first
- * deadline the player never held 100 spice with headroom, so the harvester
+ * deadline the player never held 100 glass with headroom, so the harvester
  * was unbuyable and the capex decision the slice is built around never
  * occurred. A 12-day grace opens exactly one window in which investing is a
  * real gamble against the first demand.
@@ -37,15 +37,15 @@ export const ARREARS_SURCHARGE = 0.25
  * Retuned from 100/250/450 after balance/simulate.ts's parallel-economy
  * harness (deleted at WP04 chunk W4a — game-engine/sim/runner.ts is its
  * runtime-faithful successor, per 07-balance-playtest-and-release.md)
- * showed that curve was unpayable: Act 1 yields ~470 spice including the
+ * showed that curve was unpayable: Act 1 yields ~470 glass including the
  * starting 60, against 800 demanded, and left no window in which the
- * 100-spice harvester was affordable.
+ * 100-glass harvester was affordable.
  *
  * WP04 chunk W4e (balance tuning): [1]/[2] retuned across two rounds,
  * 150/260 -> 100/173 (round 1) -> 100/30 (round 2). [0]=90 is FORBIDDEN,
  * unchanged. Round 1: the reserve line (exactly one crew, by design) could
  * not out-earn a 150 cycle-2 demand in 8 days even after troopGroups.ts's
- * and spiceFields.ts's yield legs of the same round — measured before the
+ * and glassFields.ts's yield legs of the same round — measured before the
  * cut (baseline/wp04-sweep/sweep-report.md): cycle-2 stock 12.18 vs a 166
  * amountDue, 0/100 seeds even partial. Round 2: `recoveryProbe.test.ts`'s
  * distressed fixture reaches cycle index 2 (day 28) carrying real arrears
@@ -93,7 +93,7 @@ export interface PendingSettlement {
   dueDay: number
   /** quota.amount + quota.arrears at creation. */
   amountDue: number
-  /** player.spice at creation. */
+  /** player.glass at creation. */
   stock: number
   /** amountDue * PARTIAL_PAYMENT_FRACTION — the full/partial payment boundary. */
   minPartialPayment: number

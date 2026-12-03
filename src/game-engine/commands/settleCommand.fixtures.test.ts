@@ -24,7 +24,7 @@ function advanceToDay(day: number): void {
   update(1)
 }
 
-function reachQ1(spice: number): void {
+function reachQ1(glass: number): void {
   const state = createInitialState()
   // pause.ts's briefingPending gate blocks processDayBoundary() until
   // briefing.complete is set — irrelevant to what these three fixtures
@@ -33,7 +33,7 @@ function reachQ1(spice: number): void {
   // test.ts drives the real tree instead, since that IS part of what it
   // proves.
   state.flags[BRIEFING_COMPLETE_FLAG] = true
-  state.player.spice = spice
+  state.player.glass = glass
   setWorld(state)
   initLoop()
   for (let d = 0; d <= 12; d++) advanceToDay(d) // FIRST_DEADLINE_DAY
@@ -91,7 +91,7 @@ describe('opening-short-payment: reaching day 12 below the minimum partial thres
     expect(world.quota.patience).toBe(patienceBefore - 1)
     expect(world.quota.arrears).toBe(60) // 90 - 30, no surcharge below the partial band
     expect(world.ending).toBeNull() // patience started at 3; one loss does not end the run
-    expect(world.player.spice).toBe(0)
+    expect(world.player.glass).toBe(0)
     expect(world.flags[OPENING_COMPLETE_FLAG]).toBe(true) // short still closes the opening
   })
 })
@@ -124,7 +124,7 @@ describe('Beat 7 debrief signal: cycle 0 sets it, cycle 1 does not', () => {
     // eight more days (which, with this fixture's zero-crew, zero-pledge
     // setup, risks tripping an unrelated loss_abandoned ending) — this test
     // is about the debrief SIGNAL, not day-boundary mechanics.
-    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.glass)
     runSettleCommand(world.pendingSettlement.legalRange.max)
 
     expect(world.quota.cycleIndex).toBe(2)

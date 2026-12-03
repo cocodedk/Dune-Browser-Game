@@ -8,9 +8,9 @@
 // content authored later under 'story' could accidentally look "already
 // paid" against a node id this tree also happens to use.
 //
-// All three root replies are pure tone: no loyaltyDelta/spiceDelta/
+// All three root replies are pure tone: no loyaltyDelta/glassDelta/
 // charismaDelta anywhere in this file (03 Beat 1 point 3 — "do not conceal
-// a mechanical trap"; progress.md Round 11 — "NO new positive spiceDelta in
+// a mechanical trap"; progress.md Round 11 — "NO new positive glassDelta in
 // opening content"). Only the three closing choices carry an effect at all,
 // and it is the same one regardless of path: `setFlags: { 'briefing.complete':
 // true }` (03 Beat 1 point 4). DialogueSystem.ts's endDialogue() refuses to
@@ -26,7 +26,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
     text:
       'This concession is not a gift, whatever the Company calls it. It has placed us ' +
       'here to fail where it can watch it happen, and the price of failing ' +
-      'starts with the first tribute — spice we have no way to raise ' +
+      'starts with the first tribute — saltglass we have no way to raise ' +
       'ourselves yet. The clans have raised it for generations without our ' +
       'help. Learn what the ledger demands of us, then go earn the trust of ' +
       'the Tern’s Keel; without them, we dig nothing at all.',

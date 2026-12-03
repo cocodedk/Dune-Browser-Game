@@ -20,7 +20,7 @@ function denId() {
 
 beforeEach(() => {
   setWorld(createInitialState())
-  world.player.spice = 500
+  world.player.glass = 500
 })
 
 describe('buying equipment', () => {
@@ -37,9 +37,9 @@ describe('buying equipment', () => {
   })
 
   it('spends nothing on a refused purchase', () => {
-    const before = world.player.spice
+    const before = world.player.glass
     buyEquipment('thopter')
-    expect(world.player.spice).toBe(before)
+    expect(world.player.glass).toBe(before)
   })
 
   it('the bootstrap chain is open: reach the den, then own a thopter', () => {

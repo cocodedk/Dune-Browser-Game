@@ -3,133 +3,133 @@
     "id": "saint_ebba",
     "name": "Saint Ebba",
     "owner": "clans",
-    "spice": 30,
+    "glass": 30,
     "unrest": 10
   },
   {
     "id": "port_lumen",
     "name": "Port Lumen",
     "owner": null,
-    "spice": 50,
+    "glass": 50,
     "unrest": 20
   },
   {
     "id": "cinderhold",
     "name": "Cinderhold",
     "owner": "malvane",
-    "spice": 40,
+    "glass": 40,
     "unrest": 35
   },
   {
     "id": "pale_cistern",
     "name": "Pale Cistern",
     "owner": "company",
-    "spice": 80,
+    "glass": 80,
     "unrest": 5
   },
   {
     "id": "rakehold",
     "name": "Rakehold",
     "owner": null,
-    "spice": 70,
+    "glass": 70,
     "unrest": 0
   },
   {
     "id": "terns_keel",
     "name": "The Tern's Keel",
     "owner": "clans",
-    "spice": 20,
+    "glass": 20,
     "unrest": 5
   },
   {
     "id": "ninefathom",
     "name": "Ninefathom",
     "owner": null,
-    "spice": 35,
+    "glass": 35,
     "unrest": 15
   },
   {
     "id": "morrow",
     "name": "The Morrow",
     "owner": "orrin",
-    "spice": 45,
+    "glass": 45,
     "unrest": 25
   },
   {
     "id": "old_ballast",
     "name": "Old Ballast",
     "owner": "clans",
-    "spice": 35,
+    "glass": 35,
     "unrest": 5
   },
   {
     "id": "hollow_mast",
     "name": "Hollow Mast",
     "owner": null,
-    "spice": 15,
+    "glass": 15,
     "unrest": 0
   },
   {
     "id": "brine_well",
     "name": "Brine Well",
     "owner": null,
-    "spice": 60,
+    "glass": 60,
     "unrest": 15
   },
   {
     "id": "sixth_bell",
     "name": "Sixth Bell",
     "owner": "clans",
-    "spice": 25,
+    "glass": 25,
     "unrest": 5
   },
   {
     "id": "lowmark",
     "name": "Lowmark",
     "owner": "malvane",
-    "spice": 45,
+    "glass": 45,
     "unrest": 40
   },
   {
     "id": "cormorant",
     "name": "The Cormorant",
     "owner": "clans",
-    "spice": 30,
+    "glass": 30,
     "unrest": 5
   },
   {
     "id": "stillwater",
     "name": "Stillwater",
     "owner": null,
-    "spice": 5,
+    "glass": 5,
     "unrest": 0
   },
   {
     "id": "grey_heron",
     "name": "Grey Heron",
     "owner": "clans",
-    "spice": 55,
+    "glass": 55,
     "unrest": 5
   },
   {
     "id": "long_patience",
     "name": "Long Patience",
     "owner": "clans",
-    "spice": 75,
+    "glass": 75,
     "unrest": 10
   },
   {
     "id": "widows_lantern",
     "name": "The Widow's Lantern",
     "owner": "clans",
-    "spice": 40,
+    "glass": 40,
     "unrest": 0
   },
   {
     "id": "cutters_rest",
     "name": "Cutter's Rest",
     "owner": null,
-    "spice": 90,
+    "glass": 90,
     "unrest": 25
   }
 ]

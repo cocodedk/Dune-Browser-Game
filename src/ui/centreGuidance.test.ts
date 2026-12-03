@@ -34,7 +34,7 @@ function idleCrew(overrides: Partial<TroopGroup> = {}): TroopGroup {
     homeWreckId: RED_WALL,
     locationId: RED_WALL,
     size: 24,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60,
     task: 'idle',
     taskTargetId: null,
@@ -145,14 +145,14 @@ describe('livePrompt — the first-harvest card', () => {
 
   it('stays silent when no discovered field has anything left', () => {
     const state = withIdleCrew()
-    state.spiceFields = state.spiceFields.map(f => ({ ...f, remaining: 0 }))
+    state.glassFields = state.glassFields.map(f => ({ ...f, remaining: 0 }))
     setWorld(state)
     expect(livePrompt(state)).toBeNull()
   })
 
   it('stays silent when nothing is discovered yet', () => {
     const state = withIdleCrew()
-    state.spiceFields = state.spiceFields.map(f => ({ ...f, discovered: false }))
+    state.glassFields = state.glassFields.map(f => ({ ...f, discovered: false }))
     setWorld(state)
     expect(livePrompt(state)).toBeNull()
   })

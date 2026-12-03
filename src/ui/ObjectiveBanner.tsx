@@ -3,7 +3,7 @@
 //
 // This block was ObjectivePanel.tsx's — top-left corner, fontSize 13 — and
 // the owner's verdict on the M1 build was "I have no idea how to harvest or
-// collect spice", against his earlier standing note: "my focus is on the
+// collect glass", against his earlier standing note: "my focus is on the
 // center of the screen and I don't read the sidebar". So the one line naming
 // the next action MOVED here; the corner panel keeps only the completed-✓
 // history.

@@ -38,7 +38,7 @@ export function buyEquipment(kind: EquipmentKind): void {
     : 0
 
   const check = checkPurchase(kind, {
-    spice: world.player.spice,
+    glass: world.player.glass,
     standing,
     act: world.act,
   })
@@ -48,7 +48,7 @@ export function buyEquipment(kind: EquipmentKind): void {
     return
   }
 
-  world.player.spice -= check.item.price
+  world.player.glass -= check.item.price
   world.flags['smuggler.standing'] = standing + 1
   world.equipment.push({
     id: `eq_${kind}_${world.equipment.length}`,
@@ -57,5 +57,5 @@ export function buyEquipment(kind: EquipmentKind): void {
     groupId: null,
     condition: 100,
   })
-  pushEvent('spice_shipment_received', `Bought ${check.item.label} for ${check.item.price} saltglass.`)
+  pushEvent('glass_shipment_received', `Bought ${check.item.label} for ${check.item.price} saltglass.`)
 }

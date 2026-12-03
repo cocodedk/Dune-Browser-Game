@@ -29,10 +29,10 @@ function stormOverCrew(kinds: EquipmentKind[], position = { x: 60, y: 250 }): vo
   const state = createInitialState()
   state.troopGroups = [{
     id: 'g1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba', size: CREW_SIZE,
-    skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
+    skills: { glass: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'harvest', taskTargetId: 'field_1', changeoverDaysLeft: 0,
   }]
-  state.spiceFields = [{
+  state.glassFields = [{
     id: 'field_1', regionId: 'saint_ebba',
     position, discovered: true, density: 60, capacity: 1000, remaining: 1000,
   }]
@@ -68,8 +68,8 @@ describe('a storm over a harvesting crew', () => {
     world.storms = [{ id: 'storm_1', x: GLASS_DROP_X - STORM_SPEED / 2, y: 250, heading: 0 }]
     world.time = FIELD_DAY * DAY_SECONDS
     runHarvestDay()
-    expect(world.spiceFields).toHaveLength(2)
-    expect(world.spiceFields[1]).toMatchObject({ bornDay: FIELD_DAY, position: { x: GLASS_DROP_X, y: 250 } })
+    expect(world.glassFields).toHaveLength(2)
+    expect(world.glassFields[1]).toMatchObject({ bornDay: FIELD_DAY, position: { x: GLASS_DROP_X, y: 250 } })
   })
 
   it('leaves a hand crew whole and working', () => {
@@ -87,7 +87,7 @@ describe('the opening crew across many seeds', () => {
       walkOpeningBriefing(rc)
       walkToFirstCrew(rc)
       const start = rc.visibleState().crews.find(c => c.id === OPENING_CREW)
-      const fieldAt = world.spiceFields.find(f => f.id === OPENING_FIELD)!.position
+      const fieldAt = world.glassFields.find(f => f.id === OPENING_FIELD)!.position
       for (let day = (world.lastProcessedDay ?? 0) + 1; day <= FIRST_DEADLINE_DAY; day++) {
         if (underStorm(world.storms, fieldAt)) stormDays += 1
         rc.advanceToDay(day)

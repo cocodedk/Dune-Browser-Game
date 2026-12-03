@@ -19,7 +19,7 @@ export const DESERT_NODES: DialogueNode[] = [
     choices: [
       { id: 'shadir_w1', text: 'I came to ask what you need.', nextId: 'shadir_need',
         effect: { loyaltyDelta: 6 } },
-      { id: 'shadir_w2', text: 'I came to ask for spice.', nextId: 'shadir_blunt',
+      { id: 'shadir_w2', text: 'I came to ask for saltglass.', nextId: 'shadir_blunt',
         effect: { loyaltyDelta: 2 } },
       { id: 'shadir_w3', text: 'I will come back when you are civil.', nextId: null,
         effect: { loyaltyDelta: -5 } },

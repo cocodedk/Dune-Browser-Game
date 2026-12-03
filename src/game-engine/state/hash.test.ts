@@ -22,10 +22,10 @@ describe('hashState', () => {
     expect(hashState(a)).toBe(hashState(b))
   })
 
-  it('differs when spice differs', () => {
+  it('differs when glass differs', () => {
     const a = createInitialState(3)
     const b = createInitialState(3)
-    b.player.spice = a.player.spice + 1
+    b.player.glass = a.player.glass + 1
     expect(hashState(a)).not.toBe(hashState(b))
   })
 
