@@ -32,7 +32,8 @@ export const titleStyles: Record<string, CSSProperties> = {
     color: palette.amberGlass,
     fontSize: 42,
     fontWeight: 700,
-    letterSpacing: '0.5em',
+    // 0.3em keeps the nine-letter wordmark inside the 440px panel (0.5em spilt past it).
+    letterSpacing: '0.3em',
     textTransform: 'uppercase',
     marginBottom: space.xs,
     textAlign: 'center',
