@@ -97,8 +97,9 @@ after adding one.
 src/
 ├── game-engine/    # Simulation — pure rules, commands, seeded RNG, saves (no three.js)
 │   └── sim/        # Headless campaign runner, strategy agents, seed sweep
-├── game-render/    # three.js scene: planet, flight, locations (never mutates world state)
-├── ui/             # React panels; EventBus is the renderer↔React boundary
+├── scene/          # Render-neutral scene modes, atmosphere, location defs
+├── audio/          # Render-neutral audio
+├── ui/             # React panels and the 2D canvas renderer; EventBus is the renderer↔React boundary
 ├── runtime/        # Command wiring, game driver, auto-open hooks
 └── data/           # Authored content: villages, dialogue, fields, characters
 vehicle-shop/ character-shop/ landscape-shop/   # Asset workshops (own gauntlets, released via adapters)
@@ -108,7 +109,7 @@ website/            # Static marketing site (GitHub Pages)
 | Layer      | Technology       |
 |------------|------------------|
 | UI         | React 18         |
-| 3D         | three.js         |
+| Rendering  | 2D canvas        |
 | Language   | TypeScript 5     |
 | Bundler    | Vite 6           |
 | Tests      | Vitest + Playwright |

@@ -34,11 +34,8 @@ export function renderIndexHtml(ctx) {
 
 export function renderReadme(ctx) {
   const { name, Name, root, scriptPrefix, alias, kindLabel } = ctx
-  const adapter = kindLabel === 'character'
-    ? '`src/game-render/modes/conversation/drawFigure.ts` (and friends) is the release point — see `character-shop/docs/gauntlet-loop.md`.'
-    : kindLabel === 'landscape'
-    ? '`src/game-render/modes/location/LocationMode.ts` (sietch) or `src/game-render/modes/flight/FlightMode.ts` (cliff) is the release point, per the roster — see `landscape-shop/docs/gauntlet-loop.md`.'
-    : '`src/game-render/machines/Harvester.ts` is the reference release adapter.'
+  // The game is 2D (S31): a shop reaches it as baked pixel-art sprites.
+  const adapter = '`scripts/bake-dragonfly.mjs` is the reference release: it bakes a shop model into pixel-art sprites.'
   return `# ${Name} — ${kindLabel} shop
 
 Scaffolded by \`npm run ${scriptPrefix}:new -- ${name}\`. Build and gauntlet-test

@@ -9,7 +9,7 @@
 
 import type { DebugExtras, DebugHandle } from './debugHandleTypes'
 
-export type { DebugExtras, DebugHandle, DrawnItem, InspectedObject } from './debugHandleTypes'
+export type { DebugExtras, DebugHandle, DrawnItem } from './debugHandleTypes'
 
 declare global {
   interface Window {

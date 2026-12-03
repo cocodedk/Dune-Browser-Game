@@ -8,14 +8,14 @@ wrong even if you read nothing else.
 ## Non-negotiables
 
 - Simulation logic in `src/game-engine/` — pure, no three.js.
-- Scene and rendering in `src/game-render/` — never mutates world state.
+- 2D rendering in `src/ui/map2d/` and `src/ui/scene2d/` — never mutates world state.
+  `src/scene/` and `src/audio/` are render-neutral. Nothing under `src/` imports three.
 - React UI in `src/ui/`; `EventBus` is the renderer↔React boundary.
 - **200 lines max** per source-like file. `.githooks/pre-commit` checks file length
   *before* the npm commands — lint, typecheck, build, and both test suites can all
   pass and the commit still be rejected. Check line counts yourself.
 - Explicit `import { describe, it, expect } from 'vitest'` — no globals. Unit tests
-  have no WebGL or DOM: anything touching `document` or a canvas goes behind a guard
-  or into a `DataTexture` (`materials/neutralEnvMap.ts` is the house pattern).
+  have no WebGL or DOM: anything touching `document` or a canvas goes behind a guard.
 - Never `--no-verify`.
 
 ## Communication

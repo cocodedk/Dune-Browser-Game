@@ -5,7 +5,7 @@
 // become half debug plumbing. The affordances here exist because measuring is
 // the only thing that has reliably found bugs in this project: several of them
 // were systems that were fully built, fully tested, and never actually called.
-// Host-neutral: the 3D-only extras (inspect, lights, renderInfo) come from the
+// Host-neutral: the render extras (inspect, renderInfo) come from the
 // render host through attachDebugHandle, not from here.
 
 import { world } from '../../game-engine/GameState'

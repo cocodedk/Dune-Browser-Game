@@ -1,8 +1,12 @@
 // src/game-engine/position/canvasToLatLon.ts
 // PURE projection from the engine's flat canvas coordinates to degrees on the
-// globe. Lives in the engine so the UI and both renderers can share it.
+// globe. Lives in the engine so the UI and the renderer can share it.
 
-import type { LatLon } from './playerAnchor'
+/** A point on the globe, in degrees. */
+export interface LatLon {
+  lat: number
+  lon: number
+}
 
 /** Longitude span of the playable band, in degrees. */
 const SPAN_LON_DEG = 110

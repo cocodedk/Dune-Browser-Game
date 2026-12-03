@@ -12,7 +12,7 @@
 // only answer that works in every scene mode, at every camera position.
 
 import type { SceneModeId, WorldState } from '../../types'
-import type { LatLon } from './playerAnchor'
+import type { LatLon } from './canvasToLatLon'
 
 export interface PositionReadout {
   /** The place, in the game's own currency: its name. */
