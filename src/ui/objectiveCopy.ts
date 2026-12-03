@@ -68,7 +68,7 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
   },
   'opening.complete': {
     title: 'Opening complete',
-    why: 'The first tithe is paid. Act 1 continues from here.',
+    why: 'The first tithe is settled. Act 1 continues from here.',
   },
 }
 

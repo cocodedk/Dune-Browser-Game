@@ -36,9 +36,9 @@ export interface DifficultySummary {
 const LABELS: Record<Difficulty, string> = { easy: 'Easy', normal: 'Normal', hard: 'Hard' }
 
 const SENTENCES: Record<Difficulty, string> = {
-  easy: 'Rake crews cut more saltglass and the Company asks a smaller tithe. You have more room to recover from a mistake.',
-  normal: "Rake crews cut saltglass and the Company sets its tithe at the intended rates. The campaign is balanced around this.",
-  hard: 'Rake crews cut less saltglass and the Company asks a larger tithe. The margin for error is thin from day one.',
+  easy: 'Rake crews cut more saltglass and the Company asks a smaller tithe, so you have more room to recover from a mistake.',
+  normal: 'Rake crews cut saltglass and the Company sets its tithe at the rates the campaign is balanced around.',
+  hard: 'Rake crews cut less saltglass and the Company asks a larger tithe, so the margin for error is thin from day one.',
 }
 
 export function difficultySummary(id: Difficulty): DifficultySummary {
