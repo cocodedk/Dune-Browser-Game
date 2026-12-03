@@ -36,6 +36,7 @@ import type { WorldState } from '../types'
 import { checkPledgeChain } from '../game-engine/WreckSystem'
 import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
+import { checkAssignCrew } from '../game-engine/commands/assignCrewCommand'
 import type { ObjectiveId } from '../game-engine/acts/openingObjectives'
 
 export type LivePrompt =
@@ -91,20 +92,19 @@ function pledgePrompt(world: WorldState): LivePrompt | null {
  * a crew that is already moving to new orders.
  */
 function harvestPrompt(world: WorldState, isDismissed: IsDismissed): LivePrompt | null {
-  const crew = world.troopGroups.find(g =>
-    g.task === 'idle' && g.changeoverDaysLeft === 0 && !isDismissed(harvestPromptKey(g.id)))
-  if (!crew) return null
-  // CrewCard.tsx's own origin, character for character — the ★ and this
-  // prompt must always name the same field.
-  const from = world.villages.find(v => v.id === crew.locationId)?.position ?? { x: 0, y: 0 }
-  const field = recommendedField(from, world.glassFields)
-  if (!field) return null
-  return {
-    kind: 'first-harvest',
-    groupId: crew.id,
-    fieldId: field.id,
-    fieldName: fieldDisplayName(field.id),
+  for (const crew of world.troopGroups) {
+    if (crew.task !== 'idle' || crew.changeoverDaysLeft !== 0) continue
+    if (isDismissed(harvestPromptKey(crew.id))) continue
+    // CrewCard.tsx's own origin, character for character — the ★ and this
+    // prompt must always name the same field.
+    const from = world.villages.find(v => v.id === crew.locationId)?.position ?? { x: 0, y: 0 }
+    const field = recommendedField(from, world.glassFields)
+    // Only an order the command would accept (too far, too few hands), read
+    // from the same live singleton checkPledgeChain uses (see header).
+    if (!field || checkAssignCrew(crew.id, 'harvest', field.id)) continue
+    return { kind: 'first-harvest', groupId: crew.id, fieldId: field.id, fieldName: fieldDisplayName(field.id) }
   }
+  return null
 }
 
 export const PROMPT_REGISTRY: readonly PromptEntry[] = [

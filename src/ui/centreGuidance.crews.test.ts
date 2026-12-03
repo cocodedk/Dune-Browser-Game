@@ -13,15 +13,19 @@ import type { TroopGroup } from '../game-engine/troops/types'
 
 const FIRST = 'group_terns_keel'
 const SECOND = 'group_saint_ebba'
+const HERE = 'saint_ebba'
 
 function working(crew: TroopGroup): TroopGroup {
   return { ...crew, task: 'harvest', taskTargetId: 'field_terns_keel_pan' }
 }
 
-/** First crew already sent to work (the flag set), second freshly pledged. */
+/** First crew already sent to work (the flag set), second freshly pledged;
+ * the player stands where both crews are, so either can hear an order. */
 function afterSecondPledge(first: TroopGroup = working(groupsForPledgedWreck('terns_keel', 0))): WorldState {
   const state = createInitialState()
+  state.player.location = HERE
   state.troopGroups = [first, groupsForPledgedWreck('saint_ebba', 0)]
+    .map(g => ({ ...g, locationId: HERE }))
   state.flags[FIRST_HARVEST_FLAG] = true
   setWorld(state)
   return state
@@ -40,6 +44,13 @@ describe('the harvest card, for every crew', () => {
     const state = afterSecondPledge(groupsForPledgedWreck('terns_keel', 0))
     expect(crewOf(livePrompt(state))).toBe(FIRST)
     expect(crewOf(livePrompt(state, key => key === harvestPromptKey(FIRST)))).toBe(SECOND)
+  })
+
+  it('skips a crew too far away to hear the order', () => {
+    const state = afterSecondPledge()
+    state.player.location = 'port_lumen'
+    setWorld(state)
+    expect(livePrompt(state)).toBeNull()
   })
 
   it('stays silent when every idle crew has been put away', () => {
