@@ -6,8 +6,8 @@
 // Contract, also documented for the user in public/assets/portraits/README.md:
 //
 //   public/assets/portraits/<characterId>.png
-//   - characterId matches data/characters.ts's Character.id (e.g. duke_armand,
-//     vell, shadir) — see the README's id/name table.
+//   - characterId matches data/characters.ts's Character.id (e.g. aurel,
+//     brannock, harrow) — see the README's id/name table.
 //   - square, 512×512 suggested, face centered and filling most of the frame
 //     (DialoguePortrait.tsx renders it at 64×64 with object-fit: cover).
 //

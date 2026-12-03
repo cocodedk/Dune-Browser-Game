@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest'
 import { portraitFor, portraitCount, DEFAULT } from './portraits'
 import { INITIAL_CHARACTERS } from './characters'
 
-const FREMEN_IDS = new Set(['shadir', 'ysane', 'sova', 'pell', 'sabiha', 'orrin'])
+const FREMEN_IDS = new Set(['harrow', 'isra', 'wenna', 'joss', 'nima', 'ober'])
 
 function identityTuple(id: string): string {
   const def = portraitFor(id)
@@ -42,7 +42,7 @@ describe('portraitFor', () => {
   })
 
   it('draws a Duke bare-headed in his own hall, not hooded', () => {
-    expect(portraitFor('duke_armand').headgear).toBe('bare')
+    expect(portraitFor('aurel').headgear).toBe('bare')
   })
 
   it('gives Fremen in the deep desert a hood, never a bare head', () => {
@@ -52,19 +52,19 @@ describe('portraitFor', () => {
   })
 
   it('does not let Ramallo and Chani share a face', () => {
-    const ramallo = portraitFor('sova')
-    const chani = portraitFor('ysane')
+    const ramallo = portraitFor('wenna')
+    const chani = portraitFor('isra')
     expect(ramallo.age).not.toBe(chani.age)
     expect(ramallo.jaw).not.toBe(chani.jaw)
   })
 
   it('gives the Baron and Rabban a Harkonnen insignia', () => {
-    expect(portraitFor('baron').mark).toBe('insignia')
-    expect(portraitFor('varn').mark).toBe('insignia')
+    expect(portraitFor('hesper').mark).toBe('insignia')
+    expect(portraitFor('gorse').mark).toBe('insignia')
   })
 
   it('scars Gurney Halleck', () => {
-    expect(portraitFor('voss').mark).toBe('scar')
+    expect(portraitFor('rook').mark).toBe('scar')
   })
 
   it('falls back to the default def for an unknown id', () => {

@@ -147,13 +147,13 @@ describe('Water of Life: pledging through the canonical chain satisfies its read
     state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
-    expect(rootNodeForCharacter('sova', INITIAL_DIALOGUE_STATES, world.flags))
+    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
       .toBe('sova_greeting_root') // before any pledge
 
     const outcome = runPledgeCommand('sietch_tabr')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    expect(rootNodeForCharacter('sova', INITIAL_DIALOGUE_STATES, world.flags))
+    expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
       .toBe('sova_ritual_root')
   })
 })

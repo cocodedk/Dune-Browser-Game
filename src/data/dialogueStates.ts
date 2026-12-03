@@ -13,101 +13,101 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   // --- Lord Aurel Orrin -------------------------------------------------------
   {
     id: 'duke.after_revelation',
-    characterId: 'duke_armand',
+    characterId: 'aurel',
     condition: { op: 'eq', key: 'beat.duke_revelation', value: true },
     rootNodeId: 'duke_after_revelation_root',
   },
   {
     id: 'duke.first_quota_due',
-    characterId: 'duke_armand',
+    characterId: 'aurel',
     condition: { op: 'gte', key: 'quota.cycle', value: 1 },
     rootNodeId: 'duke_first_quota_root',
   },
   {
     id: 'duke.briefing',
-    characterId: 'duke_armand',
+    characterId: 'aurel',
     condition: null,
     rootNodeId: 'duke_briefing_root',
   },
 
   // --- Castellan Brannock, the ledger ------------------------------------------
   {
-    id: 'vell.in_arrears',
-    characterId: 'vell',
+    id: 'brannock.in_arrears',
+    characterId: 'brannock',
     condition: { op: 'gte', key: 'quota.arrears', value: 1 },
     rootNodeId: 'vell_arrears_root',
   },
   {
-    id: 'vell.ledger',
-    characterId: 'vell',
+    id: 'brannock.ledger',
+    characterId: 'brannock',
     condition: null,
     rootNodeId: 'vell_ledger_root',
   },
 
   // --- Auditor Sable Venn, the Emperor's patience ----------------------------
   {
-    id: 'corvin.final_demand',
-    characterId: 'corvin',
+    id: 'venn.final_demand',
+    characterId: 'venn',
     condition: { op: 'eq', key: 'act', value: 4 },
     rootNodeId: 'corvin_final_demand_root',
   },
   {
-    id: 'corvin.final_warning',
-    characterId: 'corvin',
+    id: 'venn.final_warning',
+    characterId: 'venn',
     condition: { op: 'lte', key: 'quota.patience', value: 1 },
     rootNodeId: 'corvin_final_warning_root',
   },
   {
-    id: 'corvin.displeased',
-    characterId: 'corvin',
+    id: 'venn.displeased',
+    characterId: 'venn',
     condition: { op: 'lte', key: 'quota.patience', value: 2 },
     rootNodeId: 'corvin_displeased_root',
   },
   {
-    id: 'corvin.formal',
-    characterId: 'corvin',
+    id: 'venn.formal',
+    characterId: 'venn',
     condition: null,
     rootNodeId: 'corvin_formal_root',
   },
 
   // --- Harrow, the first pledge ------------------------------------
   {
-    id: 'shadir.pledged',
-    characterId: 'shadir',
+    id: 'harrow.pledged',
+    characterId: 'harrow',
     condition: { op: 'eq', key: 'pledged.red_wall_sietch', value: true },
     rootNodeId: 'shadir_pledged_root',
   },
   {
-    id: 'shadir.considering',
-    characterId: 'shadir',
+    id: 'harrow.considering',
+    characterId: 'harrow',
     condition: { op: 'gte', key: 'loyalty.red_wall_sietch', value: 40 },
     rootNodeId: 'shadir_considering_root',
   },
   {
-    id: 'shadir.wary',
-    characterId: 'shadir',
+    id: 'harrow.wary',
+    characterId: 'harrow',
     condition: null,
     rootNodeId: 'shadir_wary_root',
   },
 
   // --- Isra, the scout --------------------------------------------------
   {
-    id: 'ysane.recruited',
-    characterId: 'ysane',
-    condition: { op: 'eq', key: 'recruited.ysane', value: true },
+    id: 'isra.recruited',
+    characterId: 'isra',
+    condition: { op: 'eq', key: 'recruited.isra', value: true },
     rootNodeId: 'ysane_recruited_root',
   },
   {
-    id: 'ysane.first_meeting',
-    characterId: 'ysane',
+    id: 'isra.first_meeting',
+    characterId: 'isra',
     condition: null,
     rootNodeId: 'ysane_first_meeting_root',
   },
 
   // --- Old Wenna, the rituals -----------------------------------------
   {
-    id: 'sova.ritual_available',
-    characterId: 'sova',
+    id: 'wenna.ritual_available',
+    characterId: 'wenna',
     condition: {
       op: 'and',
       terms: [
@@ -118,22 +118,22 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'sova_ritual_root',
   },
   {
-    id: 'sova.greeting',
-    characterId: 'sova',
+    id: 'wenna.greeting',
+    characterId: 'wenna',
     condition: null,
     rootNodeId: 'sova_greeting_root',
   },
 
   // --- Joss, prospecting tutor ------------------------------------------
   {
-    id: 'pell.taught',
-    characterId: 'pell',
+    id: 'joss.taught',
+    characterId: 'joss',
     condition: { op: 'eq', key: 'taught.prospecting', value: true },
     rootNodeId: 'pell_taught_root',
   },
   {
-    id: 'pell.offer',
-    characterId: 'pell',
+    id: 'joss.offer',
+    characterId: 'joss',
     condition: null,
     rootNodeId: 'pell_offer_root',
   },

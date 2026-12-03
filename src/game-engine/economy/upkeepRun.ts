@@ -47,7 +47,7 @@ export function runEcologyDay(): void {
 
 /** One day of drill for every crew assigned to training. */
 export function runTrainingDay(): void {
-  const hasTutor = world.flags['recruited.voss'] === true
+  const hasTutor = world.flags['recruited.rook'] === true
 
   for (const group of world.troopGroups) {
     if (group.task !== 'train' || group.changeoverDaysLeft > 0) continue

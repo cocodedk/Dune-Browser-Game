@@ -103,7 +103,7 @@ export function evaluateAct(view: ActWorldView): ActEvaluation {
 /**
  * The act as a number, for dialogue gates.
  *
- * Conditions compare against a number — `corvin.final_demand` is
+ * Conditions compare against a number — `venn.final_demand` is
  * `{ op: 'eq', key: 'act', value: 4 }` — while `world.act` is the string
  * 'act1'..'act4'. Nothing bridged the two, so that gate could never be true and
  * Count Fenring's final demand was unreachable however far the story ran. The

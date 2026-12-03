@@ -10,84 +10,84 @@ import type { DialogueStateDef } from '../game-engine/dialogue/types'
 export const LATER_ACT_STATES: DialogueStateDef[] = [
   // --- Captain Voss, training -------------------------------------------
   {
-    id: 'voss.drilling',
-    characterId: 'voss',
+    id: 'rook.drilling',
+    characterId: 'rook',
     condition: { op: 'gte', key: 'raids.repelled', value: 1 },
     rootNodeId: 'voss_drilling_root',
   },
   {
-    id: 'voss.arrival',
-    characterId: 'voss',
+    id: 'rook.arrival',
+    characterId: 'rook',
     condition: null,
     rootNodeId: 'voss_arrival_root',
   },
 
   // --- Dr. Vast, ecology -------------------------------------------------
   {
-    id: 'vast.planting',
-    characterId: 'vast',
+    id: 'marr.planting',
+    characterId: 'marr',
     condition: { op: 'eq', key: 'taught.ecology', value: true },
     rootNodeId: 'vast_planting_root',
   },
   {
-    id: 'vast.proposal',
-    characterId: 'vast',
+    id: 'marr.proposal',
+    characterId: 'marr',
     condition: null,
     rootNodeId: 'vast_proposal_root',
   },
 
   // --- Odile Orrin --------------------------------------------------------
   {
-    id: 'maren.alone',
-    characterId: 'maren',
+    id: 'odile.alone',
+    characterId: 'odile',
     condition: { op: 'eq', key: 'beat.duke_departed', value: true },
     rootNodeId: 'maren_alone_root',
   },
   {
-    id: 'maren.counsel',
-    characterId: 'maren',
+    id: 'odile.counsel',
+    characterId: 'odile',
     condition: null,
     rootNodeId: 'maren_counsel_root',
   },
 
   // --- Gorse Malvane, the field commander ----------------------------------
   {
-    id: 'varn.losing',
-    characterId: 'varn',
+    id: 'gorse.losing',
+    characterId: 'gorse',
     condition: { op: 'gte', key: 'forts.destroyed', value: 1 },
     rootNodeId: 'varn_losing_root',
   },
   {
-    id: 'varn.confident',
-    characterId: 'varn',
+    id: 'gorse.confident',
+    characterId: 'gorse',
     condition: null,
     rootNodeId: 'varn_confident_root',
   },
 
   // --- The Baron ---------------------------------------------------------
   {
-    id: 'baron.cornered',
-    characterId: 'baron',
+    id: 'hesper.cornered',
+    characterId: 'hesper',
     condition: { op: 'gte', key: 'forts.destroyed', value: 2 },
     rootNodeId: 'baron_cornered_root',
   },
   {
-    id: 'baron.truce',
-    characterId: 'baron',
+    id: 'hesper.truce',
+    characterId: 'hesper',
     condition: null,
     rootNodeId: 'baron_truce_root',
   },
 
   // --- Pell Varga, the market --------------------------------------------
   {
-    id: 'meko.regular',
-    characterId: 'meko',
+    id: 'varga.regular',
+    characterId: 'varga',
     condition: { op: 'gte', key: 'smuggler.standing', value: 1 },
     rootNodeId: 'meko_regular_root',
   },
   {
-    id: 'meko.first',
-    characterId: 'meko',
+    id: 'varga.first',
+    characterId: 'varga',
     condition: null,
     rootNodeId: 'meko_first_root',
   }

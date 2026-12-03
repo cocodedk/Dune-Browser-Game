@@ -1,4 +1,4 @@
-// src/data/dialogue/duncan.ts
+// src/data/dialogue/sorrel.ts
 // Kit Sorrel at Sixth Bell. Writing original to this project.
 //
 // He is the one Atreides the Fremen let inside, which makes him the bridge
@@ -7,7 +7,7 @@
 
 import type { DialogueNode } from '../../types'
 
-export const DUNCAN_NODES: DialogueNode[] = [
+export const SORREL_NODES: DialogueNode[] = [
   {
     id: 'duncan_root',
     speaker: 'Kit Sorrel',

@@ -21,7 +21,7 @@ export const ACT2_NODES: DialogueNode[] = [
       'nobody has asked them to be anything but diggers.',
     choices: [
       { id: 'voss_a1', text: 'Then make them something else.', nextId: 'voss_teach',
-        effect: { setFlags: { 'recruited.voss': true } } },
+        effect: { setFlags: { 'recruited.rook': true } } },
       { id: 'voss_a2', text: 'Every hand drilling is a hand not earning.',
         nextId: 'voss_cost' },
       { id: 'voss_a3', text: 'The Harkonnens have not come here.', nextId: 'voss_yet' },
@@ -45,7 +45,7 @@ export const ACT2_NODES: DialogueNode[] = [
       'the choice is real and you are already making it by not making it.',
     choices: [
       { id: 'voss_c1', text: 'Then I will make it deliberately.', nextId: 'voss_teach',
-        effect: { setFlags: { 'recruited.voss': true } } },
+        effect: { setFlags: { 'recruited.rook': true } } },
       { id: 'voss_c2', text: 'Later.', nextId: null },
     ],
   },
@@ -56,7 +56,7 @@ export const ACT2_NODES: DialogueNode[] = [
       'No. They have been busy elsewhere and you have been useful to them ' +
       'quiet. Both of those things expire.',
     choices: [{ id: 'voss_y1', text: 'Say what you need.', nextId: 'voss_teach',
-      effect: { setFlags: { 'recruited.voss': true } } }],
+      effect: { setFlags: { 'recruited.rook': true } } }],
   },
   {
     id: 'voss_drilling_root',

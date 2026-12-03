@@ -9,49 +9,49 @@ import type { Character } from '../game-engine/dialogue/types'
 
 export const INITIAL_CHARACTERS: Character[] = [
   {
-    id: 'duke_armand',
+    id: 'aurel',
     name: 'Lord Aurel Orrin',
     role: 'Your father, and the Emperor’s reluctant tenant',
     locationId: 'arrakeen',
     recruited: true,
   },
   {
-    id: 'vell',
+    id: 'brannock',
     name: 'Castellan Brannock',
     role: 'Steward of the household ledger',
     locationId: 'arrakeen',
     recruited: true,
   },
   {
-    id: 'corvin',
+    id: 'venn',
     name: 'Auditor Sable Venn',
     role: 'The Emperor’s envoy, and his patience made flesh',
     locationId: 'arrakeen',
     recruited: false,
   },
   {
-    id: 'shadir',
+    id: 'harrow',
     name: 'Harrow',
     role: 'Leader of the clan at The Tern\'s Keel',
     locationId: 'red_wall_sietch',
     recruited: false,
   },
   {
-    id: 'ysane',
+    id: 'isra',
     name: 'Isra',
     role: 'Desert scout who knows the routes maps forget',
     locationId: 'sietch_tabr',
     recruited: false,
   },
   {
-    id: 'sova',
+    id: 'wenna',
     name: 'Old Wenna',
     role: 'Keeper of the sietch’s older knowledge',
     locationId: 'sietch_tabr',
     recruited: false,
   },
   {
-    id: 'pell',
+    id: 'joss',
     name: 'Joss',
     role: 'Young prospector, more confident than accurate',
     locationId: 'hagg',
@@ -59,21 +59,21 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   // --- Act 2 arrivals ------------------------------------------------------
   {
-    id: 'voss',
+    id: 'rook',
     name: 'Tamsin Rook',
     role: 'Sent to make soldiers of your spice crews',
     locationId: 'arrakeen',
     recruited: false,
   },
   {
-    id: 'vast',
+    id: 'marr',
     name: 'Surveyor Elio Marr',
     role: 'Planetologist, and inconveniently patient',
     locationId: 'hagg',
     recruited: false,
   },
   {
-    id: 'maren',
+    id: 'odile',
     name: 'Odile Orrin',
     role: 'Your older sister, and captain of the house guard',
     locationId: 'arrakeen',
@@ -81,21 +81,21 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   // --- Act 3-4 antagonists -------------------------------------------------
   {
-    id: 'varn',
+    id: 'gorse',
     name: 'Gorse Malvane',
     role: 'Malvane field commander, and proud of the work',
     locationId: 'carthag',
     recruited: false,
   },
   {
-    id: 'baron',
+    id: 'hesper',
     name: 'Lady Hesper Malvane',
     role: 'Holds Arrakis the way a hand holds a bird',
     locationId: 'carthag',
     recruited: false,
   },
   {
-    id: 'meko',
+    id: 'varga',
     name: 'Pell Varga',
     role: 'Smuggler, and the only honest price on Arrakis',
     locationId: 'tsimpo',
@@ -108,21 +108,21 @@ export const INITIAL_CHARACTERS: Character[] = [
   // the systems added since — worms, ecology, the deep desert — a voice each,
   // so a mechanic can be taught by someone rather than by a tooltip.
   {
-    id: 'sabiha',
+    id: 'nima',
     name: 'Nima',
     role: 'Reads the sand, and will tell you what it says for a price',
     locationId: 'cielago_depression',
     recruited: false,
   },
   {
-    id: 'orrin',
+    id: 'ober',
     name: 'Ober',
     role: 'Has ridden makers, and would rather not discuss it',
     locationId: 'cielago_depression',
     recruited: false,
   },
   {
-    id: 'krail',
+    id: 'dunmore',
     name: 'Overseer Dunmore',
     role: 'Runs the Pale Cistern crews, and counts the dead as wastage',
     locationId: 'imperial_basin',
@@ -143,7 +143,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     recruited: false,
   },
   {
-    id: 'hallock',
+    id: 'brask',
     name: 'Sergeant Brask',
     role: 'Malvane garrison, and tired enough to be bought',
     locationId: 'carthag',
@@ -153,7 +153,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   // so he stands at Sixth Bell rather than in the palace, and is the bridge
   // between the two halves of the cast.
   {
-    id: 'duncan',
+    id: 'sorrel',
     name: 'Kit Sorrel',
     role: 'Swordmaster, and the first of you the Fremen trusted',
     locationId: 'wind_pass',

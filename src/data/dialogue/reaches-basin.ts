@@ -36,7 +36,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
       { id: 'kra_w1', text: 'It says something about you.', nextId: null,
         effect: { influenceDelta: -1 } },
       { id: 'kra_w2', text: 'It says something about the Emperor.', nextId: null,
-        effect: { setFlags: { 'krail.softened': true } } },
+        effect: { setFlags: { 'dunmore.softened': true } } },
     ],
   },
   {
@@ -148,7 +148,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
       'and when it is not. That is worth more than the wall.',
     choices: [
       { id: 'hal_p1', text: 'Done.', nextId: null,
-        effect: { setFlags: { 'bought.hallock': true }, influenceDelta: 3 } },
+        effect: { setFlags: { 'bought.brask': true }, influenceDelta: 3 } },
       { id: 'hal_p2', text: 'I have no water to spare.', nextId: null },
     ],
   },
