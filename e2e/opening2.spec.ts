@@ -51,11 +51,11 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
 
   // Loyalty 55 (data/sietches.ts) + this reply's +5 = 60, exactly
   // PLEDGE_THRESHOLD — the pledge control is enabled with no gift needed.
-  await expect(page.locator('text=Loyalty 60 / need 60')).toBeVisible()
+  await expect(page.locator('text=Trust 60 / need 60')).toBeVisible()
   await expect(page.locator('text=Pledges 0/2')).toBeVisible()
-  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })
+  const pledgeBtn = page.getByRole('button', { name: /Pledge the clan of The Tern's Keel/ })
   await expect(pledgeBtn).toBeEnabled()
-  await clickButton(page, 'Pledge the Fremen', false) // opens the confirm step
+  await clickButton(page, 'Pledge the clan', false) // opens the confirm step
 
   await expect(page.locator('text=/one crew/')).toBeVisible() // "not an unlabelled ownership button"
   await clickButton(page, 'Pledge')

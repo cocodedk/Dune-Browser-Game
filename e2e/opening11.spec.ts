@@ -126,5 +126,5 @@ test('Not yet dismisses the card and leaves the command-column route intact', as
 
   // The panel path is untouched — the same proof opening4's dismissal test
   // makes for coach marks.
-  await expect(page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })).toBeEnabled()
+  await expect(page.getByRole('button', { name: /Pledge the clan of The Tern's Keel/ })).toBeEnabled()
 })

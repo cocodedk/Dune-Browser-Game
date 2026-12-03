@@ -44,23 +44,23 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.player?.().inDialogue)).toBe(false)
 
   // Tabr seeds at loyalty 45 (data/sietches.ts) — visible before any gift.
-  await expect(page.locator('text=Loyalty 45 / need 60')).toBeVisible()
+  await expect(page.locator('text=Trust 45 / need 60')).toBeVisible()
 
   // Recovery row (a): "Attempts pledge below 60 loyalty | Control disabled
   // with current/required loyalty and at least one valid recovery route."
   // Current/required is the line just asserted; the control and its route
   // are asserted here, before either gift is spent.
-  await expect(page.getByRole('button', { name: /Pledge the Fremen of Saint Ebba/ })).toBeDisabled()
-  await expect(page.locator('text=/offer a gift, to raise loyalty/')).toBeVisible()
+  await expect(page.getByRole('button', { name: /Pledge the clan of Saint Ebba/ })).toBeDisabled()
+  await expect(page.locator('text=/offer a gift, to raise their trust/')).toBeVisible()
 
   // Gift twice via GiftPanel (clickButton pattern) — +8 loyalty each time.
-  await clickButton(page, 'Gift spice (20)')
-  await expect(page.locator('text=Loyalty 53 / need 60')).toBeVisible()
-  await clickButton(page, 'Gift spice (20)')
-  await expect(page.locator('text=Loyalty 61 / need 60')).toBeVisible() // >= 60: pledge now legal
+  await clickButton(page, 'Gift saltglass (20)')
+  await expect(page.locator('text=Trust 53 / need 60')).toBeVisible()
+  await clickButton(page, 'Gift saltglass (20)')
+  await expect(page.locator('text=Trust 61 / need 60')).toBeVisible() // >= 60: pledge now legal
 
   // Pledge Tabr — second crew.
-  await clickButton(page, 'Pledge the Fremen', false)
+  await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
   await expect(page.locator('text=Saint Ebba').first()).toBeVisible() // CrewCard's home village name
 

@@ -134,7 +134,7 @@ export async function reachFirstCrew(page: Page): Promise<void> {
   await chooseReply(page, /fair exchange/i) // the transaction branch
   await chooseReply(page, /Agreed/i)
 
-  await clickButton(page, 'Pledge the Fremen', false) // opens the confirm step
+  await clickButton(page, 'Pledge the clan', false) // opens the confirm step
   await clickButton(page, 'Pledge')
 
   await clickButton(page, 'Red Wall Pan', false) // the recommended field

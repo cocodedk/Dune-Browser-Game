@@ -57,7 +57,7 @@ test('keyboard-only traversal reaches every required opening control with no mou
 
   // Pledge confirm: reach the button via Tab, then confirm via the modal's
   // own global Enter binding.
-  await tabToButtonAndActivate(page, /Pledge the Fremen/)
+  await tabToButtonAndActivate(page, /Pledge the clan/)
   await page.locator('text=/one crew/').waitFor({ state: 'visible' })
   await page.keyboard.press('Enter')
 

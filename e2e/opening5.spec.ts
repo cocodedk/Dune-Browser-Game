@@ -42,8 +42,8 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // current/required loyalty readout, must still be visible and enabled —
   // discoverability never depended on the mark.
   await expect(page.locator('text=Pledge here')).toHaveCount(0)
-  await expect(page.locator('text=Loyalty 60 / need 60')).toBeVisible()
-  const pledgeBtn = page.getByRole('button', { name: /Pledge the Fremen of The Tern's Keel/ })
+  await expect(page.locator('text=Trust 60 / need 60')).toBeVisible()
+  const pledgeBtn = page.getByRole('button', { name: /Pledge the clan of The Tern's Keel/ })
   await expect(pledgeBtn).toBeEnabled()
 
   // The centre-screen decision card (src/ui/ActionPrompt.tsx) is guidance
@@ -54,7 +54,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.getByRole('button', { name: "Pledge The Tern's Keel", exact: true }))
     .toHaveCount(0)
 
-  await clickButton(page, 'Pledge the Fremen', false)
+  await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
 
   // Same absence proof one step later: an idle crew now exists with a
@@ -77,11 +77,11 @@ test('with guidance disabled from the start, every step stays discoverable and t
   // predicate only checks that a matching button EXISTS, not that it is
   // enabled — clicking through too fast can catch it mid-threshold, still
   // disabled, and produce a native no-op click.
-  await clickButton(page, 'Gift spice (20)')
-  await expect(page.locator('text=Loyalty 53 / need 60')).toBeVisible()
-  await clickButton(page, 'Gift spice (20)')
-  await expect(page.locator('text=Loyalty 61 / need 60')).toBeVisible()
-  await clickButton(page, 'Pledge the Fremen', false)
+  await clickButton(page, 'Gift saltglass (20)')
+  await expect(page.locator('text=Trust 53 / need 60')).toBeVisible()
+  await clickButton(page, 'Gift saltglass (20)')
+  await expect(page.locator('text=Trust 61 / need 60')).toBeVisible()
+  await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
   await clickButton(page, 'Tabr Shallows', false, 1)
   await clickButton(page, 'Issue order')
