@@ -6,7 +6,7 @@
 
 import { CanvasTexture, LinearFilter, SRGBColorSpace, Color } from 'three'
 import type { LocationKind } from '../../../types'
-import { dioramaFor } from './locationDefs'
+import { dioramaFor } from '../../../scene/location/locationDefs'
 
 export const FRAME_WIDTH = 1600
 export const FRAME_HEIGHT = 1000

@@ -11,9 +11,9 @@
 
 import type { PerspectiveCamera, Scene } from 'three'
 import type { WorldState } from '../../../types'
-import type { Hotspot } from './locationDefs'
+import type { Hotspot } from '../../../scene/location/locationDefs'
 import { INITIAL_CHARACTERS } from '../../../data/characters'
-import { hotspotsFor } from './locationDefs'
+import { hotspotsFor } from '../../../scene/location/locationDefs'
 import { createSietchSet } from './SietchSet'
 import type { SietchSet } from './SietchSet'
 

@@ -17,7 +17,7 @@ import {
   PerspectiveCamera, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture,
   LinearFilter, SRGBColorSpace,
 } from 'three'
-import type { Hotspot } from './locationDefs'
+import type { Hotspot } from '../../../scene/location/locationDefs'
 import { createHotspotLayer } from './HotspotLayer'
 import type { HotspotLayer } from './HotspotLayer'
 import { frustumSizeAt } from './sietchRig'

@@ -1,4 +1,4 @@
-// src/game-render/modes/location/hotspotPick.ts
+// src/scene/location/hotspotPick.ts
 // PURE hit test for the clickable spots in a location.
 //
 // Two things here are easy to get wrong and are therefore pinned by tests.

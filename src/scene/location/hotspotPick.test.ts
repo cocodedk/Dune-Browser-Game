@@ -1,4 +1,4 @@
-// src/game-render/modes/location/hotspotPick.test.ts
+// src/scene/location/hotspotPick.test.ts
 
 import { describe, it, expect } from 'vitest'
 import { pickHotspot, DEFAULT_RADIUS } from './hotspotPick'

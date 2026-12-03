@@ -58,7 +58,7 @@ are eventually reachable through the single prospecting path, but 05's rule at l
 205 ("at least two reachable reveal paths unless it is an explicitly optional secret")
 is unmet for all 13 — one path exists, not two.
 
-**Visual identity note:** `src/game-render/modes/location/locationDefs.ts:23-54`
+**Visual identity note:** `src/scene/location/locationDefs.ts:23-54`
 defines exactly 6 `DioramaDef` entries, one per `LocationKind`, not one per location.
 19 locations share 6 palettes; only the 11 `kind: 'sietch'` locations additionally
 receive the real 3D set (`src/game-render/modes/location/sietchGate.ts:79-90` mounts
