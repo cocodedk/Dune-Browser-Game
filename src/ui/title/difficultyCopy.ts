@@ -7,7 +7,7 @@
 // Of DifficultyConfig's six multipliers, only two are reachable from the
 // production campaign day loop today: `playerSpiceMultiplier` scales crew
 // harvest yield (game-engine/economy/harvestRun.ts) and `quotaMultiplier`
-// scales the Emperor's tribute demand (game-engine/economy/settlementRun.ts
+// scales the Company's tithe demand (game-engine/economy/settlementRun.ts
 // and GameState.ts's seeded initial quota — so this is literally true from
 // day one: Q1 is 68 on Easy, 90 on Normal, 117 on Hard —
 // createQuotaState rounds 90 * quotaMultiplier).
@@ -36,9 +36,9 @@ export interface DifficultySummary {
 const LABELS: Record<Difficulty, string> = { easy: 'Easy', normal: 'Normal', hard: 'Hard' }
 
 const SENTENCES: Record<Difficulty, string> = {
-  easy: 'Crew harvest income runs higher and the Emperor asks for less — more room to recover from a mistake.',
-  normal: "Crew harvest income and the Emperor's tribute run at their intended rates — the balance the campaign is designed around.",
-  hard: 'Crew harvest income runs lower and the Emperor asks for more — the margin for error is thin from day one.',
+  easy: 'Rake crews cut more saltglass and the Company asks a smaller tithe. You have more room to recover from a mistake.',
+  normal: "Rake crews cut saltglass and the Company sets its tithe at the intended rates. The campaign is balanced around this.",
+  hard: 'Rake crews cut less saltglass and the Company asks a larger tithe. The margin for error is thin from day one.',
 }
 
 export function difficultySummary(id: Difficulty): DifficultySummary {
@@ -52,8 +52,8 @@ export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'normal', 'hard'
 /** Field-label pairs for the details expander's raw multiplier table, in a
  * fixed, readable order rather than `Object.entries`'s declaration order. */
 export const MULTIPLIER_LABELS: readonly (readonly [keyof DifficultyConfig, string])[] = [
-  ['playerSpiceMultiplier', 'crew harvest income'],
-  ['quotaMultiplier', "Emperor's tribute demand"],
+  ['playerSpiceMultiplier', 'rake crew saltglass yield'],
+  ['quotaMultiplier', "Company's tithe demand"],
   ['aiAggressionMultiplier', 'raid strength (not reachable in the opening)'],
   ['aiActionChanceMultiplier', 'AI action frequency (unused today)'],
   ['unrestMultiplier', 'territory unrest (unused today)'],

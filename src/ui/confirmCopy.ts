@@ -30,18 +30,18 @@ export interface ConfirmCopy {
 
 export function pledgeConfirmCopy(villageName: string): ConfirmCopy {
   return {
-    title: `Pledge the Fremen of ${villageName}`,
+    title: `Pledge the clan of ${villageName}`,
     lines: [
-      'A pledge grants you responsibility for one crew raised from their ' +
-        'people — their orders, their welfare, and their harvest become yours to answer for.',
+      'A pledge makes you responsible for one crew: a rake crew raised from ' +
+        'their people. Their orders, their welfare and the glass they cut become yours to answer for.',
     ],
     confirmLabel: 'Pledge',
   }
 }
 
-/** CrewCard's own order label, e.g. `harvest Red Wall Pan`. */
+/** CrewCard's own order label, e.g. `cut glass at Red Wall Pan`. */
 export function harvestOrderLabel(fieldName: string): string {
-  return `harvest ${fieldName}`
+  return `cut glass at ${fieldName}`
 }
 
 /** CrewCard's own projected-yield phrasing, e.g. `3.1–8.4/day`. */

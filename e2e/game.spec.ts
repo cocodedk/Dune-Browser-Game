@@ -184,7 +184,7 @@ test('a production pick action emits a logged event', async ({ page }) => {
 // implemented as auto-open-once (runtime/openingBriefing.ts), so a fresh
 // campaign's first-load state legitimately HAS a dialogue open. Fixed
 // faithfully by asserting the new true state rather than the old one.
-test('briefing dialogue is visible immediately after entering a new campaign, naming Duke Leto', async ({ page }) => {
+test('briefing dialogue is visible immediately after entering a new campaign, naming Lord Aurel', async ({ page }) => {
   await enterGame(page)
 
   await expect(page.locator('text=Lord Aurel Orrin').first()).toBeVisible()

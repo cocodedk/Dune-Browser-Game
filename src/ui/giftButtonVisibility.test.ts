@@ -37,11 +37,11 @@ function baseState(overrides: Partial<GiftButtonState> = {}): GiftButtonState {
 }
 
 describe('giftButtonVisible', () => {
-  it('is visible at an affordable, allowed Fremen sietch', () => {
+  it('is visible at an affordable, allowed clan wreck', () => {
     expect(giftButtonVisible(baseState())).toBe(true)
   })
 
-  it('stays visible on an already-pledged sietch — loyalty maintenance', () => {
+  it('stays visible on an already-pledged wreck — loyalty maintenance', () => {
     expect(giftButtonVisible(baseState({ sietch: baseSietch({ pledgedToPlayer: true }) }))).toBe(true)
   })
 
@@ -49,7 +49,7 @@ describe('giftButtonVisible', () => {
     expect(giftButtonVisible(baseState({ playerIsHere: false }))).toBe(false)
   })
 
-  it('hides at a non-Fremen village', () => {
+  it('hides at a place with no wreck clan', () => {
     expect(giftButtonVisible(baseState({ villageOwner: 'harkonnen' }))).toBe(false)
   })
 
@@ -57,7 +57,7 @@ describe('giftButtonVisible', () => {
     expect(giftButtonVisible(baseState({ sietch: null }))).toBe(false)
   })
 
-  it('hides when spice is short of GIFT_SPICE_COST', () => {
+  it('hides when saltglass is short of GIFT_SPICE_COST', () => {
     expect(giftButtonVisible(baseState({ playerSpice: GIFT_SPICE_COST - 1 }))).toBe(false)
   })
 

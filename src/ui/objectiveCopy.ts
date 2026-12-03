@@ -21,39 +21,39 @@ export interface ObjectiveCopy {
 
 export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
   'act1.receive_briefing': {
-    title: 'Hear the Duke’s briefing',
-    why: 'The Emperor’s tribute is due, and House Atreides needs Fremen ' +
-      'crews to meet it. Duke Leto explains the demand before anything else.',
+    title: 'Hear Lord Aurel’s briefing',
+    why: 'The Company’s tithe is due, and House Orrin needs rake crews from ' +
+      'the wreck clans to meet it. Lord Aurel explains the demand first.',
   },
   'act1.read_ledger': {
-    title: 'Read the tribute ledger',
-    why: 'Thufir keeps the numbers: what is owed, what is in stock, and ' +
-      'what a crew-less house can and cannot cover before the deadline.',
+    title: 'Read the tithe ledger',
+    why: 'Castellan Brannock keeps the numbers: what is owed, what is in ' +
+      'stock, and what a house with no crew can cover before the deadline.',
   },
   'act1.travel_red_wall': {
     title: "Travel to The Tern's Keel",
     substeps: ['Reachable on foot from Port Lumen, by way of The Morrow'],
-    why: 'Meeting quota needs a working crew, and every crew starts with a ' +
-      'sietch that trusts you enough to pledge one.',
+    why: 'Meeting the tithe needs a working rake crew. Every crew comes from ' +
+      'a wreck clan that trusts you enough to pledge one.',
   },
   'act1.earn_trust': {
-    title: 'Earn Stilgar’s trust',
+    title: 'Earn Harrow’s trust',
     substeps: ['Loyalty must reach 60 before a pledge is offered'],
-    why: 'A pledge is a Fremen sietch putting its own people under your ' +
-      'orders — it is not given for a stranger’s asking.',
+    why: 'A pledge is a wreck clan putting its own people under your ' +
+      'orders. A clan does not give one to a stranger who simply asks.',
   },
   'act1.order_first_harvest': {
-    title: 'Put your first crew to work',
+    title: 'Put your first rake crew to work',
     // 03 "Recovery and refusal behavior": "Waits with no crew order |
     // ...objective points to the idle crew without automatically assigning
     // it" — named explicitly rather than a generic "assign them", so the
     // objective line itself is the pointer this recovery row calls for.
-    substeps: ['Your new crew stands idle until you assign a field'],
-    why: 'A pledge alone earns nothing — spice only moves once a crew ' +
-      'is actually working a field.',
+    substeps: ['Your new crew stands idle until you assign a glass field'],
+    why: 'A pledge alone earns nothing. Saltglass only comes in once a ' +
+      'crew is cutting a glass field.',
   },
   'act1.prepare_q1': {
-    title: 'Prepare to meet the first tribute',
+    title: 'Prepare to meet the first tithe',
     // 03 "Beat 5": "presents two valid plans rather than one forced
     // instruction" — reserve (keep the one crew working) and invest (a
     // second pledge at Tabr). Neither is scripted as correct; both are
@@ -63,18 +63,18 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
       'Reserve: keep the field worked, spend nothing further',
       'Invest: visit Saint Ebba, build trust, and gain a second crew',
     ],
-    why: 'Q1 is due on day 12. Falling short costs patience, not the run ' +
-      '— but only if the ledger is watched before the deadline arrives.',
+    why: 'The first tithe is due on day 12. Falling short costs the ' +
+      'Company’s patience, not the game, if you watch the ledger before then.',
   },
   'opening.complete': {
     title: 'Opening complete',
-    why: 'The first tribute is settled. Act 1 continues from here.',
+    why: 'The first tithe is paid. Act 1 continues from here.',
   },
 }
 
 /** Friendly labels for the panel-key half of ObjectiveTargetHint. */
 export const PANEL_LABELS: Record<string, string> = {
-  'quota-ledger': 'Tribute Ledger',
+  'quota-ledger': 'Tithe Ledger',
   'crew-panel': 'Crew',
 }
 
@@ -91,4 +91,4 @@ export const PANEL_LABELS: Record<string, string> = {
  * by omission).
  */
 export const POST_OPENING_PLACEHOLDER =
-  'Act 1 continues: strengthen your position before the next tribute.'
+  'Act 1 continues: strengthen your position before the next tithe.'
