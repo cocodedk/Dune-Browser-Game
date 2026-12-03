@@ -10,10 +10,10 @@
 // them pass on their own. It does not replace EventLog — the log remains the
 // scrollback for anything missed.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { EventBus } from '../EventBus'
 import { palette } from './theme'
-import { CENTER_FRAME_WIDTH_CSS, CENTER_LAYER, useOpenBoxBottom } from './CenterFrame'
+import { CENTER_FRAME_MARGIN_PX, CENTER_FRAME_WIDTH_CSS, CENTER_LAYER, useOpenBoxBottom } from './CenterFrame'
 import { BAND_CLEARANCE_PX, TOAST_TOP_CSS } from './centreBand'
 import { toastDurationMs, MAX_VISIBLE } from './toastPolicy'
 import type { GameEvent } from '../types'
@@ -31,6 +31,13 @@ const FADE_MS = 320
 export default function EventToasts() {
   const [toasts, setToasts] = useState<Toast[]>([])
   const boxBottom = useOpenBoxBottom()
+  const layerRef = useRef<HTMLDivElement>(null)
+  const [layerHeight, setLayerHeight] = useState(0)
+
+  // The column's own height, so a tall box cannot push it off the screen.
+  useLayoutEffect(() => {
+    setLayerHeight(layerRef.current?.offsetHeight ?? 0)
+  }, [toasts])
 
   useEffect(() => {
     // Timers are tracked so unmount cancels them; a setState after unmount is
@@ -66,8 +73,14 @@ export default function EventToasts() {
 
   if (toasts.length === 0) return null
 
+  // Under the open box, but never past the screen's bottom: on a box too
+  // tall for the column below it, the column rides up over the box's foot.
+  const top = boxBottom === null
+    ? TOAST_TOP_CSS
+    : Math.min(boxBottom + BAND_CLEARANCE_PX, window.innerHeight - layerHeight - CENTER_FRAME_MARGIN_PX)
+
   return (
-    <div style={{ ...styles.layer, top: boxBottom === null ? TOAST_TOP_CSS : boxBottom + BAND_CLEARANCE_PX }} aria-live="polite">
+    <div ref={layerRef} style={{ ...styles.layer, top }} aria-live="polite">
       {toasts.map(t => (
         <div key={t.id} data-message="" style={{ ...styles.toast, opacity: t.leaving ? 0 : 1 }}>
           {t.message}

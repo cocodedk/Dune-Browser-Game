@@ -33,5 +33,9 @@ test('during the arrival dialogue a travel message does not overlap the box', as
   const [box] = await edges(page, '[data-center-frame]')
   const messages = await edges(page, '[data-message]')
   expect(messages.length).toBeGreaterThan(0)
-  for (const m of messages) expect(m.top).toBeGreaterThanOrEqual(box.bottom)
+  const viewportHeight = await page.evaluate(() => window.innerHeight)
+  for (const m of messages) {
+    expect(m.top).toBeGreaterThanOrEqual(box.bottom)
+    expect(m.bottom).toBeLessThanOrEqual(viewportHeight)
+  }
 })
