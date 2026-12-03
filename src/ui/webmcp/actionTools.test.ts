@@ -62,6 +62,9 @@ describe('WebMCP action tools', () => {
     expect(speak({ personId: person.id })).toEqual(OK)
     expect(emit).toHaveBeenCalledWith('player:speak_to', { characterId: person.id })
     expect(speak({ personId: 5 })).toEqual({ ok: false, reason: 'No such person is known to you.' })
+    const here = world.villages.find(v => v.id === world.player.location)!
+    here.owner = 'player'
+    expect(speak({})).toEqual({ ok: false, reason: `You are at ${here.name} — your territory.` })
     world.player.state = 'traveling'
     expect(speak(undefined)).toEqual({ ok: false, reason: UNDER_WAY })
     expect(emit).toHaveBeenCalledTimes(2)

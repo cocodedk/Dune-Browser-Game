@@ -2,7 +2,8 @@
 // Declares the game page's WebMCP read and action tools (document.modelContext), so an
 // agent in the visitor's browser can read the map, the location and the
 // conversation without scraping the canvas. Silent where the API is missing.
-// Reads the live world and the scene mode only; never changes either.
+// The read tools never change the world; the action tools (actionTools.ts)
+// change it only through the commands the buttons send.
 
 import { EventBus } from '../../EventBus'
 import { world } from '../../game-engine/GameState'

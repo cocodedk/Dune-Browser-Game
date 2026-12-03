@@ -74,6 +74,8 @@ export function speak(input: unknown): ActionAnswer {
   if (field(input, 'personId') === undefined) {
     const action = decideVisit(world, world.player.location)
     if (action.kind === 'none') return refused(visitRefusalMessage(action.reason))
+    // In the player's own territory Talk only says so; no conversation opens.
+    if (action.kind === 'event') return refused(action.message)
     EventBus.emit('player:talk', {})
     return OK
   }
@@ -117,7 +119,7 @@ function actionTool(name: string, description: string, properties: object, run: 
 export function actionToolDefs(): ToolDef[] {
   return [
     actionTool(ACTION_TOOL_NAMES.selectPlace,
-      'Picks a place on the map as a click would: travels there, or speaks to whoever is there if the player is already there.',
+      'Picks a place on the map as a click would: travels there, or, if the player is already there, does what a click there does (usually opens a conversation).',
       { placeId: str('A place id from map_places.') }, selectPlace),
     actionTool(ACTION_TOOL_NAMES.travel,
       'Starts the journey to a place, as the travel button does.',
