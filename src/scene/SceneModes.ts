@@ -1,11 +1,11 @@
-// src/game-render/core/SceneModes.ts
+// src/scene/SceneModes.ts
 // PURE scene-mode reducer. No three.js, no EventBus, no world access.
 //
 // This is the load-bearing seam of the render layer: the renderer does not
 // decide what to show, it obeys this function. Keeping it pure means mode
 // transitions are exhaustively unit-testable without a GL context.
 
-import type { SceneModeId } from '../../types'
+import type { SceneModeId } from '../types'
 
 export type EngineSignal =
   | { kind: 'travel_start' }

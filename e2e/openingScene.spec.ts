@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test'
-import { projectUrl } from './helpers'
 import { CAPTION_MS, OPENING_CAPTIONS, OPENING_SKIP_LABEL } from '../src/ui/opening/openingCopy'
 
 /** Less than one caption, so the first caption stays up between samples. */
@@ -8,7 +7,7 @@ const DRIFT_SAMPLE_MS = CAPTION_MS / 4
 // Saltglass S94: New Campaign plays the parallax opening before act 1, the
 // game is not mounted while it plays, and Skip enters the game.
 test('the opening shows after Start Campaign and Skip enters the game', async ({ page }) => {
-  await page.goto(projectUrl('/'))
+  await page.goto('/')
   await page.getByRole('button', { name: 'New Campaign' }).click()
   await page.getByRole('button', { name: 'Start Campaign' }).click()
 
@@ -24,7 +23,7 @@ test('the opening shows after Start Campaign and Skip enters the game', async ({
 
 test('the opening steps through every caption, then enters the game on its own', async ({ page }) => {
   await page.clock.install()
-  await page.goto(projectUrl('/'))
+  await page.goto('/')
   await page.getByRole('button', { name: 'New Campaign' }).click()
   await page.getByRole('button', { name: 'Start Campaign' }).click()
 
@@ -50,7 +49,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
   test(`with reducedMotion '${reducedMotion}' the layers ${reducedMotion === 'reduce' ? 'stay still' : 'drift'}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion })
     await page.clock.install()
-    await page.goto(projectUrl('/'))
+    await page.goto('/')
     await page.getByRole('button', { name: 'New Campaign' }).click()
     await page.getByRole('button', { name: 'Start Campaign' }).click()
     await expect(page.getByText(OPENING_CAPTIONS[0])).toBeVisible()

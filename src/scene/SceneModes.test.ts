@@ -1,7 +1,7 @@
-// src/game-render/core/SceneModes.test.ts
+// src/scene/SceneModes.test.ts
 
 import { describe, it, expect } from 'vitest'
-import type { SceneModeId } from '../../types'
+import type { SceneModeId } from '../types'
 import { nextMode } from './SceneModes'
 import type { EngineSignal } from './SceneModes'
 

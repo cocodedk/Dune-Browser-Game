@@ -11,7 +11,6 @@
 // supplies the 3D-only extras (inspect, lights, renderInfo).
 
 import type { SceneModeId, Difficulty } from '../../types'
-import type { InspectedLight } from '../../game-render/core/inspectLights'
 
 /** One object in the live scene, with where it actually lands on screen. */
 export interface InspectedObject {
@@ -28,6 +27,25 @@ export interface InspectedObject {
   screenRadius: number | null
 }
 
+/** One light in the live scene (game-render/core/inspectLights.ts fills it). */
+export interface InspectedLight {
+  type: string
+  intensity: number
+  /** Hex colour, as the renderer holds it. */
+  color: string
+  position: { x: number; y: number; z: number }
+  /** Unit direction from the light's target toward the light. */
+  direction: { x: number; y: number; z: number }
+  /**
+   * Angle between this light and the camera's own view direction, in degrees.
+   *
+   * The single most useful number here for a body lit from orbit: 0 means the
+   * light sits directly behind the viewer and the whole visible disc is lit,
+   * 90 puts the terminator across the middle of it, 180 is a fully dark face.
+   */
+  angleFromCameraDegrees: number
+}
+
 /** One item the 2D map drew, in canvas pixels. */
 export interface DrawnItem {
   id: string
@@ -42,7 +60,7 @@ export interface DebugHandle {
   /** Supplied by a host that renders: draw calls in 3D, sprites drawn in 2D. */
   renderInfo?: { calls: number; triangles: number } | { sprites: number }
   pick(id: string): void
-  /** Populated by ThreeContainer; audio state for diagnosis. */
+  /** Populated by debugSources.ts; audio state for diagnosis. */
   audio?: () => Record<string, unknown>
   /**
    * Supplied by a 3D host (wireDebugHandle.ts). Walks the live scene and reports where every
@@ -59,48 +77,48 @@ export interface DebugHandle {
    */
   lights?: () => InspectedLight[]
   /**
-   * Populated by ThreeContainer. Scrubs the engine clock, so the whole day
+   * Populated by debugSources.ts. Scrubs the engine clock, so the whole day
    * cycle can be inspected without waiting a minute per rotation.
    */
   setTime?: (seconds: number) => void
   /**
-   * Populated by ThreeContainer. Forces every region's vegetation, so the
+   * Populated by debugSources.ts. Forces every region's vegetation, so the
    * long ecology game can be inspected without playing sixty game-days for
    * each check.
    */
   setVegetation?: (value: number) => void
-  /** Populated by ThreeContainer. Live worm sightings, for driver scripts. */
+  /** Populated by debugSources.ts. Live worm sightings, for driver scripts. */
   worms?: () => { fieldId: string; atTime: number }[]
   /**
-   * Populated by ThreeContainer. Stages a worm attack on a field.
+   * Populated by debugSources.ts. Stages a worm attack on a field.
    *
    * Worms only take crews working a *harvester*, which has to be bought from
    * the smugglers first — so reaching a real attack takes a long game, and
    * checking that the sign draws should not.
    */
   signWorm?: (fieldId: string) => void
-  /** Populated by ThreeContainer. Reveals every deep-desert site at once. */
+  /** Populated by debugSources.ts. Reveals every deep-desert site at once. */
   revealSites?: () => void
   /**
-   * Populated by ThreeContainer. Puts the player at a location outright.
+   * Populated by debugSources.ts. Puts the player at a location outright.
    *
    * Travel range is deliberately tight early on, so reaching the far side of
    * the map to check that somebody is standing there takes most of a game.
    */
   teleport?: (villageId: string) => void
   /**
-   * Populated by ThreeContainer. Issues a harvester to every crew.
+   * Populated by debugSources.ts. Issues a harvester to every crew.
    *
    * Buying one takes an act's worth of spice, and checking that the machine
    * draws on the sand should not.
    */
   giveHarvester?: () => void
-  /** Populated by ThreeContainer. Issues any equipment kind to every crew. */
+  /** Populated by debugSources.ts. Issues any equipment kind to every crew. */
   giveEquipment?: (kind: string) => void
-  /** Populated by ThreeContainer. Ends the run with a chosen ending. */
+  /** Populated by debugSources.ts. Ends the run with a chosen ending. */
   endRun?: (ending: string) => void
   /**
-   * Populated by ThreeContainer. A small snapshot of engine state, so a
+   * Populated by debugSources.ts. A small snapshot of engine state, so a
    * driver script can tell "the click did nothing" from "the engine refused"
    * without reading the DOM.
    */

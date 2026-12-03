@@ -14,8 +14,7 @@
 // them. Net text on screen is unchanged.
 //
 // Scene-centred, not viewport-centred: the command column owns the right
-// edge and ThreeContainer.tsx already shifts the camera's optical centre by
-// half of it, so `width: calc(100% - COMMAND_COLUMN_WIDTH)` is what makes
+// edge, so `width: calc(100% - COMMAND_COLUMN_WIDTH)` is what makes
 // this land on the part of the screen he is watching. Same geometry
 // EventToasts.tsx uses; the vertical budget that keeps the two from
 // overlapping is centreBand.ts's, not a literal here.

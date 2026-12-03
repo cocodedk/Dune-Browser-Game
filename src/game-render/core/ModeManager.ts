@@ -9,8 +9,8 @@
 import type { Scene, Camera, Ray } from 'three'
 import type { SceneModeId, WorldState } from '../../types'
 import { EventBus } from '../../EventBus'
-import { nextMode } from './SceneModes'
-import type { EngineSignal } from './SceneModes'
+import { nextMode } from '../../scene/SceneModes'
+import type { EngineSignal } from '../../scene/SceneModes'
 
 export interface SceneMode {
   readonly id: SceneModeId

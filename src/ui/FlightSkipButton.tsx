@@ -1,11 +1,10 @@
 // src/ui/FlightSkipButton.tsx
 // The visible Skip control 03-opening-experience.md Beat 3 requires
 // alongside Escape ("after that, Escape and a visible Skip control are
-// legal"). Plain React with no access to the renderer's `modes` handle, so
-// it only emits a bus event — ui/sceneInput.ts owns the actual skip and
-// applies the same canSkipFlight() gate Escape uses, from the SAME
-// closure, so the two paths cannot disagree about when three seconds have
-// passed.
+// legal"). Plain React with no access to the scene mode, so it only
+// emits a bus event — ui/map2d/input2d.ts owns the actual skip and applies
+// the same canSkipFlight() gate Escape uses, so the two paths cannot
+// disagree about when three seconds have passed.
 
 import { useEffect, useState } from 'react'
 import { useGameStore } from './store'
