@@ -68,7 +68,7 @@ const styles = {
     zIndex: 200, // above SettlementModal (150) — a confirm step is never itself interrupted
   },
   box: {
-    border: `1px solid ${palette.gold}`,
+    border: `1px solid ${palette.amberGlass}`,
     borderRadius: 6,
     maxWidth: 360,
     width: '90%',

@@ -85,7 +85,7 @@ export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState):
     ctx.fillStyle = SPOT_FILL
     ctx.fill()
     ctx.lineWidth = RING_PX
-    ctx.strokeStyle = palette.gold
+    ctx.strokeStyle = palette.amberGlass
     ctx.stroke()
     ctx.fillStyle = palette.text
     ctx.fillText(spot.label, p.x, p.y + HOTSPOT_RADIUS_PX + LABEL_GAP_PX)

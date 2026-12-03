@@ -3,7 +3,7 @@
 // well clear of the repository cap once the portrait-slot and close-guard
 // logic landed. No behavior here — inline style objects only.
 
-import { COMMAND_COLUMN_WIDTH } from './theme'
+import { COMMAND_COLUMN_WIDTH, palette } from './theme'
 
 export const styles = {
   overlay: {
@@ -29,12 +29,12 @@ export const styles = {
   box: {
     position: 'relative' as const,
     background: '#12100a',
-    border: '1px solid #d4a017',
+    border: `1px solid ${palette.amberGlass}`,
     borderRadius: 8,
     padding: 24,
     maxWidth: 640,
     width: '100%',
-    boxShadow: '0 0 40px rgba(212,160,23,0.2)',
+    boxShadow: `0 0 40px ${palette.amberGlass}33`,
   },
   closeBtn: {
     position: 'absolute' as const,
@@ -56,7 +56,7 @@ export const styles = {
   portrait: {
     width: 64,
     height: 64,
-    border: '2px solid #d4a017',
+    border: `2px solid ${palette.amberGlass}`,
     borderRadius: 4,
     display: 'flex',
     alignItems: 'center',
@@ -72,7 +72,7 @@ export const styles = {
     flexDirection: 'column' as const,
   },
   speaker: {
-    color: '#d4a017',
+    color: palette.amberGlass,
     fontWeight: 'bold' as const,
     marginBottom: 4,
     fontSize: 14,
@@ -89,7 +89,7 @@ export const styles = {
   choices: { display: 'flex', flexDirection: 'column' as const, gap: 8 },
   choiceBtn: {
     background: 'transparent',
-    color: '#d4a017',
+    color: palette.amberGlass,
     border: '1px solid #3d2b10',
     borderRadius: 4,
     padding: '10px 16px',

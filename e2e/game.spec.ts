@@ -82,10 +82,10 @@ test('speed buttons change active state on click', async ({ page }) => {
   const speed5x = page.getByRole('button', { name: '5×' })
 
   await speed2x.click()
-  await expect(speed2x).toHaveCSS('background-color', 'rgb(212, 160, 23)')
+  await expect(speed2x).toHaveCSS('background-color', 'rgb(232, 165, 58)')
 
   await speed5x.click()
-  await expect(speed5x).toHaveCSS('background-color', 'rgb(212, 160, 23)')
+  await expect(speed5x).toHaveCSS('background-color', 'rgb(232, 165, 58)')
 })
 
 // ---------------------------------------------------------------------------

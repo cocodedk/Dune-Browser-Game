@@ -104,7 +104,7 @@ const styles = {
   info: { display: 'flex', flexDirection: 'column' as const },
   itemName: { color: palette.text, fontSize: 12 },
   desc: typo.note,
-  buyBtn: { ...button.base, color: palette.text, borderColor: palette.gold, padding: '4px 10px' },
+  buyBtn: { ...button.base, color: palette.text, borderColor: palette.amberGlass, padding: '4px 10px' },
   btnDisabled: button.disabled,
   issueBlock: { marginTop: space.sm, paddingTop: space.sm, borderTop: `1px solid ${palette.lineSoft}` },
   issueRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },

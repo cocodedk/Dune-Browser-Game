@@ -29,18 +29,18 @@ function Corner({ rotate, size = 14 }: { rotate: number; size?: number }) {
       <path
         d="M0.5 5.5 L0.5 0.5 L5.5 0.5"
         fill="none"
-        stroke={palette.gold}
+        stroke={palette.amberGlass}
         strokeWidth="1.2"
         opacity="0.75"
       />
       <path
         d="M3 0.5 L3 3 L0.5 3"
         fill="none"
-        stroke={palette.gold}
+        stroke={palette.amberGlass}
         strokeWidth="0.9"
         opacity="0.45"
       />
-      <circle cx="5.6" cy="5.6" r="0.9" fill={palette.gold} opacity="0.55" />
+      <circle cx="5.6" cy="5.6" r="0.9" fill={palette.amberGlass} opacity="0.55" />
     </svg>
   )
 }

@@ -20,7 +20,7 @@ function PatiencePips({ value }: { value: number }) {
         <span
           key={i}
           style={{
-            color: i < value ? palette.gold : palette.lineSoft,
+            color: i < value ? palette.amberGlass : palette.lineSoft,
             fontSize: 13,
           }}
         >

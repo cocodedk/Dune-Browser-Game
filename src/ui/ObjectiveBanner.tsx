@@ -50,7 +50,7 @@ function flashPanel(key: string): void {
   if (!el) return
   const prevOutline = el.style.outline
   const prevShadow = el.style.boxShadow
-  el.style.outline = `2px solid ${palette.gold}`
+  el.style.outline = `2px solid ${palette.amberGlass}`
   el.style.boxShadow = '0 0 0 4px rgba(212,160,23,0.35)'
   window.setTimeout(() => {
     el.style.outline = prevOutline
@@ -153,7 +153,7 @@ const styles = {
     overflow: 'hidden' as const,
     textAlign: 'center' as const,
   },
-  title: { color: palette.gold, fontSize: 16, fontWeight: 600 as const, lineHeight: 1.25, textShadow: HALO },
+  title: { color: palette.amberGlass, fontSize: 16, fontWeight: 600 as const, lineHeight: 1.25, textShadow: HALO },
   substep: { color: palette.textDim, fontSize: 12, lineHeight: 1.3, textShadow: HALO },
   progress: {
     color: palette.text, fontSize: 12,
