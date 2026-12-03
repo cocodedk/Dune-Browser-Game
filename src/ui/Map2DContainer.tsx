@@ -19,8 +19,9 @@ export default function Map2DContainer() {
   const modeRef = useRef<SceneModeId>(INITIAL_MODE_2D.current)
   const applyRef = useRef<(signal: EngineSignal) => void>(() => {})
 
-  // WebMCP read tools; first, so they hear the lifecycle's first scene:mode.
-  useEffect(() => registerWebMcpTools(), [])
+  // WebMCP tools; first, so they hear the lifecycle's first scene:mode.
+  // Depart reads applyRef when called, as the lifecycle fills it after this.
+  useEffect(() => registerWebMcpTools(signal => applyRef.current(signal)), [])
   useGameLifecycle(canvasRef, modeRef, applyRef)
 
   useEffect(() => {

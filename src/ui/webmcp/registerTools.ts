@@ -10,8 +10,10 @@ import { world } from '../../game-engine/GameState'
 import { currentNode } from '../../game-engine/DialogueSystem'
 import { INITIAL_MODE_2D } from '../map2d/modeState'
 import type { SceneModeId } from '../../types'
-import { TOOL_NAMES, describePage, listHotspots, listOptions, listPlaces } from './tools'
+import type { EngineSignal } from '../../game-render/core/SceneModes'
+import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces } from './tools'
 import { actionToolDefs } from './actionTools'
+import { openingToolDefs } from './openingTools'
 
 export interface ToolDef {
   name: string
@@ -35,8 +37,9 @@ function readTool(name: string, description: string, answer: () => unknown): Too
 /**
  * Registers every tool; the returned function withdraws them. A no-op where
  * the page has no document.modelContext (nearly every visitor today).
+ * `apply` steps the 2D scene mode, as the Depart spot does.
  */
-export function registerWebMcpTools(): () => void {
+export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () => void {
   const registry = (globalThis.document as { modelContext?: ModelContext } | undefined)?.modelContext
   if (!registry) return () => {}
 
@@ -47,7 +50,7 @@ export function registerWebMcpTools(): () => void {
 
   const defs = [
     readTool(TOOL_NAMES.describe,
-      'Says what the game page shows: the scene mode, where the player is, whether they are travelling, and the tool names.',
+      'Says what the game page shows: the scene mode, where the player is, whether they are travelling, the decision waiting on the player (the tribute, a pledge or a first harvest, with the ids to act on it), and the tool names.',
       () => describePage(world, mode)),
     readTool(TOOL_NAMES.places,
       'Lists the discovered places on the map with id, name, kind and whether the player is there, plus how many are still undiscovered.',
@@ -58,7 +61,11 @@ export function registerWebMcpTools(): () => void {
     readTool(TOOL_NAMES.options,
       'In conversation mode, gives the speaker, their line and the replies the player can pick; in any other mode answers available false.',
       () => listOptions(currentNode(), mode)),
+    readTool(TOOL_NAMES.people,
+      'Lists the people at the place where the player stands, with the id speak takes and their name; empty while travelling.',
+      () => listPeople(world)),
     ...actionToolDefs(),
+    ...openingToolDefs({ mode: () => mode, apply }),
   ]
   for (const def of defs) {
     // One refusal must not stop the rest, and must never reach the page.

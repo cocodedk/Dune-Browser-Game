@@ -30,30 +30,40 @@ import { fieldDisplayName } from '../troops/fieldDisplayName'
 export type AssignCrewCode = 'assigned'
 export type AssignCrewRefusal = 'unknown-crew' | 'crew-destroyed' | 'too-far' | AssignRefusal
 
-export function runAssignCrewCommand(
-  groupId: string,
-  task: TroopTask,
-  targetId: string | null,
-): CommandOutcome<AssignCrewCode, AssignCrewRefusal> {
-  const index = world.troopGroups.findIndex(g => g.id === groupId)
-  if (index < 0) return fail('unknown-crew')
-
-  const group = world.troopGroups[index]
+/**
+ * The command's whole refusal chain, read-only: null when the order would be
+ * accepted. Exported so a caller can say why before it sends the command.
+ */
+export function checkAssignCrew(groupId: string, task: TroopTask, targetId: string | null): AssignCrewRefusal | null {
+  const group = world.troopGroups.find(g => g.id === groupId)
+  if (!group) return 'unknown-crew'
   // Defensive: applyCasualty (troops/casualty.ts) dissolves any crew that
   // reaches size 0 and removes it from world.troopGroups, so this branch is
   // not reachable through production casualty writers today — kept as the
   // belt-and-suspenders guard 02's "A destroyed crew cannot remain
   // selectable" calls for, in case a future writer ever leaves one behind.
-  if (group.size <= 0) return fail('crew-destroyed')
+  if (group.size <= 0) return 'crew-destroyed'
 
-  if (!canOrderCrewRemotely(groupId)) return fail('too-far')
+  if (!canOrderCrewRemotely(groupId)) return 'too-far'
 
   const target = targetId ? world.spiceFields.find(f => f.id === targetId) : undefined
   const hasThopter = carriedKinds(groupId).includes('thopter')
 
   const check = checkAssign({ group, task, target, hasThopter })
-  if (!check.ok) return fail(check.reason)
+  return check.ok ? null : check.reason
+}
 
+export function runAssignCrewCommand(
+  groupId: string,
+  task: TroopTask,
+  targetId: string | null,
+): CommandOutcome<AssignCrewCode, AssignCrewRefusal> {
+  const refusal = checkAssignCrew(groupId, task, targetId)
+  if (refusal) return fail(refusal)
+
+  const index = world.troopGroups.findIndex(g => g.id === groupId)
+  const group = world.troopGroups[index]
+  const target = targetId ? world.spiceFields.find(f => f.id === targetId) : undefined
   world.troopGroups[index] = applyAssign(group, task, targetId)
 
   // Blind-play finding C5: the raw field id used to leak straight into
