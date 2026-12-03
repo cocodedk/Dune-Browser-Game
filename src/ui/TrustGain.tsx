@@ -12,7 +12,8 @@ import { palette } from './theme'
 interface Props { placeId: string; value: number }
 
 export default function TrustGain({ placeId, value }: Props) {
-  const world = useGameStore(s => s.world)
+  // Not a `s => s.world` selector: world is mutated in place, so that never re-renders.
+  const { world } = useGameStore()
   const last = useRef<TrustReading | null>(null)
   const [gain, setGain] = useState(0)
 

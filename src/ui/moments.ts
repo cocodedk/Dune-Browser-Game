@@ -24,7 +24,8 @@ export const MOMENT_BANNER: Readonly<Record<MomentKind, string>> = {
 
 export interface MomentSnapshot {
   world: WorldState
-  pledged: number
+  /** Ids of the wrecks pledged to the player. */
+  pledged: ReadonlySet<string>
   /** Latched: once seen for this world, it stays true. */
   delivered: boolean
   paidInFull: number
@@ -42,7 +43,7 @@ function snapshot(world: WorldState, prev: MomentSnapshot | null): MomentSnapsho
   const paid = world.flags[PAID_IN_FULL_FLAG]
   return {
     world,
-    pledged: world.wrecks.filter(w => w.pledgedToPlayer).length,
+    pledged: new Set(world.wrecks.filter(w => w.pledgedToPlayer).map(w => w.villageId)),
     delivered: (prev?.world === world && prev.delivered) || hasDelivered(world),
     paidInFull: typeof paid === 'number' ? paid : 0,
   }
@@ -56,7 +57,8 @@ export function advanceMoments(
   const next = snapshot(world, prev)
   if (!prev || prev.world !== world) return { snapshot: next, moments: [] }
   const moments: MomentKind[] = []
-  if (next.pledged > prev.pledged) moments.push('pledge')
+  // Per wreck, not a count: a release in the same update must not hide a pledge.
+  if ([...next.pledged].some(id => !prev.pledged.has(id))) moments.push('pledge')
   if (next.delivered && !prev.delivered) moments.push('delivery')
   if (next.paidInFull > prev.paidInFull) moments.push('tithe')
   return { snapshot: next, moments }

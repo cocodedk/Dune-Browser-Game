@@ -23,6 +23,15 @@ describe('moments', () => {
     expect(step(first.snapshot, world).moments).toEqual([])
   })
 
+  it('fires pledge when one wreck is released as another pledges', () => {
+    const world = createInitialState()
+    world.wrecks[0].pledgedToPlayer = true
+    const base = step(null, world).snapshot
+    world.wrecks[0].pledgedToPlayer = false
+    world.wrecks[1].pledgedToPlayer = true
+    expect(step(base, world).moments).toEqual(['pledge'])
+  })
+
   it('fires tithe only when the paid-in-full count rises', () => {
     const world = createInitialState()
     let snap = step(null, world).snapshot

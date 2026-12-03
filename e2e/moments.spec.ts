@@ -24,6 +24,7 @@ test('paying the tithe in full shows a centred banner that clears itself', async
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), TITHE_DUE_TIME)
   await expect(page.getByRole('button', { name: 'Settle' })).toBeVisible()
   await expect(page.locator('[data-moment="tithe"]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Pay in full \(/ }), 'canary: one crew covers the Q1 tithe').toBeVisible()
   await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
 
