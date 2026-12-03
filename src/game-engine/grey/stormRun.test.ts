@@ -6,6 +6,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { world, setWorld, createInitialState } from '../GameState'
 import { runHarvestDay } from '../economy/harvestRun'
 import { BURIAL_CASUALTY_FRACTION } from '../troops/harvest'
+import { GLASS_DROP_X, UNPLACED_POSITION, underStorm } from './stormEffects'
+import { STORM_SPEED } from './storms'
+import { DAY_SECONDS } from '../TimeSystem'
 import { createCampaignRunner } from '../sim/runner'
 import { walkOpeningBriefing, walkToFirstCrew } from '../sim/reserveLine'
 import { FIRST_DEADLINE_DAY } from '../quota/quota'
@@ -18,9 +21,11 @@ vi.mock('../../EventBus', () => ({
 const CREW_SIZE = 30
 const SEEDS = 60
 const OPENING_CREW = 'group_terns_keel'
+const OPENING_FIELD = 'field_terns_keel_pan'
+const FIELD_DAY = 9
 
 /** One crew harvesting a field that a storm passes over today. */
-function stormOverCrew(kinds: EquipmentKind[]): void {
+function stormOverCrew(kinds: EquipmentKind[], position = { x: 60, y: 250 }): void {
   const state = createInitialState()
   state.troopGroups = [{
     id: 'g1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba', size: CREW_SIZE,
@@ -28,8 +33,8 @@ function stormOverCrew(kinds: EquipmentKind[]): void {
     task: 'harvest', taskTargetId: 'field_1', changeoverDaysLeft: 0,
   }]
   state.spiceFields = [{
-    id: 'field_1', regionId: 'saint_ebba', position: { x: 60, y: 250 },
-    discovered: true, density: 60, capacity: 1000, remaining: 1000,
+    id: 'field_1', regionId: 'saint_ebba',
+    position, discovered: true, density: 60, capacity: 1000, remaining: 1000,
   }]
   state.equipment = kinds.map((kind, i) => ({ id: `eq${i}`, kind, locationId: null, groupId: 'g1', condition: 100 }))
   state.storms = [{ id: 'storm_1', x: 0, y: 250, heading: 0 }]
@@ -51,6 +56,22 @@ describe('a storm over a harvesting crew', () => {
     expect(world.troopGroups[0]).toMatchObject({ size: CREW_SIZE, task: 'harvest' })
   })
 
+  it('cannot reach a crew on a field with no place on the map', () => {
+    stormOverCrew(['harvester'], { ...UNPLACED_POSITION })
+    world.storms = [{ id: 'storm_1', x: 0, y: 0, heading: 0 }]
+    runHarvestDay()
+    expect(world.troopGroups[0]).toMatchObject({ size: CREW_SIZE, task: 'harvest' })
+  })
+
+  it('leaves a new field, born today, when a storm crosses the middle of the map', () => {
+    stormOverCrew([])
+    world.storms = [{ id: 'storm_1', x: GLASS_DROP_X - STORM_SPEED / 2, y: 250, heading: 0 }]
+    world.time = FIELD_DAY * DAY_SECONDS
+    runHarvestDay()
+    expect(world.spiceFields).toHaveLength(2)
+    expect(world.spiceFields[1]).toMatchObject({ bornDay: FIELD_DAY, position: { x: GLASS_DROP_X, y: 250 } })
+  })
+
   it('leaves a hand crew whole and working', () => {
     stormOverCrew([])
     runHarvestDay()
@@ -60,14 +81,20 @@ describe('a storm over a harvesting crew', () => {
 
 describe('the opening crew across many seeds', () => {
   it('is still whole and harvesting on the first tithe day', () => {
+    let stormDays = 0
     for (let seed = 1; seed <= SEEDS; seed++) {
       const rc = createCampaignRunner(seed, 'normal')
       walkOpeningBriefing(rc)
       walkToFirstCrew(rc)
       const start = rc.visibleState().crews.find(c => c.id === OPENING_CREW)
-      rc.advanceToDay(FIRST_DEADLINE_DAY)
+      const fieldAt = world.spiceFields.find(f => f.id === OPENING_FIELD)!.position
+      for (let day = (world.lastProcessedDay ?? 0) + 1; day <= FIRST_DEADLINE_DAY; day++) {
+        if (underStorm(world.storms, fieldAt)) stormDays += 1
+        rc.advanceToDay(day)
+      }
       const crew = rc.visibleState().crews.find(c => c.id === OPENING_CREW)
       expect(crew, `seed ${seed}`).toMatchObject({ size: start?.size, task: 'harvest' })
     }
+    expect(stormDays).toBeGreaterThan(0) // storms did pass the crew's field: the proof is not vacuous
   })
 })

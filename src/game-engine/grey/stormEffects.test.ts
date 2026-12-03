@@ -6,7 +6,7 @@ import { findChance, FIELD_FIND_SHARE } from '../troops/prospect'
 import { resolveBurial, BURIAL_CASUALTY_FRACTION } from '../troops/harvest'
 import { advanceStorm, STORM_RADIUS, STORM_SPAWN_CHANCE, STORM_SPEED, type Storm } from './storms'
 import {
-  underStorm, glassDrop, stormFieldStrength, stormFieldsDay,
+  underStorm, hasMapPlace, UNPLACED_POSITION, glassDrop, stormFieldStrength, stormFieldsDay,
   GLASS_DROP_X, STORM_FIELD_DAYS, STORM_FIELD_DENSITY, FIELD_CAPACITY_PER_DENSITY,
 } from './stormEffects'
 
@@ -25,6 +25,11 @@ describe('underStorm', () => {
 
   it('misses a point just beyond the storm radius from the path', () => {
     expect(underStorm([DUE_EAST], { x: STORM_SPEED / 2, y: 250 + STORM_RADIUS + 1 })).toBe(false)
+  })
+
+  it('tells a field with no place on the map from a placed one', () => {
+    expect(hasMapPlace(UNPLACED_POSITION)).toBe(false)
+    expect(hasMapPlace({ x: 90, y: 300 })).toBe(true)
   })
 
   it('misses everything on a calm map', () => {

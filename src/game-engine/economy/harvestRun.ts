@@ -15,7 +15,7 @@ import { applyCasualty } from '../troops/casualty'
 import { carriedKinds } from './carried'
 import { currentDay } from '../TimeSystem'
 import { fieldDisplayName } from '../troops/fieldDisplayName'
-import { STORM_FIELD_DAYS, stormFieldsDay, underStorm } from '../grey/stormEffects'
+import { STORM_FIELD_DAYS, hasMapPlace, stormFieldsDay, underStorm } from '../grey/stormEffects'
 
 /**
  * Run one day of harvesting for every assigned crew.
@@ -55,7 +55,8 @@ export function runHarvestDay(): void {
     // (grey/stormEffects.ts decides the overlap, troops/harvest.ts the outcome).
     const hasHarvester = kinds.includes('harvester') || kinds.includes('heavy_harvester')
     const hasThopter = kinds.includes('thopter') || kinds.includes('lr_thopter')
-    const burial = resolveBurial(hasHarvester, hasThopter, underStorm(world.storms, field.position))
+    const hit = hasMapPlace(field.position) && underStorm(world.storms, field.position)
+    const burial = resolveBurial(hasHarvester, hasThopter, hit)
 
     if (burial.hit) {
       if (burial.casualtyFraction > 0) {
@@ -65,7 +66,8 @@ export function runHarvestDay(): void {
         world.equipment = result.equipment
         world.sietches = result.sietches
 
-        pushEvent('attack', `A Grey storm buried your crew at ${fieldDisplayName(field.id)}. ${lost} lost. The rest wait for new orders.`)
+        const lostText = `A Grey storm buried your crew at ${fieldDisplayName(field.id)}. ${lost} lost.`
+        pushEvent('attack', result.outcome === 'shrunk' ? `${lostText} The rest wait for new orders.` : lostText)
 
         // A crew that has just dug itself out does not carry on working that
         // field — but only the surviving, still-standalone crew: a dissolved

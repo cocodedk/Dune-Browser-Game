@@ -29,6 +29,17 @@ export const STORM_FIELD_DENSITY = 67
 /** Capacity per point of density, as every authored field (data/spiceFields.ts). */
 export const FIELD_CAPACITY_PER_DENSITY = 8
 
+/**
+ * Where a field with no place on the map sits: prospecting finds are stored
+ * here today (economy/prospectRun.ts). No storm can reach such a field.
+ */
+export const UNPLACED_POSITION: Readonly<Point> = { x: 0, y: 0 }
+
+/** True when a field has a real place on the map that a storm can reach. */
+export function hasMapPlace(point: Point): boolean {
+  return point.x !== UNPLACED_POSITION.x || point.y !== UNPLACED_POSITION.y
+}
+
 /** A storm leaves its glass where its path crosses the middle of the map. */
 export const GLASS_DROP_X = SOURCE_WIDTH / 2
 
