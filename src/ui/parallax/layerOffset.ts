@@ -1,6 +1,6 @@
 // src/ui/parallax/layerOffset.ts
 // How far a parallax layer has drifted at a moment: nearer layers drift
-// faster, and the offset wraps every tile so the layer repeats seamlessly.
+// faster, and the offset wraps every repeat, so the drift never jumps.
 
 /** Drift speed of the nearest layer (depth 1), in pixels per second. */
 export const NEAR_LAYER_SPEED_PX_PER_S = 40

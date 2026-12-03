@@ -9,28 +9,28 @@ import type { SpriteId } from '../sprites/spriteIds'
 import { LAYER_SPAN_PX, layerOffset } from './layerOffset'
 
 const MS_PER_SECOND = 1000
-/** Sprite radius on the nearest layer; farther layers shrink with depth. */
-const NEAR_SPRITE_RADIUS_PX = 48
+/** Radius of every layer's sprites; depth sets speed only. */
+const SPRITE_RADIUS_PX = 48
 
 export interface ParallaxLayer {
   sprite: SpriteId
   /** 0 is the horizon (still), 1 the nearest layer (fastest). */
   depth: number
-  /** Height of the layer's sprites, as a fraction of the canvas height. */
+  /** Vertical centre of the layer's sprites, as a fraction of the canvas height. */
   y: number
 }
 
 function drawLayer(ctx: CanvasRenderingContext2D, layer: ParallaxLayer, seconds: number): void {
   const { width, height } = ctx.canvas
   const offset = layerOffset(layer.depth, seconds)
-  const radius = NEAR_SPRITE_RADIUS_PX * layer.depth
   const y = layer.y * height
-  // One extra tile on each side, so no gap opens at either edge.
+  // One extra repeat past each edge, so a sprite never pops in or out of view.
   for (let x = -offset - LAYER_SPAN_PX; x < width + LAYER_SPAN_PX; x += LAYER_SPAN_PX) {
-    drawSprite(ctx, layer.sprite, x, y, radius)
+    drawSprite(ctx, layer.sprite, x, y, SPRITE_RADIUS_PX)
   }
 }
 
+/** Pass a stable `layers` array: a new one restarts the drift from zero. */
 export default function ParallaxScene({ layers }: { layers: readonly ParallaxLayer[] }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
