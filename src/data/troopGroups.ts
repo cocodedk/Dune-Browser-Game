@@ -8,7 +8,7 @@ import type { TroopGroup } from '../game-engine/troops/types'
 export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
   {
     id: 'group_saint_ebba_1',
-    homeSietchId: 'saint_ebba',
+    homeWreckId: 'saint_ebba',
     locationId: 'saint_ebba',
     size: 30,
     // Deliberately green. Skill grows by doing, so the opening crew is slow
@@ -66,7 +66,7 @@ export function groupsForPledgedSietch(
 ): TroopGroup {
   return {
     id: `group_${sietchId}`,
-    homeSietchId: sietchId,
+    homeWreckId: sietchId,
     locationId: sietchId,
     size: Math.max(MIN_PLEDGE_CREW_SIZE, Math.round(population / 6)),
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },

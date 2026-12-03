@@ -29,7 +29,7 @@ export function buyEquipment(kind: EquipmentKind): void {
   // side of the planet was legal until this check existed.
   const here = world.villages.find(v => v.id === world.player.location)
   if (here?.kind !== 'smuggler_den') {
-    pushEvent('sietch_task_assigned', purchaseRefusalMessage('not-at-market'))
+    pushEvent('wreck_task_assigned', purchaseRefusalMessage('not-at-market'))
     return
   }
 
@@ -44,7 +44,7 @@ export function buyEquipment(kind: EquipmentKind): void {
   })
 
   if (!check.ok) {
-    pushEvent('sietch_task_assigned', purchaseRefusalMessage(check.reason))
+    pushEvent('wreck_task_assigned', purchaseRefusalMessage(check.reason))
     return
   }
 

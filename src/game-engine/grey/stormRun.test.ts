@@ -28,7 +28,7 @@ const FIELD_DAY = 9
 function stormOverCrew(kinds: EquipmentKind[], position = { x: 60, y: 250 }): void {
   const state = createInitialState()
   state.troopGroups = [{
-    id: 'g1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba', size: CREW_SIZE,
+    id: 'g1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba', size: CREW_SIZE,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'harvest', taskTargetId: 'field_1', changeoverDaysLeft: 0,
   }]

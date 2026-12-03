@@ -42,7 +42,7 @@ describe('opening-reserve-line: pledge Red Wall, harvest, keep the reserve, sett
     const state = createInitialState()
     state.flags[BRIEFING_COMPLETE_FLAG] = true // skip Beats 1-2's dialogue — playability.test.ts covers that leg
     state.player.location = 'terns_keel'
-    state.sietches = state.sietches.map(s =>
+    state.wrecks = state.wrecks.map(s =>
       s.villageId === 'terns_keel' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
     setWorld(state)
@@ -51,7 +51,7 @@ describe('opening-reserve-line: pledge Red Wall, harvest, keep the reserve, sett
     const startingSpice = world.player.spice // 60 — "keep the reserve": never spent on a gift
 
     expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
-    expect(pledgedCount(world.sietches)).toBe(1) // no second pledge — "less capacity"
+    expect(pledgedCount(world.wrecks)).toBe(1) // no second pledge — "less capacity"
 
     expect(runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan'))
       .toEqual({ ok: true, code: 'assigned' })
@@ -88,7 +88,7 @@ describe('opening-invest-line: pledge Red Wall, gift and pledge Tabr, both crews
     const state = createInitialState()
     state.flags[BRIEFING_COMPLETE_FLAG] = true
     state.player.location = 'terns_keel'
-    state.sietches = state.sietches.map(s =>
+    state.wrecks = state.wrecks.map(s =>
       s.villageId === 'terns_keel' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
     setWorld(state)
@@ -104,11 +104,11 @@ describe('opening-invest-line: pledge Red Wall, gift and pledge Tabr, both crews
     // "Both costs visible before Q1" — the engine-level half of that: the
     // gift's cost has already left player.spice by the time of the pledge.
     expect(world.player.spice).toBe(spiceBeforeGifts - 2 * GIFT_SPICE_COST)
-    const tabr = world.sietches.find(s => s.villageId === 'saint_ebba')!
+    const tabr = world.wrecks.find(s => s.villageId === 'saint_ebba')!
     expect(tabr.loyalty).toBeGreaterThanOrEqual(PLEDGE_THRESHOLD)
 
     expect(runPledgeCommand('saint_ebba')).toEqual({ ok: true, code: 'pledged' })
-    expect(pledgedCount(world.sietches)).toBe(2) // both crews
+    expect(pledgedCount(world.wrecks)).toBe(2) // both crews
     runAssignCrewCommand('group_saint_ebba', 'harvest', 'field_saint_ebba_shallows')
 
     for (let d = 0; d <= 12; d++) advanceToDay(d)

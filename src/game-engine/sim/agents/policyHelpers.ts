@@ -9,7 +9,7 @@
 import { checkPledge, GIFT_SPICE_COST, GIFT_PER_VISIT_CAP, UNPLEDGE_THRESHOLD, maxPledged } from '../../sietch/loyalty'
 import { defaultSettleAmount } from '../../quota/settlement'
 import { REGION_ADJACENCY } from '../../../data/regionAdjacency'
-import type { VisibleState, VisibleSietch, VisibleCrew } from '../visibleTypes'
+import type { VisibleState, VisibleWreck, VisibleCrew } from '../visibleTypes'
 import type { PendingSettlement } from '../../quota/quota'
 import type { AgentAction } from './types'
 
@@ -58,8 +58,8 @@ export function travelToward(view: VisibleState, target: string): AgentAction | 
 
 /** Fremen sietches only — the owner check PledgePanel/GiftPanel both gate
  * on (villageOwner !== 'clans' refuses either panel entirely). */
-export function fremenSietches(view: VisibleState): VisibleSietch[] {
-  return view.sietches.filter(s => s.owner === 'clans')
+export function fremenSietches(view: VisibleState): VisibleWreck[] {
+  return view.wrecks.filter(s => s.owner === 'clans')
 }
 
 /** Whether `villageId` may be pledged right now — checkPledge (loyalty.ts),
@@ -70,9 +70,9 @@ export function fremenSietches(view: VisibleState): VisibleSietch[] {
  * cannot see that (it has no location input), so this wraps it. */
 export function canPledgeNow(view: VisibleState, villageId: string): boolean {
   if (view.player.location !== villageId) return false
-  const s = view.sietches.find(x => x.villageId === villageId)
+  const s = view.wrecks.find(x => x.villageId === villageId)
   if (!s || s.owner !== 'clans') return false
-  const pledgedCount = view.sietches.filter(x => x.pledgedToPlayer).length
+  const pledgedCount = view.wrecks.filter(x => x.pledgedToPlayer).length
   const check = checkPledge(
     { loyalty: s.loyalty, pledged: s.pledgedToPlayer, lastVisitedDay: 0, giftedThisVisit: s.giftedThisVisit },
     view.player.charisma,
@@ -84,7 +84,7 @@ export function canPledgeNow(view: VisibleState, villageId: string): boolean {
 /** Whether a gift is both legal (present, capped) and affordable right now —
  * mirrors giftButtonVisibility.ts's own giftButtonVisible predicate. */
 export function canGiftNow(view: VisibleState, villageId: string): boolean {
-  const s = view.sietches.find(x => x.villageId === villageId)
+  const s = view.wrecks.find(x => x.villageId === villageId)
   if (!s || s.owner !== 'clans') return false
   if (view.player.location !== villageId) return false
   if (view.player.spice < GIFT_SPICE_COST) return false
@@ -96,8 +96,8 @@ export function canGiftNow(view: VisibleState, villageId: string): boolean {
  * read, capacity's own maintenance trigger. `margin` is the caller's own
  * policy threshold, not a rule constant (how "close" counts as "worth
  * acting on now" is a strategy choice, not an engine number). */
-export function threatenedPledges(view: VisibleState, margin: number): VisibleSietch[] {
-  return view.sietches.filter(
+export function threatenedPledges(view: VisibleState, margin: number): VisibleWreck[] {
+  return view.wrecks.filter(
     s => s.pledgedToPlayer && s.loyalty < UNPLEDGE_THRESHOLD + margin,
   )
 }
@@ -110,8 +110,8 @@ export function threatenedPledges(view: VisibleState, margin: number): VisibleSi
  * one, so ranking by raw loyalty alone would fixate a policy on a sietch it
  * can never act on. Shared by `capacity` and `reactive`, which both rank
  * expansion targets the same way. */
-export function bestPledgeTarget(view: VisibleState): VisibleSietch | null {
-  const candidates = view.sietches.filter(
+export function bestPledgeTarget(view: VisibleState): VisibleWreck | null {
+  const candidates = view.wrecks.filter(
     s => s.owner === 'clans' && !s.pledgedToPlayer && view.discoveredVillageIds.includes(s.villageId),
   )
   if (candidates.length === 0) return null
@@ -122,7 +122,7 @@ export function bestPledgeTarget(view: VisibleState): VisibleSietch | null {
  * sietches already pledged) — 0 means a further pledge attempt is a
  * guaranteed charisma-cap refusal. */
 export function pledgeCapacityLeft(view: VisibleState): number {
-  const pledgedCount = view.sietches.filter(s => s.pledgedToPlayer).length
+  const pledgedCount = view.wrecks.filter(s => s.pledgedToPlayer).length
   return Math.max(0, maxPledged(view.player.charisma) - pledgedCount)
 }
 

@@ -51,7 +51,7 @@ export function pledge(): ActionAnswer {
   const villageId = world.player.location
   const check = checkPledgeChain(villageId)
   if (!check.ok) return refused(pledgeChainRefusalMessage(check.reason))
-  EventBus.emit('player:pledge_sietch', { villageId })
+  EventBus.emit('player:pledge_wreck', { villageId })
   return OK
 }
 

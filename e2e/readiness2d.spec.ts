@@ -56,7 +56,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   const canvas = page.locator('#scene-container canvas')
   const box = await canvas.boundingBox()
   if (!box) throw new Error('2D canvas has no layout box')
-  const depart = hotspotsFor('sietch', true).find(s => s.id === LEAVE_SPOT)
+  const depart = hotspotsFor('wreck', true).find(s => s.id === LEAVE_SPOT)
   if (!depart) throw new Error('a sietch has no Depart spot')
   const p = hotspotToCanvas(depart, box.width, box.height)
   const tag = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, { x: box.x + p.x, y: box.y + p.y })

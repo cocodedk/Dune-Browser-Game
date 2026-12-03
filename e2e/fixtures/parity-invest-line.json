@@ -1,303 +1,303 @@
 {
   "seed": 31,
-  "entryParityHash": "59f9d2fb5845f3bb",
+  "entryParityHash": "45e26a4f86ddbcae",
   "phaseA": [
     {
       "kind": "command",
       "ref": 0,
-      "hash": "05dff08b9cf3323c",
-      "parityHash": "1e2c4580bf4c3aee"
+      "hash": "5511d11afaa65d0b",
+      "parityHash": "e00b073b04509651"
     },
     {
       "kind": "command",
       "ref": 1,
-      "hash": "66388e95193ae8b0",
-      "parityHash": "514893ddb01cce40"
+      "hash": "d737a9895525ba8f",
+      "parityHash": "10151f4cd18f7a3f"
     },
     {
       "kind": "command",
       "ref": 2,
-      "hash": "370a1aa14af04f1a",
-      "parityHash": "8e7a8f7f6291e976"
+      "hash": "7acadc3d0386f0fd",
+      "parityHash": "fe4f0eb1858b1989"
     },
     {
       "kind": "command",
       "ref": 3,
-      "hash": "1567a9b435b2a95f",
-      "parityHash": "9fdb4f76f52cc00d"
+      "hash": "2b4848bc791e0112",
+      "parityHash": "8cd25ca29fbd9634"
     },
     {
       "kind": "command",
       "ref": 4,
-      "hash": "aa8d4afd097762c5",
-      "parityHash": "e81549b2855dc3c7"
+      "hash": "89a9ba5e4dd49d9c",
+      "parityHash": "401733e5f7924eaa"
     },
     {
       "kind": "command",
       "ref": 5,
-      "hash": "edaa2dfc234c6c59",
-      "parityHash": "2e4e70c80b448fd3"
+      "hash": "ecf8f809d05b93a0",
+      "parityHash": "5d9380d0b4ad2d76"
     },
     {
       "kind": "command",
       "ref": 6,
-      "hash": "7cdea9be318952c4",
-      "parityHash": "08c993f43b4807c0"
+      "hash": "41120dfab520bec3",
+      "parityHash": "64dc5dd9201dc2bf"
     },
     {
       "kind": "command",
       "ref": 7,
-      "hash": "6dcbf962a14b231c",
-      "parityHash": "14ff1564e9925dc1"
+      "hash": "b1045c6afe7c6aeb",
+      "parityHash": "ddf3d0d57f885138"
     },
     {
       "kind": "arrival",
       "ref": 6,
-      "hash": "a53147bf0fa4a4c6",
-      "parityHash": "b1c3b1b4793ce6c9"
+      "hash": "f2fb65eea2ecc805",
+      "parityHash": "275d2d51d10cbe40"
     },
     {
       "kind": "command",
       "ref": 8,
-      "hash": "c1765772be8d88e5",
-      "parityHash": "6f611a17a9593427"
+      "hash": "ead951ae6e39713c",
+      "parityHash": "bdee537900772a8a"
     },
     {
       "kind": "arrival",
       "ref": 10,
-      "hash": "d2e568c150a222cd",
-      "parityHash": "df530a717dd78ff5"
+      "hash": "6929112e48e77fbc",
+      "parityHash": "1fecfde6f1071014"
     },
     {
       "kind": "command",
       "ref": 9,
-      "hash": "e25a08e52e15ebc9",
-      "parityHash": "6939bca2425e5589"
+      "hash": "1b26adad6d432a58",
+      "parityHash": "4d37bec38580d318"
     },
     {
       "kind": "command",
       "ref": 10,
-      "hash": "54d34a92b97cf373",
-      "parityHash": "aa9d5acfc8b1ee35"
+      "hash": "f046c00f09f7ef66",
+      "parityHash": "ea25e533e853fb54"
     },
     {
       "kind": "command",
       "ref": 11,
-      "hash": "360b9a818330c061",
-      "parityHash": "787fd4f8c154ace1"
+      "hash": "46d46f75af5d87e0",
+      "parityHash": "bfe527836ed4b5a4"
     },
     {
       "kind": "command",
       "ref": 12,
-      "hash": "1e32267d586add2a",
-      "parityHash": "83fe28481b8968e0"
+      "hash": "cabeb163a0cfcec7",
+      "parityHash": "5914957c2bf1a143"
     },
     {
       "kind": "command",
       "ref": 13,
-      "hash": "f15835bc8a43aff8",
-      "parityHash": "d064275e21a94a8f"
+      "hash": "8793724f3a4edd05",
+      "parityHash": "a2820fb16d26a3a4"
     },
     {
       "kind": "arrival",
       "ref": 14,
-      "hash": "1cc0c6eedb289395",
-      "parityHash": "80ffd42c3c27a1a8"
+      "hash": "d4320641f262ee34",
+      "parityHash": "41ab5c42a7a98dfb"
     },
     {
       "kind": "command",
       "ref": 14,
-      "hash": "2d3a598aaa27d6c1",
-      "parityHash": "6291411dda8c6924"
+      "hash": "e5a2aa46d9daf418",
+      "parityHash": "3181333342c26c1f"
     },
     {
       "kind": "command",
       "ref": 15,
-      "hash": "cb11ae3827af2521",
-      "parityHash": "a781017923d09f44"
+      "hash": "2cb462ceae01bb78",
+      "parityHash": "29f662ec7fbd20bf"
     },
     {
       "kind": "command",
       "ref": 16,
-      "hash": "a4643790e23f5773",
-      "parityHash": "310e7566bc12e0a2"
+      "hash": "a607591835de6cba",
+      "parityHash": "249e121aaeab6ccd"
     },
     {
       "kind": "command",
       "ref": 17,
-      "hash": "71e372dc88a45ddc",
-      "parityHash": "47c73d7191f40d3f"
+      "hash": "4747a5c103bc5055",
+      "parityHash": "f4ac7ff73b3b246c"
     },
     {
       "kind": "command",
       "ref": 18,
-      "hash": "8d6749bee61f684d",
-      "parityHash": "afb8e9c560b9c7d3"
+      "hash": "f342cb4e09a1fbb2",
+      "parityHash": "43b9559ac0e380a2"
     },
     {
       "kind": "command",
       "ref": 19,
-      "hash": "39de31df787bca64",
-      "parityHash": "ac0b8540ffa3dbf8"
+      "hash": "8bb077e3ecd74fdb",
+      "parityHash": "da4060f3dfb6c059"
     },
     {
       "kind": "command",
       "ref": 20,
-      "hash": "4d0755a6bf9968a8",
-      "parityHash": "23e05ecec47d3a64"
+      "hash": "16825fd1ddc082e7",
+      "parityHash": "1a40d9af8e938553"
     },
     {
       "kind": "day",
       "ref": 1,
-      "hash": "54c3e56b17b4672f",
-      "parityHash": "2dd77d69c16aab53"
+      "hash": "ea8dd5655baec178",
+      "parityHash": "622909fdaa16695c"
     },
     {
       "kind": "day",
       "ref": 2,
-      "hash": "f5b1864cb3073809",
-      "parityHash": "53c2051c31c8204b"
+      "hash": "166154caeef01312",
+      "parityHash": "e590effd4ffb51ec"
     },
     {
       "kind": "day",
       "ref": 3,
-      "hash": "52db06b8b9f25428",
-      "parityHash": "3fb6469703dc8258"
+      "hash": "818fd9fd240d0dc1",
+      "parityHash": "f99dd0200415359d"
     },
     {
       "kind": "day",
       "ref": 4,
-      "hash": "1294887e943ee6f0",
-      "parityHash": "102519e044fc74f1"
+      "hash": "17ae1f86b0dfc70d",
+      "parityHash": "a9f5d0ceb249ba6e"
     },
     {
       "kind": "day",
       "ref": 5,
-      "hash": "b7eb23d93d907262",
-      "parityHash": "5f1701f57bbf892c"
+      "hash": "d0de3245349bbc97",
+      "parityHash": "a48701f5d6188801"
     },
     {
       "kind": "day",
       "ref": 6,
-      "hash": "52eb921779757aa9",
-      "parityHash": "0f2407db73f630dc"
+      "hash": "8021ded7294d6c82",
+      "parityHash": "93f6a4b5b09484c1"
     },
     {
       "kind": "day",
       "ref": 7,
-      "hash": "be42d337e5be8014",
-      "parityHash": "74dcef1cd01083b3"
+      "hash": "58dabd78d377b7fd",
+      "parityHash": "d185b85bc3e62f9c"
     },
     {
       "kind": "day",
       "ref": 8,
-      "hash": "a95a9edeef8d0467",
-      "parityHash": "ee105bbe910d5586"
+      "hash": "9fd298e9580aa818",
+      "parityHash": "42bd84fe94d9dc47"
     },
     {
       "kind": "day",
       "ref": 9,
-      "hash": "0172f879a5e44672",
-      "parityHash": "7be4df43aaad1c00"
+      "hash": "f43db3043ce377e3",
+      "parityHash": "c03a33053a2eeb2d"
     },
     {
       "kind": "day",
       "ref": 10,
-      "hash": "58af311987e688ed",
-      "parityHash": "3f3cb2fd93743943"
+      "hash": "b4af3b72ad294bc8",
+      "parityHash": "d36cce3accadd056"
     },
     {
       "kind": "day",
       "ref": 11,
-      "hash": "ace8a761cd928df8",
-      "parityHash": "111cfbafcdf7ba55"
+      "hash": "9ccba65dda7b3aa5",
+      "parityHash": "538bcca5873e3352"
     },
     {
       "kind": "day",
       "ref": 12,
-      "hash": "06aaa4e838f0373a",
-      "parityHash": "2ea6ab7bc3c9c631"
+      "hash": "e3b08945126d3d83",
+      "parityHash": "5a2598d67ebd6966"
     }
   ],
-  "preReloadParityHash": "2ea6ab7bc3c9c631",
+  "preReloadParityHash": "5a2598d67ebd6966",
   "phaseB": [
     {
       "kind": "command",
       "ref": 21,
-      "hash": "176bf22778af0772",
-      "parityHash": "f3fb19e5c405db92"
+      "hash": "f8953680edbaa137",
+      "parityHash": "86429b554e99050f"
     },
     {
       "kind": "tick",
       "ref": 721,
-      "hash": "b54265586162d7f6",
-      "parityHash": "e4f43080c3e8df1d"
+      "hash": "d763b259833a2e1f",
+      "parityHash": "412ab10adb0a67e6"
     },
     {
       "kind": "command",
       "ref": 22,
-      "hash": "9adcdf6e8e925fbb",
-      "parityHash": "b483e0fdb58b3798"
+      "hash": "851f18387f7663f2",
+      "parityHash": "9fe880af240100fd"
     },
     {
       "kind": "command",
       "ref": 23,
-      "hash": "221defacf9250c53",
-      "parityHash": "5669b3e837a93c08"
+      "hash": "a47ce980e32fa0ee",
+      "parityHash": "f5d1dd02e0ae1f8d"
     },
     {
       "kind": "day",
       "ref": 13,
-      "hash": "25b050d5b5b0b8eb",
-      "parityHash": "7bca02356b5287ac"
+      "hash": "f7172fb6aa90a5a0",
+      "parityHash": "e0a35c9158b05eff"
     },
     {
       "kind": "day",
       "ref": 14,
-      "hash": "0ca2791af172472c",
-      "parityHash": "32fad50e4cccdf21"
+      "hash": "4619ca75b4f2519f",
+      "parityHash": "1446d00fdde015ae"
     },
     {
       "kind": "day",
       "ref": 15,
-      "hash": "6ce800b7ee60b0dc",
-      "parityHash": "68190264245e7afc"
+      "hash": "3ecdc9a134af2281",
+      "parityHash": "048f331705dfa1cf"
     },
     {
       "kind": "day",
       "ref": 16,
-      "hash": "f19cd7f42332f329",
-      "parityHash": "b109120eaa8a3f35"
+      "hash": "6924b1bdb1f64da0",
+      "parityHash": "db1c7b71eb8a97c6"
     },
     {
       "kind": "day",
       "ref": 17,
-      "hash": "5be7011b35d15811",
-      "parityHash": "dceef5cdac25f4b8"
+      "hash": "c3a75f9dd0e21962",
+      "parityHash": "657126147e575ac7"
     },
     {
       "kind": "day",
       "ref": 18,
-      "hash": "64c10d2161402fd5",
-      "parityHash": "1403ddaf1b86a23c"
+      "hash": "d2ee78c6fa439604",
+      "parityHash": "de39e7a70753a129"
     },
     {
       "kind": "day",
       "ref": 19,
-      "hash": "48629a4100276a9e",
-      "parityHash": "32759db3e5a7e91a"
+      "hash": "57805feb090355f3",
+      "parityHash": "feba1ce78ebe70d9"
     },
     {
       "kind": "day",
       "ref": 20,
-      "hash": "add2b47824dfba9d",
-      "parityHash": "cb67e4766192370e"
+      "hash": "cfc56f5286aea56a",
+      "parityHash": "8712e3568f7243ab"
     },
     {
       "kind": "command",
       "ref": 24,
-      "hash": "1e9747e222929f9e",
-      "parityHash": "ae1bb4d615a42e7f"
+      "hash": "1a4ff778d67a84f9",
+      "parityHash": "1ee710d0242341c4"
     }
   ],
   "trace": [
@@ -368,7 +368,7 @@
       }
     ],
     [
-      "player:pledge_sietch",
+      "player:pledge_wreck",
       {
         "villageId": "terns_keel"
       }
@@ -406,19 +406,19 @@
       }
     ],
     [
-      "player:gift_sietch",
+      "player:gift_wreck",
       {
         "villageId": "saint_ebba"
       }
     ],
     [
-      "player:gift_sietch",
+      "player:gift_wreck",
       {
         "villageId": "saint_ebba"
       }
     ],
     [
-      "player:pledge_sietch",
+      "player:pledge_wreck",
       {
         "villageId": "saint_ebba"
       }

@@ -53,7 +53,7 @@ describe('briefingPending: a fresh campaign advances nothing until the briefing 
     // vacuously true).
     const state = createInitialState(5)
     state.troopGroups = [{
-      id: 'group_saint_ebba_1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
+      id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
       size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
     }]

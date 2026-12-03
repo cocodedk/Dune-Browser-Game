@@ -1,20 +1,20 @@
 import type { VillageId } from '../../types'
 
-export interface SietchState {
+export interface WreckState {
   villageId: VillageId
   pledgedToPlayer: boolean
   fremenWorkers: number
 
   /**
    * docs/PRD/game-completion/02-runtime-consolidation.md "Sietches and
-   * loyalty": SietchState is now the sole authority for loyalty, morale,
+   * loyalty": WreckState is now the sole authority for loyalty, morale,
    * visit history and gift allowance — `Village`/`Location` keeps identity,
    * kind, discovery, owner and position only, and no longer answers for a
    * sietch's loyalty (see actRun.ts's averagePledgedSietchLoyalty and
    * VillagePanel.tsx's kind-gated LoyaltyBar).
    *
    * Optional, not required: several test fixtures across the codebase still
-   * construct SietchState object literals without these fields. (The three
+   * construct WreckState object literals without these fields. (The three
    * baseline characterization tests that originally motivated this —
    * spiceTripleCredit/sietchPayoutLoop/combatPledgePath, under baseline/ —
    * are gone: combatPledgePath was deleted in W2b, spiceTripleCredit and

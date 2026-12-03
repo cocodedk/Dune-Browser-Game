@@ -46,7 +46,7 @@ export function runRaidCheck(rng: RngService): void {
   }
   world.flags['raids.nextDay'] = day + interval
 
-  const pledged = world.sietches.filter(s => s.pledgedToPlayer)
+  const pledged = world.wrecks.filter(s => s.pledgedToPlayer)
   if (pledged.length === 0) return
 
   // Deterministic target choice: the raid falls on the least defended sietch,
@@ -92,18 +92,18 @@ export function runRaidCheck(rng: RngService): void {
   if (defenders.length > 0 && outcome.defenderLosses > 0) {
     const each = Math.floor(outcome.defenderLosses / defenders.length)
     for (const group of defenders) {
-      const result = applyCasualty(world.troopGroups, world.equipment, world.sietches, group.id, each)
+      const result = applyCasualty(world.troopGroups, world.equipment, world.wrecks, group.id, each)
       world.troopGroups = result.groups
       world.equipment = result.equipment
-      world.sietches = result.sietches
+      world.wrecks = result.wrecks
     }
   }
 
   if (outcome.attackerWins) {
-    const sietchIndex = world.sietches.findIndex(s => s.villageId === target.villageId)
+    const sietchIndex = world.wrecks.findIndex(s => s.villageId === target.villageId)
     if (sietchIndex >= 0) {
-      const sietch = world.sietches[sietchIndex]
-      world.sietches[sietchIndex] = { ...sietch, pledgedToPlayer: sietch.pledgedToPlayer }
+      const sietch = world.wrecks[sietchIndex]
+      world.wrecks[sietchIndex] = { ...sietch, pledgedToPlayer: sietch.pledgedToPlayer }
     }
     pushEvent('attack', `Malvane raiders break ${name}. ${outcome.defenderLosses} clansfolk fall.`)
   } else {

@@ -100,7 +100,7 @@ function wireParityDebug(debug: DebugHandle | null): void {
     // DebugHandle.ts types this bridge as plain [string, unknown] rather
     // than importing the full BusEvents union into the debug surface.
     // EventBus.emit(entry[0], entry[1]) still reaches the exact same
-    // listener CommandWiring.ts's static `EventBus.on('player:pledge_sietch',
+    // listener CommandWiring.ts's static `EventBus.on('player:pledge_wreck',
     // onPledge)` (etc.) registered — this is the production seam, not a
     // parallel one, only invoked here through a loosely-typed cast. Called
     // via `.call(EventBus, ...)`, not a bare extracted reference: emit is a

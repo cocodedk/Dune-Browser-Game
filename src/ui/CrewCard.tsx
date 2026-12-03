@@ -60,7 +60,7 @@ export default function CrewCard({ group, spiceFields, equipment, villages }: Pr
 
   const field = spiceFields.find(f => f.id === group.taskTargetId)
 
-  const home = villages.find(v => v.id === group.homeSietchId)
+  const home = villages.find(v => v.id === group.homeWreckId)
   const current = villages.find(v => v.id === group.locationId)
   const availableFields = spiceFields.filter(f => f.discovered && f.remaining > 0)
   const best = recommendedField(current?.position ?? { x: 0, y: 0 }, spiceFields)
@@ -92,11 +92,11 @@ export default function CrewCard({ group, spiceFields, equipment, villages }: Pr
   return (
     <div style={styles.crew}>
       <div style={styles.crewHead}>
-        <span style={styles.crewName}>{home?.name ?? group.homeSietchId}</span>
+        <span style={styles.crewName}>{home?.name ?? group.homeWreckId}</span>
         <span style={styles.crewMeta}>{group.size} hands · skill {group.skills.spice}</span>
       </div>
       <div style={styles.meta}>
-        home {home?.name ?? group.homeSietchId} · at {current?.name ?? group.locationId} · morale {group.morale.toFixed(0)}
+        home {home?.name ?? group.homeWreckId} · at {current?.name ?? group.locationId} · morale {group.morale.toFixed(0)}
       </div>
 
       <div style={styles.status}>{statusText(group, field)}</div>

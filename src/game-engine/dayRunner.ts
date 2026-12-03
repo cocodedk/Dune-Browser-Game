@@ -91,7 +91,7 @@ export function runDay(): void {
   // world.player.troops directly, duplicating crew harvest/training. Both
   // the loop and updateSietches.ts itself are deleted — crews (the
   // assign-crew command) are now the sole production authority (02
-  // "Current conflicts to retire"). SietchState.currentTask/outputProgress
+  // "Current conflicts to retire"). WreckState.currentTask/outputProgress
   // themselves are removed from the type entirely as of WP02f.
 
   // Step 9: if tribute is due and no ending has occurred, create the

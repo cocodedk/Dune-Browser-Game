@@ -60,7 +60,7 @@ export interface TroopSkills {
  */
 export interface TroopGroup {
   id: string
-  homeSietchId: LocationId
+  homeWreckId: LocationId
   locationId: LocationId
   size: number
   skills: TroopSkills

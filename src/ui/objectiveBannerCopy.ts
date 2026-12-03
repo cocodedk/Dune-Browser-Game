@@ -13,7 +13,7 @@ import { OBJECTIVE_COPY, TRUST_MET_COPY, type ObjectiveCopy } from './objectiveC
 function trustMet(record: ObjectiveRecord, world: WorldState): boolean {
   const hint = record.targetHint
   if (hint.kind !== 'location') return false
-  const loyalty = world.sietches.find(s => s.villageId === hint.id)?.loyalty ?? 0
+  const loyalty = world.wrecks.find(s => s.villageId === hint.id)?.loyalty ?? 0
   return loyalty >= PLEDGE_THRESHOLD
 }
 

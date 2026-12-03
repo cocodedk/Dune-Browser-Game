@@ -16,7 +16,7 @@ export const WIDER_VILLAGES: Village[] = [
   // Names follow docs/PRD/saltglass/03-place-map.md.
   {
     id: 'old_ballast',
-    kind: 'sietch',
+    kind: 'wreck',
     // W3a (03-opening-experience.md "Starting contract"): not on any
     // opening route (Port Lumen -> The Morrow -> The Tern's Keel -> Saint Ebba) —
     // see villages.ts's cinderhold for the full citation.
@@ -33,7 +33,7 @@ export const WIDER_VILLAGES: Village[] = [
   },
   {
     id: 'hollow_mast',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'hollow_mast',
     name: 'Hollow Mast',
@@ -61,7 +61,7 @@ export const WIDER_VILLAGES: Village[] = [
   },
   {
     id: 'sixth_bell',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'sixth_bell',
     name: 'Sixth Bell',
@@ -89,7 +89,7 @@ export const WIDER_VILLAGES: Village[] = [
   },
   {
     id: 'cormorant',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'cormorant',
     name: 'The Cormorant',

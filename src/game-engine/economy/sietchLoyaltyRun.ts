@@ -28,7 +28,7 @@ export function runSietchLoyaltyDay(): void {
   const day = currentDay()
   const releasedNames: string[] = []
 
-  world.sietches = world.sietches.map((sietch) => {
+  world.wrecks = world.wrecks.map((sietch) => {
     const result = decayLoyalty(readLoyaltyState(sietch), day, DECAY_MULTIPLIER)
     if (result.unpledged) {
       const village = world.villages.find(v => v.id === sietch.villageId)
@@ -41,6 +41,6 @@ export function runSietchLoyaltyDay(): void {
     const released = releasedNames.length === 1
       ? `The clan at ${releasedNames[0]} takes back its pledge.`
       : `The clans at ${releasedNames.join(', ')} take back their pledges.`
-    pushEvent('sietch_pledged', `${released} You left them alone too long.`)
+    pushEvent('wreck_pledged', `${released} You left them alone too long.`)
   }
 }

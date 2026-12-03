@@ -1,13 +1,13 @@
 // src/ui/GiftPanel.tsx
 // The gift command's production emitter (docs/PRD/game-completion/
-// baseline/wp02-critic-verdict.md — C3-FAIL, finding 3a: "player:gift_sietch
+// baseline/wp02-critic-verdict.md — C3-FAIL, finding 3a: "player:gift_wreck
 // has no production emitter at all. The only thing that ever emits this
 // command is a test."). Same split as PledgePanel.tsx (both come from the
 // old SietchCommandSection.tsx), but visibility does NOT gate on
 // `pledgedToPlayer` the way PledgePanel's does — see giftButtonVisibility.ts.
 
 import { EventBus } from '../EventBus'
-import type { SietchState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/sietch/types'
 import { GIFT_SPICE_COST, GIFT_LOYALTY_GAIN } from '../game-engine/sietch/loyalty'
 import { giftButtonVisible } from './giftButtonVisibility'
 
@@ -15,7 +15,7 @@ interface Props {
   villageId: string
   villageName: string
   villageOwner: string
-  sietch: SietchState | null
+  sietch: WreckState | null
   playerIsHere: boolean
   playerSpice: number
 }
@@ -31,7 +31,7 @@ export default function GiftPanel({
   if (!giftButtonVisible({ villageOwner, sietch, playerIsHere, playerSpice })) return null
 
   function gift() {
-    EventBus.emit('player:gift_sietch', { villageId })
+    EventBus.emit('player:gift_wreck', { villageId })
   }
 
   return (

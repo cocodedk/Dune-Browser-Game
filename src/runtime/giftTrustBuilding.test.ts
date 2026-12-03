@@ -34,13 +34,13 @@ describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gi
   })
 
   it('two gifts across two visit cycles cross the pledge threshold, then runPledgeCommand succeeds', () => {
-    const tabr = () => world.sietches.find(s => s.villageId === 'saint_ebba')!
+    const tabr = () => world.wrecks.find(s => s.villageId === 'saint_ebba')!
 
     expect(tabr().loyalty).toBe(45) // the shipped opening value, unmodified
     expect(runPledgeCommand('saint_ebba')).toEqual({ ok: false, reason: 'not-loyal-enough' })
 
     // Visit 1: one gift. 45 + GIFT_LOYALTY_GAIN(8) = 53 — still short of 60.
-    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
+    EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(tabr().loyalty).toBe(45 + GIFT_LOYALTY_GAIN)
     expect(world.player.spice).toBe(60 - GIFT_SPICE_COST)
     expect(runPledgeCommand('saint_ebba')).toEqual({ ok: false, reason: 'not-loyal-enough' })
@@ -53,7 +53,7 @@ describe('gift lever: Tabr (loyalty 45) reaches pledgeable through production gi
     expect(tabr().loyalty).toBe(53)
 
     // Visit 2: one more gift. 53 + 8 = 61 >= PLEDGE_THRESHOLD (60).
-    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
+    EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(tabr().loyalty).toBe(61)
     expect(tabr().loyalty).toBeGreaterThanOrEqual(PLEDGE_THRESHOLD)
     expect(world.player.spice).toBe(60 - 2 * GIFT_SPICE_COST) // 20 spice left

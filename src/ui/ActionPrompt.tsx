@@ -69,7 +69,7 @@ function harvestRangeText(world: WorldState, prompt: HarvestPrompt): string | nu
  * level, not a closure, so the discriminated union narrows properly. */
 function dispatch(prompt: LivePrompt): void {
   if (prompt.kind === 'pledge') {
-    EventBus.emit('player:pledge_sietch', { villageId: prompt.villageId })
+    EventBus.emit('player:pledge_wreck', { villageId: prompt.villageId })
   } else {
     EventBus.emit('player:assign_crew', {
       groupId: prompt.groupId, task: 'harvest', targetId: prompt.fieldId,

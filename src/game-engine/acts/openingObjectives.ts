@@ -46,7 +46,7 @@ export const TRAVEL_TERNS_KEEL_FLAG = 'travel.terns_keel'
 /**
  * Written once, at the pledge command (commands/pledgeCommand.ts).
  * Deliberately NOT derived from the live pledge count
- * (sietch/assignTask.ts's pledgedCount over `world.sietches`): that count
+ * (sietch/assignTask.ts's pledgedCount over `world.wrecks`): that count
  * falls back toward 0 if every pledge is later lost to neglect
  * (economy/sietchLoyaltyRun.ts). A historical opening beat must stay
  * complete even if a sietch is won back and lost again much later in the

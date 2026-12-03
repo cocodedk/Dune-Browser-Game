@@ -1,5 +1,5 @@
 // src/game-engine/SietchSystem.ts
-// Handler module: mutates world.sietches in response to player commands
+// Handler module: mutates world.wrecks in response to player commands
 // and emits game events. Analogous to TravelSystem.ts.
 //
 // assignPlayerSietchTask/stopPlayerSietchTask (the legacy threshold task
@@ -41,7 +41,7 @@ export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', Ple
   if (world.player.location !== villageId) return fail('not-present')
 
   // Step 2: Fremen sietch, not already pledged.
-  const sietch = world.sietches.find(s => s.villageId === villageId)
+  const sietch = world.wrecks.find(s => s.villageId === villageId)
   if (!sietch) return fail('no-sietch')
   const village = world.villages.find(v => v.id === villageId)
   if (!village || village.owner !== 'clans') return fail('not-fremen')
@@ -49,7 +49,7 @@ export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', Ple
 
   // Step 3: loyalty, charisma capacity, current pledge count — the authored
   // rule (sietch/loyalty.ts's checkPledge), unmodified.
-  const check = checkPledge(readLoyaltyState(sietch), world.charisma, pledgedCount(world.sietches))
+  const check = checkPledge(readLoyaltyState(sietch), world.charisma, pledgedCount(world.wrecks))
   if (!check.ok) return fail(check.reason)
 
   return ok('ok')
@@ -76,8 +76,8 @@ export function checkPledgeChain(villageId: VillageId): CommandOutcome<'ok', Ple
 export function pledgePlayerSietch(villageId: VillageId): void {
   if (!checkPledgeChain(villageId).ok) return
 
-  const sietchIndex = world.sietches.findIndex(s => s.villageId === villageId)
-  const sietch = world.sietches[sietchIndex]
+  const sietchIndex = world.wrecks.findIndex(s => s.villageId === villageId)
+  const sietch = world.wrecks[sietchIndex]
   const village = world.villages.find(v => v.id === villageId)!
 
   const existingCrew = world.troopGroups.find(g => g.id === `group_${villageId}`)
@@ -86,7 +86,7 @@ export function pledgePlayerSietch(villageId: VillageId): void {
     world.troopGroups = [...world.troopGroups, crew]
   }
 
-  world.sietches = world.sietches.map((s, i) =>
+  world.wrecks = world.wrecks.map((s, i) =>
     i === sietchIndex
       ? { ...s, pledgedToPlayer: true, crewIds: [...new Set([...(s.crewIds ?? []), crew.id])] }
       : s,
@@ -94,7 +94,7 @@ export function pledgePlayerSietch(villageId: VillageId): void {
 
   world.charisma += CHARISMA_PER_PLEDGE
   pushEvent(
-    'sietch_pledged',
+    'wreck_pledged',
     `The clan at ${village.name} pledges its loyalty to you.`,
   )
 }

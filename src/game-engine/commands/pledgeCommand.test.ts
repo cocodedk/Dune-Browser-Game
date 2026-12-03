@@ -13,7 +13,7 @@ import { world, setWorld, createInitialState } from '../GameState'
 import { CHARISMA_PER_PLEDGE } from '../sietch/loyalty'
 
 function withLoyalty(villageId: string, loyalty: number): void {
-  world.sietches = world.sietches.map(s => s.villageId === villageId ? { ...s, loyalty } : s)
+  world.wrecks = world.wrecks.map(s => s.villageId === villageId ? { ...s, loyalty } : s)
 }
 
 describe('runPledgeCommand', () => {
@@ -30,7 +30,7 @@ describe('runPledgeCommand', () => {
     const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(true)
     expect(sietch?.crewIds).toEqual(['group_saint_ebba'])
     // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (sietch/loyalty.ts's own
@@ -38,7 +38,7 @@ describe('runPledgeCommand', () => {
     expect(world.charisma).toBe(charismaBefore + CHARISMA_PER_PLEDGE)
     const crew = world.troopGroups.find(g => g.id === 'group_saint_ebba')
     expect(crew).toBeDefined()
-    expect(crew?.homeSietchId).toBe('saint_ebba')
+    expect(crew?.homeWreckId).toBe('saint_ebba')
   })
 
   it('refuses not-present without mutating anything', () => {
@@ -49,13 +49,13 @@ describe('runPledgeCommand', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'not-present' })
     expect(world.charisma).toBe(charismaBefore)
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 
   it('refuses not-fremen for a village not owned by the Fremen', () => {
     // morrow is a sietch-kind village but orrin-owned in the shipped
-    // roster (data/villages.ts) — it has a SietchState record, so this
+    // roster (data/villages.ts) — it has a WreckState record, so this
     // proves step 2's ownership check, not step 2's existence check.
     world.player.location = 'morrow'
 
@@ -108,7 +108,7 @@ describe('runPledgeCommand', () => {
     // charisma 20 -> maxPledged 2; pre-mark two OTHER sietches pledged
     // (bypassing the chain, isolating this refusal from pledge order).
     world.charisma = 20
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'terns_keel' || s.villageId === 'morrow'
         ? { ...s, pledgedToPlayer: true }
         : s,
@@ -118,7 +118,7 @@ describe('runPledgeCommand', () => {
     const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'charisma-cap' })
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 })

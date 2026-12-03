@@ -21,21 +21,21 @@
 
 import { MERGE_HOME_SIZE } from './types'
 import type { TroopGroup, Equipment } from './types'
-import type { SietchState } from '../sietch/types'
+import type { WreckState } from '../sietch/types'
 
 export type CasualtyOutcome = 'shrunk' | 'merged' | 'dissolved'
 
 export interface CasualtyResult {
   groups: TroopGroup[]
   equipment: Equipment[]
-  sietches: SietchState[]
+  wrecks: WreckState[]
   outcome: CasualtyOutcome
   /** The crew's id afterward: itself if shrunk, the merge target if merged, null if dissolved. */
   survivorId: string | null
 }
 
-function detachFromSietches(sietches: readonly SietchState[], groupId: string): SietchState[] {
-  return sietches.map(s =>
+function detachFromSietches(wrecks: readonly WreckState[], groupId: string): WreckState[] {
+  return wrecks.map(s =>
     s.crewIds?.includes(groupId)
       ? { ...s, crewIds: s.crewIds.filter(id => id !== groupId) }
       : s,
@@ -68,13 +68,13 @@ function weightedAverage(a: number, aSize: number, b: number, bSize: number): nu
 export function applyCasualty(
   groups: readonly TroopGroup[],
   equipment: readonly Equipment[],
-  sietches: readonly SietchState[],
+  wrecks: readonly WreckState[],
   groupId: string,
   lost: number,
 ): CasualtyResult {
   const index = groups.findIndex(g => g.id === groupId)
   if (index < 0) {
-    return { groups: [...groups], equipment: [...equipment], sietches: [...sietches], outcome: 'shrunk', survivorId: null }
+    return { groups: [...groups], equipment: [...equipment], wrecks: [...wrecks], outcome: 'shrunk', survivorId: null }
   }
 
   const group = groups[index]
@@ -85,14 +85,14 @@ export function applyCasualty(
     return {
       groups: nextGroups,
       equipment: transferEquipment(equipment, groupId, null, group.locationId),
-      sietches: detachFromSietches(sietches, groupId),
+      wrecks: detachFromSietches(wrecks, groupId),
       outcome: 'dissolved',
       survivorId: null,
     }
   }
 
   if (newSize < MERGE_HOME_SIZE) {
-    const targetIndex = groups.findIndex(g => g.id !== groupId && g.homeSietchId === group.homeSietchId)
+    const targetIndex = groups.findIndex(g => g.id !== groupId && g.homeWreckId === group.homeWreckId)
     if (targetIndex >= 0) {
       const target = groups[targetIndex]
       const merged: TroopGroup = {
@@ -112,7 +112,7 @@ export function applyCasualty(
       return {
         groups: nextGroups,
         equipment: transferEquipment(equipment, groupId, target.id, group.locationId),
-        sietches: detachFromSietches(sietches, groupId),
+        wrecks: detachFromSietches(wrecks, groupId),
         outcome: 'merged',
         survivorId: target.id,
       }
@@ -124,7 +124,7 @@ export function applyCasualty(
   return {
     groups: nextGroups,
     equipment: [...equipment],
-    sietches: [...sietches],
+    wrecks: [...wrecks],
     outcome: 'shrunk',
     survivorId: groupId,
   }

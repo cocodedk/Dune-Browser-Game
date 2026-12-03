@@ -17,7 +17,7 @@ import type { BusEvents } from '../../types'
 export type RunnerCommandName =
   | 'player:talk' | 'player:speak_to' | 'player:travel' | 'player:choose'
   | 'game:speed' | 'game:pause'
-  | 'player:pledge_sietch' | 'player:gift_sietch' | 'player:assign_crew'
+  | 'player:pledge_wreck' | 'player:gift_wreck' | 'player:assign_crew'
   | 'player:buy_equipment' | 'player:issue_equipment' | 'player:assault_fort'
   | 'player:settle_tribute' | 'player:set_auto_ship'
 

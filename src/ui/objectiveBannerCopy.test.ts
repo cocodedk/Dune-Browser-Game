@@ -11,7 +11,7 @@ const EARN: ObjectiveRecord = {
 }
 
 function worldWith(loyalty: number): WorldState {
-  return { sietches: [{ villageId: KEEL, pledgedToPlayer: false, fremenWorkers: 0, loyalty }] } as unknown as WorldState
+  return { wrecks: [{ villageId: KEEL, pledgedToPlayer: false, fremenWorkers: 0, loyalty }] } as unknown as WorldState
 }
 
 describe('bannerCopy', () => {

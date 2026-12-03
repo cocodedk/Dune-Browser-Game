@@ -1,5 +1,5 @@
 // src/game-engine/SietchVisitSystem.ts
-// Handler module: what happens to a sietch's SietchState loyalty when the
+// Handler module: what happens to a sietch's WreckState loyalty when the
 // player visits or gives a gift — as opposed to SietchSystem.ts, which owns
 // the pledge chain itself. Split out so a pledge's atomic chain stays easy
 // to read on its own (docs/PRD/game-completion/02-runtime-consolidation.md
@@ -23,10 +23,10 @@ import type { VillageId } from '../types'
  * "not a single free click").
  */
 export function visitPlayerSietch(villageId: VillageId): void {
-  const index = world.sietches.findIndex(s => s.villageId === villageId)
+  const index = world.wrecks.findIndex(s => s.villageId === villageId)
   if (index < 0) return
   const day = currentDay()
-  world.sietches = world.sietches.map((s, i) =>
+  world.wrecks = world.wrecks.map((s, i) =>
     i === index ? writeLoyaltyState(s, onArrival(readLoyaltyState(s), day)) : s,
   )
 }
@@ -48,22 +48,22 @@ export type GiftRefusal = 'not-present' | 'no-sietch' | 'gift-cap-reached' | 'in
 export function giftPlayerSietch(villageId: VillageId): CommandOutcome<'gifted', GiftRefusal> {
   if (world.player.location !== villageId) return fail('not-present')
 
-  const index = world.sietches.findIndex(s => s.villageId === villageId)
+  const index = world.wrecks.findIndex(s => s.villageId === villageId)
   if (index < 0) return fail('no-sietch')
 
-  const state = readLoyaltyState(world.sietches[index])
+  const state = readLoyaltyState(world.wrecks[index])
   if (state.giftedThisVisit >= GIFT_PER_VISIT_CAP) return fail('gift-cap-reached')
   if (world.player.spice < GIFT_SPICE_COST) return fail('insufficient-spice')
 
   const result = giveGift(state, world.player.spice)
   world.player.spice -= result.spiceSpent
-  world.sietches = world.sietches.map((s, i) =>
+  world.wrecks = world.wrecks.map((s, i) =>
     i === index ? writeLoyaltyState(s, result.state) : s,
   )
 
   const village = world.villages.find(v => v.id === villageId)
   pushEvent(
-    'sietch_pledged',
+    'wreck_pledged',
     `The clan at ${village?.name ?? villageId} accepts your gift. (+${result.loyaltyGained} trust)`,
   )
   return ok('gifted')

@@ -22,7 +22,7 @@ export interface DioramaDef {
 
 const DEFS: Record<LocationKind, DioramaDef> = {
   // Carved rock, enclosed and lit from within.
-  sietch: {
+  wreck: {
     skyTop: '#3a2414', skyBottom: '#1a1109',
     massing: '#2b1c10', enclosure: 0.72, hearth: 0.8,
   },

@@ -67,7 +67,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     // (New Game, a reset, a test fixture), so a future mutation to one run's
     // sietch.crewIds (W2b's pledge chain) would leak into every other run
     // built from the same seed module.
-    sietches: INITIAL_SIETCHES.map(s => ({ ...s, crewIds: [...(s.crewIds ?? [])] })),
+    wrecks: INITIAL_SIETCHES.map(s => ({ ...s, crewIds: [...(s.crewIds ?? [])] })),
     difficulty,
     scoutedDefense: {},
     paused: false,

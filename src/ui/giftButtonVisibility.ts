@@ -10,12 +10,12 @@
 // predicate only decides when offering the button is *useful*, not whether
 // the command is *safe*.
 
-import type { SietchState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/sietch/types'
 import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/sietch/loyalty'
 
 export interface GiftButtonState {
   villageOwner: string
-  sietch: SietchState | null
+  sietch: WreckState | null
   playerIsHere: boolean
   playerSpice: number
 }

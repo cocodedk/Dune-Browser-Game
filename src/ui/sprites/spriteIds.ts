@@ -17,7 +17,7 @@ export type SpriteId = (typeof SPRITE_IDS)[number]
  * fort cities, the rest pan towns) until that table is approved.
  */
 export const SPRITE_FOR_KIND: Record<LocationKind, SpriteId> = {
-  sietch: 'wreck',
+  wreck: 'wreck',
   palace: 'city',
   fort: 'city',
   station: 'pantown',

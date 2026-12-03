@@ -13,7 +13,7 @@ const ALL: GameEventType[] = [
   'alliance_offer', 'attack', 'dialogue_start', 'dialogue_end',
   'village_selected', 'travel_start', 'travel_complete',
   'tribute_refused', 'poc_goal_achieved',
-  'sietch_pledged', 'sietch_task_assigned', 'spice_shipment_received',
+  'wreck_pledged', 'wreck_task_assigned', 'spice_shipment_received',
   'fedaykin_ready', 'story_reward',
 ]
 
@@ -26,7 +26,7 @@ describe('toastDurationMs', () => {
   })
 
   it('passes routine confirmations briefly', () => {
-    expect(toastDurationMs('sietch_task_assigned')).toBe(BRIEF_MS)
+    expect(toastDurationMs('wreck_task_assigned')).toBe(BRIEF_MS)
     expect(toastDurationMs('village_selected')).toBe(BRIEF_MS)
     expect(toastDurationMs('travel_start')).toBe(BRIEF_MS)
   })

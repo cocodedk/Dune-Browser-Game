@@ -49,7 +49,7 @@ export const reactiveAgent: Agent = {
         const t = travelToward(view, idleAnywhere[0].locationId)
         if (t) return t
       }
-      const home = view.sietches.find(s => s.villageId === RED_WALL)!
+      const home = view.wrecks.find(s => s.villageId === RED_WALL)!
       if (!home.pledgedToPlayer) {
         const t = travelToward(view, RED_WALL)
         if (t) return t

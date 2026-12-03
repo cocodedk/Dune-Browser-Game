@@ -2,18 +2,18 @@
 // Act transitions and endings.
 
 /**
- * Average loyalty across pledged sietches, read from SietchState — the sole
+ * Average loyalty across pledged sietches, read from WreckState — the sole
  * loyalty authority for sietch-kind locations (docs/PRD/game-completion/
  * 02-runtime-consolidation.md "Sietches and loyalty"). Village/Location no
  * longer answers for this; the village lookup this replaced is gone.
  *
  * A sietch predating this chunk's `loyalty` field (an old save, or a test
- * fixture outside its scope — see sietch/types.ts's SietchState doc) reads
+ * fixture outside its scope — see sietch/types.ts's WreckState doc) reads
  * as 0 rather than throwing or producing NaN: no in-memory migration
  * adapter is needed for this value, a documented default suffices.
  */
-export function averagePledgedSietchLoyalty(sietches: readonly SietchState[]): number {
-  const loyalties = sietches
+export function averagePledgedSietchLoyalty(wrecks: readonly WreckState[]): number {
+  const loyalties = wrecks
     .filter(s => s.pledgedToPlayer)
     .map(s => s.loyalty ?? 0)
   return loyalties.length
@@ -23,7 +23,7 @@ export function averagePledgedSietchLoyalty(sietches: readonly SietchState[]): n
 
 /** Build the act machine's view of the world from live state. */
 function actView(): ActWorldView {
-  const pledged = world.sietches.filter(s => s.pledgedToPlayer)
+  const pledged = world.wrecks.filter(s => s.pledgedToPlayer)
 
   return {
     act: world.act,
@@ -39,7 +39,7 @@ function actView(): ActWorldView {
     capitalFortDestroyed: capitalDestroyed(world.forts),
     palaceHeld: true,
     greenRegions: greenRegionCount(world.ecology),
-    averagePledgedLoyalty: averagePledgedSietchLoyalty(world.sietches),
+    averagePledgedLoyalty: averagePledgedSietchLoyalty(world.wrecks),
     countdownExpired: false,
   }
 }
@@ -50,7 +50,7 @@ import { pushEvent } from '../EventSystem'
 import { evaluateEnding, evaluateActTransition, actQuotaMultiplier, actNumber } from '../acts/transitions'
 import { onActTransition } from '../quota/quota'
 import type { ActWorldView, EndingId } from '../acts/transitions'
-import type { SietchState } from '../sietch/types'
+import type { WreckState } from '../sietch/types'
 import { greenRegionCount, maxVegetation } from '../ecology/ecology'
 import { destroyedCount, capitalDestroyed } from '../acts/endgame'
 

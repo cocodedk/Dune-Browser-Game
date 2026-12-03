@@ -48,12 +48,12 @@ export function applyEffect(effect: DialogueEffect, villageId: VillageId, treeId
   const rewardAlreadyPaid = isReward && world.flags[key] === true;
 
   if (village && effect.loyaltyDelta && !(effect.loyaltyDelta > 0 && rewardAlreadyPaid)) {
-    // SietchState is the sole loyalty authority for sietch-kind locations
+    // WreckState is the sole loyalty authority for sietch-kind locations
     // (docs/PRD/game-completion/02-runtime-consolidation.md "Sietches and
     // loyalty"); every other kind still owns Village.loyalty, unchanged.
-    if (village.kind === 'sietch') {
+    if (village.kind === 'wreck') {
       const delta = effect.loyaltyDelta;
-      world.sietches = world.sietches.map(s =>
+      world.wrecks = world.wrecks.map(s =>
         s.villageId === villageId ? writeLoyaltyState(s, adjustLoyalty(readLoyaltyState(s), delta)) : s,
       );
     } else {

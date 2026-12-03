@@ -15,11 +15,11 @@ const CREW_ID = 'group_red_wall_sietch'
 /** The player at the first clan with its loyalty set (centreGuidance.test.ts's fixture). */
 function atRedWall(loyalty: number): void {
   world.player.location = RED_WALL
-  world.sietches = world.sietches.map(s => (s.villageId === RED_WALL ? { ...s, loyalty } : s))
+  world.wrecks = world.wrecks.map(s => (s.villageId === RED_WALL ? { ...s, loyalty } : s))
 }
 
 const idleCrew = (): TroopGroup => ({
-  id: CREW_ID, homeSietchId: RED_WALL, locationId: RED_WALL, size: 24,
+  id: CREW_ID, homeWreckId: RED_WALL, locationId: RED_WALL, size: 24,
   skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
   morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
 })
@@ -40,18 +40,18 @@ describe('WebMCP opening tools', () => {
     expect(apply).toHaveBeenCalledWith({ kind: 'ascend' })
   })
 
-  it('pledge sends player:pledge_sietch for the clan here, and refuses with the pledge words', () => {
+  it('pledge sends player:pledge_wreck for the clan here, and refuses with the pledge words', () => {
     expect(pledge()).toEqual({ ok: false, reason: 'This place is not clan ground, so you cannot pledge it.' })
     atRedWall(60)
     expect(describePage(world, 'location').decision).toEqual({ kind: 'pledge', placeId: RED_WALL, name: "The Tern's Keel" })
     expect(pledge()).toEqual(OK)
-    expect(emit).toHaveBeenCalledWith('player:pledge_sietch', { villageId: RED_WALL })
+    expect(emit).toHaveBeenCalledWith('player:pledge_wreck', { villageId: RED_WALL })
     expect(emit).toHaveBeenCalledTimes(1)
   })
 
   it('order_crew sends a harvest order for the ids describe offers, and refuses an unknown crew', () => {
     atRedWall(60)
-    world.sietches = world.sietches.map(s => (s.villageId === RED_WALL ? { ...s, pledgedToPlayer: true } : s))
+    world.wrecks = world.wrecks.map(s => (s.villageId === RED_WALL ? { ...s, pledgedToPlayer: true } : s))
     world.troopGroups = [idleCrew()]
     const decision = describePage(world, 'location').decision
     if (decision?.kind !== 'first_harvest') throw new Error('no first harvest offered')

@@ -124,7 +124,7 @@ export function runAgentCampaign(
     // createCampaignRunner() call re-points the shared world singleton
     // (runner.ts's own doc on why a late read is silently wrong, not a
     // throw), same discipline the trace/hashLog capture above already uses.
-    finalPledgedCount: finalView.sietches.filter(s => s.pledgedToPlayer).length,
+    finalPledgedCount: finalView.wrecks.filter(s => s.pledgedToPlayer).length,
     finalCrewCount: finalView.crews.length,
     finalFieldsAssigned: new Set(
       finalView.crews.filter(c => c.task === 'harvest' && c.taskTargetId).map(c => c.taskTargetId),

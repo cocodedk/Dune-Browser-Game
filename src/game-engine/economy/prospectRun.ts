@@ -80,7 +80,7 @@ export function runProspectDay(rng: RngService): void {
       hidden!.discovered = true
     }
 
-    pushEvent('sietch_task_assigned', findMessage(outcome))
+    pushEvent('wreck_task_assigned', findMessage(outcome))
   }
 }
 

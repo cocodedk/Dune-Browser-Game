@@ -102,10 +102,10 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   // NEGLECT_DECAY_PER_DAY (1/day), i.e. past day 39 — outside the ~2-cycle
   // window (day 20 -> day 36) invariant 2's own probe tests recovery
   // inside. Set directly here, on `terns_keel` only.
-  const sietch = world.sietches.find(s => s.villageId === RED_WALL)!
+  const sietch = world.wrecks.find(s => s.villageId === RED_WALL)!
   sietch.loyalty = NEAR_DECAY_LOYALTY
   handSet.push({
-    field: 'sietches[terns_keel].loyalty',
+    field: 'wrecks[terns_keel].loyalty',
     citation: `played value ~49 at day ${SECOND_DEADLINE_DAY} is ${49 - UNPLEDGE_THRESHOLD} points above ` +
       `UNPLEDGE_THRESHOLD; closing that gap needs ~19 more decay-days at ` +
       `${NEGLECT_DECAY_PER_DAY}/day, past day 39 — beyond the probe's own two-settlement window.`,

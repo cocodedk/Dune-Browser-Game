@@ -34,7 +34,7 @@ export const reserveAgent: Agent = {
     // Phase 1: reach Red Wall, earn trust (mandatory dialogue, handled by
     // the shared policy), pledge, put the crew to work. Nothing else is
     // "protecting the next tribute" — it IS the next tribute's only income.
-    const home = view.sietches.find(s => s.villageId === RED_WALL)!
+    const home = view.wrecks.find(s => s.villageId === RED_WALL)!
     if (!home.pledgedToPlayer) {
       const travel = travelToward(view, RED_WALL)
       if (travel) return travel
@@ -52,7 +52,7 @@ export const reserveAgent: Agent = {
 
     // Phase 2: invest ONLY when the ledger's own projection shows surplus
     // past the second pledge's own cost — never on the mere hope of one.
-    const second = view.sietches.find(s => s.villageId === SECOND_TARGET)
+    const second = view.wrecks.find(s => s.villageId === SECOND_TARGET)
     if (second && !second.pledgedToPlayer && view.projection.surplus > INVEST_SURPLUS_MARGIN) {
       const travel = travelToward(view, SECOND_TARGET)
       if (travel) return travel

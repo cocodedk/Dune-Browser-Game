@@ -18,7 +18,7 @@
 
 import { useState } from 'react'
 import { EventBus } from '../EventBus'
-import type { SietchState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/sietch/types'
 import { checkPledgeChain, type PledgeRefusal } from '../game-engine/SietchSystem'
 import { pledgeChainRefusalMessage } from '../game-engine/sietch/pledgeRefusal'
 import { pledgedCount } from '../game-engine/sietch/assignTask'
@@ -31,7 +31,7 @@ interface Props {
   villageId: string
   villageName: string
   villageOwner: string
-  sietch: SietchState | null
+  sietch: WreckState | null
   playerIsHere: boolean
 }
 
@@ -82,7 +82,7 @@ export default function PledgePanel({
   }
   function confirmPledge() {
     setConfirming(false)
-    EventBus.emit('player:pledge_sietch', { villageId })
+    EventBus.emit('player:pledge_wreck', { villageId })
   }
 
   return (
@@ -95,7 +95,7 @@ export default function PledgePanel({
         <span>Trust {sietch.loyalty} / need {PLEDGE_THRESHOLD}</span>
       </div>
       <div style={styles.row}>
-        <span>Pledges {pledgedCount(world.sietches)}/{cap}</span>
+        <span>Pledges {pledgedCount(world.wrecks)}/{cap}</span>
       </div>
       <button
         onClick={requestPledge}
