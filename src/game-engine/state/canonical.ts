@@ -4,7 +4,7 @@
 // docs/PRD/game-completion/02-runtime-consolidation.md ("Campaign status"):
 // `goalAchieved` may remain temporarily as a derived compatibility value
 // "but it must not be serialized ... independently". `factionProfiles` is
-// excluded for a different reason (WP02f, see state/schema.ts's v5 note):
+// excluded for a different reason (WP02f, see state/schema.ts):
 // it is static, quarantined-sandbox content with no live campaign writer,
 // reseeded fresh on every load instead of persisted. `paused` (W3i
 // remediation) follows the SAME "Campaign status" precedent as

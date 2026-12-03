@@ -45,6 +45,4 @@ export interface SietchState {
 // `currentTask`/`outputProgress` (and the `SietchTask` type they used) are
 // removed from the type entirely as of WP02f, unlike Village.productionRate
 // (still inert-but-present): nothing reads or writes them in campaign code
-// (grep confirmed — only test fixtures constructed them), and
-// saveMigration.v5.ts's migrateV4ToV5 strips them off any old save that
-// still carries them on disk.
+// (grep confirmed — only test fixtures constructed them).

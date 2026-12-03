@@ -101,8 +101,7 @@ export interface WorldState {
   // `goalType` (the retired campaign-completion authority — docs/PRD/
   // game-completion/02-runtime-consolidation.md "Campaign status") is fully
   // removed as of WP02f: GameLoop's PoC win check that used to read it died
-  // in WP01 (dayRunner.ts / legacy-authority-inventory.md category 3), and
-  // migrateV2ToV3 (saveMigration.ts) has dropped it from every save since.
+  // in WP01 (dayRunner.ts / legacy-authority-inventory.md category 3).
   // The spiceTripleCredit/sietchPayoutLoop baseline characterization tests
   // that used to pin the last non-test constructors were themselves deleted
   // in WP02e, closing the reason the field stayed optional instead of gone.

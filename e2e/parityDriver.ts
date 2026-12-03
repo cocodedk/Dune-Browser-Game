@@ -38,6 +38,7 @@ import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { enterGameFromTitle, projectUrl } from './helpers'
+import { SAVE_DB_NAME, SAVE_STORE_NAME, SAVE_KEY } from '../src/game-engine/saveStore'
 
 /** game-engine/TimeSystem.ts's own constant — see this file's header. */
 const DAY_SECONDS = 60
@@ -136,19 +137,19 @@ export async function reloadAndContinue(page: Page): Promise<void> {
   // guess lost the race — the reloaded title then had no Continue button at
   // all (measured: passed 6/6 standalone, failed inside the commit gate's
   // run). Poll the actual save row instead.
-  await page.waitForFunction(() => new Promise<boolean>(resolve => {
-    const req = indexedDB.open('dune-browser-game')
+  await page.waitForFunction(({ dbName, storeName, key }) => new Promise<boolean>(resolve => {
+    const req = indexedDB.open(dbName)
     req.onsuccess = () => {
       const db = req.result
       try {
-        const get = db.transaction('world-state', 'readonly')
-          .objectStore('world-state').get('current')
+        const get = db.transaction(storeName, 'readonly')
+          .objectStore(storeName).get(key)
         get.onsuccess = () => { db.close(); resolve(!!get.result) }
         get.onerror = () => { db.close(); resolve(false) }
       } catch { db.close(); resolve(false) }
     }
     req.onerror = () => resolve(false)
-  }))
+  }), { dbName: SAVE_DB_NAME, storeName: SAVE_STORE_NAME, key: SAVE_KEY })
   await page.reload()
   await page.getByRole('button', { name: /^Continue/ }).click()
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { createInitialState } from './GameState';
-import { saveGame, serializeWorld, deserializeWorld, classifySave } from './persistence';
-import { CURRENT_SAVE_VERSION } from './saveMigration';
-import type { VersionedSave } from './saveMigration';
+import { saveGame, serializeWorld, deserializeWorld, classifySave, fromEnvelope } from './persistence';
+import { SCHEMA_VERSION } from './state/schema';
+import type { StoredSave } from './state/schema';
 import type { WorldState } from '../types';
 
 describe('persistence serialization', () => {
@@ -69,7 +69,7 @@ describe('persistence serialization', () => {
     expect(restored.goalAchieved).toBe(false);
   });
 
-  it('tolerates unmodeled legacy keys on player (e.g. troops/influence) without stripping them — the v5 migration that removes them off old envelopes is W2f\'s, not this schema version', () => {
+  it('tolerates unmodeled keys on player (e.g. troops/influence) without stripping them', () => {
     const state = createInitialState();
     (state.player as unknown as Record<string, unknown>).troops = 6;
     (state.player as unknown as Record<string, unknown>).influence = 12;
@@ -108,6 +108,33 @@ describe('persistence serialization', () => {
 // as game-engine/sim/runner.ts's environment — so this exercises the exact
 // no-op branch the runner relies on to call the REAL commandHandlers.ts
 // functions (onTravel, onSettle) with no headless fork.
+// S33: no migration. Any version but the current one is no save.
+describe('fromEnvelope version check', () => {
+  const envelopeWith = (version: number | undefined): StoredSave => {
+    const raw = JSON.parse(serializeWorld(createInitialState())) as StoredSave;
+    raw.version = version;
+    return raw;
+  };
+
+  it('a current-version save loads', () => {
+    expect(fromEnvelope(envelopeWith(SCHEMA_VERSION))).not.toBeNull();
+  });
+
+  it.each([
+    ['older', SCHEMA_VERSION - 1],
+    ['newer', SCHEMA_VERSION + 1],
+    ['an old Dune', 5],
+    ['missing', undefined],
+  ])('a save with %s version loads as no save', (_label, version) => {
+    expect(fromEnvelope(envelopeWith(version))).toBeNull();
+  });
+
+  it('deserializeWorld refuses another version', () => {
+    const json = JSON.stringify(envelopeWith(SCHEMA_VERSION + 1));
+    expect(() => deserializeWorld(json)).toThrow();
+  });
+});
+
 describe('saveGame headless no-op', () => {
   it('resolves without throwing when indexedDB is unavailable', async () => {
     expect(typeof indexedDB).toBe('undefined');
@@ -129,7 +156,7 @@ describe('classifySave', () => {
   it('a real envelope -> valid, day derived from lastProcessedDay when present', () => {
     const state = createInitialState(1, 'hard');
     state.lastProcessedDay = 4;
-    const raw = JSON.parse(serializeWorld(state)) as VersionedSave;
+    const raw = JSON.parse(serializeWorld(state)) as StoredSave;
     expect(classifySave(raw)).toEqual({ status: 'valid', savedAt: raw.savedAt, day: 4 });
   });
 
@@ -137,25 +164,31 @@ describe('classifySave', () => {
     const state = createInitialState();
     state.time = 185; // day 3, partway through
     state.lastProcessedDay = null;
-    const raw = JSON.parse(serializeWorld(state)) as VersionedSave;
+    const raw = JSON.parse(serializeWorld(state)) as StoredSave;
     expect(classifySave(raw)).toEqual({ status: 'valid', savedAt: raw.savedAt, day: 3 });
   });
 
   it('a structurally broken save (no villages/player) -> corrupt, never silently absent', () => {
-    const raw: VersionedSave = {
-      version: CURRENT_SAVE_VERSION, savedAt: Date.now(), state: { not: 'a world' },
+    const raw: StoredSave = {
+      version: SCHEMA_VERSION, savedAt: Date.now(), state: { not: 'a world' },
     };
     expect(classifySave(raw)).toEqual({ status: 'corrupt' });
   });
 
+  it('a save from an older schema version -> corrupt, so the title says so', () => {
+    const raw = JSON.parse(serializeWorld(createInitialState())) as StoredSave;
+    raw.version = SCHEMA_VERSION - 1;
+    expect(classifySave(raw)).toEqual({ status: 'corrupt' });
+  });
+
   it('a save from a newer, unrecognised schema version -> corrupt', () => {
-    const raw = JSON.parse(serializeWorld(createInitialState())) as VersionedSave;
-    raw.version = CURRENT_SAVE_VERSION + 1;
+    const raw = JSON.parse(serializeWorld(createInitialState())) as StoredSave;
+    raw.version = SCHEMA_VERSION + 1;
     expect(classifySave(raw)).toEqual({ status: 'corrupt' });
   });
 
   it('a non-numeric savedAt is corrupt, never formatted downstream as "NaNd ago"', () => {
-    const raw = JSON.parse(serializeWorld(createInitialState())) as VersionedSave;
+    const raw = JSON.parse(serializeWorld(createInitialState())) as StoredSave;
     (raw as unknown as { savedAt: unknown }).savedAt = 'not-a-timestamp';
     expect(classifySave(raw).status).toBe('corrupt');
   });
