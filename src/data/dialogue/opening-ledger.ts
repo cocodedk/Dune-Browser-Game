@@ -8,8 +8,8 @@
 // then patience and the full/partial/short consequences (plus "a crew needs
 // a pledge"). DialogueNode.text has no interpolation mechanism anywhere in
 // this codebase (checked: every authored node is a static string), and Q1's
-// amount is difficulty-scaled (game-engine/quota/quota.ts's
-// createQuotaState(difficultyMultiplier) — 90 only on Normal) — so no node
+// amount is difficulty-scaled (game-engine/tithe/tithe.ts's
+// createTitheState(difficultyMultiplier) — 90 only on Normal) — so no node
 // states the amount as a digit. The due day (FIRST_DEADLINE_DAY = 12) is NOT
 // difficulty-scaled and is stated as flavor text for that reason. Every
 // other figure is left to the ledger panel itself (gated onto screen by this

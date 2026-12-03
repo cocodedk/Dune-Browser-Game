@@ -6,7 +6,7 @@
 // (Q1_DEBRIEF_TREE_ID) for the usual cross-location reward-budget reason.
 //
 // Four two-node branches — full/partial-near/partial-bare/short, one per
-// PaymentBand (quota/quota.ts) plus the partial band's own qualitative
+// PaymentBand (tithe/tithe.ts) plus the partial band's own qualitative
 // split (W3h) — Fenring's opening line, then Thufir's summary, rather than
 // one shared branch with inserted variance: DialogueNode.text has no
 // interpolation mechanism anywhere in this codebase (checked, same
@@ -27,7 +27,7 @@
 // Thufir's own node — the tree closes freely again, same as before.
 
 import type { DialogueNode } from '../../types'
-import type { PaymentBand } from '../../game-engine/quota/quota'
+import type { PaymentBand } from '../../game-engine/tithe/tithe'
 
 export const Q1_DEBRIEF_NODES: DialogueNode[] = [
   // --- full ------------------------------------------------------------
@@ -109,7 +109,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
 /**
  * Which root node opens the debrief for a given settlement band.
  * `nearlyFull` only matters inside the 'partial' band — see
- * Q1_DEBRIEF_NEARLY_FULL_FRACTION (quota/settlement.ts).
+ * Q1_DEBRIEF_NEARLY_FULL_FRACTION (tithe/settlement.ts).
  */
 export function q1DebriefRootId(band: PaymentBand, nearlyFull = false): string {
   switch (band) {

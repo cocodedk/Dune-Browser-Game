@@ -45,35 +45,35 @@ describe('setGuidanceEnabled', () => {
 describe('isMarkDismissed / dismissMark', () => {
   it('is false for a mark never dismissed, with no store, and with malformed storage', () => {
     const store = fakeStore()
-    expect(isMarkDismissed('quota-ledger', store)).toBe(false)
-    expect(isMarkDismissed('quota-ledger', null)).toBe(false)
+    expect(isMarkDismissed('tithe-ledger', store)).toBe(false)
+    expect(isMarkDismissed('tithe-ledger', null)).toBe(false)
     store.setItem('dune.settings.coachDismissed', '{not json')
-    expect(isMarkDismissed('quota-ledger', store)).toBe(false)
+    expect(isMarkDismissed('tithe-ledger', store)).toBe(false)
   })
 
   it('reflects a dismissed mark without disturbing an unrelated one', () => {
     const store = fakeStore()
-    dismissMark('quota-ledger', store)
-    expect(isMarkDismissed('quota-ledger', store)).toBe(true)
+    dismissMark('tithe-ledger', store)
+    expect(isMarkDismissed('tithe-ledger', store)).toBe(true)
     expect(isMarkDismissed('pledge-button', store)).toBe(false)
   })
 
   it('with no store, dismissMark is a silent no-op', () => {
-    expect(() => dismissMark('quota-ledger', null)).not.toThrow()
+    expect(() => dismissMark('tithe-ledger', null)).not.toThrow()
   })
 })
 
 describe('setGuidanceEnabled(true): "resumes at the current unmet step"', () => {
   it('clears every dismissal on re-enable, but leaves them alone on disable', () => {
     const store = fakeStore()
-    dismissMark('quota-ledger', store)
+    dismissMark('tithe-ledger', store)
     dismissMark('pledge-button', store)
 
     setGuidanceEnabled(false, store)
-    expect(isMarkDismissed('quota-ledger', store)).toBe(true) // disabling does not touch dismissals
+    expect(isMarkDismissed('tithe-ledger', store)).toBe(true) // disabling does not touch dismissals
 
     setGuidanceEnabled(true, store)
-    expect(isMarkDismissed('quota-ledger', store)).toBe(false)
+    expect(isMarkDismissed('tithe-ledger', store)).toBe(false)
     expect(isMarkDismissed('pledge-button', store)).toBe(false)
   })
 })

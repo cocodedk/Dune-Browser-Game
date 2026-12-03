@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from './runner'
 import { walkOpeningBriefing, walkToFirstCrew } from './reserveLine'
-import { FIRST_DEADLINE_DAY } from '../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../tithe/tithe'
 import { world } from '../GameState'
 import type { CommandTrace, HashStep } from './trace'
 

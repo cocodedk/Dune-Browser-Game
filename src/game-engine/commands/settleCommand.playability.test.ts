@@ -115,7 +115,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
 
     expect(world.pendingSettlement).not.toBeNull()
     // pendingSettlement.stock is a snapshot of world.player.glass at the
-    // moment tribute came due (quota/settlement.ts's buildPendingSettlement)
+    // moment tribute came due (tithe/settlement.ts's buildPendingSettlement)
     // — taken AFTER that same day's harvest, before any settlement payment.
     // With VillageSystem's legacy village-production skim and the wreck
     // threshold payout loop both deleted (WP02e), the crew rule is the only
@@ -130,7 +130,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
 
     expect(outcome).toEqual({ ok: true, code: 'settled' })
     expect(world.pendingSettlement).toBeNull()
-    expect(world.quota.cycleIndex).toBe(1)
+    expect(world.tithe.cycleIndex).toBe(1)
     expect(world.flags[OPENING_COMPLETE_FLAG]).toBe(true)
   })
 })

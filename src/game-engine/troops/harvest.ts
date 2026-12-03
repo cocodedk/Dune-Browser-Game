@@ -1,6 +1,6 @@
 // src/game-engine/troops/harvest.ts
 // PURE harvest maths. The economic core — every downstream balance decision
-// (quota amounts, equipment prices, how many wrecks a player needs) is
+// (tithe amounts, equipment prices, how many wrecks a player needs) is
 // calibrated against these numbers, so they are pinned by tests.
 
 import { moraleMultiplier } from '../wreck/morale'

@@ -44,7 +44,7 @@ function recoveryHint(reason: PledgeRefusal, charisma: number): string {
       // 03 "Recovery and refusal behavior": "Explain cap, current charisma,
       // next known source, and that existing pledges remain safe." Sources
       // cited are the three that actually exist in loyalty.ts —
-      // CHARISMA_PER_PLEDGE, CHARISMA_PER_QUOTA, CHARISMA_PER_RAID — no
+      // CHARISMA_PER_PLEDGE, CHARISMA_PER_TITHE, CHARISMA_PER_RAID — no
       // invented mechanism.
       const cap = maxPledged(charisma)
       return `You can hold ${cap} pledged clan${cap === 1 ? '' : 's'} at charisma ${charisma}. ` +

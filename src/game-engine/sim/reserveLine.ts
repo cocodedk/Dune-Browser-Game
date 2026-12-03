@@ -14,13 +14,13 @@
 // Wall, the transaction branch, "Pledge", the recommended field).
 
 import type { CampaignRunner } from './runner'
-import { FIRST_DEADLINE_DAY, CYCLE_DAYS } from '../quota/quota'
+import { FIRST_DEADLINE_DAY, CYCLE_DAYS } from '../tithe/tithe'
 
-/** Cycle-2's own deadline (quota.ts: `nextDueDay + CYCLE_DAYS` on
+/** Cycle-2's own deadline (tithe.ts: `nextDueDay + CYCLE_DAYS` on
  * settlement) — WP04 chunk W4b's fixtures span "the first two tribute
  * cycles" (progress.md Round 16), so both lines need this second day
  * alongside FIRST_DEADLINE_DAY. Re-exported here rather than importing
- * quota.ts twice in every caller (runner.determinism.test.ts's own existing
+ * tithe.ts twice in every caller (runner.determinism.test.ts's own existing
  * FIRST_DEADLINE_DAY import is the precedent for reading the real constant
  * instead of a hand-copied number). */
 export const SECOND_DEADLINE_DAY = FIRST_DEADLINE_DAY + CYCLE_DAYS

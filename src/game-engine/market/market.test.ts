@@ -87,7 +87,7 @@ describe('availableStock', () => {
 describe('harvester economics', () => {
   const crew = { size: 30, glassSkill: 40, morale: 70, density: 60 }
 
-  it('pays for itself well inside a quota cycle', () => {
+  it('pays for itself well inside a tithe cycle', () => {
     // 8 days per cycle. If the harvester could not repay its price within a
     // cycle the capex decision would be strictly wrong and the dilemma fake.
     const gain =

@@ -15,7 +15,7 @@
 
 import { createCampaignRunner, type CampaignRunner } from '../runner'
 import { walkOpeningBriefing, walkToFirstCrew, walkQ1Debrief, SECOND_DEADLINE_DAY } from '../reserveLine'
-import { FIRST_DEADLINE_DAY } from '../../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../../tithe/tithe'
 import { UNPLEDGE_THRESHOLD, NEGLECT_DECAY_PER_DAY } from '../../wreck/loyalty'
 import { world } from '../../GameState'
 import type { Difficulty } from '../../../types'
@@ -137,9 +137,9 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
     runner: rc,
     reading: {
       day: view.day,
-      patience: view.quota.patience,
-      arrears: view.quota.arrears,
-      amountDue: view.quota.amountDue,
+      patience: view.tithe.patience,
+      arrears: view.tithe.arrears,
+      amountDue: view.tithe.amountDue,
       stock: view.player.glass,
       pledgeLoyalty: NEAR_DECAY_LOYALTY,
       fieldRemaining: 0,

@@ -37,8 +37,8 @@ describe('createInitialState: new-campaign-normal fixture', () => {
 
   it('sets Q1 to 90 glass due on day 12', () => {
     const world = createInitialState()
-    expect(world.quota.amount).toBe(90)
-    expect(world.quota.nextDueDay).toBe(12)
+    expect(world.tithe.amount).toBe(90)
+    expect(world.tithe.nextDueDay).toBe(12)
   })
 
   it('initializes rng from the seed parameter, at step 0', () => {
@@ -73,13 +73,13 @@ describe('createInitialState: difficulty is written once, at construction', () =
     expect(createInitialState(1, 'hard').difficulty).toBe('hard')
   })
 
-  it('threads difficulty into the seeded quota, not just the label — Q1 scales with it from frame one', () => {
-    // difficulty.ts's real quotaMultiplier values: easy 0.75, normal 1.0,
-    // hard 1.3, against the base Q1 amount of 90 (quota/quota.ts's
-    // BASE_AMOUNTS[0]), rounded by createQuotaState itself
+  it('threads difficulty into the seeded tithe, not just the label — Q1 scales with it from frame one', () => {
+    // difficulty.ts's real titheMultiplier values: easy 0.75, normal 1.0,
+    // hard 1.3, against the base Q1 amount of 90 (tithe/tithe.ts's
+    // BASE_AMOUNTS[0]), rounded by createTitheState itself
     // (Math.round(90 * 0.75) = 68, not 67.5).
-    expect(createInitialState(1, 'easy').quota.amount).toBe(68)
-    expect(createInitialState(1, 'normal').quota.amount).toBe(90)
-    expect(createInitialState(1, 'hard').quota.amount).toBe(117)
+    expect(createInitialState(1, 'easy').tithe.amount).toBe(68)
+    expect(createInitialState(1, 'normal').tithe.amount).toBe(90)
+    expect(createInitialState(1, 'hard').tithe.amount).toBe(117)
   })
 })

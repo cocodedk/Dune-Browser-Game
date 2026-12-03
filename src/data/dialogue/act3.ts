@@ -85,7 +85,7 @@ export const ACT3_NODES: DialogueNode[] = [
     speaker: 'Lady Hesper Malvane',
     text:
       'Time. Which is the only thing being sold anywhere on this planet. Its ' +
-      'patience with you extends; your quota pressure eases. I am offering you ' +
+      'patience with you extends; your tithe pressure eases. I am offering you ' +
       'exactly what you need and I am not pretending it is a gift.',
     choices: [
       { id: 'baron_w1', text: 'And the price is my people.', nextId: 'baron_forgive' },

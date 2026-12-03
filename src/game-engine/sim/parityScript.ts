@@ -28,7 +28,7 @@
 
 import { createCampaignRunner, type CampaignRunner } from './runner'
 import { walkOpeningBriefing, walkQ1Debrief, settleFullAvailable, SECOND_DEADLINE_DAY } from './reserveLine'
-import { FIRST_DEADLINE_DAY } from '../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../tithe/tithe'
 import { world } from '../GameState'
 import { parityHash } from '../state/parityView'
 import type { CommandTrace, HashStep } from './trace'

@@ -15,7 +15,7 @@ import {
   walkOpeningBriefing, walkToFirstCrew, walkQ1Debrief, settleFullAvailable, SECOND_DEADLINE_DAY,
 } from './reserveLine'
 import { walkToSecondCrew } from './investLine'
-import { FIRST_DEADLINE_DAY } from '../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../tithe/tithe'
 
 describe('opening-reserve-line through cycle-2, with a reload checkpoint at the cycle-1 decision', () => {
   it('settles cycle 1, reloads, resumes, and settles cycle 2 with no ending', () => {

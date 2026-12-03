@@ -34,7 +34,7 @@ function field(overrides: Partial<GlassField> = {}): GlassField {
 }
 
 // ---------------------------------------------------------------------------
-// The two calibration references. Every downstream balance number — quota
+// The two calibration references. Every downstream balance number — tithe
 // amounts, equipment prices, how many wrecks a run needs — is derived from
 // these, so a change here is a change to the whole economy.
 // ---------------------------------------------------------------------------

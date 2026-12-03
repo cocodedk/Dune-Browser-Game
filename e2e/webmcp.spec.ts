@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './helpers'
-import { FIRST_DEADLINE_DAY } from '../src/game-engine/quota/quota'
+import { FIRST_DEADLINE_DAY } from '../src/game-engine/tithe/tithe'
 import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 
 // Saltglass S10: the 2D game page declares its WebMCP read tools. Playwright's

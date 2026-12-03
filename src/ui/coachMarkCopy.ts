@@ -7,7 +7,7 @@
 // authors it).
 
 const PANEL_LABELS: Record<string, string> = {
-  'quota-ledger': 'Check the ledger',
+  'tithe-ledger': 'Check the ledger',
   'crew-panel': 'Assign this crew',
   'pledge-button': 'Pledge here',
   'settle-button': 'Pay the tithe',

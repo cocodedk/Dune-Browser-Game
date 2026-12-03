@@ -1,14 +1,14 @@
-// src/ui/QuotaLedger.tsx
-// The quota ledger — amount due, days left, and whether current assignments
+// src/ui/TitheLedger.tsx
+// The tithe ledger — amount due, days left, and whether current assignments
 // will actually get there. This is the single most important element on
 // screen: it is where the player learns their plan is failing while there is
 // still time to change it.
 
 import { useGameStore } from './store'
-import { totalDue, daysRemaining, MAX_PATIENCE } from '../game-engine/quota/quota'
-import { projectIncome } from '../game-engine/quota/projection'
+import { totalDue, daysRemaining, MAX_PATIENCE } from '../game-engine/tithe/tithe'
+import { projectIncome } from '../game-engine/tithe/projection'
 import { currentDay } from '../game-engine/TimeSystem'
-import { AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG } from '../game-engine/quota/settlement'
+import { AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG } from '../game-engine/tithe/settlement'
 import { palette, type, space, panelShell, row } from './theme'
 import { EventBus } from '../EventBus'
 
@@ -16,12 +16,12 @@ import { EventBus } from '../EventBus'
 const AUTO_PAY_NOTE = 'When a tithe falls due, the full amount is paid without asking. ' +
   "If you hold less, all your saltglass is paid, and paying too little costs the Company's patience."
 
-export default function QuotaLedger() {
+export default function TitheLedger() {
   const { world } = useGameStore()
-  const { quota, player, troopGroups, glassFields, equipment } = world
+  const { tithe, player, troopGroups, glassFields, equipment } = world
 
-  const due = totalDue(quota)
-  const days = daysRemaining(quota, currentDay())
+  const due = totalDue(tithe)
+  const days = daysRemaining(tithe, currentDay())
 
   const projection = projectIncome({
     groups: troopGroups,
@@ -56,12 +56,12 @@ export default function QuotaLedger() {
   }
 
   return (
-    <div style={panelShell} data-coach="quota-ledger">
+    <div style={panelShell} data-coach="tithe-ledger">
       <div style={{ ...type.heading, marginBottom: space.sm }}>Tithe Ledger</div>
       <div style={row}>
         <span style={type.label}>Company's patience</span>
-        <span style={{ ...type.value, color: quota.patience < MAX_PATIENCE ? palette.danger : palette.text }}>
-          {quota.patience} of {MAX_PATIENCE}
+        <span style={{ ...type.value, color: tithe.patience < MAX_PATIENCE ? palette.danger : palette.text }}>
+          {tithe.patience} of {MAX_PATIENCE}
         </span>
       </div>
 
@@ -79,11 +79,11 @@ export default function QuotaLedger() {
         </span>
       </div>
 
-      {quota.arrears > 0 && (
+      {tithe.arrears > 0 && (
         <div style={row}>
           <span style={type.label}>still owed from last tithe</span>
           <span style={{ ...type.value, color: palette.danger }}>
-            {quota.arrears.toFixed(0)}
+            {tithe.arrears.toFixed(0)}
           </span>
         </div>
       )}

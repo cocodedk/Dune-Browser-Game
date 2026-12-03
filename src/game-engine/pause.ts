@@ -4,7 +4,7 @@
 //
 // Time pausing during dialogue is load-bearing for the Cryo Dune shape: most
 // real playtime is reading while paused, which is how a 24 game-day slice
-// fills 60-90 real minutes. Without it, conversations bleed the quota clock.
+// fills 60-90 real minutes. Without it, conversations bleed the tithe clock.
 
 export interface PauseInputs {
   /** Explicit player pause (menu, pause button). */

@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test'
 import { loadFixture, driveSteps, enterAtSeed, establishParitySync, reloadAndContinue } from './parityDriver'
-import { FIRST_DEADLINE_DAY } from '../src/game-engine/quota/quota'
+import { FIRST_DEADLINE_DAY } from '../src/game-engine/tithe/tithe'
 
 // docs/PRD/game-completion/07-balance-playtest-and-release.md "Determinism
 // and parity"; progress.md Round 16, WP04 chunk W4b — the browser/headless
 // state-hash parity fixtures: opening-reserve-line and opening-invest-line,
 // each through cycle-2 settlement with a reload checkpoint at the cycle-1
-// pending-settlement decision. quota.ts has no imports of its own (a pure
+// pending-settlement decision. tithe.ts has no imports of its own (a pure
 // module), so FIRST_DEADLINE_DAY is safe to import directly here — unlike
 // TimeSystem.ts/GameState.ts, it never reaches the regions.json blocker
 // parityDriver.ts's own header documents.

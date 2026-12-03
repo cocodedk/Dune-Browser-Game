@@ -28,7 +28,7 @@ describe('coachMarkKey', () => {
 
   it('maps a plain panel targetHint through unchanged', () => {
     const world = createInitialState()
-    expect(coachMarkKey(recordFor('act1.read_ledger', world), world)).toBe('quota-ledger')
+    expect(coachMarkKey(recordFor('act1.read_ledger', world), world)).toBe('tithe-ledger')
     expect(coachMarkKey(recordFor('act1.order_first_harvest', world), world)).toBe('crew-panel')
   })
 
@@ -39,7 +39,7 @@ describe('coachMarkKey', () => {
 
   it('refines act1.prepare_q1 to settle-button only while a settlement is pending', () => {
     const world = createInitialState()
-    expect(coachMarkKey(recordFor('act1.prepare_q1', world), world)).toBe('quota-ledger')
+    expect(coachMarkKey(recordFor('act1.prepare_q1', world), world)).toBe('tithe-ledger')
 
     world.pendingSettlement = {
       cycleIndex: 0, dueDay: 12, amountDue: 90, stock: 30,

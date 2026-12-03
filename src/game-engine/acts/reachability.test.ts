@@ -13,14 +13,14 @@ import { describe, it, expect } from 'vitest'
 import { evaluateActTransition, evaluateEnding } from './transitions'
 import type { ActWorldView } from './transitions'
 import {
-  CHARISMA_PER_PLEDGE, CHARISMA_PER_QUOTA, CHARISMA_PER_RAID,
+  CHARISMA_PER_PLEDGE, CHARISMA_PER_TITHE, CHARISMA_PER_RAID,
 } from '../wreck/loyalty'
 
 const STARTING_CHARISMA = 20
 
 const view = (over: Partial<ActWorldView> = {}): ActWorldView => ({
   act: 'act1',
-  quotasPaid: 0,
+  tithesPaid: 0,
   pledgedCount: 0,
   charisma: STARTING_CHARISMA,
   patience: 3,
@@ -37,7 +37,7 @@ const view = (over: Partial<ActWorldView> = {}): ActWorldView => ({
 
 describe('act progression is reachable', () => {
   it('advances out of act 1 on deeds a player can actually do', () => {
-    expect(evaluateActTransition(view({ quotasPaid: 3, pledgedCount: 3 }))).toBe('act2')
+    expect(evaluateActTransition(view({ tithesPaid: 3, pledgedCount: 3 }))).toBe('act2')
   })
 
   it('can reach the charisma the act 3 gate demands', () => {
@@ -45,16 +45,16 @@ describe('act progression is reachable', () => {
     // no code path increased charisma at all.
     const earned = STARTING_CHARISMA
       + 3 * CHARISMA_PER_PLEDGE
-      + 3 * CHARISMA_PER_QUOTA
+      + 3 * CHARISMA_PER_TITHE
       + 2 * CHARISMA_PER_RAID
     expect(earned).toBeGreaterThanOrEqual(50)
   })
 
   it('advances out of act 2 once that renown is earned', () => {
-    const earned = STARTING_CHARISMA + 3 * CHARISMA_PER_PLEDGE + 3 * CHARISMA_PER_QUOTA
+    const earned = STARTING_CHARISMA + 3 * CHARISMA_PER_PLEDGE + 3 * CHARISMA_PER_TITHE
       + 2 * CHARISMA_PER_RAID
     expect(evaluateActTransition(view({
-      act: 'act2', quotasPaid: 5, pledgedCount: 4, charisma: earned,
+      act: 'act2', tithesPaid: 5, pledgedCount: 4, charisma: earned,
       raidsRepelled: 2, maxRegionVegetation: 30,
     }))).toBe('act3')
   })
@@ -62,7 +62,7 @@ describe('act progression is reachable', () => {
   it('reaches a winning ending rather than only losing ones', () => {
     const military = evaluateEnding(view({
       act: 'act4', capitalFortDestroyed: true, fortsDestroyed: 3,
-      charisma: 60, pledgedCount: 4, quotasPaid: 6,
+      charisma: 60, pledgedCount: 4, tithesPaid: 6,
     }))
     expect(military).toBe('win_military')
   })
@@ -78,7 +78,7 @@ describe('renown is granted, not merely required', () => {
     // A gate on a stat nothing awards is a wall, not a gate. If any of these
     // ever returns to zero, the game becomes unfinishable again.
     expect(CHARISMA_PER_PLEDGE).toBeGreaterThan(0)
-    expect(CHARISMA_PER_QUOTA).toBeGreaterThan(0)
+    expect(CHARISMA_PER_TITHE).toBeGreaterThan(0)
     expect(CHARISMA_PER_RAID).toBeGreaterThan(0)
   })
 })

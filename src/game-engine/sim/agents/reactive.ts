@@ -11,7 +11,7 @@
 // than as a separate special case.
 
 import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
-import { STARTING_PATIENCE } from '../../quota/quota'
+import { STARTING_PATIENCE } from '../../tithe/tithe'
 import {
   canPledgeNow, canGiftNow, idleCrewsHere, threatenedPledges, fullAvailable, travelToward,
   bestPledgeTarget,
@@ -67,7 +67,7 @@ export const reactiveAgent: Agent = {
     }
 
     // Tier 3: patience loss — protect a threatened pledge.
-    if (view.quota.patience < STARTING_PATIENCE) {
+    if (view.tithe.patience < STARTING_PATIENCE) {
       const threatened = threatenedPledges(view, THREAT_MARGIN)
       if (threatened.length > 0) {
         const t = travelToward(view, threatened[0].villageId)

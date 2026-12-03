@@ -11,7 +11,7 @@ import { STORM_SPEED } from './storms'
 import { DAY_SECONDS } from '../TimeSystem'
 import { createCampaignRunner } from '../sim/runner'
 import { walkOpeningBriefing, walkToFirstCrew } from '../sim/reserveLine'
-import { FIRST_DEADLINE_DAY } from '../quota/quota'
+import { FIRST_DEADLINE_DAY } from '../tithe/tithe'
 import type { EquipmentKind } from '../troops/types'
 
 vi.mock('../../EventBus', () => ({

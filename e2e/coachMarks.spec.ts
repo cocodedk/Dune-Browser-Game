@@ -81,7 +81,7 @@ test('at each opening step the coach mark covers no button or input and never po
 
   await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
-  await expectClearMark(page, 'quota-ledger')
+  await expectClearMark(page, 'tithe-ledger')
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), TITHE_TIME)
   await expect(page.getByRole('button', { name: 'Settle' })).toBeVisible()

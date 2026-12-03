@@ -11,7 +11,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { update, initLoop } from './GameLoop'
 import { world, setWorld, createInitialState } from './GameState'
 import { runSettleCommand } from './commands/settleCommand'
-import { AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG } from './quota/settlement'
+import { AUTO_SHIP_UNLOCKED_FLAG, AUTO_SHIP_ENABLED_FLAG } from './tithe/settlement'
 import { DAY_SECONDS } from './TimeSystem'
 import { BRIEFING_COMPLETE_FLAG } from './acts/openingObjectives'
 import type { WorldState } from '../types'
@@ -42,10 +42,10 @@ function withProspectingCrew(seed: number): WorldState {
 }
 
 describe('runTributeCheck: creates the pending decision at the deadline', () => {
-  it('snapshots the quota/stock into the payload, and pauses — a huge delta advances nothing', () => {
+  it('snapshots the tithe/stock into the payload, and pauses — a huge delta advances nothing', () => {
     const state = createInitialState(2)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
-    state.quota.nextDueDay = 3
+    state.tithe.nextDueDay = 3
     state.player.glass = 40
     setWorld(state)
     initLoop()
@@ -57,7 +57,7 @@ describe('runTributeCheck: creates the pending decision at the deadline', () => 
     expect(world.pendingSettlement?.amountDue).toBe(90)
     expect(world.pendingSettlement?.stock).toBe(40)
     expect(world.pendingSettlement?.legalRange).toEqual({ min: 0, max: 40 })
-    expect(world.quota.cycleIndex).toBe(0) // still unsettled
+    expect(world.tithe.cycleIndex).toBe(0) // still unsettled
 
     const timeAtPause = world.time
     update(1000) // shouldPause must ignore this delta entirely
@@ -69,7 +69,7 @@ describe('auto-shipment: settles automatically at the deadline, never pausing', 
   it('deducts glass and advances the deadline with no pending decision ever appearing', () => {
     const state = createInitialState(4)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
-    state.quota.nextDueDay = 3
+    state.tithe.nextDueDay = 3
     state.player.glass = 200
     state.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
     state.flags[AUTO_SHIP_ENABLED_FLAG] = 1
@@ -79,15 +79,15 @@ describe('auto-shipment: settles automatically at the deadline, never pausing', 
     advanceToDay(0); advanceToDay(1); advanceToDay(2); advanceToDay(3)
 
     expect(world.pendingSettlement).toBeNull()
-    expect(world.quota.cycleIndex).toBe(1)
+    expect(world.tithe.cycleIndex).toBe(1)
     expect(world.player.glass).toBe(110) // 200 - 90 (full due, the default configured amount)
   })
 
   it('can end the run same day via the shared ending authority, with no decision ever created', () => {
     const state = createInitialState(4)
     state.flags[BRIEFING_COMPLETE_FLAG] = true // W3a: see withProspectingCrew's citation above
-    state.quota.nextDueDay = 3
-    state.quota.patience = 1
+    state.tithe.nextDueDay = 3
+    state.tithe.patience = 1
     state.player.glass = 0
     state.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
     state.flags[AUTO_SHIP_ENABLED_FLAG] = 1

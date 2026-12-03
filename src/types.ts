@@ -1,7 +1,7 @@
 // src/types.ts — All shared types for the Dune Browser Game PoC
 import type { DesertSite } from './game-engine/desert/sites';
 import type { WreckState } from './game-engine/wreck/types'
-import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
+import type { TitheState, PendingSettlement } from './game-engine/tithe/tithe'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
 import type { FortState } from './game-engine/acts/endgame'
@@ -104,10 +104,10 @@ export interface WorldState {
   paused: boolean;
   /**
    * Flat, dotted-key story state: `act`, `met.harrow`, `beat.duke_revelation`,
-   * `quota.cycle`. Gates which version of a conversation a character offers.
+   * `tithe.cycle`. Gates which version of a conversation a character offers.
    */
   flags: Record<string, boolean | number>;
-  quota: QuotaState;
+  tithe: TitheState;
   /** null outside a due deadline; one decision at a time (02 "Tribute"). */
   pendingSettlement: PendingSettlement | null;
   troopGroups: TroopGroup[];

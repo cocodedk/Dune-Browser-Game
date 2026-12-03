@@ -18,10 +18,10 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
     rootNodeId: 'duke_after_revelation_root',
   },
   {
-    id: 'duke.first_quota_due',
+    id: 'duke.first_tithe_due',
     characterId: 'aurel',
-    condition: { op: 'gte', key: 'quota.cycle', value: 1 },
-    rootNodeId: 'duke_first_quota_root',
+    condition: { op: 'gte', key: 'tithe.cycle', value: 1 },
+    rootNodeId: 'duke_first_tithe_root',
   },
   {
     id: 'duke.briefing',
@@ -34,7 +34,7 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   {
     id: 'brannock.in_arrears',
     characterId: 'brannock',
-    condition: { op: 'gte', key: 'quota.arrears', value: 1 },
+    condition: { op: 'gte', key: 'tithe.arrears', value: 1 },
     rootNodeId: 'vell_arrears_root',
   },
   {
@@ -54,13 +54,13 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   {
     id: 'venn.final_warning',
     characterId: 'venn',
-    condition: { op: 'lte', key: 'quota.patience', value: 1 },
+    condition: { op: 'lte', key: 'tithe.patience', value: 1 },
     rootNodeId: 'corvin_final_warning_root',
   },
   {
     id: 'venn.displeased',
     characterId: 'venn',
-    condition: { op: 'lte', key: 'quota.patience', value: 2 },
+    condition: { op: 'lte', key: 'tithe.patience', value: 2 },
     rootNodeId: 'corvin_displeased_root',
   },
   {

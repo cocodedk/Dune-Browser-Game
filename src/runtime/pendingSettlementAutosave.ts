@@ -16,7 +16,7 @@
 // own header for Q1_DEBRIEF_PENDING_FLAG.
 
 import { world } from '../game-engine/GameState'
-import { SETTLEMENT_PENDING_AUTOSAVE_FLAG } from '../game-engine/quota/settlement'
+import { SETTLEMENT_PENDING_AUTOSAVE_FLAG } from '../game-engine/tithe/settlement'
 import { saveGame } from '../game-engine/persistence'
 
 /**
