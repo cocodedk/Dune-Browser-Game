@@ -21,7 +21,7 @@ const createWorld = (regions: Region[] = []): TerritoryWorld => ({
   regions,
   factions: [
     { id: 'player', relations: {} },
-    { id: 'harkonnen', relations: {} },
+    { id: 'malvane', relations: {} },
   ],
 });
 
@@ -29,7 +29,7 @@ describe('getFactionRegions', () => {
   it('returns only regions owned by the given faction', () => {
     const regions = [
       createRegion({ id: 'r1', owner: 'player' }),
-      createRegion({ id: 'r2', owner: 'harkonnen' }),
+      createRegion({ id: 'r2', owner: 'malvane' }),
       createRegion({ id: 'r3', owner: 'player' }),
       createRegion({ id: 'r4', owner: null }),
     ];
@@ -42,8 +42,8 @@ describe('getFactionRegions', () => {
 
   it('returns empty array when faction owns no regions', () => {
     const regions = [
-      createRegion({ id: 'r1', owner: 'harkonnen' }),
-      createRegion({ id: 'r2', owner: 'harkonnen' }),
+      createRegion({ id: 'r1', owner: 'malvane' }),
+      createRegion({ id: 'r2', owner: 'malvane' }),
     ];
     const world = createWorld(regions);
     const playerRegions = getFactionRegions('player', world);

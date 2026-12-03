@@ -1,6 +1,6 @@
 [
   {
-    "id": "harkonnen",
+    "id": "malvane",
     "name": "House Malvane",
     "type": "house",
     "resources": { "spice": 100, "solaris": 500, "troops": 200, "influence": 30 },
@@ -13,16 +13,16 @@
     },
     "relations": {
       "player":   { "trust": -80, "fear": 10,  "trade": false, "war": false },
-      "fremen":   { "trust": -60, "fear": 30,  "trade": false, "war": false },
-      "atreides": { "trust": -90, "fear": 20,  "trade": false, "war": true  },
-      "smugglers":{ "trust":   0, "fear":  0,  "trade": false, "war": false },
-      "emperor":  { "trust":   0, "fear":  0,  "trade": false, "war": false },
-      "neutral":  { "trust":   0, "fear":  0,  "trade": false, "war": false }
+      "clans":   { "trust": -60, "fear": 30,  "trade": false, "war": false },
+      "orrin": { "trust": -90, "fear": 20,  "trade": false, "war": true  },
+      "runners":{ "trust":   0, "fear":  0,  "trade": false, "war": false },
+      "company":  { "trust":   0, "fear":  0,  "trade": false, "war": false },
+      "pantowns":  { "trust":   0, "fear":  0,  "trade": false, "war": false }
     },
     "goals": []
   },
   {
-    "id": "fremen",
+    "id": "clans",
     "name": "Wreck clans",
     "type": "fremen",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
@@ -35,16 +35,16 @@
     },
     "relations": {
       "player":   { "trust":  0, "fear":  0, "trade": false, "war": false },
-      "harkonnen":{ "trust":  0, "fear":  0, "trade": false, "war": false },
-      "atreides": { "trust": 30, "fear":  0, "trade": false, "war": false },
-      "smugglers":{ "trust":  0, "fear":  0, "trade": false, "war": false },
-      "emperor":  { "trust":  0, "fear":  0, "trade": false, "war": false },
-      "neutral":  { "trust":  0, "fear":  0, "trade": false, "war": false }
+      "malvane":{ "trust":  0, "fear":  0, "trade": false, "war": false },
+      "orrin": { "trust": 30, "fear":  0, "trade": false, "war": false },
+      "runners":{ "trust":  0, "fear":  0, "trade": false, "war": false },
+      "company":  { "trust":  0, "fear":  0, "trade": false, "war": false },
+      "pantowns":  { "trust":  0, "fear":  0, "trade": false, "war": false }
     },
     "goals": []
   },
   {
-    "id": "atreides",
+    "id": "orrin",
     "name": "House Orrin",
     "type": "house",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
@@ -57,16 +57,16 @@
     },
     "relations": {
       "player":   { "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "harkonnen":{ "trust": -90, "fear":  0, "trade": false, "war": true  },
-      "fremen":   { "trust": 40,  "fear":  0, "trade": false, "war": false },
-      "smugglers":{ "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "emperor":  { "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "neutral":  { "trust":  0,  "fear":  0, "trade": false, "war": false }
+      "malvane":{ "trust": -90, "fear":  0, "trade": false, "war": true  },
+      "clans":   { "trust": 40,  "fear":  0, "trade": false, "war": false },
+      "runners":{ "trust":  0,  "fear":  0, "trade": false, "war": false },
+      "company":  { "trust":  0,  "fear":  0, "trade": false, "war": false },
+      "pantowns":  { "trust":  0,  "fear":  0, "trade": false, "war": false }
     },
     "goals": []
   },
   {
-    "id": "smugglers",
+    "id": "runners",
     "name": "Drift Runners",
     "type": "smuggler",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
@@ -79,16 +79,16 @@
     },
     "relations": {
       "player":   { "trust":  0, "fear":  0, "trade": false, "war": false },
-      "harkonnen":{ "trust": -10,"fear":  5, "trade": false, "war": false },
-      "fremen":   { "trust":  5, "fear":  0, "trade": false, "war": false },
-      "atreides": { "trust":  5, "fear":  0, "trade": false, "war": false },
-      "emperor":  { "trust":  0, "fear":  5, "trade": false, "war": false },
-      "neutral":  { "trust":  0, "fear":  0, "trade": false, "war": false }
+      "malvane":{ "trust": -10,"fear":  5, "trade": false, "war": false },
+      "clans":   { "trust":  5, "fear":  0, "trade": false, "war": false },
+      "orrin": { "trust":  5, "fear":  0, "trade": false, "war": false },
+      "company":  { "trust":  0, "fear":  5, "trade": false, "war": false },
+      "pantowns":  { "trust":  0, "fear":  0, "trade": false, "war": false }
     },
     "goals": []
   },
   {
-    "id": "emperor",
+    "id": "company",
     "name": "Lumen Charter Company",
     "type": "empire",
     "resources": { "spice": 100, "solaris": 500, "troops": 300, "influence": 30 },
@@ -101,11 +101,11 @@
     },
     "relations": {
       "player":   { "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "harkonnen":{ "trust": 20,  "fear":  0, "trade": true,  "war": false },
-      "fremen":   { "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "atreides": { "trust": -20, "fear":  0, "trade": false, "war": false },
-      "smugglers":{ "trust":  0,  "fear":  0, "trade": false, "war": false },
-      "neutral":  { "trust":  0,  "fear":  0, "trade": false, "war": false }
+      "malvane":{ "trust": 20,  "fear":  0, "trade": true,  "war": false },
+      "clans":   { "trust":  0,  "fear":  0, "trade": false, "war": false },
+      "orrin": { "trust": -20, "fear":  0, "trade": false, "war": false },
+      "runners":{ "trust":  0,  "fear":  0, "trade": false, "war": false },
+      "pantowns":  { "trust":  0,  "fear":  0, "trade": false, "war": false }
     },
     "goals": []
   }

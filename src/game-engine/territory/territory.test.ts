@@ -24,8 +24,8 @@ const createWorld = (regions: Region[] = []): TerritoryWorld => ({
   regions,
   factions: [
     { id: 'player', relations: {} },
-    { id: 'harkonnen', relations: {} },
-    { id: 'fremen', relations: {} },
+    { id: 'malvane', relations: {} },
+    { id: 'clans', relations: {} },
   ],
 });
 
@@ -52,14 +52,14 @@ describe('captureRegion', () => {
   });
 
   it('returns event with correct type and fields', () => {
-    const region = createRegion({ owner: 'harkonnen' });
+    const region = createRegion({ owner: 'malvane' });
     const world = createWorld([region]);
     const { event } = captureRegion('test-region', 'player', world);
     expect(event.type).toBe('region_captured');
     expect(event.regionId).toBe('test-region');
     if (event.type === 'region_captured') {
       expect(event.newOwner).toBe('player');
-      expect(event.prevOwner).toBe('harkonnen');
+      expect(event.prevOwner).toBe('malvane');
     }
   });
 
@@ -179,13 +179,13 @@ describe('processRegionDefection', () => {
   });
 
   it('event has correct type and fields when defection occurs', () => {
-    const region = createRegion({ owner: 'harkonnen', unrest: 100 });
+    const region = createRegion({ owner: 'malvane', unrest: 100 });
     const world = createWorld([region]);
     const { event } = processRegionDefection(region, world);
     expect(event?.type).toBe('region_defected');
     if (event?.type === 'region_defected') {
       expect(event.regionId).toBe('test-region');
-      expect(event.fromOwner).toBe('harkonnen');
+      expect(event.fromOwner).toBe('malvane');
     }
   });
 

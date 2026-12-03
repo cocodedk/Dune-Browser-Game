@@ -75,7 +75,7 @@ describe('decideVisit', () => {
 
   it('opens the harkonnen_stronghold dialogue at a harkonnen-held current location', () => {
     const { state, here } = stateAtUnresidedVillage()
-    here.owner = 'harkonnen'
+    here.owner = 'malvane'
     const action = decideVisit(state, here.id)
     expect(action).toEqual({ kind: 'dialogue', treeId: 'harkonnen_stronghold', villageId: here.id })
   })
@@ -87,19 +87,19 @@ describe('decideVisit', () => {
   // would fail the suite and read as a regression.
   it('opens the fremen tree at a fremen-held current location', () => {
     const { state, here } = stateAtUnresidedVillage()
-    here.owner = 'fremen'
+    here.owner = 'clans'
     const action = decideVisit(state, here.id)
     expect(action).toEqual({ kind: 'dialogue', treeId: 'fremen_sietch', villageId: here.id })
   })
 
   it('gives every faction its own conversation', () => {
     const expected: [FactionId, string][] = [
-      ['harkonnen', 'harkonnen_stronghold'],
-      ['fremen', 'fremen_sietch'],
-      ['atreides', 'atreides_embassy'],
-      ['smugglers', 'smuggler_outpost'],
-      ['emperor', 'emperor_delegation'],
-      ['neutral', 'neutral_settlement'],
+      ['malvane', 'harkonnen_stronghold'],
+      ['clans', 'fremen_sietch'],
+      ['orrin', 'atreides_embassy'],
+      ['runners', 'smuggler_outpost'],
+      ['company', 'emperor_delegation'],
+      ['pantowns', 'neutral_settlement'],
     ]
     for (const [owner, treeId] of expected) {
       const { state, here } = stateAtUnresidedVillage()

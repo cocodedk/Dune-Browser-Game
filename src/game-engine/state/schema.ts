@@ -7,7 +7,7 @@ import type { WorldState } from '../../types'
  * The Saltglass save schema version. There is no migration (S33): bump this
  * on any change to the on-disk shape, and every older save reads as no save.
  */
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 /** What may be found on disk before it is checked: any version, any state. */
 export interface StoredSave {

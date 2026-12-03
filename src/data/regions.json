@@ -2,7 +2,7 @@
   {
     "id": "sietch_tabr",
     "name": "Saint Ebba",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 30,
     "unrest": 10
   },
@@ -16,14 +16,14 @@
   {
     "id": "carthag",
     "name": "Cinderhold",
-    "owner": "harkonnen",
+    "owner": "malvane",
     "spice": 40,
     "unrest": 35
   },
   {
     "id": "imperial_basin",
     "name": "Pale Cistern",
-    "owner": "emperor",
+    "owner": "company",
     "spice": 80,
     "unrest": 5
   },
@@ -37,7 +37,7 @@
   {
     "id": "red_wall_sietch",
     "name": "The Tern's Keel",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 20,
     "unrest": 5
   },
@@ -51,14 +51,14 @@
   {
     "id": "hagg",
     "name": "The Morrow",
-    "owner": "atreides",
+    "owner": "orrin",
     "spice": 45,
     "unrest": 25
   },
   {
     "id": "habbanya_ridge",
     "name": "Old Ballast",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 35,
     "unrest": 5
   },
@@ -79,21 +79,21 @@
   {
     "id": "wind_pass",
     "name": "Sixth Bell",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 25,
     "unrest": 5
   },
   {
     "id": "old_gap",
     "name": "Lowmark",
-    "owner": "harkonnen",
+    "owner": "malvane",
     "spice": 45,
     "unrest": 40
   },
   {
     "id": "bight_of_cliff",
     "name": "The Cormorant",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 30,
     "unrest": 5
   },
@@ -107,21 +107,21 @@
   {
     "id": "sihaya_ridge",
     "name": "Grey Heron",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 55,
     "unrest": 5
   },
   {
     "id": "red_chasm",
     "name": "Long Patience",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 75,
     "unrest": 10
   },
   {
     "id": "cave_of_birds",
     "name": "The Widow's Lantern",
-    "owner": "fremen",
+    "owner": "clans",
     "spice": 40,
     "unrest": 0
   },

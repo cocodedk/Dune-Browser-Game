@@ -32,12 +32,12 @@ import type { FlagStore } from '../game-engine/dialogue/conditions'
  * conversation, and that branch is taken before this map is consulted.
  */
 const TREE_BY_OWNER: Partial<Record<FactionId, string>> = {
-  harkonnen: 'harkonnen_stronghold',
-  fremen: 'fremen_sietch',
-  atreides: 'atreides_embassy',
-  smugglers: 'smuggler_outpost',
-  emperor: 'emperor_delegation',
-  neutral: 'neutral_settlement',
+  malvane: 'harkonnen_stronghold',
+  clans: 'fremen_sietch',
+  orrin: 'atreides_embassy',
+  runners: 'smuggler_outpost',
+  company: 'emperor_delegation',
+  pantowns: 'neutral_settlement',
 }
 
 /**

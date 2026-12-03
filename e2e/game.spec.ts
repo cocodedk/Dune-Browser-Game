@@ -139,7 +139,7 @@ test('event log renders with empty state', async ({ page }) => {
 // decideVisit to a 'dialogue' action (VisitPolicy.ts) — corrected from this
 // test's own earlier (unverified) comment: Port Lumen has three named
 // residents and residentsAt() lists Duke Leto first, so decideVisit's
-// resident branch wins over treeForOwner('neutral') — it opens the ongoing
+// resident branch wins over treeForOwner('pantowns') — it opens the ongoing
 // 'story' tree's duke_briefing_root. Either way startDialogue unconditionally
 // pushes a 'dialogue_start' event.
 //

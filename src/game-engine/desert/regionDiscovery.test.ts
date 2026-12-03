@@ -7,7 +7,7 @@ import type { Village } from '../../types'
 function village(overrides: Partial<Village> = {}): Village {
   return {
     id: 'v', name: 'V', position: { x: 0, y: 0 }, population: 100,
-    spice: 0, loyalty: 50, owner: 'neutral', status: 'neutral',
+    spice: 0, loyalty: 50, owner: 'pantowns', status: 'neutral',
     productionRate: 0, kind: 'sietch', discovered: true, regionId: 'r',
     ...overrides,
   }
