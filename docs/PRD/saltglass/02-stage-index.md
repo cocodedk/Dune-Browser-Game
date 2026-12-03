@@ -54,14 +54,14 @@ tests) live in the plan; this board holds only status.
 | S29 | Bundle without three | P3 | S28 | session |  | **BUILT** |
 | S30 | CI and Playwright without GPU | P3 | S28 | session |  | **BUILT** |
 | S31 | Delete dead 3D render code | P3 | S29, S30 | session | ❓ | **BUILT** |
-| S32 | Delete unused shops | P3 | S22, S31 | session | ❓ | TODO |
+| S32 | Delete unused shops | P3 | S22, S31 | session | ❓ | **BUILT** |
 | S33 | Fresh Saltglass save store | P4 | S02 | session | ❓ | **BUILT** |
 | S34 | Cut the faction sandbox | P4 | S33 | session |  | **BUILT** |
 | S35 | Prepare the prescience cut | P4 | S33 | oc-agent |  | **BUILT** |
 | S36 | Replace the four prescience gates | P4 | S35, S34 | session | ❓ | **BUILT** |
 | S37 | Delete prescience | P4 | S36 | session |  | **BUILT** |
 | S38 | Grey storm state | P4 | S33 | session | ❓ | **BUILT** |
-| S39 | Grey storm effects | P4 | S38 | session | ❓ | IN PROGRESS |
+| S39 | Grey storm effects | P4 | S38 | session | ❓ | **BUILT** |
 | S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | **BUILT** |
 | S41 | Speaker guard test | P5 | S02 | oc-agent |  | **BUILT** |
 | S42 | Rename characters and speakers | P5 | S41, S03 | session |  | **BUILT** |
@@ -71,12 +71,12 @@ tests) live in the plan; this board holds only status.
 | S46 | Wording pass: guidance copy | P5 | S44, S45 | session |  | **BUILT** |
 | S47 | Wording pass: pledge, gift, village and crew panels | P5 | S46 | session |  | **BUILT** |
 | S48 | Wording pass: ledger, settlement, prompt, hint and status | P5 | S47 | session |  | **BUILT** |
-| S49 | Wording pass: engine messages | P5 | S39, S46 | session |  | TODO |
+| S49 | Wording pass: engine messages | P5 | S39, S46 | session |  | **BUILT** |
 | S50 | Saltglass title in game | P5 | S18, S03 | session |  | **BUILT** |
 | S51 | Rename character ids | P6 | S42, S33 | oc-agent |  | **BUILT** |
 | S52 | Rename faction ids | P6 | S51, S34, S45 | oc-agent |  | **BUILT** |
 | S53 | Rename place ids | P6 | S44, S52 | oc-agent |  | **BUILT** |
-| S54 | Free the word wreck in desert sites | P6 | S38 | oc-agent |  | TODO |
+| S54 | Free the word wreck in desert sites | P6 | S38 | oc-agent |  | **BUILT** |
 | S55 | sietch to wreck: state and types | P6 | S53, S54 | oc-agent |  | TODO |
 | S56 | sietch to wreck: modules and files | P6 | S55 | oc-agent |  | TODO |
 | S57 | spice to glass | P6 | S56, S37 | oc-agent |  | TODO |
@@ -123,14 +123,14 @@ tests) live in the plan; this board holds only status.
 | S98 | Ending scenes on screen | P9 | S91, S93 | session |  | TODO |
 | S99 | Name and address decision | P10 | S02 | babak | ❓ | **BUILT** |
 | S100 | Product names in code | P10 | S99, S32, S98 | oc-agent |  | TODO |
-| S101 | Site without third-party loads | P10 | S99 | session | ❓ | TODO |
-| S102 | English site copy | P10 | S101 | session |  | TODO |
-| S103 | Persian site copy | P10 | S102 | session |  | TODO |
-| S104 | Social card | P10 | S102 | session |  | TODO |
-| S105 | README and llms.txt | P10 | S99, S29 | session |  | IN PROGRESS |
+| S101 | Site without third-party loads | P10 | S99 | session | ❓ | **BUILT** |
+| S102 | English site copy | P10 | S101 | session |  | **BUILT** |
+| S103 | Persian site copy | P10 | S102 | session |  | **BUILT** |
+| S104 | Social card | P10 | S102 | session |  | **BUILT** |
+| S105 | README and llms.txt | P10 | S99, S29 | session |  | **BUILT** |
 | S106 | Game WebMCP action tools | P10 | S10, S95, S28 | session |  | TODO |
 | S107 | Site WebMCP and llms.txt section | P10 | S102, S105, S106 | session |  | TODO |
-| S108 | CODEX layout for the 2D architecture | P10 | S31, S32 | session |  | TODO |
+| S108 | CODEX layout for the 2D architecture | P10 | S31, S32 | session |  | **BUILT** |
 | S109 | Final Dune-word sweep | P10 | S91, S100, S103, S104, S107, S108 | oc-agent |  | TODO |
 | S110 | Babak full playtest | P11 | S98, S109, S23, S24, S25, S92, S94, S96, S97, S40, S85, S86 | babak |  | TODO |
 | S111 | Balance from playtest | P11 | S110 | session |  | TODO |
@@ -147,10 +147,10 @@ tests) live in the plan; this board holds only status.
 | S122 | Tithe modal input and arithmetic shown | P1 | S118 | session |  | **BUILT** |
 | S123 | Proper-noun pass on dialogue and visible text | P5 | S51, S47 | session |  | **BUILT** |
 | S124 | No duplicate 2D runs in the view-3d project | P1 | S27 | session |  | **BUILT** |
-| S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | TODO |
+| S125 | Cut what the faction sandbox left behind | P4 | S34, S52 | session |  | IN PROGRESS |
 | S126 | Reduced motion for the opening | P9 | S94 | session |  | **BUILT** |
 | S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | **BUILT** |
 | S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | **BUILT** |
 | S129 | Small screen defects from the second replay | P1 | S128 | session |  | **BUILT** |
-| S130 | Second proper-noun pass | P5 | S123, S37 | session |  | IN PROGRESS |
-| S131 | A sim policy that leaves act 1 | P7 | S37 | session |  | IN PROGRESS |
+| S130 | Second proper-noun pass | P5 | S123, S37 | session |  | **BUILT** |
+| S131 | A sim policy that leaves act 1 | P7 | S37 | session |  | **BUILT** |

@@ -87,3 +87,23 @@ The "Waits for Babak" line above is replaced by:
   to the first tithe across many seeds. Storm fields come on top of prospecting finds; the combined rate goes
   to S111.
 - **S99:** decided earlier (name Saltglass, repo and domain unchanged); marked decided on the board.
+
+## Update (advisor, 2026-12-03, evening)
+
+- **S32: yes (advisor, delegated)** — every shop except `vehicle-shop/ornihopter` is deleted. Restore with
+  `git checkout saltglass-pre-3d-removal -- character-shop landscape-shop vehicle-shop/harvester`. Git-ignored
+  files under those folders were left in the main checkout (146 in the desert-kingdom feedstock pack, 22 in
+  the cliff and sietch feedstock folders, 39 under `.shots/`); they are in no commit or tag.
+- **S101: yes** — the brand.cocode.dk frame stays. It loads only cocode.dk hosts (brand.cocode.dk `/v1.css`,
+  `/v1.js`; cocode.dk fonts). Fonts are self-hosted from @fontsource. S102 carried S101 because both pages
+  had to drop under 200 lines first.
+- **Words chosen where the bible gives none — for Babak to confirm or rename:**
+  - S130: Kaitain → "the court", heighliner → "ship", Giedi Prime → "from far off", "Usul" dropped.
+  - S49: Krys blades → "cutlasses", Fedaykin → "clan fighters".
+  - S54: the desert site kind `spice_blow` → `glass_seam`.
+  - S103 Persian glossary: tithe → خراج, saltglass → شیشه‌نمک, the Grey → «خاکستری», wreck clans → طایفه‌های کشتی‌نشین.
+- **S131:** 5 of 100 pathfinder runs leave act 1 after S39 (seeds 1, 15, 19, 43, 77); runs stop at day 44, so
+  no raid fires yet. Lengthen them before S62.
+- **S31** rewrote the CLAUDE.md non-negotiables: "Scene and rendering in src/game-render/" → "2D rendering in
+  src/ui/map2d/ and src/ui/scene2d/ … Nothing under src/ imports three"; the DataTexture clause was dropped,
+  the no-DOM/WebGL-in-unit-tests rule kept.
