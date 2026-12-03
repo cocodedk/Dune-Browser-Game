@@ -63,6 +63,8 @@ const styles = {
     alignItems: 'center',
     gap: 12,
     whiteSpace: 'nowrap' as const,
+    // The row spans the scene; only the button takes clicks, so the map under it stays clickable.
+    pointerEvents: 'none' as const,
   },
   hint: {
     ...typo.label,
@@ -73,6 +75,7 @@ const styles = {
   },
   btn: {
     ...typo.label,
+    pointerEvents: 'auto' as const,
     background: 'rgba(21, 15, 9, 0.82)',
     color: palette.text,
     border: `1px solid ${palette.line}`,

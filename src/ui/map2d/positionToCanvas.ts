@@ -19,21 +19,21 @@ export interface Point {
  * and lowest place (some wider places sit above y 0 or below y 500).
  */
 const PLACE_ROWS = INITIAL_VILLAGES.map(v => v.position.y)
-export const SOURCE_TOP = Math.min(0, ...PLACE_ROWS)
-export const SOURCE_BOTTOM = Math.max(SOURCE_HEIGHT, ...PLACE_ROWS)
+const SOURCE_TOP = Math.min(0, ...PLACE_ROWS)
+const SOURCE_BOTTOM = Math.max(SOURCE_HEIGHT, ...PLACE_ROWS)
 
 /** The bottom band: the Skip row (24px off the floor, ~30px tall) plus a marker's label below it. */
-export const MAP_BOTTOM_RESERVE_PX = 90
+const MAP_BOTTOM_RESERVE_PX = 90
 
 /**
  * The completed-step list's floor (ObjectivePanel.tsx: top 72px, at most six
  * 16px rows) plus a marker's radius. On a short window the banner, whose top
  * is 10vh, ends above it.
  */
-export const STEP_LIST_FLOOR_PX = 180
+const STEP_LIST_FLOOR_PX = 180
 
 /** The top of the area places are drawn in, on a canvas `height` pixels tall. */
-export function mapTopPx(height: number): number {
+function mapTopPx(height: number): number {
   return Math.max(bannerBottomPx(height) + BAND_CLEARANCE_PX, STEP_LIST_FLOOR_PX)
 }
 

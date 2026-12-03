@@ -19,6 +19,16 @@ const RING_STEP = 60
 /** Pixels sampled across the ring edge, either side of it. */
 const RING_SPAN_PX = 4
 
+/**
+ * Start a trip only once the 2D host has left the conversation. If a dialogue
+ * closes and a trip starts within one frame, modeSignals sends travel_start
+ * first (ignored mid-conversation), and the host stays on the map for the
+ * whole trip. Seen under load; reported in the S120 PR, not fixed here.
+ */
+async function awaitConversationClosed(page: Page): Promise<void> {
+  await page.waitForFunction(() => window.__DUNE__?.mode !== 'conversation')
+}
+
 /** Brightest minus darkest channel sum across the vertical edge of a ring at (x, y). */
 async function ringStep(page: Page, x: number, y: number): Promise<number> {
   return page.evaluate(({ x, y, span }) => {
@@ -35,6 +45,7 @@ test('?view=2d: no Speak target behind the dialogue box', async ({ page }) => {
   await page.goto('/?view=2d&debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
+  await awaitConversationClosed(page)
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
@@ -60,8 +71,10 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await page.goto('/?view=2d&debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
+  await awaitConversationClosed(page)
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
+  await awaitConversationClosed(page)
   await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
@@ -97,6 +110,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await chooseReply(page, /Go on/i)
   await chooseReply(page, /Understood/i)
   await expect(page.getByText(POST_OPENING_PLACEHOLDER)).toBeVisible()
+  await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => window.__DUNE__?.mode !== 'location')
 
