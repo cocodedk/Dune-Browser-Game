@@ -2,12 +2,12 @@
 
 ## Evidence authority
 
-- Commit: 03936a3 + uncommitted worktree
+- Commit: 1725691
 - Seeds file: `docs/PRD/game-completion/baseline/wp04-sweep/seeds.txt` (100 published seeds)
 - Configs: 14 (4 agents x 3 difficulties opening-scope, + recovery-normal, + pathfinder-normal)
 - Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window; pathfinder config through day <=44, to see act 1 left.
 - Regenerate: `node scripts/run-seed-sweep.mjs`
-- Wall clock: 102.0s
+- Wall clock: 104.7s
 - Sampling caveat: min/max stock is sampled once per agent decision-point (every loop iteration of agents/harness.ts's runAgentCampaign), NOT once per calendar day — a multi-day forceAdvance can cross a lower or higher value than either sampled endpoint. Every other number here is exact, read from production state, not estimated.
 - Raw traces are regenerable (not committed); this report and seeds.txt are the committed evidence.
 
@@ -342,9 +342,9 @@ Patience after cycle 1: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
 
 Patience after cycle 2: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
 
-Stock (decision-point sampled): min p10=0.8 p50=5.5 p90=14.3; max p50=226.5.
+Stock (decision-point sampled): min p10=0.0 p50=9.9 p90=20.0; max p50=226.5.
 
-Mean per run: gifts=7.62, pledges=2.79, crews=2.79, fields-assigned=1.91, idle-decisions=44.48.
+Mean per run: gifts=6.43, pledges=2.74, crews=2.74, fields-assigned=1.39, idle-decisions=44.82.
 
 Endings: none (still in progress at window end)=100.
 
