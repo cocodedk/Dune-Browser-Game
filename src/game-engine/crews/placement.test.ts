@@ -4,11 +4,11 @@ import { describe, it, expect } from 'vitest'
 import { placeCrews, scatterOffset, isWorking } from './placement'
 import type { CrewInput } from './placement'
 
-const FIELDS = ['field_tabr_shallows', 'field_red_wall_pan']
+const FIELDS = ['field_saint_ebba_shallows', 'field_terns_keel_pan']
 
 const crew = (over: Partial<CrewInput> = {}): CrewInput => ({
   id: 'g1',
-  locationId: 'sietch_tabr',
+  locationId: 'saint_ebba',
   size: 30,
   task: 'idle',
   taskTargetId: null,
@@ -19,11 +19,11 @@ const crew = (over: Partial<CrewInput> = {}): CrewInput => ({
 describe('placeCrews', () => {
   it('puts a harvesting crew on its field', () => {
     const [p] = placeCrews(
-      [crew({ task: 'harvest', taskTargetId: 'field_tabr_shallows' })],
+      [crew({ task: 'harvest', taskTargetId: 'field_saint_ebba_shallows' })],
       FIELDS, new Set(),
     )
     expect(p.atField).toBe(true)
-    expect(p.anchorId).toBe('field_tabr_shallows')
+    expect(p.anchorId).toBe('field_saint_ebba_shallows')
     expect(p.activity).toBe('harvesting')
   })
 
@@ -31,7 +31,7 @@ describe('placeCrews', () => {
     for (const task of ['prospect', 'ecology', 'train', 'idle']) {
       const [p] = placeCrews([crew({ task })], FIELDS, new Set())
       expect(p.atField).toBe(false)
-      expect(p.anchorId).toBe('sietch_tabr')
+      expect(p.anchorId).toBe('saint_ebba')
     }
   })
 
@@ -43,7 +43,7 @@ describe('placeCrews', () => {
       FIELDS, new Set(),
     )
     expect(p.atField).toBe(false)
-    expect(p.anchorId).toBe('sietch_tabr')
+    expect(p.anchorId).toBe('saint_ebba')
   })
 
   it('reports a harvester only for the crews that have one', () => {
@@ -84,7 +84,7 @@ describe('scatterOffset', () => {
   })
 
   it('stays within a sane radius', () => {
-    for (const id of ['a', 'bb', 'sietch_tabr_crew_3', '']) {
+    for (const id of ['a', 'bb', 'saint_ebba_crew_3', '']) {
       for (let i = 0; i < 5; i++) {
         const o = scatterOffset(id, i)
         expect(Math.hypot(o.x, o.y)).toBeLessThanOrEqual(1.01)

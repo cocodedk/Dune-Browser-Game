@@ -74,13 +74,13 @@ export const INITIAL_DIALOGUE_STATES: DialogueStateDef[] = [
   {
     id: 'harrow.pledged',
     characterId: 'harrow',
-    condition: { op: 'eq', key: 'pledged.red_wall_sietch', value: true },
+    condition: { op: 'eq', key: 'pledged.terns_keel', value: true },
     rootNodeId: 'shadir_pledged_root',
   },
   {
     id: 'harrow.considering',
     characterId: 'harrow',
-    condition: { op: 'gte', key: 'loyalty.red_wall_sietch', value: 40 },
+    condition: { op: 'gte', key: 'loyalty.terns_keel', value: 40 },
     rootNodeId: 'shadir_considering_root',
   },
   {

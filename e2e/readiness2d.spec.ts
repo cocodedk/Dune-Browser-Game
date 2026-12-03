@@ -9,7 +9,7 @@ import { LEAVE_SPOT, hotspotsFor } from '../src/scene/location/locationDefs'
 // row; in a location the decision card leaves the Depart spot clickable.
 
 /** Where the player stands when the pledge card first shows. */
-const PLEDGE_SIETCH = 'red_wall_sietch'
+const PLEDGE_SIETCH = 'terns_keel'
 
 test('Load with no save says so in one line', async ({ page }) => {
   await page.goto('/?debug=1')
@@ -24,7 +24,7 @@ test('the "Travel here" tag covers no other destination row', async ({ page }) =
   await completeOpeningBriefing(page)
   // From Port Lumen the starred row is out of range and unmarked (S121).
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await expect(page.locator('text=Travel here')).toBeVisible()
 
   const tag = await page.locator('text=Travel here').boundingBox()
@@ -45,7 +45,7 @@ test('the pledge card leaves the Depart spot clickable', async ({ page }) => {
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, PLEDGE_SIETCH)
   await chooseReply(page, /fair exchange/i)

@@ -23,7 +23,7 @@ describe('parityHash', () => {
   it('is equal for two worlds differing only in wormSightings', () => {
     const a = createInitialState(5)
     const b = createInitialState(5)
-    b.wormSightings = [{ fieldId: 'field_red_wall_pan', atTime: 723.041 }]
+    b.wormSightings = [{ fieldId: 'field_terns_keel_pan', atTime: 723.041 }]
 
     expect(parityHash(a)).toBe(parityHash(b))
     expect(hashState(a)).not.toBe(hashState(b))
@@ -33,7 +33,7 @@ describe('parityHash', () => {
     const a = createInitialState(5)
     const b = createInitialState(5)
     b.events = [{ id: 'evt-9', type: 'attack', message: 'Harkonnen raiders sighted.', timestamp: 60 }]
-    b.wormSightings = [{ fieldId: 'field_tabr_shallows', atTime: 61.2 }]
+    b.wormSightings = [{ fieldId: 'field_saint_ebba_shallows', atTime: 61.2 }]
 
     expect(parityHash(a)).toBe(parityHash(b))
   })

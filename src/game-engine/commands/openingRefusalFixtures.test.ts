@@ -16,33 +16,33 @@ import { PLEDGE_THRESHOLD, CHARISMA_PER_PLEDGE, maxPledged } from '../sietch/loy
 describe('opening-low-trust: Red Wall forced to loyalty 59', () => {
   it('refuses not-loyal-enough, exposes the current/required values, and mutates nothing', () => {
     const state = createInitialState()
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     state.sietches = state.sietches.map(s =>
-      s.villageId === 'red_wall_sietch' ? { ...s, loyalty: 59 } : s,
+      s.villageId === 'terns_keel' ? { ...s, loyalty: 59 } : s,
     )
     setWorld(state)
     const charismaBefore = world.charisma
 
-    const outcome = runPledgeCommand('red_wall_sietch')
+    const outcome = runPledgeCommand('terns_keel')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     // Current/required — PledgePanel.tsx renders exactly these two numbers.
-    expect(world.sietches.find(s => s.villageId === 'red_wall_sietch')?.loyalty).toBe(59)
+    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.loyalty).toBe(59)
     expect(PLEDGE_THRESHOLD).toBe(60)
     // No mutation on refusal.
     expect(world.charisma).toBe(charismaBefore)
     expect(world.troopGroups).toHaveLength(0)
-    expect(world.sietches.find(s => s.villageId === 'red_wall_sietch')?.pledgedToPlayer).toBe(false)
+    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(false)
   })
 })
 
 describe('opening-charisma-cap: two real pledges fill the cap, a third is refused', () => {
   it('refuses charisma-cap on the third attempt via the real chain, with no mutation', () => {
     const state = createInitialState()
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     state.sietches = state.sietches.map(s => {
-      if (s.villageId === 'red_wall_sietch') return { ...s, loyalty: PLEDGE_THRESHOLD }
-      if (s.villageId === 'sietch_tabr') return { ...s, loyalty: PLEDGE_THRESHOLD }
+      if (s.villageId === 'terns_keel') return { ...s, loyalty: PLEDGE_THRESHOLD }
+      if (s.villageId === 'saint_ebba') return { ...s, loyalty: PLEDGE_THRESHOLD }
       return s
     })
     setWorld(state)
@@ -51,31 +51,31 @@ describe('opening-charisma-cap: two real pledges fill the cap, a third is refuse
     // (maxPledged(24)=2), exactly the reconciliation this chunk authors: at
     // the pre-W3g +5 award, this same pledge would have opened a third slot
     // before a third pledge, making this fixture unwritable.
-    expect(runPledgeCommand('red_wall_sietch')).toEqual({ ok: true, code: 'pledged' })
+    expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
     expect(world.charisma).toBe(20 + CHARISMA_PER_PLEDGE)
     expect(maxPledged(world.charisma)).toBe(2)
 
     // Pledge 2: charisma 24 -> 28 — still cap 2 (maxPledged(28)=2), now AT it.
-    world.player.location = 'sietch_tabr'
-    expect(runPledgeCommand('sietch_tabr')).toEqual({ ok: true, code: 'pledged' })
+    world.player.location = 'saint_ebba'
+    expect(runPledgeCommand('saint_ebba')).toEqual({ ok: true, code: 'pledged' })
     expect(world.charisma).toBe(20 + 2 * CHARISMA_PER_PLEDGE)
     expect(maxPledged(world.charisma)).toBe(2)
 
-    // Third attempt: sihaya_ridge is Fremen-owned and already loyal enough
+    // Third attempt: grey_heron is Fremen-owned and already loyal enough
     // (data/sietches.ts seeds it at 62) — this proves the cap refuses even a
     // sietch that would otherwise qualify, not a loyalty shortfall in disguise.
-    world.player.location = 'sihaya_ridge'
+    world.player.location = 'grey_heron'
     const charismaBeforeThird = world.charisma
     const troopGroupsBeforeThird = world.troopGroups.length
 
-    const outcome = runPledgeCommand('sihaya_ridge')
+    const outcome = runPledgeCommand('grey_heron')
 
     expect(outcome).toEqual({ ok: false, reason: 'charisma-cap' })
     expect(world.charisma).toBe(charismaBeforeThird) // no mutation
     expect(world.troopGroups).toHaveLength(troopGroupsBeforeThird)
-    expect(world.sietches.find(s => s.villageId === 'sihaya_ridge')?.pledgedToPlayer).toBe(false)
+    expect(world.sietches.find(s => s.villageId === 'grey_heron')?.pledgedToPlayer).toBe(false)
     // Existing pledges remain safe (03 recovery row 2's own wording).
-    expect(world.sietches.find(s => s.villageId === 'red_wall_sietch')?.pledgedToPlayer).toBe(true)
-    expect(world.sietches.find(s => s.villageId === 'sietch_tabr')?.pledgedToPlayer).toBe(true)
+    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(true)
+    expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.pledgedToPlayer).toBe(true)
   })
 })

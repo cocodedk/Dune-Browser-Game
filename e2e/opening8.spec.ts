@@ -48,9 +48,9 @@ test('keyboard-only traversal reaches every required opening control with no mou
 
   // Destination list: Port Lumen -> The Morrow -> The Tern's Keel.
   await tabToButtonAndActivate(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await tabToButtonAndActivate(page, /^The Tern's Keel/)
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
 
   // Beat 4's auto-opened Harrow dialogue (transaction branch).
   await tabToButtonAndActivate(page, /fair exchange/i)
@@ -64,7 +64,7 @@ test('keyboard-only traversal reaches every required opening control with no mou
 
   // Crew order: pick the recommended field, then confirm via the same
   // global Enter binding.
-  await tabToButtonAndActivate(page, /Red Wall Pan/)
+  await tabToButtonAndActivate(page, /Terns Keel Pan/)
   await page.locator('text=/no yield today/').waitFor({ state: 'visible' })
   await page.keyboard.press('Enter')
 

@@ -67,7 +67,7 @@ export function runAssignCrewCommand(
   world.troopGroups[index] = applyAssign(group, task, targetId)
 
   // Blind-play finding C5: the raw field id used to leak straight into
-  // this log line ("Crew ordered to harvest field_red_wall_pan.") —
+  // this log line ("Crew ordered to harvest field_terns_keel_pan.") —
   // fieldDisplayName is the same formatter CrewCard.tsx now uses, so the
   // event log and the UI never disagree on what a field is called.
   const label = task === 'idle'

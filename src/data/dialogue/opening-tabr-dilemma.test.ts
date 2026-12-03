@@ -76,7 +76,7 @@ describe('opening-tabr-dilemma closes freely (03: "must not script the decision"
     setWorld(state)
 
     for (const node of TABR_DILEMMA_NODES) {
-      startDialogue(TABR_DILEMMA_TREE_ID, 'sietch_tabr', node.id)
+      startDialogue(TABR_DILEMMA_TREE_ID, 'saint_ebba', node.id)
       expect(canCloseDialogue(), node.id).toBe(true)
     }
     expect(world.dialogue).not.toBeNull() // sanity: the loop actually opened something

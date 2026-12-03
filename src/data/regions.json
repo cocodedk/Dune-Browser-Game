@@ -1,132 +1,132 @@
 [
   {
-    "id": "sietch_tabr",
+    "id": "saint_ebba",
     "name": "Saint Ebba",
     "owner": "clans",
     "spice": 30,
     "unrest": 10
   },
   {
-    "id": "arrakeen",
+    "id": "port_lumen",
     "name": "Port Lumen",
     "owner": null,
     "spice": 50,
     "unrest": 20
   },
   {
-    "id": "carthag",
+    "id": "cinderhold",
     "name": "Cinderhold",
     "owner": "malvane",
     "spice": 40,
     "unrest": 35
   },
   {
-    "id": "imperial_basin",
+    "id": "pale_cistern",
     "name": "Pale Cistern",
     "owner": "company",
     "spice": 80,
     "unrest": 5
   },
   {
-    "id": "cielago_depression",
+    "id": "rakehold",
     "name": "Rakehold",
     "owner": null,
     "spice": 70,
     "unrest": 0
   },
   {
-    "id": "red_wall_sietch",
+    "id": "terns_keel",
     "name": "The Tern's Keel",
     "owner": "clans",
     "spice": 20,
     "unrest": 5
   },
   {
-    "id": "tsimpo",
+    "id": "ninefathom",
     "name": "Ninefathom",
     "owner": null,
     "spice": 35,
     "unrest": 15
   },
   {
-    "id": "hagg",
+    "id": "morrow",
     "name": "The Morrow",
     "owner": "orrin",
     "spice": 45,
     "unrest": 25
   },
   {
-    "id": "habbanya_ridge",
+    "id": "old_ballast",
     "name": "Old Ballast",
     "owner": "clans",
     "spice": 35,
     "unrest": 5
   },
   {
-    "id": "funeral_plain",
+    "id": "hollow_mast",
     "name": "Hollow Mast",
     "owner": null,
     "spice": 15,
     "unrest": 0
   },
   {
-    "id": "plaster_basin",
+    "id": "brine_well",
     "name": "Brine Well",
     "owner": null,
     "spice": 60,
     "unrest": 15
   },
   {
-    "id": "wind_pass",
+    "id": "sixth_bell",
     "name": "Sixth Bell",
     "owner": "clans",
     "spice": 25,
     "unrest": 5
   },
   {
-    "id": "old_gap",
+    "id": "lowmark",
     "name": "Lowmark",
     "owner": "malvane",
     "spice": 45,
     "unrest": 40
   },
   {
-    "id": "bight_of_cliff",
+    "id": "cormorant",
     "name": "The Cormorant",
     "owner": "clans",
     "spice": 30,
     "unrest": 5
   },
   {
-    "id": "great_flat",
+    "id": "stillwater",
     "name": "Stillwater",
     "owner": null,
     "spice": 5,
     "unrest": 0
   },
   {
-    "id": "sihaya_ridge",
+    "id": "grey_heron",
     "name": "Grey Heron",
     "owner": "clans",
     "spice": 55,
     "unrest": 5
   },
   {
-    "id": "red_chasm",
+    "id": "long_patience",
     "name": "Long Patience",
     "owner": "clans",
     "spice": 75,
     "unrest": 10
   },
   {
-    "id": "cave_of_birds",
+    "id": "widows_lantern",
     "name": "The Widow's Lantern",
     "owner": "clans",
     "spice": 40,
     "unrest": 0
   },
   {
-    "id": "gara_kulon",
+    "id": "cutters_rest",
     "name": "Cutter's Rest",
     "owner": null,
     "spice": 90,

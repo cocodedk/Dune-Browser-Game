@@ -88,7 +88,7 @@ test('speed buttons change active state on click', async ({ page }) => {
 // Test 5 — Village panel default state
 // ---------------------------------------------------------------------------
 // Rewritten (chunk W3c): the opening's briefing now auto-opens on entry
-// (runtime/openingBriefing.ts) via startDialogue('story/briefing', 'arrakeen'),
+// (runtime/openingBriefing.ts) via startDialogue('story/briefing', 'port_lumen'),
 // and DialogueSystem's own 'dialogue:started' event (ui/store.ts) selects
 // that villageId the same way any other conversation's opening always did —
 // so a fresh campaign now starts with Port Lumen selected, not nothing. The
@@ -159,7 +159,7 @@ test('a production pick action emits a logged event', async ({ page }) => {
 
   await completeOpeningBriefing(page)
 
-  await page.evaluate(() => window.__DUNE__?.pick('arrakeen'))
+  await page.evaluate(() => window.__DUNE__?.pick('port_lumen'))
   await page.waitForTimeout(500)
 
   // A timestamp marker (number followed by "s") is present in an event

@@ -28,7 +28,7 @@ describe('marketDisclosed: the market mounts at the den, and only there', () => 
 
   it('is false again after leaving the den', () => {
     const world = atDen()
-    world.player.location = 'arrakeen'
+    world.player.location = 'port_lumen'
     expect(marketDisclosed(world)).toBe(false)
   })
 

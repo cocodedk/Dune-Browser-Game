@@ -13,7 +13,7 @@ import type { SietchState } from '../game-engine/sietch/types'
 
 function baseSietch(overrides: Partial<SietchState> = {}): SietchState {
   return {
-    villageId: 'sietch_tabr',
+    villageId: 'saint_ebba',
     pledgedToPlayer: false,
     fremenWorkers: 60,
     loyalty: 45,

@@ -68,10 +68,10 @@ describe.each([
     const state = createInitialState()
     setWorld(state)
 
-    startDialogue(Q1_DEBRIEF_TREE_ID, 'arrakeen', rootId)
+    startDialogue(Q1_DEBRIEF_TREE_ID, 'port_lumen', rootId)
     expect(canCloseDialogue()).toBe(false)
 
-    startDialogue(Q1_DEBRIEF_TREE_ID, 'arrakeen', thufirId)
+    startDialogue(Q1_DEBRIEF_TREE_ID, 'port_lumen', thufirId)
     expect(canCloseDialogue()).toBe(true)
     expect(world.dialogue?.treeId).toBe(Q1_DEBRIEF_TREE_ID)
   })

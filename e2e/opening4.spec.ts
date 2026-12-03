@@ -27,11 +27,11 @@ test('a coach mark appears at the active objective\'s target and disappears once
   await expect(page.locator('text=Travel here')).toHaveCount(0)
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await expect(page.locator('text=Travel here')).toBeVisible()
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
 
   // Arrival is the real signal (act1.travel_red_wall completes) — no timer,
   // no dismiss click.
@@ -51,7 +51,7 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await completeOpeningBriefing(page)
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await expect(page.locator('text=Travel here')).toBeVisible()
   await clickButton(page, '✕') // the mark's own dismiss — not DialoguePanel's × (U+00D7)
   await expect(page.locator('text=Travel here')).toHaveCount(0)
@@ -61,7 +61,7 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
 
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 

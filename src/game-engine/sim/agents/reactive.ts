@@ -19,7 +19,7 @@ import {
 import type { Agent, AgentAction } from './types'
 import type { VisibleState } from '../visibleTypes'
 
-const RED_WALL = 'red_wall_sietch'
+const RED_WALL = 'terns_keel'
 /** "Threatened" for this agent's own gift-to-protect trigger — within this
  * many points of UNPLEDGE_THRESHOLD; a policy choice, not an engine number. */
 const THREAT_MARGIN = 15

@@ -25,7 +25,7 @@
 //    is not visible during the briefing, and act1.earn_trust's title names
 //    him. `activeOpeningObjective` already returns only the first incomplete
 //    step; no look-ahead is added here.
-//  - No raw ids — opening6.spec.ts:20 asserts `sietch_tabr` count 0, hence
+//  - No raw ids — opening6.spec.ts:20 asserts `saint_ebba` count 0, hence
 //    the `replace(/_/g, ' ')` treatment on a location target's label.
 
 import { useState } from 'react'

@@ -28,9 +28,9 @@ describe('onTravel autosave (recovery row (f), travel half)', () => {
       world.player.state = 'traveling' // the real startTravel's own success mutation
     })
 
-    onTravel({ targetVillageId: 'hagg' })
+    onTravel({ targetVillageId: 'morrow' })
 
-    expect(startTravel).toHaveBeenCalledWith('hagg')
+    expect(startTravel).toHaveBeenCalledWith('morrow')
     expect(saveGame).toHaveBeenCalledTimes(1)
     expect(saveGame).toHaveBeenCalledWith(world)
   })
@@ -39,7 +39,7 @@ describe('onTravel autosave (recovery row (f), travel half)', () => {
     // Default mock: a no-op, mirroring TravelSystem's own silent refusal for
     // "ordinary fumbling" (same-location/already-traveling — TravelSystem.ts's
     // own comment).
-    onTravel({ targetVillageId: 'hagg' })
+    onTravel({ targetVillageId: 'morrow' })
 
     expect(saveGame).not.toHaveBeenCalled()
   })
@@ -49,7 +49,7 @@ describe('onTravel autosave (recovery row (f), travel half)', () => {
     // startTravel's own already-traveling refusal is also a no-op; state
     // stays 'traveling' throughout, so `wasTraveling` was already true.
 
-    onTravel({ targetVillageId: 'red_wall_sietch' })
+    onTravel({ targetVillageId: 'terns_keel' })
 
     expect(saveGame).not.toHaveBeenCalled()
   })

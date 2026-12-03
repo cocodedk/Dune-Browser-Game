@@ -17,13 +17,13 @@ describe('coachMarkKey', () => {
 
   it('is null while any dialogue is open, regardless of which step is active', () => {
     const world = createInitialState()
-    world.dialogue = { treeId: 'story/briefing', currentNodeId: 'x', villageId: 'arrakeen' }
+    world.dialogue = { treeId: 'story/briefing', currentNodeId: 'x', villageId: 'port_lumen' }
     expect(coachMarkKey(recordFor('act1.receive_briefing', world), world)).toBeNull()
   })
 
   it('maps a location targetHint to a destination-<id> key', () => {
     const world = createInitialState()
-    expect(coachMarkKey(recordFor('act1.travel_red_wall', world), world)).toBe('destination-red_wall_sietch')
+    expect(coachMarkKey(recordFor('act1.travel_red_wall', world), world)).toBe('destination-terns_keel')
   })
 
   it('maps a plain panel targetHint through unchanged', () => {

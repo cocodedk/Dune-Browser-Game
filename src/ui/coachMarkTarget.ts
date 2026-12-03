@@ -6,7 +6,7 @@
 // Reuses openingObjectives.ts's own targetHint for every step except two
 // UI-only refinements that engine seam has no reason to know about:
 //
-// - act1.earn_trust's targetHint is `{kind:'location', id:'red_wall_sietch'}`
+// - act1.earn_trust's targetHint is `{kind:'location', id:'terns_keel'}`
 //   — correct for the engine's stable seam, useless as a coach mark once the
 //   player has actually arrived (the destination-list row for your CURRENT
 //   location never renders — DestinationList.tsx excludes it). The real

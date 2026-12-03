@@ -49,10 +49,10 @@ test('the objective line and both decision cards sit over the scene, and the ope
   // Beats 3-4, walked the ordinary way — the centre card is an addition to
   // this path, never a replacement for it.
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 
@@ -77,11 +77,11 @@ test('the objective line and both decision cards sit over the scene, and the ope
   await expect(pledgeFromCentre).toHaveCount(0)
 
   // The first-harvest card follows on its own, naming the recommended field
-  // in its BODY (never in the button — a "Red Wall Pan" button here would
+  // in its BODY (never in the button — a "Terns Keel Pan" button here would
   // collide with e2e/helpers.ts's reachFirstCrew).
   const sendToWork = page.getByRole('button', { name: 'Send them to work', exact: true })
   await expect(sendToWork).toBeVisible()
-  await expect(page.locator('text=/Red Wall Pan is the nearest glass field/')).toBeVisible()
+  await expect(page.locator('text=/Terns Keel Pan is the nearest glass field/')).toBeVisible()
   const harvestBox = await sendToWork.boundingBox()
   if (!harvestBox) throw new Error('the harvest card has no box')
   expect(harvestBox.x + harvestBox.width).toBeLessThan(sceneRight)
@@ -113,9 +113,9 @@ test('Not yet dismisses the card and leaves the command-column route intact', as
   await completeOpeningBriefing(page)
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
 

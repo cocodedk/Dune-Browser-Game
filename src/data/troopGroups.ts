@@ -7,9 +7,9 @@ import type { TroopGroup } from '../game-engine/troops/types'
 
 export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
   {
-    id: 'group_tabr_1',
-    homeSietchId: 'sietch_tabr',
-    locationId: 'sietch_tabr',
+    id: 'group_saint_ebba_1',
+    homeSietchId: 'saint_ebba',
+    locationId: 'saint_ebba',
     size: 30,
     // Deliberately green. Skill grows by doing, so the opening crew is slow
     // rather than incapable — and the player feels them improve.

@@ -12,7 +12,7 @@ import { createInitialState } from './GameState'
 
 describe('createInitialState: new-campaign-normal fixture', () => {
   it('starts the player at Arrakeen', () => {
-    expect(createInitialState().player.location).toBe('arrakeen')
+    expect(createInitialState().player.location).toBe('port_lumen')
   })
 
   it('starts on day 0', () => {

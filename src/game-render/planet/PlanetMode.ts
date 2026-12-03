@@ -75,7 +75,7 @@ export function createPlanetMode(
   const massifs = massifsForSettlements(
     world.villages,
     p => canvasToLatLon(p, SOURCE_WIDTH, SOURCE_HEIGHT),
-    { great_flat: 0.45, funeral_plain: 0.7 },
+    { stillwater: 0.45, hollow_mast: 0.7 },
   )
 
   const planet = createPlanetMesh(

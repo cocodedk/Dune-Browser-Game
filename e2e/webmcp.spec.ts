@@ -65,7 +65,7 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   await page.waitForFunction(() => window.__DUNE__?.mode === 'strategic')
   const places = await callTool(page, 'map_places')
   const here = (places.places as { id: string; here: boolean }[]).filter(p => p.here)
-  expect(here.map(p => p.id)).toEqual(['arrakeen'])
+  expect(here.map(p => p.id)).toEqual(['port_lumen'])
   expect((await callTool(page, 'location_hotspots')).available).toBe(false)
 
   await chooseReply(page, /The Morrow/)
@@ -73,7 +73,7 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location', undefined, { timeout: TRIP_TIMEOUT_MS })
   const spots = await callTool(page, 'location_hotspots')
   expect(spots.available).toBe(true)
-  expect((spots.location as { id: string }).id).toBe('hagg')
+  expect((spots.location as { id: string }).id).toBe('morrow')
   expect(Array.isArray(spots.hotspots)).toBe(true)
   const people = await callTool(page, 'people_here')
   expect((people.location as { id: string }).id).toBe('hagg')

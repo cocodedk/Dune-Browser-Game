@@ -7,13 +7,13 @@ import type { VillageId, WorldState } from '../types';
 import { checkTravel, rejectionMessage, travelDurationFor } from './travel/rules';
 import type { TravelMode } from './travel/rules';
 import { REGION_ADJACENCY } from '../data/regionAdjacency';
-import { TRAVEL_RED_WALL_FLAG, REDWALL_TRUST_ACKNOWLEDGED_FLAG } from './acts/openingObjectives';
+import { TRAVEL_TERNS_KEEL_FLAG, REDWALL_TRUST_ACKNOWLEDGED_FLAG } from './acts/openingObjectives';
 import { startDialogue, dialogueIsCloseable } from './DialogueSystem';
 import { REDWALL_TRUST_TREE_ID, TABR_DILEMMA_TREE_ID } from '../data/dialogue';
 
 /** Beat 6's own guard flag (data/dialogue/opening-tabr-dilemma.ts) — set at
  * OPEN time, not by a dialogue effect. See maybeOpenTabrDilemma's doc. */
-export const TABR_DILEMMA_SHOWN_FLAG = 'tabr.dilemma.shown';
+export const SAINT_EBBA_DILEMMA_SHOWN_FLAG = 'saint_ebba.dilemma.shown';
 
 export function travelDuration(fromId: VillageId, toId: VillageId): number {
   const from = world.villages.find(v => v.id === fromId);
@@ -143,8 +143,8 @@ export function checkTravelArrival(): void {
   // completes act1.travel_red_wall. A dedicated flag rather than a read of
   // sietch.lastVisitedDay — every sietch seeds lastVisitedDay: 0
   // (data/sietches.ts), indistinguishable from "visited on day 0".
-  if (arrivedAt === 'red_wall_sietch' && world.flags[TRAVEL_RED_WALL_FLAG] !== true) {
-    world.flags[TRAVEL_RED_WALL_FLAG] = true;
+  if (arrivedAt === 'terns_keel' && world.flags[TRAVEL_TERNS_KEEL_FLAG] !== true) {
+    world.flags[TRAVEL_TERNS_KEEL_FLAG] = true;
   }
 
   maybeOpenRedWallTrustDialogue(arrivedAt);
@@ -173,7 +173,7 @@ export function checkTravelArrival(): void {
  * including a second arrival), or it is closed and acknowledged.
  */
 function maybeOpenRedWallTrustDialogue(arrivedAt: VillageId): void {
-  if (arrivedAt !== 'red_wall_sietch') return;
+  if (arrivedAt !== 'terns_keel') return;
   if (world.dialogue !== null) return;
   if (world.flags[REDWALL_TRUST_ACKNOWLEDGED_FLAG] === true) return;
 
@@ -187,14 +187,14 @@ function maybeOpenRedWallTrustDialogue(arrivedAt: VillageId): void {
  * canCloseDialogue's mandatory set, so the player may Escape/× out before a
  * terminal choice. A completion-flag guard (Beat 4's shape) would therefore
  * reopen this tree on every later arrival for anyone who closed it early —
- * not "auto-opens ONCE". TABR_DILEMMA_SHOWN_FLAG is set here, at open time,
+ * not "auto-opens ONCE". SAINT_EBBA_DILEMMA_SHOWN_FLAG is set here, at open time,
  * so exactly one auto-open ever happens regardless of how the player leaves it.
  */
 function maybeOpenTabrDilemma(arrivedAt: VillageId): void {
-  if (arrivedAt !== 'sietch_tabr') return;
+  if (arrivedAt !== 'saint_ebba') return;
   if (world.dialogue !== null) return;
-  if (world.flags[TABR_DILEMMA_SHOWN_FLAG] === true) return;
+  if (world.flags[SAINT_EBBA_DILEMMA_SHOWN_FLAG] === true) return;
 
-  world.flags[TABR_DILEMMA_SHOWN_FLAG] = true;
+  world.flags[SAINT_EBBA_DILEMMA_SHOWN_FLAG] = true;
   startDialogue(TABR_DILEMMA_TREE_ID, arrivedAt);
 }

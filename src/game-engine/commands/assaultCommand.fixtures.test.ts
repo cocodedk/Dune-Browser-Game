@@ -16,7 +16,7 @@ vi.mock('../../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
 }))
 
-const FORT_ID = 'tsimpo' // strength 160, not capital — see data/forts.ts
+const FORT_ID = 'ninefathom' // strength 160, not capital — see data/forts.ts
 
 function attacker(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
@@ -101,8 +101,8 @@ describe('assault-fort refusals', () => {
 
   it('refuses the capital while fewer than two other forts have fallen', () => {
     const state = fixture(1)
-    state.troopGroups = [attacker({ locationId: 'carthag' })]
+    state.troopGroups = [attacker({ locationId: 'cinderhold' })]
     setWorld(state)
-    expect(runAssaultCommand('carthag')).toEqual({ ok: false, reason: 'capital-locked' })
+    expect(runAssaultCommand('cinderhold')).toEqual({ ok: false, reason: 'capital-locked' })
   })
 })

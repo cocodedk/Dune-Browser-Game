@@ -29,9 +29,9 @@ function seed(villageId: string, fremenWorkers: number, loyalty: number): Sietch
 }
 
 export const INITIAL_SIETCHES: SietchState[] = [
-  seed('hagg', 20, 60),
-  seed('arrakeen', 30, 35),
-  seed('imperial_basin', 40, 55),
+  seed('morrow', 20, 60),
+  seed('port_lumen', 30, 35),
+  seed('pale_cistern', 40, 55),
   // Canonical-numbers decision (chunk W3d, docs/PRD/game-completion/
   // 03-opening-experience.md Beat 4): dropped from 80 to 55, near enough
   // PLEDGE_THRESHOLD (60, sietch/loyalty.ts) that either of the two
@@ -41,20 +41,20 @@ export const INITIAL_SIETCHES: SietchState[] = [
   // prevent. Every fixture that pledged red_wall cold at 80 now walks that
   // tree first — see settleCommand.fixtures.test.ts and
   // pledgeCommand.fixtures.test.ts's own playability fixtures.
-  seed('red_wall_sietch', 50, 55),
-  seed('tsimpo', 25, 40),
-  seed('sietch_tabr', 60, 45),
-  seed('carthag', 20, 20),
-  seed('cielago_depression', 15, 30),
-  seed('habbanya_ridge', 45, 55),
-  seed('funeral_plain', 10, 25),
-  seed('plaster_basin', 25, 30),
-  seed('wind_pass', 35, 48),
-  seed('old_gap', 15, 20),
-  seed('bight_of_cliff', 40, 52),
-  seed('great_flat', 6, 20),
-  seed('sihaya_ridge', 38, 62),
-  seed('red_chasm', 30, 40),
-  seed('cave_of_birds', 22, 70),
-  seed('gara_kulon', 12, 15),
+  seed('terns_keel', 50, 55),
+  seed('ninefathom', 25, 40),
+  seed('saint_ebba', 60, 45),
+  seed('cinderhold', 20, 20),
+  seed('rakehold', 15, 30),
+  seed('old_ballast', 45, 55),
+  seed('hollow_mast', 10, 25),
+  seed('brine_well', 25, 30),
+  seed('sixth_bell', 35, 48),
+  seed('lowmark', 15, 20),
+  seed('cormorant', 40, 52),
+  seed('stillwater', 6, 20),
+  seed('grey_heron', 38, 62),
+  seed('long_patience', 30, 40),
+  seed('widows_lantern', 22, 70),
+  seed('cutters_rest', 12, 15),
 ]

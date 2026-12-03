@@ -29,16 +29,16 @@ test('travel is refused while a mandatory dialogue is open, with a visible reaso
   await pauseBtn.click()
   await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true')
 
-  const hagg = page.getByRole('button', { name: /The Morrow/ })
-  await expect(hagg).toBeVisible()
-  await expect(hagg).toBeDisabled()
-  await expect(hagg).toContainText(/finish this conversation/i)
+  const morrow = page.getByRole('button', { name: /The Morrow/ })
+  await expect(morrow).toBeVisible()
+  await expect(morrow).toBeDisabled()
+  await expect(morrow).toContainText(/finish this conversation/i)
 
   // Engine-level confirmation, not just the disabled control: the player
   // never actually left Port Lumen.
   const midPlayer = await page.evaluate(() => window.__DUNE__?.player?.())
   expect(midPlayer?.state).toBe('idle')
-  expect(midPlayer?.location).toBe('arrakeen')
+  expect(midPlayer?.location).toBe('port_lumen')
 
   // Unpause, finish the mandatory beat the normal way.
   await pauseBtn.click()
@@ -50,10 +50,10 @@ test('travel is refused while a mandatory dialogue is open, with a visible reaso
   await chooseReply(page, /go earn one/i)
 
   // Travel is legal now, and completes — no lingering softlock.
-  await expect(hagg).toBeEnabled()
-  await hagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'hagg')
-  expect(await page.evaluate(() => window.__DUNE__?.player?.().location)).toBe('hagg')
+  await expect(morrow).toBeEnabled()
+  await morrow.dispatchEvent('click')
+  await advanceUntilArrived(page, 'morrow')
+  expect(await page.evaluate(() => window.__DUNE__?.player?.().location)).toBe('morrow')
 })
 
 // Repro 2: a fresh campaign started mid-session (StatusBar's New, the

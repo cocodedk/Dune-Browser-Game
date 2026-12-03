@@ -11,11 +11,11 @@ const project = (p: { x: number; y: number }) =>
   canvasToLatLon(p, SOURCE_WIDTH, SOURCE_HEIGHT)
 
 const SIETCHES: MassifSource[] = [
-  { id: 'sietch_tabr', kind: 'sietch', position: { x: 140, y: 390 } },
-  { id: 'red_wall_sietch', kind: 'sietch', position: { x: 70, y: 240 } },
-  { id: 'hagg', kind: 'sietch', position: { x: 130, y: 80 } },
-  { id: 'habbanya_ridge', kind: 'sietch', position: { x: -60, y: 430 } },
-  { id: 'sihaya_ridge', kind: 'sietch', position: { x: 1430, y: 120 } },
+  { id: 'saint_ebba', kind: 'sietch', position: { x: 140, y: 390 } },
+  { id: 'terns_keel', kind: 'sietch', position: { x: 70, y: 240 } },
+  { id: 'morrow', kind: 'sietch', position: { x: 130, y: 80 } },
+  { id: 'old_ballast', kind: 'sietch', position: { x: -60, y: 430 } },
+  { id: 'grey_heron', kind: 'sietch', position: { x: 1430, y: 120 } },
 ]
 
 const massifs = massifsForSettlements(SIETCHES, project)
@@ -51,7 +51,7 @@ describe('massifsForSettlements', () => {
 
   it('honours a per-place override', () => {
     const [low] = massifsForSettlements(
-      [SIETCHES[0]], project, { sietch_tabr: 0.4 },
+      [SIETCHES[0]], project, { saint_ebba: 0.4 },
     )
     expect(low.strength).toBeLessThan(massifs[0].strength)
   })
@@ -149,14 +149,14 @@ describe('massifUplift: the planet is still a desert', () => {
 
 describe('hashId', () => {
   it('is stable and in range', () => {
-    expect(hashId('sietch_tabr')).toBe(hashId('sietch_tabr'))
-    for (const id of ['', 'a', 'sietch_tabr', 'bight_of_cliff']) {
+    expect(hashId('saint_ebba')).toBe(hashId('saint_ebba'))
+    for (const id of ['', 'a', 'saint_ebba', 'cormorant']) {
       expect(hashId(id)).toBeGreaterThanOrEqual(0)
       expect(hashId(id)).toBeLessThanOrEqual(1)
     }
   })
 
   it('separates different ids', () => {
-    expect(hashId('hagg')).not.toBe(hashId('tsimpo'))
+    expect(hashId('morrow')).not.toBe(hashId('ninefathom'))
   })
 })

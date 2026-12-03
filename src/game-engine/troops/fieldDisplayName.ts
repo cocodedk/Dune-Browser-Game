@@ -6,7 +6,7 @@
 // assignment event log) alongside otherwise-authored prose. Pure string
 // formatting, not a data addition, so every caller stays a one-line swap.
 
-/** 'field_red_wall_pan' -> 'Red Wall Pan'. Drops the leading 'field' token
+/** 'field_terns_keel_pan' -> 'Terns Keel Pan'. Drops the leading 'field' token
  * and title-cases the rest; any id with no leading 'field_' still formats
  * sensibly (title-cased, underscores to spaces). */
 export function fieldDisplayName(fieldId: string): string {

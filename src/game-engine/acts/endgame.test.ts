@@ -18,7 +18,7 @@ import {
 import type { FortState, AssaultRefusal } from './endgame'
 
 function fort(overrides: Partial<FortState> = {}): FortState {
-  return { locationId: 'carthag', strength: 200, isCapital: false, destroyed: false, ...overrides }
+  return { locationId: 'cinderhold', strength: 200, isCapital: false, destroyed: false, ...overrides }
 }
 
 // ---------------------------------------------------------------------------

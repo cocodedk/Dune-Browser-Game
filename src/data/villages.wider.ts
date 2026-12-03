@@ -15,13 +15,13 @@ export const WIDER_VILLAGES: Village[] = [
   //
   // Names follow docs/PRD/saltglass/03-place-map.md.
   {
-    id: 'habbanya_ridge',
+    id: 'old_ballast',
     kind: 'sietch',
     // W3a (03-opening-experience.md "Starting contract"): not on any
     // opening route (Port Lumen -> The Morrow -> The Tern's Keel -> Saint Ebba) —
-    // see villages.ts's carthag for the full citation.
+    // see villages.ts's cinderhold for the full citation.
     discovered: false,
-    regionId: 'habbanya_ridge',
+    regionId: 'old_ballast',
     name: 'Old Ballast',
     position: { x: -60, y: 430 },
     population: 410,
@@ -32,10 +32,10 @@ export const WIDER_VILLAGES: Village[] = [
     productionRate: 1.6,
   },
   {
-    id: 'funeral_plain',
+    id: 'hollow_mast',
     kind: 'sietch',
     discovered: false,
-    regionId: 'funeral_plain',
+    regionId: 'hollow_mast',
     name: 'Hollow Mast',
     position: { x: 300, y: 560 },
     population: 150,
@@ -46,10 +46,10 @@ export const WIDER_VILLAGES: Village[] = [
     productionRate: 0.9,
   },
   {
-    id: 'plaster_basin',
+    id: 'brine_well',
     kind: 'station',
     discovered: false,
-    regionId: 'plaster_basin',
+    regionId: 'brine_well',
     name: 'Brine Well',
     position: { x: -100, y: 170 },
     population: 260,
@@ -60,10 +60,10 @@ export const WIDER_VILLAGES: Village[] = [
     productionRate: 2.1,
   },
   {
-    id: 'wind_pass',
+    id: 'sixth_bell',
     kind: 'sietch',
     discovered: false,
-    regionId: 'wind_pass',
+    regionId: 'sixth_bell',
     name: 'Sixth Bell',
     position: { x: 60, y: -40 },
     population: 340,
@@ -74,10 +74,10 @@ export const WIDER_VILLAGES: Village[] = [
     productionRate: 1.4,
   },
   {
-    id: 'old_gap',
+    id: 'lowmark',
     kind: 'station',
     discovered: false,
-    regionId: 'old_gap',
+    regionId: 'lowmark',
     name: 'Lowmark',
     position: { x: 560, y: -50 },
     population: 220,
@@ -88,10 +88,10 @@ export const WIDER_VILLAGES: Village[] = [
     productionRate: 1.7,
   },
   {
-    id: 'bight_of_cliff',
+    id: 'cormorant',
     kind: 'sietch',
     discovered: false,
-    regionId: 'bight_of_cliff',
+    regionId: 'cormorant',
     name: 'The Cormorant',
     position: { x: 900, y: 210 },
     population: 380,

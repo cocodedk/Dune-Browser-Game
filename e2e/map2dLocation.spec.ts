@@ -15,7 +15,7 @@ import { INITIAL_CHARACTERS } from '../src/data/characters'
 // `?debug=1` attaches __DUNE__.
 
 /** The Morrow is in walking range of Port Lumen at the start, and someone lives there. */
-const TARGET_ID = 'hagg'
+const TARGET_ID = 'morrow'
 
 /** Sum of the RGB channels of the canvas's top-left pixel. */
 async function cornerBrightness(page: Page): Promise<number> {
