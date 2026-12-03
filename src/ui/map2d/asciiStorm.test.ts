@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import {
-  STORM_BLANK, STORM_CELL, STORM_CHURN_SECONDS, STORM_GLYPHS, STORM_RADIUS,
+  STORM_BLANK, STORM_CELL, STORM_CHURN_SECONDS, STORM_GLYPHS,
   stormCellPx, stormCells, stormPatches, stormSeed,
 } from './asciiStorm'
 import { positionToCanvas } from './positionToCanvas'
 import { SOURCE_WIDTH } from '../../data/mapSize'
-import type { Storm } from '../../game-engine/grey/storms'
+import { STORM_RADIUS, type Storm } from '../../game-engine/grey/storms'
 
 const SEED = 12345
 

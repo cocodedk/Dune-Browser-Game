@@ -6,7 +6,7 @@
 //
 // RNG pattern: one createRng(world.rng) instance per day (per runDay() call),
 // threaded by parameter into every system that still rolls dice today
-// (harvest/worm, prospect, raid — see rng/rng.ts), written back to world.rng
+// (prospect, raid, storms — see rng/rng.ts), written back to world.rng
 // exactly once at the end of the day. Not one instance per individual roll:
 // that would be equally deterministic, but per-day scoping keeps step
 // accounting legible (a day's rolls are one contiguous step range) and
@@ -37,16 +37,16 @@ export function runDay(): void {
 
   // Step 1: Finish task changeovers.
   // Step 2: Apply harvest and field depletion.
-  // Step 5: Apply worm consequences. ("Equipment wear", 02's other half of
+  // Step 5: Apply storm consequences. ("Equipment wear", 02's other half of
   // step 5, is a WP02d decision: condition was found partially wired — decay
   // with no repair command and no consequence — and is now removed from the
   // UI and release scope rather than fully built out; see troops/types.ts's
-  // Equipment doc and economy/harvestRun.ts's worm-casualty block.)
+  // Equipment doc.)
   // One call fulfils all three: runHarvestDay ticks changeoverDaysLeft down,
-  // extracts spice, and resolves worm encounters together — see
+  // extracts spice, and resolves storm burials and storm fields — see
   // economy/harvestRun.ts. Splitting it into three call sites would reorder
   // production against changeover state and is out of this task's scope.
-  runHarvestDay(rng)
+  runHarvestDay()
 
   // Step 3: Apply prospecting/discovery.
   runProspectDay(rng)

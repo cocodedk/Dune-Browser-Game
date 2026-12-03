@@ -99,36 +99,27 @@ export function harvestDay(
   return { extracted, field: { ...field, remaining } }
 }
 
-/** Worm-attack probability for a harvesting crew on a given day. */
-export function wormRisk(hasHarvester: boolean, hasThopter: boolean): number {
-  if (!hasHarvester) return 0 // Hand crews are small and quiet enough to be ignored.
-  return hasThopter ? 0.01 : 0.05
-}
+/** Share of a harvester crew without a thopter that a storm buries. */
+export const BURIAL_CASUALTY_FRACTION = 0.2
 
-export interface WormOutcome {
-  attacked: boolean
+export interface BurialOutcome {
+  /** A storm reached the crew. */
+  hit: boolean
   /** Fraction of the group lost. */
   casualtyFraction: number
-  /** Condition removed from the harvester. */
-  equipmentDamage: number
 }
 
 /**
- * Resolve the daily worm roll. The roll is injected so tests are
- * deterministic — the same pattern every other rng-consuming rule uses
- * (rng/rng.ts, threaded in by dayRunner.ts).
+ * What a Grey storm passing a harvesting crew does. Hand crews are small and
+ * shelter in time; a crew with a harvester is caught. With a thopter on site
+ * the crew is lifted clear: shaken, but intact. The old worm roll's outcome,
+ * now decided by the storm's path (grey/stormEffects.ts underStorm).
  */
-export function resolveWorm(
+export function resolveBurial(
   hasHarvester: boolean,
   hasThopter: boolean,
-  roll: number,
-): WormOutcome {
-  const risk = wormRisk(hasHarvester, hasThopter)
-  if (roll >= risk) {
-    return { attacked: false, casualtyFraction: 0, equipmentDamage: 0 }
-  }
-  // With a thopter on site the crew evacuates: shaken, but intact.
-  return hasThopter
-    ? { attacked: true, casualtyFraction: 0, equipmentDamage: 0 }
-    : { attacked: true, casualtyFraction: 0.2, equipmentDamage: 30 }
+  underStorm: boolean,
+): BurialOutcome {
+  if (!underStorm || !hasHarvester) return { hit: false, casualtyFraction: 0 }
+  return { hit: true, casualtyFraction: hasThopter ? 0 : BURIAL_CASUALTY_FRACTION }
 }

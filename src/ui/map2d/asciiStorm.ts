@@ -5,17 +5,13 @@
 // same patches, so a test can check a storm is drawn where the engine says.
 
 import { SOURCE_WIDTH } from '../../data/mapSize'
-import type { Storm } from '../../game-engine/grey/storms'
+import { STORM_RADIUS, type Storm } from '../../game-engine/grey/storms'
 import { positionToCanvas, type Point } from './positionToCanvas'
 import { seededRandom } from './seededRandom'
 
-/**
- * A storm's drawn radius in source units along the map's width (800 wide).
- * Cells are square on screen, so a patch is round in pixels even though the
- * map stretches height differently. Drawing only: what a storm buries is
- * S39's rule, which should become the one source.
- */
-export const STORM_RADIUS = 40
+// STORM_RADIUS (grey/storms.ts) is the drawn radius too. Cells are square on
+// screen, so a patch is round in pixels even though the map stretches height
+// differently.
 /** One character cell's side in source units. */
 export const STORM_CELL = 8
 /** Characters a storm cell can show, light to heavy salt. */

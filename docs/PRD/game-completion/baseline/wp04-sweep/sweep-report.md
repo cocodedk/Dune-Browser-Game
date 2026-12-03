@@ -2,12 +2,12 @@
 
 ## Evidence authority
 
-- Commit: 1f83a47 + uncommitted worktree
+- Commit: 8569252 + uncommitted worktree
 - Seeds file: `docs/PRD/game-completion/baseline/wp04-sweep/seeds.txt` (100 published seeds)
 - Configs: 13 (4 agents x 3 difficulties opening-scope, + recovery-normal)
 - Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window.
 - Regenerate: `node scripts/run-seed-sweep.mjs`
-- Wall clock: 71.4s
+- Wall clock: 84.2s
 - Sampling caveat: min/max stock is sampled once per agent decision-point (every loop iteration of agents/harness.ts's runAgentCampaign), NOT once per calendar day — a multi-day forceAdvance can cross a lower or higher value than either sampled endpoint. Every other number here is exact, read from production state, not estimated.
 - Raw traces are regenerable (not committed); this report and seeds.txt are the committed evidence.
 
@@ -41,7 +41,7 @@ No campaign reaches an ending within this sweep's own day<=22 window, so 07's 80
 
 **Status:** HOLDS
 
-Act 1 raidInterval is null (combat/resolve.ts) — no raid rng in this window. The sole rng consumer through day 22 is one resolveWorm() draw per active-harvest day (runner.determinism.test.ts's own proven claim: fixed draw count per day regardless of the roll's value); its only write, wormSightings, has zero production readers that gate a rule (state/parityView.ts's own citation). No rng outcome in this window can decide a run, so the "readable warning" question does not arise here.
+Act 1 raidInterval is null (combat/resolve.ts) — no raid rng in this window. The sole rng consumers through day 22 are the daily storm draws (runner.determinism.test.ts's own proven claim: fixed draw count per day regardless of the roll's value). A storm buries only harvester crews on its path, shown on the map a day before it first moves; a burial costs a fifth of one crew and idles it, which decides no run. Hand crews, the opening's, are never buried.
 
 ### Invariant 10: Refusing an optional gift stays completable (reserve/novice vs capacity/reactive)
 
