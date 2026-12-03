@@ -1,7 +1,7 @@
 // src/ui/map2d/ambientAudio.ts
 // The 2D host's ambient sound: the same AudioManager the 3D scene uses, so the
 // wind follows the hour and the StatusBar mute toggle (audio:mute ->
-// audio:changed) works under ?view=2d too.
+// audio:changed) works in the 2D view too.
 
 import { AMBIENT_DESERT, AudioManager } from '../../audio/AudioManager'
 import { DAY_SECONDS } from '../../game-engine/TimeSystem'

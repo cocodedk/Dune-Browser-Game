@@ -386,6 +386,8 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Steps**:
   1. Flip the switch in App.tsx so 2D is default and view=3d selects ThreeContainer.
   2. Make the default Playwright project 2D and remove the 3D and view-2d duplicate projects.
+     Changed by the advisor (04-decisions.md): one project stays pinned to ?view=3d until S28;
+     only the view-2d project goes.
 - **Files**: `src/App.tsx`, `playwright.config.ts`, `e2e/helpers.ts`
 - **Tests**: npm test green; test count asserted.
 - **Out of scope**: Deleting 3D.

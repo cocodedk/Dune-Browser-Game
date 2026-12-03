@@ -10,14 +10,14 @@ import { withProjectView } from './viewProject'
 
 /**
  * Click through the title screen's New Campaign path, assuming the page is
- * already on a loaded '/' (or '/?debug=1'). Navigates only under the 2D
- * project, to reload a page opened without ?view=2d; a caller that needs
+ * already on a loaded '/' (or '/?debug=1'). Navigates only under the 3D
+ * project, to reload a page opened without ?view=3d; a caller that needs
  * the raw goto() Response opens its URL through projectUrl instead.
  *
  * The 2s wait is the same buffer every pre-title test in this suite already
  * used after page.goto('/') — the title's own async step (newGame's
- * deleteSave IndexedDB round-trip) plus the lazily-loaded ThreeContainer
- * chunk both land inside it, so it moves here rather than disappearing.
+ * deleteSave IndexedDB round-trip) plus the lazily-loaded renderer chunk
+ * (Map2DContainer, or ThreeContainer under the 3D project) both land inside it, so it moves here rather than disappearing.
  * Waiting on the canvas first makes that buffer additive to actual
  * readiness instead of a blind race against it.
  */
@@ -34,13 +34,13 @@ export async function enterGameFromTitle(
   await page.waitForTimeout(2000)
 }
 
-/** `path` with ?view=2d set when the running project is the 2D one (viewProject.ts). */
+/** `path` with ?view=3d set when the running project is the 3D one (viewProject.ts). */
 export function projectUrl(path: string): string {
   return withProjectView(path, test.info().project.name)
 }
 
 /**
- * App.tsx reads ?view once at load, so under the 2D project a title page
+ * App.tsx reads ?view once at load, so under the 3D project a title page
  * opened without it is reloaded with it before the title is clicked.
  */
 async function reloadInProjectView(page: Page): Promise<void> {

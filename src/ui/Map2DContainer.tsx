@@ -1,5 +1,5 @@
 // src/ui/Map2DContainer.tsx
-// The plain 2D view shown for ?view=2d: one canvas. This shell wires the
+// The plain 2D view, the default (?view=3d opens the old 3D one): one canvas. This shell wires the
 // canvas, its resize observer and pointer, and two modules: useGameLifecycle
 // runs the game, modeView draws and picks for the current scene mode.
 

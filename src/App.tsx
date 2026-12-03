@@ -27,12 +27,12 @@ import { ledgerDisclosed, destinationsDisclosed, EARNED_TRUST_FLAG } from './gam
 import { marketDisclosed } from './game-engine/acts/openingDisclosure'
 import { is2DView } from './ui/viewFlag'
 
-// three.js is now the only renderer; Phaser is gone. Kept lazy so the 3D
-// chunk stays out of the initial payload.
+// Both renderers load lazily, so the unused one's chunk (three.js for the
+// 3D view) stays out of the initial payload.
 const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
 const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
 
-/** ?view=2d swaps the 3D renderer for the plain 2D map. */
+/** The plain 2D map by default; ?view=3d opens the old 3D renderer (S27). */
 const GameContainer = is2DView(window.location.search) ? Map2DContainer : ThreeContainer
 
 /**
