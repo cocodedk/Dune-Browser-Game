@@ -28,14 +28,19 @@ export function readModeState(world: ModeWorld): ModeState {
   return { traveling: world.player.state === 'traveling', inDialogue: world.dialogue !== null }
 }
 
-/** Signals for every flip between `prev` and `next`, travel first; empty if nothing changed. */
+/**
+ * Signals for every flip between `prev` and `next`; empty if nothing changed.
+ * A closing dialogue goes before the travel flip, so a trip that starts as a
+ * dialogue closes still enters flight (travel_start is ignored mid-conversation).
+ * An opening dialogue goes after it, so arrival reaches the place first.
+ */
 export function modeSignals(prev: ModeState, next: ModeState): ModeSignal[] {
   const signals: ModeSignal[] = []
+  const dialogueFlipped = next.inDialogue !== prev.inDialogue
+  if (dialogueFlipped && !next.inDialogue) signals.push({ kind: 'dialogue_end' })
   if (next.traveling !== prev.traveling) {
     signals.push({ kind: next.traveling ? 'travel_start' : 'travel_complete' })
   }
-  if (next.inDialogue !== prev.inDialogue) {
-    signals.push({ kind: next.inDialogue ? 'dialogue_start' : 'dialogue_end' })
-  }
+  if (dialogueFlipped && next.inDialogue) signals.push({ kind: 'dialogue_start' })
   return signals
 }
