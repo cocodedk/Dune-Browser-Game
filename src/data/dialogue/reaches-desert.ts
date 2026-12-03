@@ -41,7 +41,7 @@ export const REACHES_DESERT_NODES: DialogueNode[] = [
     id: 'sabiha_deep',
     speaker: 'Nima',
     text:
-      'Wrecks, mostly. The Harkonnens lost machines out there and never went ' +
+      'Wrecks, mostly. The Malvanes lost machines out there and never went ' +
       'back for one of them — cheaper to buy another than to cross that sand. ' +
       'Also caches, which are ours, and which you will leave alone if you want ' +
       'this conversation to happen twice.',

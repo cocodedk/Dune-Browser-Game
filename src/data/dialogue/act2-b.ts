@@ -96,7 +96,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
     id: 'maren_names',
     speaker: 'Odile Orrin',
     text:
-      'No. They pay everything after the tribute. The Harkonnens held this ' +
+      'No. They pay everything after the tribute. The Malvanes held this ' +
       'planet for eighty years and could not raise a single sietch to fight for ' +
       'them. That was not a failure of arms.',
     choices: [{ id: 'maren_n1', text: 'I take the point.', nextId: null,

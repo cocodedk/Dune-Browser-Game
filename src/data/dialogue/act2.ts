@@ -24,7 +24,7 @@ export const ACT2_NODES: DialogueNode[] = [
         effect: { setFlags: { 'recruited.rook': true } } },
       { id: 'voss_a2', text: 'Every hand drilling is a hand not earning.',
         nextId: 'voss_cost' },
-      { id: 'voss_a3', text: 'The Harkonnens have not come here.', nextId: 'voss_yet' },
+      { id: 'voss_a3', text: 'The Malvanes have not come here.', nextId: 'voss_yet' },
     ],
   },
   {

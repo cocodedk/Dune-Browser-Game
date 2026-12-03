@@ -94,7 +94,7 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'vell_arrears_root',
     speaker: 'Castellan Brannock',
     text:
-      'We are carrying a balance. The Imperium adds a quarter to anything it ' +
+      'We are carrying a balance. The Company adds a quarter to anything it ' +
       'has to wait for, and it never forgets to. Shortfalls compound.',
     choices: [
       { id: 'vell_a1', text: 'Can we clear it?', nextId: 'vell_clear' },

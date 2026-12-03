@@ -43,7 +43,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'krail_relief',
     speaker: 'Overseer Dunmore',
     text:
-      'Giedi Prime, when the Baron remembers we exist. A heighliner every ' +
+      'Cinderhold, when Lady Malvane remembers we exist. A ship every ' +
       'seventy days, and every one of them arrives full of men who have never ' +
       'seen sand. That is not a secret. Look up on a clear night and you can ' +
       'see where they come from.',
@@ -59,11 +59,11 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     speaker: 'Factor Dessin',
     text:
       'I keep accounts. I do not keep opinions, and I would ask you not to ' +
-      'leave any here. What the Guild will tell you is this: spice moves, and ' +
-      'the Guild does not care whose hands it passes through on the way.',
+      'leave any here. What the Company will tell you is this: spice moves, and ' +
+      'the Company does not care whose hands it passes through on the way.',
     choices: [
       { id: 'des_a1', text: 'Then you will trade with me.', nextId: 'dessin_trade' },
-      { id: 'des_a2', text: 'And if the Harkonnens object?', nextId: 'dessin_object' },
+      { id: 'des_a2', text: 'And if the Malvanes object?', nextId: 'dessin_object' },
     ],
   },
   {
@@ -79,7 +79,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'dessin_object',
     speaker: 'Factor Dessin',
     text:
-      'Then they will object to the Guild, and the Guild will note the ' +
+      'Then they will object to the Company, and the Company will note the ' +
       'objection, and the ships will continue. I have watched three houses ' +
       'discover this. Two of them are gone and the ledgers are not.',
     choices: [{ id: 'des_o1', text: 'Noted.', nextId: null }],
@@ -104,7 +104,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     speaker: 'Zurrah',
     text:
       'That you pay. That is the whole of it, and you would be amazed how rare ' +
-      'it is. The Harkonnens take and the Company demands and you *pay*, and ' +
+      'it is. The Malvanes take and the Company demands and you *pay*, and ' +
       'out here that is nearly a religion. Keep doing it and the sietches will ' +
       'come to you before you go to them.',
     choices: [
@@ -156,8 +156,8 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'hallock_why',
     speaker: 'Sergeant Brask',
     text:
-      'Because the Baron will not come to the salt and I will not leave it. ' +
-      'Whatever happens here happens to me. It has never once happened to him.',
+      'Because Lady Malvane will not come to the salt and I will not leave it. ' +
+      'Whatever happens here happens to me. It has never once happened to her.',
     choices: [{ id: 'hal_w1', text: 'That may change.', nextId: 'hallock_price' }],
   },
 ]

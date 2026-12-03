@@ -28,7 +28,7 @@ export const smugglerOutpost: DialogueNode[] = [
   {
     id: 'smug_deal',
     speaker: 'Runner Chief',
-    text: 'A deal. Now that is a word I like. I move spice where the Harkonnen cannot reach. My terms: I keep seventy percent. You get reliability.',
+    text: 'A deal. Now that is a word I like. I move spice where the Malvanes cannot reach. My terms: I keep seventy percent. You get reliability.',
     choices: [
       {
         id: 'smug_accept_terms',
@@ -38,7 +38,7 @@ export const smugglerOutpost: DialogueNode[] = [
       },
       {
         id: 'smug_negotiate',
-        text: 'Seventy is steep. How about fifty-fifty, and I guarantee no Imperial entanglements?',
+        text: 'Seventy is steep. How about fifty-fifty, and I guarantee no Company entanglements?',
         nextId: 'smug_negotiated',
         effect: { spiceDelta: 5, influenceDelta: 3 },
       },
@@ -60,7 +60,7 @@ export const smugglerOutpost: DialogueNode[] = [
   {
     id: 'smug_threaten',
     speaker: 'Runner Chief',
-    text: 'Threats? In my own outpost? The Harkonnen pay well for people like you -- as examples. Last chance: trade or leave.',
+    text: 'Threats? In my own outpost? The Malvanes pay well for people like you -- as examples. Last chance: trade or leave.',
     choices: [
       {
         id: 'smug_back_trade',
@@ -79,7 +79,7 @@ export const smugglerOutpost: DialogueNode[] = [
   {
     id: 'smug_info',
     speaker: 'Runner Chief',
-    text: 'Information costs spice, off-worlder. The Guild ships it, the Harkonnen hoard it, and I move it past them both. There is opportunity for anyone smart enough to see it.',
+    text: 'Information costs spice, off-worlder. The Company ships it, the Malvanes hoard it, and I move it past them both. There is opportunity for anyone smart enough to see it.',
     choices: [
       {
         id: 'smug_buy_in',

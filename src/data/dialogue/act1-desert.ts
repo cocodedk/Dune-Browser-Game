@@ -29,7 +29,7 @@ export const DESERT_NODES: DialogueNode[] = [
     id: 'shadir_need',
     speaker: 'Harrow',
     text:
-      'Water. Always water. After that, to be left to work without a Harkonnen ' +
+      'Water. Always water. After that, to be left to work without a Malvane ' +
       'standing over the harvest counting what he has not earned.',
     choices: [
       { id: 'shadir_n1', text: 'I can do something about the second.', nextId: null,

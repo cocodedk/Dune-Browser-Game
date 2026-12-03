@@ -131,7 +131,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'dessin',
     name: 'Factor Dessin',
-    role: 'Keeps the Guild\u2019s accounts, and no opinions whatever',
+    role: 'Keeps the Company\u2019s accounts, and no opinions whatever',
     locationId: 'pale_cistern',
     recruited: false,
   },

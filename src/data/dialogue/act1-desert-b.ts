@@ -64,7 +64,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
       'honesty I offer and it is more than most.',
     choices: [
       { id: 'meko_f1', text: 'What do you have?', nextId: 'meko_stock' },
-      { id: 'meko_f2', text: 'You sell to the Harkonnens.', nextId: 'meko_harkonnen' },
+      { id: 'meko_f2', text: 'You sell to the Malvanes.', nextId: 'meko_harkonnen' },
     ],
   },
   {

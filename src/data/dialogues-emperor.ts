@@ -4,7 +4,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_summon',
     speaker: 'Company Agent',
-    text: 'By order of the Lumen Charter Company, this territory is subject to Imperial oversight. You will present your spice tribute. Am I understood?',
+    text: 'By order of the Lumen Charter Company, this territory is subject to Company oversight. You will present your spice tribute. Am I understood?',
     choices: [
       {
         id: 'emp_comply',
@@ -20,7 +20,7 @@ export const emperorDelegation: DialogueNode[] = [
       },
       {
         id: 'emp_defy',
-        text: 'The Company has no authority here. Send my regards to Kaitain.',
+        text: 'The Company has no authority here. Send my regards to the court.',
         nextId: 'emp_defy',
         effect: { loyaltyDelta: -15, influenceDelta: -10, reputationAction: { type: 'attack_faction', target: 'company' } },
       },
@@ -29,7 +29,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_paid',
     speaker: 'Company Agent',
-    text: 'Wise. The Company appreciates compliance. Your contribution will be noted in the Imperial record. Continue your operations -- under our watchful eye.',
+    text: 'Wise. The Company appreciates compliance. Your contribution will be noted in the Company record. Continue your operations -- under our watchful eye.',
     choices: [
       {
         id: 'emp_accept_oversight',
@@ -48,7 +48,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_negotiate',
     speaker: 'Company Agent',
-    text: 'Negotiate? With the Imperial delegation? There is a protocol for this. You may petition for a reduced rate -- if you offer something of equal value in return.',
+    text: 'Negotiate? With the Company delegation? There is a protocol for this. You may petition for a reduced rate -- if you offer something of equal value in return.',
     choices: [
       {
         id: 'emp_offer_alliance',
@@ -71,7 +71,7 @@ export const emperorDelegation: DialogueNode[] = [
     choices: [
       {
         id: 'emp_depart_respectful',
-        text: 'I will not. The Empire has my cooperation.',
+        text: 'I will not. The Company has my cooperation.',
         nextId: null,
         effect: { influenceDelta: 5 },
       },
