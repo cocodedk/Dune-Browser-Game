@@ -25,7 +25,7 @@ describe('keySignal', () => {
 })
 
 /** A keydown target that records its one listener, plus a settable clock. */
-function harness() {
+function harness(modalOpen = { value: false }) {
   let listener: ((event: { key: string }) => void) | null = null
   const target: KeyTarget = {
     addEventListener: (_type, l) => { listener = l },
@@ -33,7 +33,7 @@ function harness() {
   }
   const clock = { ms: 0 }
   const applied: EngineSignal[] = []
-  const detach = attachInput2D(s => applied.push(s), target, () => clock.ms)
+  const detach = attachInput2D(s => applied.push(s), target, () => clock.ms, () => modalOpen.value)
   const press = (key: string) => listener?.(({ key }))
   return { target, clock, applied, detach, press, attached: () => listener !== null }
 }
@@ -58,6 +58,18 @@ describe('attachInput2D', () => {
     const h = harness()
     EventBus.emit('scene:mode', { mode: 'location' })
     EventBus.emit('player:skip_travel', {})
+    h.press(SKIP_KEY)
+    expect(h.applied).toEqual([ASCEND])
+    h.detach()
+  })
+
+  it('ignores Escape while a modal is open, then answers it again', () => {
+    const modalOpen = { value: true }
+    const h = harness(modalOpen)
+    EventBus.emit('scene:mode', { mode: 'location' })
+    h.press(SKIP_KEY)
+    expect(h.applied).toEqual([])
+    modalOpen.value = false
     h.press(SKIP_KEY)
     expect(h.applied).toEqual([ASCEND])
     h.detach()

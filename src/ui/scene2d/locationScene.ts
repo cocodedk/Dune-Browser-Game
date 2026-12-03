@@ -49,8 +49,11 @@ export function activateHotspot(id: string, apply: (signal: EngineSignal) => voi
   else if (id === LEAVE_SPOT) apply({ kind: 'ascend' })
 }
 
-/** Draw the scene for the place the player stands in. */
-export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState): void {
+/**
+ * Draw the scene for the place the player stands in. `withHotspots` false
+ * leaves the targets out, for the conversation view, where they do nothing.
+ */
+export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState, withHotspots = true): void {
   const ctx = canvas.getContext('2d')
   const here = world.villages.find(v => v.id === world.player.location)
   if (!ctx || !here) return
@@ -76,6 +79,7 @@ export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState):
   ctx.fillStyle = palette.text
   ctx.fillText(here.name, width / 2, TITLE_TOP_PX)
 
+  if (!withHotspots) return
   ctx.font = LABEL_FONT
   for (const spot of spotsAt(world)) {
     const p = hotspotToCanvas(spot, width, height)

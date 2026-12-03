@@ -7,18 +7,14 @@
 import { FACTION_CSS_COLORS } from '../../scene/factionColors'
 import { paletteForTime, type Rgb } from '../../scene/atmosphere'
 import { DAY_SECONDS } from '../../game-engine/TimeSystem'
-import { palette } from '../theme'
 import { positionToCanvas } from './positionToCanvas'
 import { mapLabel } from './mapLabels'
+import { LABEL_FILL, LABEL_HALO, MARKER_RADIUS_PX, SALT_WHITE } from './mapStyle'
 import { drawSprite } from '../sprites/drawSprite'
 import { SPRITE_FOR_KIND } from '../sprites/spriteIds'
 import type { Village } from '../../types'
 
-/** Marker radius in canvas pixels. */
-export const MARKER_RADIUS_PX = 7
-
-// World bible palette: bleached salt white, rust, deep teal dusk, amber.
-const SALT_WHITE = '#ece6d8'
+// World bible palette: bleached salt white (mapStyle.ts), rust, deep teal dusk, amber.
 const RUST = '#9c4a2c'
 const TEAL_DUSK = '#1f4d55'
 const AMBER = '#d99a3e'
@@ -52,7 +48,7 @@ const BACKDROP_HEIGHT = 1000
 
 const LABEL_FONT = '600 13px system-ui, sans-serif'
 const LABEL_GAP_PX = 4
-const LABEL_OUTLINE_PX = 3
+const LABEL_OUTLINE_PX = 4
 
 let backdrop: HTMLCanvasElement | null = null
 
@@ -144,9 +140,9 @@ function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: n
   ctx.textBaseline = 'top'
   ctx.lineJoin = 'round'
   ctx.lineWidth = LABEL_OUTLINE_PX
-  ctx.strokeStyle = palette.ink
+  ctx.strokeStyle = LABEL_HALO
   ctx.strokeText(label, x, y)
-  ctx.fillStyle = SALT_WHITE
+  ctx.fillStyle = LABEL_FILL
   ctx.fillText(label, x, y)
 }
 

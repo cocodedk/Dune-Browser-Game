@@ -173,8 +173,8 @@ Current budget classes:
   is the first case — see `landscape-shop/cliff/tools/bake/quantize.mjs`).
 - fallback `*.js`: `500_000` bytes
 - `public/assets/sprites/` (`SPRITES_MAX_BYTES`): `1_000_000` bytes in total — the
-  optional sprite atlas (`atlas.png` plus its `atlas.json` frame map). When present,
-  `src/ui/sprites/atlas.ts` loads it and `drawSprite` draws its frames instead of the
+  optional sprite atlas (`atlas.png` plus its `atlas.json` frame map). When both are
+  present at build time (`__HAS_SPRITE_ATLAS__` in `vite.config.ts`), `src/ui/sprites/atlas.ts` loads it and `drawSprite` draws its frames instead of the
   procedural placeholders
 
 Do not "fix" a budget failure by only raising the threshold unless there is a clear, justified reason.
