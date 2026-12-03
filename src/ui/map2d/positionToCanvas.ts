@@ -1,5 +1,5 @@
 // src/ui/map2d/positionToCanvas.ts
-// Maps an engine position (800x500 source space, plus any place below it) onto a canvas of any size.
+// Maps an engine position (800x500 source space, stretched vertically to every place) onto a canvas of any size.
 // Pure: the 2D map draws and hit-tests with the same numbers.
 // The top band is kept clear for the objective banner and the completed-step
 // list beside it; the bottom band for the travel Skip button and the hint line.
@@ -25,9 +25,16 @@ export const SOURCE_BOTTOM = Math.max(SOURCE_HEIGHT, ...PLACE_ROWS)
 /** The bottom band: the Skip row (24px off the floor, ~30px tall) plus a marker's label below it. */
 export const MAP_BOTTOM_RESERVE_PX = 90
 
+/**
+ * The completed-step list's floor (ObjectivePanel.tsx: top 72px, at most six
+ * 16px rows) plus a marker's radius. On a short window the banner, whose top
+ * is 10vh, ends above it.
+ */
+export const STEP_LIST_FLOOR_PX = 180
+
 /** The top of the area places are drawn in, on a canvas `height` pixels tall. */
 export function mapTopPx(height: number): number {
-  return bannerBottomPx(height) + BAND_CLEARANCE_PX
+  return Math.max(bannerBottomPx(height) + BAND_CLEARANCE_PX, STEP_LIST_FLOOR_PX)
 }
 
 /** Scale a source-space position to a canvas that is `width` x `height` pixels. */

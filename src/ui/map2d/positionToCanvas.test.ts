@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { MAP_BOTTOM_RESERVE_PX, SOURCE_BOTTOM, SOURCE_TOP, mapTopPx, positionToCanvas } from './positionToCanvas'
+import { MAP_BOTTOM_RESERVE_PX, SOURCE_BOTTOM, SOURCE_TOP, STEP_LIST_FLOOR_PX, mapTopPx, positionToCanvas } from './positionToCanvas'
 import { SOURCE_WIDTH } from '../../data/mapSize'
 
 const CANVAS_WIDTH = 1600
@@ -20,6 +20,11 @@ describe('positionToCanvas', () => {
   it('maps the centre to the middle of the drawn area', () => {
     const centre = { x: SOURCE_WIDTH / 2, y: (SOURCE_TOP + SOURCE_BOTTOM) / 2 }
     expect(positionToCanvas(centre, CANVAS_WIDTH, CANVAS_HEIGHT)).toEqual({ x: CANVAS_WIDTH / 2, y: (TOP + BOTTOM) / 2 })
+  })
+
+  it('keeps the top band below the step list on a short window', () => {
+    const SHORT_HEIGHT = 400
+    expect(mapTopPx(SHORT_HEIGHT)).toBe(STEP_LIST_FLOOR_PX)
   })
 
   it('keeps the top band below the objective banner', () => {
