@@ -13,7 +13,7 @@ with them, which is the point.
 - Runtime: Node.js 20
 - Language: TypeScript 5
 - UI shell: React 18
-- Game runtime: 2D canvas (three.js is a devDependency, kept for the vehicle-shop rigs and the sprite bake)
+- Game runtime: 2D canvas (three.js is a devDependency, used only by the Dragonfly sprite bake)
 - Bundler: Vite 6
 - Package manager: npm
 - Lint: ESLint flat config
@@ -30,29 +30,37 @@ src/
 ├── App.tsx                 # React shell layout
 ├── main.tsx                # React entry
 ├── EventBus.ts             # renderer <-> React event bridge
-├── types.ts                # shared types and bus contracts
+├── types*.ts               # shared types and bus contracts
 ├── data/                   # static game data
 ├── game-engine/            # game state and simulation rules
-├── runtime/                # command wiring, game driver, debug handle
-├── scene/                  # render-neutral scene modes, atmosphere, location defs
-├── audio/                  # render-neutral audio
-└── ui/                     # React UI panels, store, and the 2D renderer (map2d/, scene2d/)
+├── runtime/                # command wiring, game driver, frame loop, debug/ handle
+├── scene/                  # render-neutral scene modes, atmosphere, location/ defs
+├── audio/                  # render-neutral WebAudio ambient loop
+└── ui/                     # React panels, store, and the 2D renderer
+    ├── Map2DContainer.tsx  # lazy-loaded host of the 2D canvas
+    ├── map2d/              # map drawing, input, mode state, ambient audio hookup
+    ├── scene2d/            # location and conversation scenes on the canvas
+    ├── sprites/            # drawSprite, the optional atlas, frame lookup
+    ├── parallax/           # layered drifting backdrops
+    ├── webmcp/             # the page's WebMCP read and action tools
+    ├── opening/, title/    # opening scene and title screen
+    └── settings/           # locally stored player settings
 ```
 
 ### Ownership Boundaries
 
 - `src/game-engine/`: simulation and rules, no React imports
-- `src/scene/`, `src/audio/`: render-neutral, no React and no three
-- `src/ui/`: React panels and Zustand store; `src/ui/map2d/` and `src/ui/scene2d/` draw the 2D canvas and never mutate world state
+- `src/scene/`, `src/audio/`: render-neutral, no React and no canvas drawing
+- `src/runtime/`: wires commands to the engine and drives the game loop; no drawing
+- `src/ui/`: React panels and Zustand store; `map2d/`, `scene2d/`, `sprites/` and
+  `parallax/` draw the 2D canvas and never mutate world state
+- `src/ui/webmcp/`: read tools never change the world; action tools change it only through
+  the same commands the buttons send
 - `src/EventBus.ts`: the contract boundary between the renderer and React
 - `src/data/`: static authored content only
-- `vehicle-shop/ornihopter/`: the one remaining asset workshop, a standalone sub-app the
-  Dragonfly sprite bake renders. Game code may import only a shop's public surface
-  (`src/model/**`, `contracts.ts`, `spec.ts`) via the `@shop` alias, never a bare path;
-  ESLint enforces the fence. The character, landscape and harvester workshops were removed
-  in S32. Reverting the S32 commit brings them back with their scripts, aliases and checks;
-  `git checkout saltglass-pre-3d-removal -- character-shop landscape-shop vehicle-shop/harvester`
-  restores the folders alone.
+- Nothing under `src/` may import three (ESLint enforces it)
+- `vehicle-shop/ornihopter/`: a standalone three.js sub-app that only the Dragonfly sprite
+  bake (`npm run dragonfly:bake`) renders; the game does not import it
 
 ## Working Rules
 
