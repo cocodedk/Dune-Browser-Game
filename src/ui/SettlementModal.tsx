@@ -14,7 +14,8 @@ import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { settleTithe } from '../game-engine/tithe/tithe'
 import { getDifficultyConfig } from '../game-engine/difficulty'
-import { palette, type, space, row, panelShell, button } from './theme'
+import { palette, type, space, row, button } from './theme'
+import CenterFrame, { CENTER_LAYER } from './CenterFrame'
 import { bandMessage, carriedArithmetic, clampAmount, flooredDefault } from './SettlementModal.helpers'
 
 export default function SettlementModal() {
@@ -73,102 +74,85 @@ export default function SettlementModal() {
   }
 
   return (
-    <div style={styles.overlay}>
-      <div style={{ ...panelShell, ...styles.box }}>
-        <div style={type.heading}>Company tithe {pending.cycleIndex + 1} is due</div>
+    <CenterFrame zIndex={CENTER_LAYER.settlement} backdrop="screen">
+      <div style={type.heading}>Company tithe {pending.cycleIndex + 1} is due</div>
 
-        <div style={row}>
-          <span style={type.label}>due</span>
-          <span style={type.figure}>{pending.amountDue.toFixed(0)}</span>
-        </div>
-        <div style={row}>
-          <span style={type.label}>your saltglass</span>
-          <span style={type.figure}>{pending.stock.toFixed(0)}</span>
-        </div>
-        <div style={row}>
-          <span style={type.label}>smallest part payment</span>
-          <span style={type.value}>{pending.minPartialPayment.toFixed(0)}</span>
-        </div>
-
-        <div style={styles.presets}>
-          <button style={button.base} onClick={() => setAmount(pending.legalRange.max)}>
-            {fullResultLabel} ({pending.legalRange.max.toFixed(0)})
-          </button>
-          {!minimumOutOfReach && (
-            <button style={button.base} onClick={() => setAmount(minAmount)}>
-              Pay the smallest part ({minAmount.toFixed(0)})
-            </button>
-          )}
-        </div>
-        {/* Full-payment result and minimum-partial result (03 Beat 7): static
-            reference previews, independent of whatever is currently selected
-            below. Degenerate case (F3): one honest row instead of a second
-            row identical to the first. */}
-        {minimumOutOfReach ? (
-          <>
-            <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
-            <div style={type.note}>
-              You hold less than the smallest part payment ({pending.minPartialPayment.toFixed(0)}).
-            </div>
-          </>
-        ) : (
-          <>
-            <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
-            <div style={type.note}>Smallest part: {bandMessage(minPreview)}</div>
-          </>
-        )}
-
-        <input
-          type="number"
-          min={pending.legalRange.min}
-          max={pending.legalRange.max}
-          // W3i fix: `chosen` (declared above) IS what gets submitted, on
-          // Settle and on Enter alike, so this can never show a different
-          // number than what an untouched confirm actually pays (the old
-          // bug: the display rounded but the submitted amount stayed the
-          // raw float). A value the player typed passes through exactly as
-          // typed, only clamped to legalRange — never rounded or floored.
-          value={chosen}
-          onChange={e => setAmount(clampAmount(Number(e.target.value), pending.legalRange))}
-          style={styles.input}
-        />
-
-        {/* The patience consequence of the CURRENTLY SELECTED amount, before
-            confirmation (03 Beat 7) — a distinct "Selected —" prefix keeps
-            this line unambiguous against the two static previews above. */}
-        <div style={{ ...type.note, marginTop: space.xs }}>
-          Your amount — {bandMessage(chosenPreview)}
-        </div>
-        {carriedLine && <div style={type.note}>{carriedLine}</div>}
-
-        <button
-          style={{ ...button.base, ...button.active, marginTop: space.sm }}
-          onClick={() => settle(chosen)}
-          data-coach="settle-button"
-        >
-          Settle
-        </button>
+      <div style={row}>
+        <span style={type.label}>due</span>
+        <span style={type.figure}>{pending.amountDue.toFixed(0)}</span>
       </div>
-    </div>
+      <div style={row}>
+        <span style={type.label}>your saltglass</span>
+        <span style={type.figure}>{pending.stock.toFixed(0)}</span>
+      </div>
+      <div style={row}>
+        <span style={type.label}>smallest part payment</span>
+        <span style={type.value}>{pending.minPartialPayment.toFixed(0)}</span>
+      </div>
+
+      <div style={styles.presets}>
+        <button style={button.base} onClick={() => setAmount(pending.legalRange.max)}>
+          {fullResultLabel} ({pending.legalRange.max.toFixed(0)})
+        </button>
+        {!minimumOutOfReach && (
+          <button style={button.base} onClick={() => setAmount(minAmount)}>
+            Pay the smallest part ({minAmount.toFixed(0)})
+          </button>
+        )}
+      </div>
+      {/* Full-payment result and minimum-partial result (03 Beat 7): static
+          reference previews, independent of whatever is currently selected
+          below. Degenerate case (F3): one honest row instead of a second
+          row identical to the first. */}
+      {minimumOutOfReach ? (
+        <>
+          <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
+          <div style={type.note}>
+            You hold less than the smallest part payment ({pending.minPartialPayment.toFixed(0)}).
+          </div>
+        </>
+      ) : (
+        <>
+          <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
+          <div style={type.note}>Smallest part: {bandMessage(minPreview)}</div>
+        </>
+      )}
+
+      <input
+        type="number"
+        min={pending.legalRange.min}
+        max={pending.legalRange.max}
+        // W3i fix: `chosen` (declared above) IS what gets submitted, on
+        // Settle and on Enter alike, so this can never show a different
+        // number than what an untouched confirm actually pays (the old
+        // bug: the display rounded but the submitted amount stayed the
+        // raw float). A value the player typed passes through exactly as
+        // typed, only clamped to legalRange — never rounded or floored.
+        value={chosen}
+        onChange={e => setAmount(clampAmount(Number(e.target.value), pending.legalRange))}
+        style={styles.input}
+      />
+
+      {/* The patience consequence of the CURRENTLY SELECTED amount, before
+          confirmation (03 Beat 7) — a distinct "Selected —" prefix keeps
+          this line unambiguous against the two static previews above. */}
+      <div style={{ ...type.note, marginTop: space.xs }}>
+        Your amount — {bandMessage(chosenPreview)}
+      </div>
+      {carriedLine && <div style={type.note}>{carriedLine}</div>}
+
+      <button
+        style={{ ...button.base, ...button.active, marginTop: space.sm }}
+        onClick={() => settle(chosen)}
+        data-coach="settle-button"
+      >
+        Settle
+      </button>
+    </CenterFrame>
   )
 }
 
 const styles = {
-  overlay: {
-    position: 'fixed' as const,
-    inset: 0,
-    background: 'rgba(6,4,2,0.72)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 150,
-  },
-  box: {
-    border: `1px solid ${palette.amberGlass}`,
-    borderRadius: 6,
-    maxWidth: 380,
-    width: '90%',
-  },
   presets: {
     display: 'flex',
     gap: space.sm,

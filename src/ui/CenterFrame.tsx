@@ -1,0 +1,106 @@
+// src/ui/CenterFrame.tsx
+// The one frame every text box the player reads sits in: the dialogue
+// panel, the decision card, the tithe decision and the confirm step.
+//
+// Saltglass S132. The owner (2026-12-03): "the text boxes could all appear
+// dead center on the screen. now they are too low or to the left and it
+// gives me a sense of they are of different importance". So every box now
+// shares one width, one padding, one border and one place: the middle of
+// the VIEWPORT, not of the scene band left of the command column.
+//
+// The frame is centred by its own fixed position (left/top 50% and a
+// -50% translate), not by the backdrop's flex layout, so a backdrop may
+// stop short of the command column and the box still lands dead centre.
+//
+// PORTALLED to document.body, and that is load-bearing: App.tsx's command
+// column sets `backdropFilter`, which makes it the containing block for any
+// `position: fixed` descendant, and the frame's own transform does the same
+// for anything nested in it. Escaping to the body makes "fixed" mean the
+// viewport again.
+
+import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { COMMAND_COLUMN_WIDTH, palette } from './theme'
+
+/** The widest any centred box draws. */
+export const CENTER_FRAME_MAX_WIDTH_PX = 560
+/** Inner padding, the same on every box. */
+export const CENTER_FRAME_PADDING_PX = 20
+/** Space kept between a box and the screen's edges or the command column. */
+export const CENTER_FRAME_MARGIN_PX = 16
+/**
+ * On a narrow screen the box shrinks so that, centred on the viewport, it
+ * still stops short of the command column: half its width may reach no
+ * further right than the column's left edge less the margin. Below a
+ * window of about 1100px the floor wins and the box may touch the column.
+ */
+const NARROW_WIDTH_UNFLOORED = `calc(100vw - ${2 * (COMMAND_COLUMN_WIDTH + CENTER_FRAME_MARGIN_PX)}px)`
+/** The narrowest a box gets, so a blocking box never collapses on a small window. */
+export const CENTER_FRAME_MIN_WIDTH_PX = 360
+const NARROW_WIDTH = `max(${CENTER_FRAME_MIN_WIDTH_PX}px, ${NARROW_WIDTH_UNFLOORED})`
+
+/** Stacking order: a later step always covers an earlier one. */
+export const CENTER_LAYER = {
+  /** The decision card: an open conversation covers it. */
+  prompt: 90,
+  dialogue: 100,
+  /** The tithe decision: one decision at a time. */
+  settlement: 150,
+  /** A confirm step is never itself interrupted. */
+  confirm: 200,
+} as const
+
+/** The dim laid over what sits behind an open box. */
+const BACKDROP = 'rgba(6,4,2,0.62)'
+
+/**
+ * What lies behind the box.
+ * - none: nothing; the scene stays visible and clickable around the box.
+ * - scene: dims and blocks the scene, leaving the command column readable.
+ * - screen: dims and blocks everything.
+ */
+export type CenterBackdrop = 'none' | 'scene' | 'screen'
+
+interface Props {
+  zIndex: number
+  backdrop: CenterBackdrop
+  children: ReactNode
+}
+
+export default function CenterFrame({ zIndex, backdrop, children }: Props) {
+  return createPortal(
+    <>
+      {backdrop !== 'none' && (
+        <div style={{ ...styles.backdrop, ...(backdrop === 'scene' ? styles.sceneOnly : {}), zIndex }} />
+      )}
+      <div style={{ ...styles.frame, zIndex }} data-center-frame="">
+        {children}
+      </div>
+    </>,
+    document.body,
+  )
+}
+
+const styles = {
+  backdrop: {
+    position: 'fixed' as const,
+    inset: 0,
+    background: BACKDROP,
+  },
+  sceneOnly: { right: COMMAND_COLUMN_WIDTH },
+  frame: {
+    position: 'fixed' as const,
+    left: '50%',
+    top: '50%',
+    transform: 'translate(-50%, -50%)',
+    boxSizing: 'border-box' as const,
+    width: `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${NARROW_WIDTH})`,
+    maxHeight: `calc(100vh - ${CENTER_FRAME_MARGIN_PX * 2}px)`,
+    overflowY: 'auto' as const,
+    padding: CENTER_FRAME_PADDING_PX,
+    background: 'rgba(16, 11, 5, 0.96)',
+    border: `1px solid ${palette.amberGlass}`,
+    borderRadius: 6,
+    boxShadow: `0 10px 34px rgba(0,0,0,0.55), 0 0 40px ${palette.amberGlass}33`,
+  },
+}

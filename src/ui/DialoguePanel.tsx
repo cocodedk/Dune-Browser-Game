@@ -9,6 +9,7 @@ import { speakerCharacter } from '../game-engine/dialogue/speakerCharacter'
 import { INITIAL_CHARACTERS } from '../data/characters'
 import { portraitFor, portraitIdFor } from '../data/portraits'
 import DialoguePortrait from './DialoguePortrait'
+import CenterFrame, { CENTER_LAYER } from './CenterFrame'
 import { styles } from './DialoguePanel.styles'
 
 export default function DialoguePanel() {
@@ -62,37 +63,35 @@ export default function DialoguePanel() {
   }
 
   return (
-    <div style={styles.overlay}>
-      <div style={styles.box}>
-        {closable && (
-          <button onClick={endDialogue} style={styles.closeBtn} aria-label="Close">×</button>
-        )}
-        <div style={{ ...styles.portraitRow, marginBottom: 8 }}>
-          <DialoguePortrait
-            key={portraitId ?? portraitLabel}
-            portraitId={portraitId}
-            color={portraitColor}
-            label={portraitLabel}
-          />
-          <div style={styles.portraitInfo}>
-            <div style={styles.speaker}>{speakerName}</div>
-          </div>
-        </div>
-        <p style={styles.text}>{currentDialogueNode.text}</p>
-        <div style={styles.choices}>
-          {currentDialogueNode.choices.map(choice => (
-            <button
-              key={choice.id}
-              onClick={() => choose(choice.id)}
-              style={styles.choiceBtn}
-              onMouseEnter={e => (e.currentTarget.style.background = '#2a1e0a')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-            >
-              {choice.text}
-            </button>
-          ))}
+    <CenterFrame zIndex={CENTER_LAYER.dialogue} backdrop="scene">
+      {closable && (
+        <button onClick={endDialogue} style={styles.closeBtn} aria-label="Close">×</button>
+      )}
+      <div style={{ ...styles.portraitRow, marginBottom: 8 }}>
+        <DialoguePortrait
+          key={portraitId ?? portraitLabel}
+          portraitId={portraitId}
+          color={portraitColor}
+          label={portraitLabel}
+        />
+        <div style={styles.portraitInfo}>
+          <div style={styles.speaker}>{speakerName}</div>
         </div>
       </div>
-    </div>
+      <p style={styles.text}>{currentDialogueNode.text}</p>
+      <div style={styles.choices}>
+        {currentDialogueNode.choices.map(choice => (
+          <button
+            key={choice.id}
+            onClick={() => choose(choice.id)}
+            style={styles.choiceBtn}
+            onMouseEnter={e => (e.currentTarget.style.background = '#2a1e0a')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+          >
+            {choice.text}
+          </button>
+        ))}
+      </div>
+    </CenterFrame>
   )
 }

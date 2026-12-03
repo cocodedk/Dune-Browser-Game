@@ -64,7 +64,7 @@ export function routedTrees(): string[] {
  *
  * `none` used to carry no reason at all, which is how the PEOPLE HERE list
  * came to swallow clicks in silence: the dialogue overlay stops short of the
- * command column (DialoguePanel.styles.ts), so every resident button stays
+ * command column (CenterFrame.tsx's 'scene' backdrop), so every resident button stays
  * visible and clickable through the opening's own auto-opened briefing, and
  * `in-dialogue` refusals had nothing to say. Travel already learned this
  * lesson (travel/rules.ts's 'finish-the-conversation'); speaking had not.

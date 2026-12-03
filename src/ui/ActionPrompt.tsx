@@ -6,27 +6,26 @@
 // controls, so a player watching the centre did the only thing the centre
 // afforded (clicking the globe) and lost the day-12 tribute with no crew.
 //
-// It sits at the BOTTOM of the scene band, the same place the dialogue box
-// appears (DialoguePanel.styles.ts: `alignItems: 'flex-end'`, `padding: 32`).
-// The briefing, the ledger and Stilgar all trained the player to read there,
-// so this inherits a habit rather than asking for a new one. z-index 90 —
-// under DialoguePanel's 100, so an open conversation covers it.
+// It sits dead centre in CenterFrame, the same place and frame as the
+// dialogue box (Saltglass S132), so it reads as no more and no less important.
+// It lays no backdrop: the scene stays visible and clickable around it, and
+// Depart (low down, locationDefs.ts) stays clear of it. An open card may
+// cover Speak; "Not yet" puts it away. Its layer sits under the dialogue's,
+// so an open conversation covers it.
 //
 // WHAT IT DOES NOT DO: it never emits a bus event straight from its own
 // button. Both actions are authored as confirmed steps (03-opening-
 // experience.md Beat 4's "concise confirmation... not an unlabelled
 // ownership button", Beat 5's changeover consequence "before confirmation"),
 // so the primary button opens the SAME ConfirmModal the sidebar path
-// raises, with the same wording (confirmCopy.ts). ConfirmModal portals to
-// document.body, which is what makes that modal genuinely centre-screen
-// rather than trapped in the column's backdrop-filter containing block.
+// raises, with the same wording (confirmCopy.ts).
 //
 // GATING lives here, not in centreGuidance.ts: guidance is device state in
 // localStorage (settings/localSettings.ts), which vitest's `environment:
 // 'node'` has no access to — and prompt state must never reach WorldState,
 // whose `flags` are hashed by parityView.ts.
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { livePrompt, promptKey, type LivePrompt } from './centreGuidance'
@@ -35,22 +34,9 @@ import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/loc
 import { pledgeConfirmCopy, orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
 import { rangeFor } from './crewCardHelpers'
 import ConfirmModal from './ConfirmModal'
-import { COMMAND_COLUMN_WIDTH, palette, button } from './theme'
-import type { SceneModeId, WorldState } from '../types'
-import { HOTSPOT_RADIUS_PX } from './scene2d/hotspotHit'
-
-/** The layer's padding around the card. */
-const LAYER_PADDING_PX = 32
-/** Clear space between the card's right edge and the Depart spot. */
-const DEPART_GAP_PX = 32
-/**
- * In a location the card moves to the left and stops short of the scene's
- * centre line, where the Depart spot sits (locationDefs.ts: x 0.5, low down),
- * so the card never covers the way out. The layer spans the same width as
- * the 2D canvas, so 50% of its content box ends exactly at that line.
- */
-const LOCATION_CARD_MAX_WIDTH =
-  `min(560px, calc(50% - ${HOTSPOT_RADIUS_PX + DEPART_GAP_PX}px))`
+import CenterFrame, { CENTER_LAYER } from './CenterFrame'
+import { palette, button } from './theme'
+import type { WorldState } from '../types'
 
 type HarvestPrompt = Extract<LivePrompt, { kind: 'first-harvest' }>
 
@@ -86,13 +72,6 @@ export default function ActionPrompt() {
   // otherwise show the previous step's wording over the new prompt.
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
-  const [mode, setMode] = useState<SceneModeId>('strategic')
-
-  useEffect(() => {
-    const onMode = (e: { mode: SceneModeId }) => setMode(e.mode)
-    EventBus.on('scene:mode', onMode)
-    return () => EventBus.off('scene:mode', onMode)
-  }, [])
 
   const prompt = livePrompt(world)
   if (!prompt) return null
@@ -119,8 +98,12 @@ export default function ActionPrompt() {
   }
 
   return (
-    <div style={{ ...styles.layer, ...(mode === 'location' ? styles.layerLocation : {}) }}>
-      <div style={{ ...styles.card, ...(mode === 'location' ? { maxWidth: LOCATION_CARD_MAX_WIDTH } : {}) }}>
+    // While its own confirm step is open the card steps aside, so only one
+    // box shows in the middle of the screen.
+    confirmingKey === key ? (
+      <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
+    ) : (
+      <CenterFrame zIndex={CENTER_LAYER.prompt} backdrop="none">
         <div style={styles.title}>{copy.title}</div>
         {copy.lines.map(line => (
           <p key={line} style={styles.line}>{line}</p>
@@ -131,42 +114,12 @@ export default function ActionPrompt() {
             {copy.primaryLabel}
           </button>
         </div>
-      </div>
-      {confirmingKey === key && (
-        <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
-      )}
-    </div>
+      </CenterFrame>
+    )
   )
 }
 
 const styles = {
-  /** Scene-centred, stopping short of the command column — the same band
-   * DialoguePanel occupies. pointerEvents none so the map underneath stays
-   * clickable everywhere the card itself is not. */
-  layer: {
-    position: 'fixed' as const,
-    top: 0,
-    left: 0,
-    bottom: 0,
-    right: COMMAND_COLUMN_WIDTH,
-    display: 'flex',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-    padding: LAYER_PADDING_PX,
-    pointerEvents: 'none' as const,
-    zIndex: 90,
-  },
-  layerLocation: { justifyContent: 'flex-start' },
-  card: {
-    pointerEvents: 'auto' as const,
-    width: '100%',
-    maxWidth: 560,
-    background: 'rgba(16, 11, 5, 0.94)',
-    border: `1px solid ${palette.amberGlass}`,
-    borderRadius: 6,
-    padding: '14px 20px 16px',
-    boxShadow: '0 10px 34px rgba(0,0,0,0.55)',
-  },
   title: {
     color: palette.amberGlass,
     fontSize: 15,
