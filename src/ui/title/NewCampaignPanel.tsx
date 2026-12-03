@@ -34,7 +34,10 @@ export default function NewCampaignPanel({
   }
 
   // Saltglass S94: the opening plays first; the campaign starts when it ends.
-  if (playingOpening) return <OpeningScene onDone={() => void newGame(difficulty)} />
+  // A failed start (the old save could not be cleared) returns to this panel, so Start can be retried.
+  if (playingOpening) {
+    return <OpeningScene onDone={() => { newGame(difficulty).catch(() => setPlayingOpening(false)) }} />
+  }
 
   return (
     <div style={{ ...titleStyles.panel, maxWidth: 480 }}>

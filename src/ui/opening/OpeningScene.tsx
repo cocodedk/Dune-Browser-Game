@@ -16,15 +16,19 @@ const LAYERS: readonly ParallaxLayer[] = [
   { sprite: 'wreck', depth: 0.9, y: 0.82 },
 ]
 
+/** Called with onDone once; a parent that wants a retry remounts the scene. */
 export default function OpeningScene({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0)
   const done = useRef(false)
+  // The latest onDone, so a parent re-render never restarts the caption timer.
+  const onDoneRef = useRef(onDone)
+  onDoneRef.current = onDone
 
   const finish = useCallback(() => {
     if (done.current) return
     done.current = true
-    onDone()
-  }, [onDone])
+    onDoneRef.current()
+  }, [])
 
   useEffect(() => {
     if (done.current) return
@@ -65,6 +69,8 @@ const styles = {
     color: palette.saltWhite,
     fontSize: 20,
     letterSpacing: '0.04em',
+    // Stays readable if a wrapped caption reaches the salt-white ground.
+    textShadow: `0 1px 3px ${palette.ink}`,
   },
   skip: {
     position: 'absolute' as const,
