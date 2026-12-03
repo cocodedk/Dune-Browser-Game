@@ -34,14 +34,14 @@ describe('travelDurationFor', () => {
   const from = node({ position: { x: 0, y: 0 } })
   const far = node({ id: 'b', position: { x: 1500, y: 0 } })
 
-  it('is faster by thopter than on foot', () => {
-    expect(travelDurationFor(from, far, 'thopter'))
+  it('is faster by skiff than on foot', () => {
+    expect(travelDurationFor(from, far, 'skiff'))
       .toBeLessThan(travelDurationFor(from, far, 'foot'))
   })
 
   it('enforces a minimum duration for very short hops', () => {
     const near = node({ id: 'b', position: { x: 5, y: 0 } })
-    expect(travelDurationFor(from, near, 'thopter')).toBe(4)
+    expect(travelDurationFor(from, near, 'skiff')).toBe(4)
   })
 
   it('scales with distance', () => {
@@ -54,10 +54,10 @@ describe('travelDurationFor', () => {
     expect(travelDurationFor(from, far, 'foot')).toBe(travelDurationFor(far, from, 'foot'))
   })
 
-  it('treats the long-range thopter as the same speed as a thopter', () => {
+  it('treats the dragonfly as the same speed as a skiff', () => {
     // The long-range model buys range, not speed.
-    expect(travelDurationFor(from, far, 'lr_thopter'))
-      .toBe(travelDurationFor(from, far, 'thopter'))
+    expect(travelDurationFor(from, far, 'dragonfly'))
+      .toBe(travelDurationFor(from, far, 'skiff'))
   })
 })
 
@@ -94,7 +94,7 @@ describe('checkTravel', () => {
   const from = node({ id: 'from', regionId: 'r1' })
 
   function check(
-    to: TravelNode | undefined, mode: TravelMode = 'thopter', isTraveling = false,
+    to: TravelNode | undefined, mode: TravelMode = 'skiff', isTraveling = false,
     mandatoryDialogueOpen = false,
   ) {
     return checkTravel({ from, to, mode, isTraveling, adjacency: ADJACENCY, mandatoryDialogueOpen })
@@ -107,7 +107,7 @@ describe('checkTravel', () => {
   })
 
   it('rejects travel while already under way', () => {
-    const result = check(node({ id: 'to', regionId: 'r2' }), 'thopter', true)
+    const result = check(node({ id: 'to', regionId: 'r2' }), 'skiff', true)
     expect(result).toEqual({ ok: false, reason: 'already-traveling' })
   })
 
@@ -127,24 +127,24 @@ describe('checkTravel', () => {
     expect(result).toEqual({ ok: false, reason: 'undiscovered' })
   })
 
-  it('rejects a non-adjacent region without a long-range thopter', () => {
+  it('rejects a non-adjacent region without a dragonfly', () => {
     expect(check(node({ id: 'to', regionId: 'r3' }), 'foot'))
       .toEqual({ ok: false, reason: 'out-of-range' })
-    expect(check(node({ id: 'to', regionId: 'r3' }), 'thopter'))
+    expect(check(node({ id: 'to', regionId: 'r3' }), 'skiff'))
       .toEqual({ ok: false, reason: 'out-of-range' })
   })
 
-  it('allows any region with a long-range thopter', () => {
-    const result = check(node({ id: 'to', regionId: 'r3', position: { x: 900, y: 0 } }), 'lr_thopter')
+  it('allows any region with a dragonfly', () => {
+    const result = check(node({ id: 'to', regionId: 'r3', position: { x: 900, y: 0 } }), 'dragonfly')
     expect(result.ok).toBe(true)
   })
 
-  it('still refuses an undiscovered destination even with a long-range thopter', () => {
-    // Range and knowledge are separate gates; buying the thopter must not
+  it('still refuses an undiscovered destination even with a dragonfly', () => {
+    // Range and knowledge are separate gates; owning the dragonfly must not
     // reveal the map.
     const result = check(
       node({ id: 'to', regionId: 'r3', discovered: false }),
-      'lr_thopter',
+      'dragonfly',
     )
     expect(result).toEqual({ ok: false, reason: 'undiscovered' })
   })
@@ -165,12 +165,12 @@ describe('checkTravel', () => {
   // was still open. The engine, not just the UI, must refuse this.
   it('refuses travel while a mandatory dialogue is open, ahead of an otherwise-legal destination', () => {
     const to = node({ id: 'to', regionId: 'r2', position: { x: 600, y: 0 } })
-    expect(check(to, 'thopter', false, true)).toEqual({ ok: false, reason: 'finish-the-conversation' })
+    expect(check(to, 'skiff', false, true)).toEqual({ ok: false, reason: 'finish-the-conversation' })
   })
 
   it('allows travel once the mandatory dialogue is no longer open', () => {
     const to = node({ id: 'to', regionId: 'r2', position: { x: 600, y: 0 } })
-    expect(check(to, 'thopter', false, false).ok).toBe(true)
+    expect(check(to, 'skiff', false, false).ok).toBe(true)
   })
 })
 

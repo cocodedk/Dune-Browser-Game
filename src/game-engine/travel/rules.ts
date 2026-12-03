@@ -5,7 +5,7 @@
 // engine must reject them too — otherwise a stale panel, a replayed bus event,
 // or a loaded save can teleport the player somewhere they never discovered.
 
-export type TravelMode = 'foot' | 'thopter' | 'lr_thopter'
+export type TravelMode = 'foot' | 'skiff' | 'dragonfly'
 
 export interface TravelNode {
   id: string
@@ -29,8 +29,8 @@ export type TravelCheck =
 /** World units per game-second, by mode. */
 const SPEED: Record<TravelMode, number> = {
   foot: 50,
-  thopter: 150,
-  lr_thopter: 150,
+  skiff: 150,
+  dragonfly: 150,
 }
 
 const MIN_DURATION = 4
@@ -98,9 +98,9 @@ export function checkTravel(ctx: TravelContext): TravelCheck {
   if (from.id === to.id) return { ok: false, reason: 'same-location' }
   if (!to.discovered) return { ok: false, reason: 'undiscovered' }
 
-  // A long-range thopter ignores the region-range limit entirely; that is the
+  // A dragonfly ignores the region-range limit entirely; that is the
   // whole point of buying one.
-  if (mode !== 'lr_thopter' && !regionsAdjacent(from.regionId, to.regionId, adjacency)) {
+  if (mode !== 'dragonfly' && !regionsAdjacent(from.regionId, to.regionId, adjacency)) {
     return { ok: false, reason: 'out-of-range' }
   }
 
@@ -119,7 +119,7 @@ export function rejectionMessage(reason: TravelRejection): string {
     case 'undiscovered':
       return 'You know of no route there. Send a crew to prospect.'
     case 'out-of-range':
-      // W3h: the old copy ("Too far without a long-range ornithopter")
+      // W3h: the old copy (too far without a long-range craft)
       // read as an equipment gate, but the real rule is region adjacency
       // on foot (checkTravel above) — a first-timer could read it as
       // "buy a vehicle" when the actual fix is a closer waypoint. Names

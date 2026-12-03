@@ -28,7 +28,7 @@ export function travelDuration(fromId: VillageId, toId: VillageId): number {
 /**
  * 0..1 progress of the player's current trip, or 0 when not traveling.
  * Derives the trip duration from `w` with the same rule startTravel used
- * (travelDurationFor at the player's travel mode), so a thopter trip does
+ * (travelDurationFor at the player's travel mode), so a skiff trip does
  * not jump two-thirds of the way on its first frame.
  */
 export function currentTravelProgress(w: WorldState): number {
@@ -47,15 +47,15 @@ export function currentTravelProgress(w: WorldState): number {
 export function currentTravelMode(w: WorldState = world): TravelMode {
   // Read from what the player actually owns.
   //
-  // This returned the constant 'foot' with a note saying ornithopters would
+  // This returned the constant 'foot' with a note saying skiffs would
   // arrive later. They had: the market sells them, worms check for them, and
   // prospecting range uses them. Only travel still always walked, so buying
   // one changed nothing about where you could go — and the far side of the
-  // planet, which is deliberately reachable only by long-range thopter, was
+  // planet, which is deliberately reachable only by dragonfly, was
   // visible and permanently unreachable.
   const kinds = new Set(w.equipment.map(e => e.kind));
-  if (kinds.has('lr_thopter')) return 'lr_thopter';
-  if (kinds.has('thopter')) return 'thopter';
+  if (kinds.has('dragonfly')) return 'dragonfly';
+  if (kinds.has('skiff')) return 'skiff';
   return 'foot';
 }
 

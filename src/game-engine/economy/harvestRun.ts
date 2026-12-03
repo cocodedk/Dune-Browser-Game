@@ -54,9 +54,9 @@ export function runHarvestDay(): void {
     // The Grey: a storm passing the field today buries the crew
     // (grey/stormEffects.ts decides the overlap, troops/harvest.ts the outcome).
     const hasHarvester = kinds.includes('harvester') || kinds.includes('heavy_harvester')
-    const hasThopter = kinds.includes('thopter') || kinds.includes('lr_thopter')
+    const hasSkiff = kinds.includes('skiff') || kinds.includes('dragonfly')
     const hit = hasMapPlace(field.position) && underStorm(world.storms, field.position)
-    const burial = resolveBurial(hasHarvester, hasThopter, hit)
+    const burial = resolveBurial(hasHarvester, hasSkiff, hit)
 
     if (burial.hit) {
       if (burial.casualtyFraction > 0) {

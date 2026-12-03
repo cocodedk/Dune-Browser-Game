@@ -33,7 +33,7 @@ export function marketDisclosed(world: WorldState): boolean {
   // "Smuggler den is discovered AND ENTERED" — 03's own disclosure row, now
   // read literally. Gating on discovery alone was what closed the equipment
   // economy: the den had to stay hidden to keep an empty market frame off
-  // the Arrakeen view, and hiding it left no way to buy the ornithopter that
+  // the Arrakeen view, and hiding it left no way to buy the skiff that
   // prospecting — the only path that discovers anything — requires (user
   // report, 2026-08-16). Presence keeps the frame off every other view
   // without costing the player the shop: the den is seeded discovered now

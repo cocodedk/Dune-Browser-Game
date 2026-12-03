@@ -3,7 +3,7 @@
 // Rewritten 2026-08-16: marketDisclosed now reads 03's disclosure row
 // literally — the den must be discovered AND ENTERED. Gating on discovery
 // alone forced the den to stay hidden (to keep an empty market frame off the
-// Arrakeen view), and a hidden den meant no ornithopter, no prospecting, and
+// Arrakeen view), and a hidden den meant no skiff, no prospecting, and
 // therefore no way to discover anything ever again. The old pins asserted
 // that broken contract, so they are replaced rather than adjusted.
 import { describe, it, expect } from 'vitest'
@@ -42,13 +42,13 @@ describe('marketDisclosed: the market mounts at the den, and only there', () => 
     // The old belt-and-suspenders branch: carrying unissued gear used to be
     // enough. Trading is a place, not an inventory state.
     const world = createInitialState()
-    world.equipment = [{ id: 'eq1', kind: 'thopter', locationId: null, groupId: null, condition: 100 }]
+    world.equipment = [{ id: 'eq1', kind: 'skiff', locationId: null, groupId: null, condition: 100 }]
     expect(marketDisclosed(world)).toBe(false)
   })
 
   it('the den itself is reachable from the start — the loop this closed', () => {
     // The bug in one assertion: with the den undiscovered, travel refuses it,
-    // so the market could never be entered, so no ornithopter could be
+    // so the market could never be entered, so no skiff could be
     // bought, so prospecting could never run, so nothing could ever be
     // discovered — including the den.
     const den = createInitialState().villages.find(v => v.kind === 'smuggler_den')!

@@ -50,8 +50,8 @@ describe('a storm over a harvesting crew', () => {
     expect(crew.task).toBe('idle')
   })
 
-  it('leaves a harvester crew with a thopter whole and working', () => {
-    stormOverCrew(['harvester', 'thopter'])
+  it('leaves a harvester crew with a skiff whole and working', () => {
+    stormOverCrew(['harvester', 'skiff'])
     runHarvestDay()
     expect(world.troopGroups[0]).toMatchObject({ size: CREW_SIZE, task: 'harvest' })
   })

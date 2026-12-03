@@ -50,9 +50,9 @@ export function checkAssignCrew(groupId: string, task: TroopTask, targetId: stri
   if (!canOrderCrewRemotely(groupId)) return 'too-far'
 
   const target = targetId ? world.glassFields.find(f => f.id === targetId) : undefined
-  const hasThopter = carriedKinds(groupId).includes('thopter')
+  const hasSkiff = carriedKinds(groupId).includes('skiff')
 
-  const check = checkAssign({ group, task, target, hasThopter })
+  const check = checkAssign({ group, task, target, hasSkiff })
   return check.ok ? null : check.reason
 }
 

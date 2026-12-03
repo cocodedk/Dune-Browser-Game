@@ -63,7 +63,7 @@ describe('weaponTier', () => {
   })
 
   it('ignores irrelevant equipment', () => {
-    expect(weaponTier(['harvester', 'thopter'])).toBe('none')
+    expect(weaponTier(['harvester', 'skiff'])).toBe('none')
   })
 })
 

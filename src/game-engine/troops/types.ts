@@ -7,7 +7,7 @@ export type TroopTask =
   | 'harvest' | 'prospect' | 'train' | 'ecology' | 'garrison' | 'idle'
 
 export type EquipmentKind =
-  | 'harvester' | 'heavy_harvester' | 'thopter' | 'lr_thopter'
+  | 'harvester' | 'heavy_harvester' | 'skiff' | 'dragonfly'
   | 'krys' | 'sonic_disruptor' | 'windtrap' | 'bulb_cache'
 
 /**

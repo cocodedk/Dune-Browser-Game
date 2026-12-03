@@ -38,11 +38,11 @@ describe('underStorm', () => {
 })
 
 describe('resolveBurial', () => {
-  it('buries part of a harvester crew without a thopter', () => {
+  it('buries part of a harvester crew without a skiff', () => {
     expect(resolveBurial(true, false, true)).toEqual({ hit: true, casualtyFraction: BURIAL_CASUALTY_FRACTION })
   })
 
-  it('lets a thopter lift a harvester crew clear', () => {
+  it('lets a skiff lift a harvester crew clear', () => {
     expect(resolveBurial(true, true, true)).toEqual({ hit: true, casualtyFraction: 0 })
   })
 

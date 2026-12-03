@@ -9,7 +9,7 @@ const ORIGIN_ID = 'port_lumen'
 const TARGET_ID = 'morrow'
 const START_TIME = 100
 const HALF = 0.5
-const THOPTER: TravelMode = 'thopter'
+const SKIFF: TravelMode = 'skiff'
 const FULL_CONDITION = 100
 /** Moves the destination off its authored spot, so a read of the global world shows. */
 const DETACHED_SHIFT = 300
@@ -58,8 +58,8 @@ describe('travelMarker', () => {
     expect(travelMarker(world)).toEqual(village(world, TARGET_ID).position)
   })
 
-  it('sits halfway on a thopter trip too, timed at thopter speed', () => {
-    const world = travelling(HALF, THOPTER)
+  it('sits halfway on a skiff trip too, timed at skiff speed', () => {
+    const world = travelling(HALF, SKIFF)
     const point = travelMarker(world)
     expect(point?.x).toBeCloseTo(midpoint(world).x)
     expect(point?.y).toBeCloseTo(midpoint(world).y)

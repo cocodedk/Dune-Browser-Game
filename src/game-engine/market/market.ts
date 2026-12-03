@@ -29,7 +29,7 @@ export const MARKET_STOCK: readonly MarketItem[] = [
     description: 'Raises a crew’s extraction roughly 2.9x.',
   },
   {
-    kind: 'thopter',
+    kind: 'skiff',
     label: 'Skiff',
     price: 80,
     tier: 2,

@@ -71,18 +71,18 @@ test('dismissing one coach mark hides only that mark; a later step still gets it
   await expect(page.locator('text=Pledge here')).toBeVisible()
 })
 
-// Row (c): "Orders prospecting without a thopter | Refuse before
-// confirmation and identify the equipment/location path." CrewCard.tsx's
+// Row (c), on prospecting without a skiff (the spec says thopter): refuse
+// before confirmation and identify the equipment/location path. CrewCard.tsx's
 // order() now runs the same read-only checkAssign the command itself would,
 // BEFORE opening ConfirmModal — this proves that through production UI, not
 // just the command-layer unit test (assignCrewCommand.fixtures.test.ts's
-// own "refuses prospecting without an ornithopter", which calls the command
+// own "refuses prospecting without a skiff", which calls the command
 // directly and cannot see whether a modal appeared first).
-test('ordering prospect without a thopter refuses before confirmation, naming the equipment path', async ({ page }) => {
+test('ordering prospect without a skiff refuses before confirmation, naming the equipment path', async ({ page }) => {
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
-  await reachFirstCrew(page) // one crew, pledged and harvesting — no thopter owned
+  await reachFirstCrew(page) // one crew, pledged and harvesting — no skiff owned
 
   await clickButton(page, 'prospect')
 

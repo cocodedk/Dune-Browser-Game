@@ -3,12 +3,12 @@
 // sweep can prove rules that only exist from act 2 on. Act 1 ends on three
 // tithes paid in full and three pledged wrecks (acts/transitions.ts); only
 // two clan wrecks start on the map, so the third must be found by a
-// prospecting crew, and prospecting needs an ornithopter (troops/assign.ts).
+// prospecting crew, and prospecting needs a skiff (troops/assign.ts).
 //
 // Each decision takes the first step that has something to do: pay the
 // tithe in full, put idle crews to work, win and pledge the next clan
 // wreck, visit a pledge that is slipping, and — with no clan wreck left
-// to pledge — buy an ornithopter, hand it to a crew and send it prospecting.
+// to pledge — buy a skiff, hand it to a crew and send it prospecting.
 
 import { GIFT_GLASS_COST, PLEDGE_THRESHOLD } from '../../wreck/loyalty'
 import { MARKET_STOCK } from '../../market/market'
@@ -22,12 +22,12 @@ import type { Agent, AgentAction } from './types'
 import type { VisibleCrew, VisibleState } from '../visibleTypes'
 
 const SMUGGLER_DEN = 'ninefathom'
-const THOPTER = 'thopter'
-const THOPTER_PRICE = MARKET_STOCK.find(i => i.kind === THOPTER)!.price
+const SKIFF = 'skiff'
+const SKIFF_PRICE = MARKET_STOCK.find(i => i.kind === SKIFF)!.price
 /** Points above the unpledge line at which a pledged wreck gets a visit
  * (arriving resets its neglect clock). A policy choice, not a rule. */
 const THREAT_MARGIN = 10
-/** Buy the ornithopter only with at least half a tithe cycle still to run. */
+/** Buy the skiff only with at least half a tithe cycle still to run. */
 const BUY_WINDOW_DAYS = CYCLE_DAYS / 2
 
 /** Whether `cost` can be spent and the ledger still shows the next tithe paid in full. */
@@ -40,8 +40,8 @@ function ableCrews(view: VisibleState): VisibleCrew[] {
   return view.crews.filter(c => c.size >= MIN_TASK_SIZE)
 }
 
-function crewWithThopter(view: VisibleState): VisibleCrew | null {
-  const issued = view.equipment.find(e => e.kind === THOPTER && e.groupId !== null)
+function crewWithSkiff(view: VisibleState): VisibleCrew | null {
+  const issued = view.equipment.find(e => e.kind === SKIFF && e.groupId !== null)
   return issued ? view.crews.find(c => c.id === issued.groupId) ?? null : null
 }
 
@@ -58,7 +58,7 @@ function orderCrew(view: VisibleState, crew: VisibleCrew, toProspect: boolean): 
 /** Idle crews harvest; a prospector goes back to harvest once a wreck is found. */
 function workCrews(view: VisibleState): AgentAction | null {
   const found = bestPledgeTarget(view) !== null
-  const carrier = crewWithThopter(view)
+  const carrier = crewWithSkiff(view)
   for (const crew of ableCrews(view)) {
     if (crew.task !== 'idle' && !(found && crew.task === 'prospect')) continue
     const order = orderCrew(view, crew, crew === carrier && !found)
@@ -92,16 +92,16 @@ function keepPledges(view: VisibleState): AgentAction | null {
   return canGiftNow(view, weakest.villageId) && affordable ? { kind: 'gift', villageId: weakest.villageId } : null
 }
 
-/** No clan wreck left to pledge: get an ornithopter onto a crew and prospect. */
+/** No clan wreck left to pledge: get a skiff onto a crew and prospect. */
 function prospect(view: VisibleState): AgentAction | null {
   if (bestPledgeTarget(view)) return null
-  const carrier = crewWithThopter(view)
+  const carrier = crewWithSkiff(view)
   if (carrier) {
     const working = carrier.task === 'prospect' || carrier.size < MIN_TASK_SIZE
     return working ? null : orderCrew(view, carrier, true)
   }
 
-  const stored = view.equipment.find(e => e.kind === THOPTER && e.groupId === null)
+  const stored = view.equipment.find(e => e.kind === SKIFF && e.groupId === null)
   if (stored) {
     const able = ableCrews(view)
     const crew = able[able.length - 1]
@@ -112,10 +112,10 @@ function prospect(view: VisibleState): AgentAction | null {
   // harvesting, so the ledger's projection would overstate what is left, and
   // a purchase just before a deadline leaves the next tithe unfunded.
   const earlyInCycle = view.tithe.daysRemaining >= BUY_WINDOW_DAYS
-  if (!earlyInCycle || view.player.glass < THOPTER_PRICE + view.tithe.amountDue) return null
+  if (!earlyInCycle || view.player.glass < SKIFF_PRICE + view.tithe.amountDue) return null
   const travel = travelToward(view, SMUGGLER_DEN)
   if (travel) return travel
-  return view.player.location === SMUGGLER_DEN ? { kind: 'buy', equipmentKind: THOPTER } : null
+  return view.player.location === SMUGGLER_DEN ? { kind: 'buy', equipmentKind: SKIFF } : null
 }
 
 const STEPS = [workCrews, pledgeTarget, keepPledges, prospect]

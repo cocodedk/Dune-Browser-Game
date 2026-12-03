@@ -92,7 +92,7 @@ export const DESERT_NODES: DialogueNode[] = [
     id: 'ysane_first_meeting_root',
     speaker: 'Isra',
     text:
-      'You walked here from the thopter in the open. In daylight. I watched, ' +
+      'You walked here from the skiff in the open. In daylight. I watched, ' +
       'in case I had to explain to someone what happened to you.',
     choices: [
       { id: 'ysane_f1', text: 'Show me the better way.', nextId: 'ysane_show',

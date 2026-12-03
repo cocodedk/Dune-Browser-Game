@@ -99,7 +99,7 @@ export function harvestDay(
   return { extracted, field: { ...field, remaining } }
 }
 
-/** Share of a harvester crew without a thopter that a storm buries. */
+/** Share of a harvester crew without a skiff that a storm buries. */
 export const BURIAL_CASUALTY_FRACTION = 0.2
 
 export interface BurialOutcome {
@@ -111,15 +111,15 @@ export interface BurialOutcome {
 
 /**
  * What a Grey storm passing a harvesting crew does. Hand crews are small and
- * shelter in time; a crew with a harvester is caught. With a thopter on site
+ * shelter in time; a crew with a harvester is caught. With a skiff on site
  * the crew is lifted clear: shaken, but intact. The old worm roll's outcome,
  * now decided by the storm's path (grey/stormEffects.ts underStorm).
  */
 export function resolveBurial(
   hasHarvester: boolean,
-  hasThopter: boolean,
+  hasSkiff: boolean,
   underStorm: boolean,
 ): BurialOutcome {
   if (!underStorm || !hasHarvester) return { hit: false, casualtyFraction: 0 }
-  return { hit: true, casualtyFraction: hasThopter ? 0 : BURIAL_CASUALTY_FRACTION }
+  return { hit: true, casualtyFraction: hasSkiff ? 0 : BURIAL_CASUALTY_FRACTION }
 }
