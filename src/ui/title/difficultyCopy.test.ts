@@ -27,7 +27,7 @@ describe('difficultySummary', () => {
 })
 
 describe('MULTIPLIER_LABELS', () => {
-  it('labels exactly the six DifficultyConfig fields — the details expander hides none of them', () => {
+  it('labels exactly the five DifficultyConfig fields — the details expander hides none of them', () => {
     const labelledKeys = MULTIPLIER_LABELS.map(([key]) => key).sort()
     const configKeys = Object.keys(DIFFICULTY_CONFIG.normal).sort()
     expect(labelledKeys).toEqual(configKeys)
