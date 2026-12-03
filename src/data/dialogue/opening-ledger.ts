@@ -29,7 +29,7 @@ export const LEDGER_NODES: DialogueNode[] = [
     text:
       'The first demand is entered already — what is owed, and the day it ' +
       'falls: the twelfth day from now. I do not round either number in the ' +
-      'house’s favor, and neither does the Emperor’s collector.',
+      'house’s favor, and neither does the Company’s collector.',
     choices: [{ id: 'ledger_root_1', text: 'Show me the rest.', nextId: 'ledger_stock' }],
   },
   {
@@ -63,7 +63,7 @@ export const LEDGER_NODES: DialogueNode[] = [
     speaker: 'Castellan Brannock',
     text:
       'A crew — and a crew needs a sietch that has pledged to you first. Pay ' +
-      'the tribute in full and the Emperor’s patience holds. Pay part of it ' +
+      'the tribute in full and the Company’s patience holds. Pay part of it ' +
       'and it holds a little longer, at a price. Pay too little, or ' +
       'nothing, and it does not hold at all; watch the pips on the ledger ' +
       'for that answer, not my face. I will keep it all in front of you ' +

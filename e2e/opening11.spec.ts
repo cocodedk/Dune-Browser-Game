@@ -77,11 +77,11 @@ test('the objective line and both decision cards sit over the scene, and the ope
   await expect(pledgeFromCentre).toHaveCount(0)
 
   // The first-harvest card follows on its own, naming the recommended field
-  // in its BODY (never in the button — a "Terns Keel Pan" button here would
+  // in its BODY (never in the button — a "Tern's Keel Pan" button here would
   // collide with e2e/helpers.ts's reachFirstCrew).
   const sendToWork = page.getByRole('button', { name: 'Send them to work', exact: true })
   await expect(sendToWork).toBeVisible()
-  await expect(page.locator('text=/Terns Keel Pan is the nearest glass field/')).toBeVisible()
+  await expect(page.locator("text=/Tern's Keel Pan is the nearest glass field/")).toBeVisible()
   const harvestBox = await sendToWork.boundingBox()
   if (!harvestBox) throw new Error('the harvest card has no box')
   expect(harvestBox.x + harvestBox.width).toBeLessThan(sceneRight)

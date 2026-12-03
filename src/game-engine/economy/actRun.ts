@@ -110,14 +110,14 @@ export function runActCheck(): void {
 function endingMessage(ending: EndingId): string {
   switch (ending) {
     case 'loss_patience':
-      return 'The Emperor recalls you. Arrakis is taken from your house.'
+      return 'The Company recalls you. The concession is taken from your house.'
     case 'loss_palace':
-      return 'The palace is lost. Your hold on Arrakis ends here.'
+      return 'The palace is lost. Your hold on the concession ends here.'
     case 'loss_abandoned':
       return 'The last sietch turns from you. You rule nothing but sand.'
     case 'win_military':
-      return 'The Harkonnen capital falls. Arrakis is yours.'
+      return 'The Harkonnen capital falls. The concession is yours.'
     case 'win_ecology':
-      return 'The desert greens and the Fremen rise. The occupation is over.'
+      return 'The desert greens and the clans rise. The occupation is over.'
   }
 }

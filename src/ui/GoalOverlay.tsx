@@ -21,7 +21,7 @@ export default function GoalOverlay() {
     <div style={styles.overlay}>
       <div style={styles.box}>
         <div style={{ ...styles.title, color: won ? WIN_GOLD : LOSS_RED }}>
-          {won ? 'Arrakis is yours' : 'Your house falls'}
+          {won ? 'The concession is yours' : 'Your house falls'}
         </div>
         <p style={styles.subtitle}>{subtitle}</p>
         <button

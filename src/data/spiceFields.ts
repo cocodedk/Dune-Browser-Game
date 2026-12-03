@@ -29,7 +29,7 @@ function makeField(
 // this same constant, and a real density above it would make that
 // player-facing preview quietly understate a crew's true maximum, the same
 // dishonest-preview class of defect Round 14 fixed for the settlement
-// modal. Round 1 kept Saint Ebba Shallows below Terns Keel Pan's density (78 vs 95)
+// modal. Round 1 kept Saint Ebba Shallows below Tern's Keel Pan's density (78 vs 95)
 // to preserve their original richer/poorer order; round 2 raises Tabr to
 // the same ceiling too — troopGroups.ts's own round-2 citation explains why
 // (the RECOVERY probe's reassigned crew runs on Saint Ebba Shallows after Red

@@ -41,7 +41,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     speaker: 'Harrow',
     text:
       'You crossed two hops of open sand to stand in my sietch, son of ' +
-      'Atreides. Tell me plainly — why should the Tern’s Keel put its water and ' +
+      'Orrin. Tell me plainly — why should the Tern’s Keel put its water and ' +
       'its hands behind your name?',
     choices: [
       {
@@ -62,7 +62,7 @@ export const REDWALL_TRUST_NODES: DialogueNode[] = [
     id: 'redwall_trust_ack_solidarity',
     speaker: 'Harrow',
     text:
-      'Then we are already speaking one language — Fremen have said as ' +
+      'Then we are already speaking one language — the clans have said as ' +
       'much to each other longer than your house has held this planet. ' +
       'Prove it in the work, not the words, and the Tern’s Keel stands with you.',
     choices: [

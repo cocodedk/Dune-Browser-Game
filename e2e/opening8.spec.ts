@@ -64,7 +64,7 @@ test('keyboard-only traversal reaches every required opening control with no mou
 
   // Crew order: pick the recommended field, then confirm via the same
   // global Enter binding.
-  await tabToButtonAndActivate(page, /Terns Keel Pan/)
+  await tabToButtonAndActivate(page, /Tern's Keel Pan/)
   await page.locator('text=/no yield today/').waitFor({ state: 'visible' })
   await page.keyboard.press('Enter')
 

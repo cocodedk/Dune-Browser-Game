@@ -83,7 +83,7 @@ export const DESERT_NODES: DialogueNode[] = [
     speaker: 'Harrow',
     text:
       'The shallows south of here still give. The deep pans give more and take ' +
-      'more. Choose by what the Emperor is asking this month.',
+      'more. Choose by what the Company is asking this month.',
     choices: [{ id: 'shadir_wk1', text: 'Understood.', nextId: null }],
   },
 

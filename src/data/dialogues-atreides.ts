@@ -4,17 +4,17 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_arrive',
     speaker: 'Orrin Envoy',
-    text: 'Welcome. House Atreides remembers its oaths -- even on Arrakis, where oaths are cheap and blood is dear. What brings you to our embassy?',
+    text: 'Welcome. House Orrin remembers its oaths -- even on the salt, where oaths are cheap and blood is dear. What brings you to our embassy?',
     choices: [
       {
         id: 'atk_pledge_honor',
-        text: 'I wish to stand with House Atreides. Honor demands no less.',
+        text: 'I wish to stand with House Orrin. Honor demands no less.',
         nextId: 'atk_pledge',
         effect: { loyaltyDelta: 10, influenceDelta: 8, reputationAction: { type: 'help_village', factionAffinity: 'orrin' } },
       },
       {
         id: 'atk_ask_position',
-        text: 'What is the Atreides position on Arrakis? I would understand before choosing.',
+        text: 'What is House Orrin\'s position on the salt? I would understand before choosing.',
         nextId: 'atk_caution',
       },
       {
@@ -28,7 +28,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_pledge',
     speaker: 'Orrin Envoy',
-    text: 'Duke Leto placed his trust in Arrakis and its people. If you share that conviction, we will stand by you. But beware -- loyalty to Atreides carries a price.',
+    text: 'Lord Aurel placed his trust in the salt and its people. If you share that conviction, we will stand by you. But beware -- loyalty to House Orrin carries a price.',
     choices: [
       {
         id: 'atk_accept_price',
@@ -47,7 +47,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_caution',
     speaker: 'Orrin Envoy',
-    text: 'Prudence is wise. The Harkonnen ravage the south, the Emperor watches from above, and the Fremen wait beneath the sand. We offer partnership -- not subjugation.',
+    text: 'Prudence is wise. The Harkonnen ravage the south, the Company watches from above, and the clans wait beneath the sand. We offer partnership -- not subjugation.',
     choices: [
       {
         id: 'atk_join_cautious',
@@ -66,7 +66,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_refuse',
     speaker: 'Orrin Envoy',
-    text: 'A pity. House Atreides does not compel -- we persuade. But remember: on Arrakis, those without allies are easily buried.',
+    text: 'A pity. House Orrin does not compel -- we persuade. But remember: on the salt, those without allies are easily buried.',
     choices: [
       {
         id: 'atk_reconsider',
@@ -85,11 +85,11 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_aligned',
     speaker: 'Orrin Envoy',
-    text: 'Then it is settled. House Atreides does not abandon its own. Walk with honor, and we walk with you.',
+    text: 'Then it is settled. House Orrin does not abandon its own. Walk with honor, and we walk with you.',
     choices: [
       {
         id: 'atk_depart',
-        text: 'For the Duke.',
+        text: 'For Lord Aurel.',
         nextId: null,
         effect: { loyaltyDelta: 5, influenceDelta: 5 },
       },

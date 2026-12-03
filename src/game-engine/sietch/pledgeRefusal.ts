@@ -21,9 +21,9 @@ export function pledgeChainRefusalMessage(reason: PledgeRefusal): string {
     case 'not-present':
       return 'You must stand among them to pledge their loyalty.'
     case 'no-sietch':
-      return 'There are no Fremen here to pledge.'
+      return 'There is no clan here to pledge.'
     case 'not-fremen':
-      return 'This is not Fremen soil to pledge.'
+      return 'This place is not clan ground, so you cannot pledge it.'
     case 'already-pledged':
     case 'not-loyal-enough':
     case 'charisma-cap':

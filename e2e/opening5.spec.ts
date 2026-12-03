@@ -62,7 +62,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.getByRole('button', { name: 'Send them to work', exact: true }))
     .toHaveCount(0)
 
-  await clickButton(page, 'Terns Keel Pan', false)
+  await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
 
   // Investment line through to Q1, same balance shape as opening3.spec.ts.

@@ -36,8 +36,8 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     speaker: 'Auditor Sable Venn',
     text:
       'Full to the measure, and early enough that I need invent no kind ' +
-      'words to cover a shortfall. The Emperor collects what he is owed, ' +
-      'my lord — he rarely enjoys it this cleanly. Make a habit of it.',
+      'words to cover a shortfall. The Company collects what it is owed, ' +
+      'my lord — it rarely enjoys it this cleanly. Make a habit of it.',
     choices: [{ id: 'q1_debrief_full_1', text: 'Go on.', nextId: 'q1_debrief_full_thufir' }],
   },
   {
@@ -45,7 +45,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     speaker: 'Castellan Brannock',
     text:
       'The ledger’s clean: the first tribute is closed with nothing ' +
-      'carried forward, and the Emperor’s patience stands at its full ' +
+      'carried forward, and the Company’s patience stands at its full ' +
       'measure again. Our crews keep working the fields they’re already ' +
       'assigned — watch the ledger for the next deadline, same as this ' +
       'one, and we hold the line the same way.',
@@ -57,7 +57,7 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     speaker: 'Auditor Sable Venn',
     text:
       'Not the full sum, but close enough that I will not trouble the ' +
-      'Emperor with the difference — this time. The balance is noted, ' +
+      'Company with the difference — this time. The balance is noted, ' +
       'with its interest, and so is your intention to close it. See that ' +
       'you do.',
     choices: [{ id: 'q1_debrief_partial_near_1', text: 'Go on.', nextId: 'q1_debrief_partial_thufir' }],
@@ -66,9 +66,9 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     id: 'q1_debrief_partial_bare',
     speaker: 'Auditor Sable Venn',
     text:
-      'The bare minimum, my lord, and not a measure more. The Emperor ' +
+      'The bare minimum, my lord, and not a measure more. The Company ' +
       'accepts it — this time — but a habit of scraping the floor is not ' +
-      'one I would recommend to him. The rest is noted, with its interest.',
+      'one I would recommend to it. The rest is noted, with its interest.',
     choices: [{ id: 'q1_debrief_partial_bare_1', text: 'Go on.', nextId: 'q1_debrief_partial_thufir' }],
   },
   {
@@ -87,17 +87,17 @@ export const Q1_DEBRIEF_NODES: DialogueNode[] = [
     id: 'q1_debrief_short',
     speaker: 'Auditor Sable Venn',
     text:
-      'Considerably short, my lord, and the Emperor’s patience is not an ' +
+      'Considerably short, my lord, and the Company’s patience is not an ' +
       'account you may draw against indefinitely. I have recorded what ' +
       'was paid and what was not. I would not test how many more such ' +
-      'records he is willing to read.',
+      'records it is willing to read.',
     choices: [{ id: 'q1_debrief_short_1', text: 'Go on.', nextId: 'q1_debrief_short_thufir' }],
   },
   {
     id: 'q1_debrief_short_thufir',
     speaker: 'Castellan Brannock',
     text:
-      'The first tribute is closed the hard way — the Emperor’s patience ' +
+      'The first tribute is closed the hard way — the Company’s patience ' +
       'took a real loss, and the shortfall carries forward in full, no ' +
       'surcharge needed to make the point. Our crews are still working, ' +
       'and there is still time before the next deadline, but the ledger ' +

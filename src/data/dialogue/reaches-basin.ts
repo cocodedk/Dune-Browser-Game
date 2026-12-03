@@ -14,7 +14,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'krail_root',
     speaker: 'Overseer Dunmore',
     text:
-      'Atreides. You are a long way from your father’s roof. Pale Cistern runs ' +
+      'Orrin. You are a long way from your father’s roof. Pale Cistern runs ' +
       'eleven crews and loses two a season, which the ledger calls wastage and ' +
       'I call Tuesday. You want something or you would have flown over.',
     choices: [
@@ -35,7 +35,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     choices: [
       { id: 'kra_w1', text: 'It says something about you.', nextId: null,
         effect: { influenceDelta: -1 } },
-      { id: 'kra_w2', text: 'It says something about the Emperor.', nextId: null,
+      { id: 'kra_w2', text: 'It says something about the Company.', nextId: null,
         effect: { setFlags: { 'dunmore.softened': true } } },
     ],
   },
@@ -104,7 +104,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     speaker: 'Zurrah',
     text:
       'That you pay. That is the whole of it, and you would be amazed how rare ' +
-      'it is. The Harkonnens take and the Emperor demands and you *pay*, and ' +
+      'it is. The Harkonnens take and the Company demands and you *pay*, and ' +
       'out here that is nearly a religion. Keep doing it and the sietches will ' +
       'come to you before you go to them.',
     choices: [
@@ -156,7 +156,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'hallock_why',
     speaker: 'Sergeant Brask',
     text:
-      'Because the Baron will not come to Arrakis and I will not leave it. ' +
+      'Because the Baron will not come to the salt and I will not leave it. ' +
       'Whatever happens here happens to me. It has never once happened to him.',
     choices: [{ id: 'hal_w1', text: 'That may change.', nextId: 'hallock_price' }],
   },

@@ -4,11 +4,11 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_summon',
     speaker: 'Company Agent',
-    text: 'By order of the Padishah Emperor, this territory is subject to Imperial oversight. You will present your spice tribute. Am I understood?',
+    text: 'By order of the Lumen Charter Company, this territory is subject to Imperial oversight. You will present your spice tribute. Am I understood?',
     choices: [
       {
         id: 'emp_comply',
-        text: 'Of course. The Emperor\'s will is law.',
+        text: 'Of course. The Company\'s will is law.',
         nextId: 'emp_paid',
         effect: { spiceDelta: -20, loyaltyDelta: 5, influenceDelta: -5, reputationAction: { type: 'honor_agreement', partner: 'company' } },
       },
@@ -20,7 +20,7 @@ export const emperorDelegation: DialogueNode[] = [
       },
       {
         id: 'emp_defy',
-        text: 'The Emperor has no authority here. Send my regards to Kaitain.',
+        text: 'The Company has no authority here. Send my regards to Kaitain.',
         nextId: 'emp_defy',
         effect: { loyaltyDelta: -15, influenceDelta: -10, reputationAction: { type: 'attack_faction', target: 'company' } },
       },
@@ -29,7 +29,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_paid',
     speaker: 'Company Agent',
-    text: 'Wise. The Emperor appreciates compliance. Your contribution will be noted in the Imperial record. Continue your operations -- under our watchful eye.',
+    text: 'Wise. The Company appreciates compliance. Your contribution will be noted in the Imperial record. Continue your operations -- under our watchful eye.',
     choices: [
       {
         id: 'emp_accept_oversight',
@@ -67,7 +67,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_concede',
     speaker: 'Company Agent',
-    text: 'Acceptable -- this time. The Emperor is patient, but his patience has a price. Do not test it again.',
+    text: 'Acceptable -- this time. The Company is patient, but its patience has a price. Do not test it again.',
     choices: [
       {
         id: 'emp_depart_respectful',
@@ -80,7 +80,7 @@ export const emperorDelegation: DialogueNode[] = [
   {
     id: 'emp_defy',
     speaker: 'Company Agent',
-    text: 'Defiance. The Sardaukar have broken greater men than you. Consider this a formal warning -- the next delegation will not be diplomats.',
+    text: 'Defiance. Company marines have broken greater men than you. Consider this a formal warning -- the next delegation will not be diplomats.',
     choices: [
       {
         id: 'emp_retreat',

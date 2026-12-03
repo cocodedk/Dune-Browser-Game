@@ -14,7 +14,7 @@ export const villageLeader: DialogueNode[] = [
       },
       {
         id: 'demand_spice',
-        text: 'I need your spice production. The Emperor demands it.',
+        text: 'I need your spice production. The Company demands it.',
         nextId: 'demand_rejected',
         effect: { loyaltyDelta: -10, reputationAction: { type: 'attack_faction', target: 'clans' } },
       },
@@ -28,7 +28,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'offer_accepted',
     speaker: 'Village Elder',
-    text: 'Bold words. The Fremen judge by actions, not words. Prove yourself and we may walk the same path.',
+    text: 'Bold words. The clans judge by actions, not words. Prove yourself and we may walk the same path.',
     choices: [
       {
         id: 'swear_protection',
@@ -65,7 +65,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'harkonnen_info',
     speaker: 'Village Elder',
-    text: 'The Harkonnen bleed us dry. They take spice and leave hunger. Three villages remain free -- for now. If they fall, Arrakis is lost.',
+    text: 'The Harkonnen bleed us dry. They take spice and leave hunger. Three villages remain free -- for now. If they fall, the salt is lost.',
     choices: [
       {
         id: 'commit',
@@ -127,7 +127,7 @@ export const harkonnenStronghold: DialogueNode[] = [
     choices: [
       {
         id: 'hk_offer_info',
-        text: 'I have seen Fremen movement two dunes north. That information might interest your garrison.',
+        text: 'I have seen clan movement two dunes north. That information might interest your garrison.',
         nextId: 'hk_bribed',
         effect: { loyaltyDelta: 10, influenceDelta: -3, reputationAction: { type: 'help_village', factionAffinity: 'malvane' } },
       },

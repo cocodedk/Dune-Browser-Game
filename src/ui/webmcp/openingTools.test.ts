@@ -41,7 +41,7 @@ describe('WebMCP opening tools', () => {
   })
 
   it('pledge sends player:pledge_sietch for the clan here, and refuses with the pledge words', () => {
-    expect(pledge()).toEqual({ ok: false, reason: 'This is not Fremen soil to pledge.' })
+    expect(pledge()).toEqual({ ok: false, reason: 'This place is not clan ground, so you cannot pledge it.' })
     atRedWall(60)
     expect(describePage(world, 'location').decision).toEqual({ kind: 'pledge', placeId: RED_WALL, name: "The Tern's Keel" })
     expect(pledge()).toEqual(OK)

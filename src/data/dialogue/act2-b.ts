@@ -37,13 +37,13 @@ export const ACT2_NODES_B: DialogueNode[] = [
     speaker: 'Surveyor Elio Marr',
     text:
       'Ground that holds people. Sietches that stop losing a tenth of their ' +
-      'young to the crossing. The Fremen have been told what this planet is for ' +
+      'young to the crossing. The clans have been told what this planet is for ' +
       'by everyone who ever landed on it. Nobody has asked them what they want ' +
       'it to be.',
     choices: [
       { id: 'vast_g1', text: 'Take the crews you need.', nextId: null,
         effect: { setFlags: { 'taught.ecology': true }, influenceDelta: 3 } },
-      { id: 'vast_g2', text: 'Not while the Emperor is counting.', nextId: null },
+      { id: 'vast_g2', text: 'Not while the Company is counting.', nextId: null },
     ],
   },
   {

@@ -100,6 +100,6 @@ export function pledgePlayerSietch(villageId: VillageId): void {
   world.flags['pledged.count'] = pledgedCount(world.sietches)
   pushEvent(
     'sietch_pledged',
-    `The Fremen at ${village.name} pledge their loyalty to you.`,
+    `The clan at ${village.name} pledges its loyalty to you.`,
   )
 }

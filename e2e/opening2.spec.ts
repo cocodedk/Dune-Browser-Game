@@ -63,11 +63,11 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   // Beat 5: the crew panel is gated on the first pledge — it did not exist
   // before this.
   await expect(page.locator('text=Crews')).toBeVisible()
-  await expect(page.locator('text=/Recommended: Terns Keel Pan/')).toBeVisible()
+  await expect(page.locator("text=/Recommended: Tern's Keel Pan/")).toBeVisible()
 
   const verdictBefore = await page.locator('text=/short by|to spare/').first().textContent()
 
-  await clickButton(page, 'Terns Keel Pan', false) // the recommended field
+  await clickButton(page, "Tern's Keel Pan", false) // the recommended field
   await expect(page.locator('text=/no yield today/')).toBeVisible()
   await clickButton(page, 'Issue order')
 
