@@ -4,8 +4,9 @@
 // identity axes themselves, not just that the module parses.
 
 import { describe, it, expect } from 'vitest'
-import { portraitFor, portraitCount, DEFAULT } from './portraits'
+import { portraitFor, portraitCount, portraitIdFor, DEFAULT } from './portraits'
 import { INITIAL_CHARACTERS } from './characters'
+import { SPEAKER_ARCHETYPES } from './speakerArchetypes'
 
 const FREMEN_IDS = new Set(['harrow', 'isra', 'wenna', 'joss', 'nima', 'ober'])
 
@@ -69,5 +70,29 @@ describe('portraitFor', () => {
 
   it('falls back to the default def for an unknown id', () => {
     expect(portraitFor('nobody-in-the-roster')).toBe(DEFAULT)
+  })
+})
+
+// speakers.test.ts proves every dialogue speaker is a character name or an
+// archetype, so covering those two lists covers every speaker.
+describe('portraitIdFor', () => {
+  it('gives each character speaker their own character id', () => {
+    for (const c of INITIAL_CHARACTERS) expect(portraitIdFor(c.name)).toBe(c.id)
+  })
+
+  it('gives each archetype speaker its own id, clear of every character id', () => {
+    const characterIds = new Set(INITIAL_CHARACTERS.map(c => c.id))
+    const ids = SPEAKER_ARCHETYPES.map(a => portraitIdFor(a))
+    expect(SPEAKER_ARCHETYPES).toHaveLength(6)
+    expect(new Set(ids).size).toBe(SPEAKER_ARCHETYPES.length)
+    for (const id of ids) {
+      expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/)
+      expect(characterIds.has(id ?? '')).toBe(false)
+    }
+    expect(portraitIdFor('Village Elder')).toBe('village-elder')
+  })
+
+  it('resolves no id for a name nobody has', () => {
+    expect(portraitIdFor('Nobody In The Roster')).toBeUndefined()
   })
 })

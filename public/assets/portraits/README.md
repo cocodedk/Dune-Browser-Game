@@ -1,7 +1,7 @@
 # Character portraits — drop-in slot
 
 The dialogue panel shows a small portrait next to whoever is speaking. By
-default it draws a procedural, colour-coded box. Drop a real image in here
+default it draws a coloured frame with the speaker's initials. Drop a real image in here
 and the game will use it instead, automatically — no code change needed.
 
 ## Where to put a file
@@ -62,9 +62,10 @@ roster, from `src/data/characters.ts`:
 Example: to give Lord Aurel Orrin a portrait, add
 `public/assets/portraits/aurel.png`.
 
-## Not covered by this slot
+## Generic speakers
 
-The seven generic faction conversations (harkonnen stronghold, fremen
-sietch, and so on) draw an archetype box, not a named character's
-portrait — they represent "whoever is currently in charge here," which
-has no fixed face. This slot is for the named cast only.
+The seven generic conversations speak through a kind of person, not a
+named character ("Village Elder", "Clan Elder", and so on). Their file
+name is the speaker label in lower case with hyphens: `village-elder`,
+`clan-elder`, `orrin-envoy`, `malvane-overseer`, `company-agent`,
+`runner-chief`. One file serves every place that speaker appears.

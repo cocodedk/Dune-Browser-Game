@@ -7,7 +7,7 @@ import { FACTION_CSS_COLORS } from '../scene/factionColors'
 import { displaySpeaker } from '../game-engine/dialogue/resident'
 import { speakerCharacter } from '../game-engine/dialogue/speakerCharacter'
 import { INITIAL_CHARACTERS } from '../data/characters'
-import { portraitFor } from '../data/portraits'
+import { portraitFor, portraitIdFor } from '../data/portraits'
 import DialoguePortrait from './DialoguePortrait'
 import { styles } from './DialoguePanel.styles'
 
@@ -44,12 +44,13 @@ export default function DialoguePanel() {
     ? speakerCharacter(INITIAL_CHARACTERS, currentDialogueNode.speaker, world.player.location)
     : undefined
   const residentPortrait = speaker ? portraitFor(speaker.id) : undefined
+  // A generic tree's archetype speaker ("Village Elder") has no roster card,
+  // so it takes the archetype's own portrait id and PNG slot.
+  const portraitId = speaker?.id ?? portraitIdFor(currentDialogueNode.speaker)
   const portraitColor = factionId
     ? FACTION_CSS_COLORS[factionId]
     : residentPortrait?.rim ?? '#d4a017'
-  const portraitLabel = portraitKey
-    ? portraitKey.replace(/_/g, ' ').toUpperCase()
-    : speakerName.toUpperCase()
+  const portraitLabel = speakerName.toUpperCase()
 
   // The opening's two mandatory beats refuse to close early (canCloseDialogue
   // in DialogueSystem.ts) — hiding the × here avoids leaving a dead button
@@ -67,18 +68,12 @@ export default function DialoguePanel() {
           <button onClick={endDialogue} style={styles.closeBtn} aria-label="Close">×</button>
         )}
         <div style={{ ...styles.portraitRow, marginBottom: 8 }}>
-          {portraitKey ? (
-            <div style={{ ...styles.portrait, borderColor: portraitColor, color: portraitColor }}>
-              {portraitLabel}
-            </div>
-          ) : (
-            <DialoguePortrait
-              key={speaker?.id ?? portraitLabel}
-              characterId={speaker?.id}
-              color={portraitColor}
-              label={portraitLabel}
-            />
-          )}
+          <DialoguePortrait
+            key={portraitId ?? portraitLabel}
+            portraitId={portraitId}
+            color={portraitColor}
+            label={portraitLabel}
+          />
           <div style={styles.portraitInfo}>
             <div style={styles.speaker}>{speakerName}</div>
           </div>
