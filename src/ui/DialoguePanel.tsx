@@ -50,9 +50,7 @@ export default function DialoguePanel() {
   const portraitColor = factionId
     ? FACTION_CSS_COLORS[factionId]
     : residentPortrait?.rim ?? '#d4a017'
-  const portraitLabel = portraitKey
-    ? portraitKey.replace(/_/g, ' ').toUpperCase()
-    : speakerName.toUpperCase()
+  const portraitLabel = speakerName.toUpperCase()
 
   // The opening's two mandatory beats refuse to close early (canCloseDialogue
   // in DialogueSystem.ts) — hiding the × here avoids leaving a dead button

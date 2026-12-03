@@ -15,7 +15,7 @@ const TRAVELING_STATE = 'traveling'
 export const CONVERSATION_DIM_ALPHA = 0.55
 const DIM_COLOUR = '0, 0, 0'
 /** The backdrop sprite's radius, as a share of the canvas's shorter side. */
-export const BACKDROP_SHARE = 0.3
+const BACKDROP_SHARE = 0.3
 /** The backdrop's centre height, as a share of the canvas height. */
 const BACKDROP_TOP_SHARE = 0.45
 
