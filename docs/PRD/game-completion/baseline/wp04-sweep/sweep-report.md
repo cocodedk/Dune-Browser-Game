@@ -2,12 +2,12 @@
 
 ## Evidence authority
 
-- Commit: 8569252 + uncommitted worktree
+- Commit: b37ea46
 - Seeds file: `docs/PRD/game-completion/baseline/wp04-sweep/seeds.txt` (100 published seeds)
-- Configs: 13 (4 agents x 3 difficulties opening-scope, + recovery-normal)
-- Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window.
+- Configs: 14 (4 agents x 3 difficulties opening-scope, + recovery-normal, + pathfinder-normal)
+- Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window; pathfinder config through day <=44, to see act 1 left.
 - Regenerate: `node scripts/run-seed-sweep.mjs`
-- Wall clock: 84.2s
+- Wall clock: 98.8s
 - Sampling caveat: min/max stock is sampled once per agent decision-point (every loop iteration of agents/harness.ts's runAgentCampaign), NOT once per calendar day — a multi-day forceAdvance can cross a lower or higher value than either sampled endpoint. Every other number here is exact, read from production state, not estimated.
 - Raw traces are regenerable (not committed); this report and seeds.txt are the committed evidence.
 
@@ -25,6 +25,12 @@ reserve cycle-1 full 100%, partial 0%, short 0% (of 100); capacity cycle-1 full 
 
 100/100 seeds reached the window end (day 36) with no ending; cycle-1(day 28) band split full 0, partial 100, short 0, none 0; cycle-2(day 36) full 0, partial 100, short 0, none 0.
 
+### Invariant 3: Act 1 can be left (some pathfinder runs reach act 2)
+
+**Status:** HOLDS
+
+5/100 pathfinder-normal runs left act 1 by day 44 (seeds: 1, 15, 19, 43, 77).
+
 ### Invariant 6: Difficulty changes margins, not rules (full-band rate monotonic Easy>=Normal>=Hard, cycles 1 and 2)
 
 **Status:** HOLDS
@@ -41,7 +47,7 @@ No campaign reaches an ending within this sweep's own day<=22 window, so 07's 80
 
 **Status:** HOLDS
 
-Act 1 raidInterval is null (combat/resolve.ts) — no raid rng in this window. The sole rng consumers through day 22 are the daily storm draws (runner.determinism.test.ts's own proven claim: fixed draw count per day regardless of the roll's value). A storm buries only harvester crews on its path, shown on the map a day before it first moves; a burial costs a fifth of one crew and idles it, which decides no run. Hand crews, the opening's, are never buried.
+Act 1 raidInterval is null (combat/resolve.ts) — no raid rng in this window. The sole rng consumers through day 22 are the daily storm draws (runner.determinism.test.ts's own proven claim: fixed draw count per day regardless of the roll's value). A storm buries only harvester crews on its path, shown on the map a day before it first moves; a burial costs a fifth of one crew and idles it, which decides no run. Hand crews, the opening's, are never buried. Scope: the opening configs only; pathfinder-normal plays on to day 44 with seeded prospecting and, once in act 2, raid draws, which this verdict does not audit.
 
 ### Invariant 10: Refusing an optional gift stays completable (reserve/novice vs capacity/reactive)
 
@@ -325,6 +331,27 @@ Both-cycles-full share: 0%.
 
 Outliers: none (every seed matches the cohort mode outcome).
 
+### pathfinder-normal (100 seeds)
+
+| cycle | full | partial | short | none |
+|---|---|---|---|---|
+| 1 | 100 | 0 | 0 | 0 |
+| 2 | 100 | 0 | 0 | 0 |
+
+Patience after cycle 1: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+
+Patience after cycle 2: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+
+Stock (decision-point sampled): min p10=10.2 p50=10.2 p90=10.2; max p50=226.5.
+
+Mean per run: gifts=4.16, pledges=2.05, crews=2.05, fields-assigned=1.04, idle-decisions=44.98.
+
+Endings: none (still in progress at window end)=100.
+
+Both-cycles-full share: 100%.
+
+Outliers: none (every seed matches the cohort mode outcome).
+
 ## Determinism spot-audit
 
 Re-ran 5 of the published seeds twice, independently, and compared final hashState() and parityHash byte-for-byte.
@@ -341,6 +368,6 @@ Result: all 5 audited runs were byte-identical on re-run.
 
 ## Save/reload parity spot-check
 
-130 of 1300 runs (~1 in 10) saved mid-run, reloaded, and continued — final parityHash compared against a straight run of the identical config+seed with no reload.
+140 of 1400 runs (~1 in 10) saved mid-run, reloaded, and continued — final parityHash compared against a straight run of the identical config+seed with no reload.
 
-Result: all 130 spot-checked runs matched.
+Result: all 140 spot-checked runs matched.

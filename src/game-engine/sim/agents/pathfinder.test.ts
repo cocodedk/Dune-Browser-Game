@@ -1,5 +1,5 @@
 // src/game-engine/sim/agents/pathfinder.test.ts
-// S131: the pathfinder agent leaves act 1 on a fixed seed. Seed 23 is one of
+// S131: the pathfinder agent leaves act 1 on a fixed seed. Seed 1 is one of
 // the published sweep seeds where its prospecting crew finds the third clan
 // sietch in time; a change to the order of seeded draws can move that find,
 // so a failure here may mean picking a new seed from the sweep report.
@@ -9,7 +9,7 @@ import { runAgentCampaign } from './harness'
 import { pathfinderAgent } from './pathfinder'
 import { CAMPAIGN_THROUGH_DAY } from '../sweep/runOne'
 
-const SEED = 23
+const SEED = 1
 const TITHES_TO_LEAVE_ACT_1 = 3
 
 describe('pathfinder agent', () => {
