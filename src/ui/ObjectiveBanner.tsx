@@ -51,7 +51,7 @@ function flashPanel(key: string): void {
   const prevOutline = el.style.outline
   const prevShadow = el.style.boxShadow
   el.style.outline = `2px solid ${palette.amberGlass}`
-  el.style.boxShadow = '0 0 0 4px rgba(212,160,23,0.35)'
+  el.style.boxShadow = `0 0 0 4px ${palette.amberGlass}59`
   window.setTimeout(() => {
     el.style.outline = prevOutline
     el.style.boxShadow = prevShadow

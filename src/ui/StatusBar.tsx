@@ -1,7 +1,7 @@
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { useState, useEffect } from 'react'
-import { type as typo, button } from './theme'
+import { palette, type as typo, button } from './theme'
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
@@ -149,12 +149,12 @@ const styles = {
     flexWrap: 'wrap' as const,
     fontSize: 13,
   },
-  item: { color: '#d4a017' },
+  item: { color: palette.amberGlass },
   saveTime: { color: '#8a7a55', fontSize: 11, marginRight: 4 },
   speedBtn: {
     marginLeft: 4,
     padding: '2px 8px',
-    border: '1px solid #d4a017',
+    border: `1px solid ${palette.amberGlass}`,
     borderRadius: 3,
     cursor: 'pointer',
     fontSize: 12,
