@@ -8,11 +8,11 @@ import TravelAction from './TravelAction'
 
 const OWNER_LABEL: Record<string, string> = {
   player:    'Your territory',
-  harkonnen: 'House Harkonnen',
-  fremen:    'Fremen',
-  atreides:  'House Atreides',
-  smugglers: 'Smugglers',
-  emperor:   'Padishah Emperor',
+  harkonnen: 'House Malvane',
+  fremen:    'Wreck clans',
+  atreides:  'House Orrin',
+  smugglers: 'Drift Runners',
+  emperor:   'Lumen Charter Company',
   neutral:   'Neutral',
 }
 

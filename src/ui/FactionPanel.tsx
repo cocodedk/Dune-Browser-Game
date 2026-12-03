@@ -9,6 +9,13 @@ const FACTION_COLORS: Record<string, string> = {
   emperor:   '#f57f17',
 }
 
+// Both houses start with "House", so the badge shows the family name's initial.
+const HOUSE_PREFIX = 'House '
+
+function badgeLetter(name: string): string {
+  return name.replace(HOUSE_PREFIX, '')[0]?.toUpperCase() ?? ''
+}
+
 function TrustBar({ trust }: { trust: number }) {
   const pct = ((Math.max(-100, Math.min(100, trust)) + 100) / 200) * 100
   const fill = trust >= 20 ? '#4caf50' : trust >= -20 ? '#c8a84b' : '#c62828'
@@ -27,7 +34,7 @@ function FactionRow({ fp }: { fp: FactionProfile }) {
 
   return (
     <div style={styles.row}>
-      <div style={{ ...styles.badge, background: color }}>{fp.id[0].toUpperCase()}</div>
+      <div style={{ ...styles.badge, background: color }}>{badgeLetter(fp.name)}</div>
       <div style={styles.info}>
         <div style={styles.name}>{fp.name}</div>
         <TrustBar trust={trust} />

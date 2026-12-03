@@ -1,7 +1,7 @@
 [
   {
     "id": "harkonnen",
-    "name": "House Harkonnen",
+    "name": "House Malvane",
     "type": "house",
     "resources": { "spice": 100, "solaris": 500, "troops": 200, "influence": 30 },
     "strategy": {
@@ -23,7 +23,7 @@
   },
   {
     "id": "fremen",
-    "name": "Fremen",
+    "name": "Wreck clans",
     "type": "fremen",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
     "strategy": {
@@ -45,7 +45,7 @@
   },
   {
     "id": "atreides",
-    "name": "House Atreides",
+    "name": "House Orrin",
     "type": "house",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
     "strategy": {
@@ -67,7 +67,7 @@
   },
   {
     "id": "smugglers",
-    "name": "Smugglers",
+    "name": "Drift Runners",
     "type": "smuggler",
     "resources": { "spice": 100, "solaris": 500, "troops": 50, "influence": 30 },
     "strategy": {
@@ -89,7 +89,7 @@
   },
   {
     "id": "emperor",
-    "name": "Padishah Emperor",
+    "name": "Lumen Charter Company",
     "type": "empire",
     "resources": { "spice": 100, "solaris": 500, "troops": 300, "influence": 30 },
     "strategy": {
