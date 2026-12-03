@@ -53,6 +53,11 @@ export function runProspectDay(rng: RngService): void {
     const outcome = resolveFind(chance, rng.next(), rng.next(), richness)
     if (outcome.kind === 'nothing') continue
 
+    // A sietch find reveals a hidden pledgeable (clan-owned) place; with none
+    // left it is no find at all, so no count and no message.
+    const hidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
+    if (outcome.kind === 'sietch' && !hidden) continue
+
     world.flags[`finds.${regionId}`] = regionFinds(regionId) + 1
 
     if (outcome.kind === 'field' && outcome.density) {
@@ -69,9 +74,8 @@ export function runProspectDay(rng: RngService): void {
     } else if (outcome.kind === 'skill' && outcome.skillGain) {
       group.skills.prospect += outcome.skillGain
     } else if (outcome.kind === 'sietch') {
-      // Reveal an undiscovered location — the main non-dialogue discovery path.
-      const hidden = world.villages.find(v => !v.discovered)
-      if (hidden) hidden.discovered = true
+      // The main non-dialogue discovery path.
+      hidden!.discovered = true
     }
 
     pushEvent('sietch_task_assigned', findMessage(outcome))

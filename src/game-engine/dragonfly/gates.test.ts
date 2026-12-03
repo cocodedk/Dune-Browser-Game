@@ -31,7 +31,7 @@ describe('canUseDragonfly', () => {
 describe('remote orders', () => {
   beforeEach(() => {
     world.troopGroups = [{
-      id: CREW_ID, homeSietchId: 'sietch_tabr', locationId: 'sietch_tabr',
+      id: CREW_ID, homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
       size: 10, skills: { spice: 10, prospect: 10, military: 10, ecology: 10 },
       morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     }]
@@ -43,7 +43,7 @@ describe('remote orders', () => {
   })
 
   it('allows a crew the player is standing with', () => {
-    world.player.location = 'sietch_tabr'
+    world.player.location = 'saint_ebba'
     expect(canOrderCrewRemotely(CREW_ID)).toBe(true)
   })
 })

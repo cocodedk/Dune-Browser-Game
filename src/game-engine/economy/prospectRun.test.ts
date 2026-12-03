@@ -62,12 +62,13 @@ describe('runProspectDay: hidden sietch finds', () => {
   it('a prospecting crew discovers a hidden pledgeable place while canUseDragonfly is false', () => {
     expect(canUseDragonfly(world)).toBe(false)
     expect(world.player.prescience).toBe(0)
-    const firstHidden = world.villages.find(v => !v.discovered)
+    const firstHidden = world.villages.find(v => !v.discovered && v.owner === 'clans')
     expect(firstHidden).toBeDefined()
 
     runProspectDay(rng)
 
     expect(firstHidden!.discovered).toBe(true)
+    expect(world.sietches.some(s => s.villageId === firstHidden!.id)).toBe(true)
     expect(world.flags['finds.saint_ebba']).toBe(1)
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('sietch')
