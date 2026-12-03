@@ -95,6 +95,8 @@ npm run shop:check
 npm run build
 npm run test:unit
 npm test
+npx playwright test --project=chromium
+npx playwright test --project=view-2d
 npm run test:play
 
 # scaffold a new asset workshop — not part of the verification gate above
@@ -120,7 +122,9 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
-- `npm test` runs Playwright E2E tests against `vite preview`
+- `npm test` runs Playwright E2E tests against `vite preview`, every spec twice: the
+  `chromium` project as each spec opens the game, and the `view-2d` project with `?view=2d`
+  appended (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`). `--project=<name>` runs one
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too

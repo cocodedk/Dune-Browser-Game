@@ -4,7 +4,9 @@
 // folding the click sequence into each test file directly would have
 // pushed both over the 200-line cap.
 
+import { test } from '@playwright/test'
 import type { Page, Response } from '@playwright/test'
+import { withProjectView } from './viewProject'
 
 /**
  * Click through the title screen's New Campaign path, assuming the page is
@@ -23,11 +25,27 @@ export async function enterGameFromTitle(
   page: Page,
   difficulty: 'Easy' | 'Normal' | 'Hard' = 'Normal',
 ): Promise<void> {
+  await reloadInProjectView(page)
   await page.getByRole('button', { name: 'New Campaign' }).click()
   await page.getByRole('button', { name: difficulty, exact: true }).click()
   await page.getByRole('button', { name: 'Start Campaign' }).click()
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
   await page.waitForTimeout(2000)
+}
+
+/** `path` with ?view=2d set when the running project is the 2D one (viewProject.ts). */
+export function projectUrl(path: string): string {
+  return withProjectView(path, test.info().project.name)
+}
+
+/**
+ * App.tsx reads ?view once at load, so under the 2D project a title page
+ * opened without it is reloaded with it before the title is clicked.
+ */
+async function reloadInProjectView(page: Page): Promise<void> {
+  const { pathname, search } = new URL(page.url())
+  const wanted = projectUrl(`${pathname}${search}`)
+  if (wanted !== `${pathname}${search}`) await page.goto(wanted)
 }
 
 /**
