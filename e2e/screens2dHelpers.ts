@@ -7,6 +7,9 @@ import { INITIAL_VILLAGES } from '../src/data/villages'
 import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 import { MARKER_RADIUS_PX } from '../src/ui/map2d/mapStyle'
 
+/** How far, in px, a centred box, message or banner may sit from the viewport's centre (S132). */
+export const CENTRE_TOLERANCE_PX = 2
+
 export interface Box { x: number; y: number; width: number; height: number }
 
 /** Room under a marker for its name: the label gap plus one 13px line, rounded up. */

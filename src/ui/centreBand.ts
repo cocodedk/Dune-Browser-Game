@@ -1,7 +1,7 @@
 // src/ui/centreBand.ts
-// The vertical budget for the scene-centred overlay bands, in ONE place.
+// The vertical budget for the centred overlay bands, in ONE place.
 //
-// Two bands stack over the top of the scene: the objective banner
+// Two bands stack over the top of the screen, on the boxes' centre line: the objective banner
 // (ObjectiveBanner.tsx) and the transient message toasts (EventToasts.tsx)
 // under it; the decision card sits dead centre (CenterFrame.tsx). The two used hard-coded `10vh` / `18vh`, which collide
 // on a short viewport: Playwright runs 1280x720, where 10vh is 72px and

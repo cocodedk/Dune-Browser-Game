@@ -106,7 +106,7 @@ export default function App() {
       <ViewHint />
       <FlightSkipButton />
 
-      {/* Messages over the middle of the scene — see ui/toastPolicy.ts. */}
+      {/* Messages on the boxes' centre line — see ui/toastPolicy.ts. */}
       <EventToasts />
 
       <DialoguePanel />

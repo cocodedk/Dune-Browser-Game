@@ -13,23 +13,13 @@
 
 import type { GameEventType } from '../types'
 
-/** The default. Long enough to read a short line, short enough not to nag. */
-export const BRIEF_MS = 2000
-
 /**
- * For consequences rather than confirmations. An attack resolving or an act
- * turning is worth a beat longer than "task assigned" — but still passes on its
- * own, because none of these ask the player for anything.
+ * How long a message that needs no answer stays on screen. The owner
+ * (2026-08): "anything that doesn't need a response should disappear after
+ * ~2 seconds". No message asks for anything — choices live in the centred
+ * boxes — so every message uses it (Saltglass S140).
  */
-export const WEIGHTY_MS = 5000
-
-const WEIGHTY: ReadonlySet<GameEventType> = new Set([
-  'attack',
-  'tribute_refused',
-  'alliance_offer',
-  'poc_goal_achieved',
-  'fedaykin_ready',
-])
+export const MESSAGE_CLEAR_MS = 2000
 
 /**
  * Events that already own a piece of the screen, and so must not be duplicated
@@ -52,7 +42,7 @@ const OWNS_ITS_OWN_UI: ReadonlySet<GameEventType> = new Set([
  */
 export function toastDurationMs(type: GameEventType): number {
   if (OWNS_ITS_OWN_UI.has(type)) return 0
-  return WEIGHTY.has(type) ? WEIGHTY_MS : BRIEF_MS
+  return MESSAGE_CLEAR_MS
 }
 
 /** Whether this event appears in the centre of the screen at all. */

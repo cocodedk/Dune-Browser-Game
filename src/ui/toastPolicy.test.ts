@@ -3,7 +3,7 @@
 
 import { describe, it, expect } from 'vitest'
 import {
-  toastDurationMs, isToasted, BRIEF_MS, WEIGHTY_MS, MAX_VISIBLE,
+  toastDurationMs, isToasted, MESSAGE_CLEAR_MS, MAX_VISIBLE,
 } from './toastPolicy'
 import type { GameEventType } from '../types'
 
@@ -25,16 +25,9 @@ describe('toastDurationMs', () => {
     }
   })
 
-  it('passes routine confirmations briefly', () => {
-    expect(toastDurationMs('wreck_task_assigned')).toBe(BRIEF_MS)
-    expect(toastDurationMs('village_selected')).toBe(BRIEF_MS)
-    expect(toastDurationMs('travel_start')).toBe(BRIEF_MS)
-  })
-
-  it('holds consequences a little longer', () => {
-    expect(toastDurationMs('attack')).toBe(WEIGHTY_MS)
-    expect(toastDurationMs('poc_goal_achieved')).toBe(WEIGHTY_MS)
-    expect(WEIGHTY_MS).toBeGreaterThan(BRIEF_MS)
+  it('clears every shown message after about 2 seconds', () => {
+    expect(MESSAGE_CLEAR_MS).toBe(2000)
+    for (const type of ALL.filter(isToasted)) expect(toastDurationMs(type), type).toBe(MESSAGE_CLEAR_MS)
   })
 
   // The one case that would look like a bug rather than a preference: the
