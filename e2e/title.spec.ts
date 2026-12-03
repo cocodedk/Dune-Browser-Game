@@ -15,6 +15,8 @@ import { enterGameFromTitle } from './helpers'
 test('title screen appears before the renderer mounts, and New Campaign enters the game', async ({ page }) => {
   await page.goto('/')
 
+  await expect(page.getByText('Saltglass', { exact: true })).toBeVisible()
+  await expect(page.getByText('The Inner Sea is gone. The wreck clans remain.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'New Campaign' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Load Campaign' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Settings' })).toBeVisible()
@@ -26,7 +28,7 @@ test('title screen appears before the renderer mounts, and New Campaign enters t
   await enterGameFromTitle(page)
 
   await expect(page.locator('#scene-container canvas')).toBeAttached()
-  await expect(page.locator('text=DUNE').first()).toBeVisible()
+  await expect(page.getByText('Saltglass', { exact: true })).toBeVisible()
 })
 
 // ---------------------------------------------------------------------------

@@ -21,11 +21,7 @@ test('page loads with 200 and no JS errors', async ({ page }) => {
   const response = await enterGame(page)
   expect(response?.status()).toBe(200)
 
-  const title = await page.title()
-  const hasTitle =
-    title.includes('Dune') ||
-    (await page.locator('text=DUNE: BROWSER GAME').count()) > 0
-  expect(hasTitle).toBe(true)
+  await expect(page).toHaveTitle('Saltglass')
 
   expect(jsErrors).toHaveLength(0)
 })
@@ -46,7 +42,7 @@ test('game UI structure is visible after initialisation', async ({ page }) => {
 
   // Full-bleed redesign: the title is the floating word mark, and the hint
   // describes map controls rather than the old sidebar layout.
-  await expect(page.locator('text=DUNE').first()).toBeVisible()
+  await expect(page.getByText('Saltglass', { exact: true })).toBeVisible()
   await expect(
     page.locator('text=/Click a location to travel/i').first()
   ).toBeVisible()

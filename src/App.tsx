@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { useGameStore } from './ui/store'
 import TitleScreen from './ui/title/TitleScreen'
+import { GAME_TITLE, LOADING_TEXT } from './ui/title/titleCopy'
 import StatusBar from './ui/StatusBar'
 import QuotaLedger from './ui/QuotaLedger'
 import CrewPanel from './ui/CrewPanel'
@@ -78,13 +79,13 @@ export default function App() {
     <div style={styles.root}>
       {/* Full-bleed 3D view, underneath everything */}
       <div style={styles.stage}>
-        <Suspense fallback={<div style={styles.fallback}>Loading Arrakis…</div>}>
+        <Suspense fallback={<div style={styles.fallback}>{LOADING_TEXT}</div>}>
           <GameContainer />
         </Suspense>
       </div>
 
       {/* Title, floating top-left over the sand */}
-      <div style={styles.title}>DUNE</div>
+      <div style={styles.title}>{GAME_TITLE}</div>
       <PositionStrip />
       <ObjectivePanel />
       {/* Both centre-band surfaces are ROOT-LEVEL SIBLINGS, deliberately

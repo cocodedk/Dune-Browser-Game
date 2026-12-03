@@ -5,6 +5,7 @@
 
 import { useGameStore } from '../store'
 import { titleStyles } from './titleStyles'
+import { GAME_TAGLINE, GAME_TITLE } from './titleCopy'
 import { canContinue, formatSaveMetadata, type SaveAvailability } from './titleState'
 
 export default function TitleHome({
@@ -20,8 +21,8 @@ export default function TitleHome({
 
   return (
     <div style={{ ...titleStyles.panel, background: 'transparent', border: 'none', boxShadow: 'none' }}>
-      <div style={titleStyles.wordmark}>Dune</div>
-      <div style={titleStyles.tagline}>Arrakis awaits a Duke's decision</div>
+      <div style={titleStyles.wordmark}>{GAME_TITLE}</div>
+      <div style={titleStyles.tagline}>{GAME_TAGLINE}</div>
 
       <div style={titleStyles.menu}>
         {showContinue && availability.kind === 'valid' && (
