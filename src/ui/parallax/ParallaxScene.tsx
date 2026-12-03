@@ -11,6 +11,7 @@ import { LAYER_SPAN_PX, layerOffset } from './layerOffset'
 const MS_PER_SECOND = 1000
 /** Radius of every layer's sprites; depth sets speed only. */
 const SPRITE_RADIUS_PX = 48
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 export interface ParallaxLayer {
   sprite: SpriteId
@@ -41,6 +42,8 @@ export default function ParallaxScene({ layers }: { layers: readonly ParallaxLay
     const byDepth = [...layers].sort((a, b) => a.depth - b.depth)
     let start: number | null = null
     let frame = 0
+    // Reduced motion: the layers stay at offset 0 and never drift.
+    const still = window.matchMedia(REDUCED_MOTION_QUERY).matches
 
     function draw(now: number): void {
       if (!canvas || !ctx) return
@@ -48,7 +51,7 @@ export default function ParallaxScene({ layers }: { layers: readonly ParallaxLay
       if (canvas.width !== canvas.clientWidth) canvas.width = canvas.clientWidth
       if (canvas.height !== canvas.clientHeight) canvas.height = canvas.clientHeight
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const seconds = (now - start) / MS_PER_SECOND
+      const seconds = still ? 0 : (now - start) / MS_PER_SECOND
       for (const layer of byDepth) drawLayer(ctx, layer, seconds)
       frame = requestAnimationFrame(draw)
     }
