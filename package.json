@@ -17,6 +17,7 @@
     "shop:thopter:build": "vite build vehicle-shop/ornihopter",
     "shop:thopter:check": "tsc -p vehicle-shop/ornihopter --noEmit",
     "shop:thopter:shoot": "node vehicle-shop/ornihopter/tools/shoot.mjs",
+    "dragonfly:bake": "node scripts/bake-dragonfly.mjs",
     "shop:harvester": "vite vehicle-shop/harvester",
     "shop:harvester:build": "vite build vehicle-shop/harvester",
     "shop:harvester:check": "tsc -p vehicle-shop/harvester --noEmit",

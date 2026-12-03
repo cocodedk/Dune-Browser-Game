@@ -101,7 +101,17 @@ npm run test:play
 
 # scaffold a new asset workshop — not part of the verification gate above
 npm run shop:new -- <name>
+
+# one-time bake, not part of the gate: re-run only when the ornithopter model changes
+npm run dragonfly:bake
 ```
+
+`dragonfly:bake` (`scripts/bake-dragonfly.mjs`) opens the vehicle-shop ornithopter page in
+headless Playwright on its own Vite server (port 5231), renders 8 headings × 4 wing frames, and
+writes 32×32 frames snapped to palette tokens to `public/assets/sprites/dragonfly.png` and
+`dragonfly.json` (the `FrameMap` shape `frameLookup` reads, one id per heading such as
+`dragonfly-ne`). It also writes the contact sheet `docs/PRD/saltglass/dragonfly-contact-sheet.png`.
+The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 
 ### What the pre-commit hook runs
 
