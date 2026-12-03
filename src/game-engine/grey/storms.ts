@@ -2,7 +2,8 @@
 // PURE Grey storm state: where each storm is, and how it moves each day.
 //
 // The Grey replaces the worms (world bible). A storm enters on the west edge,
-// crosses the map on a fixed heading and is dropped once it leaves. Effects
+// moves east a fixed distance a day while drifting north or south by its
+// heading, and is dropped once it passes the east edge. Effects
 // on crews and the glass a storm leaves behind are S39's.
 
 import { SOURCE_WIDTH, SOURCE_HEIGHT } from '../../data/mapSize'
@@ -14,7 +15,7 @@ export interface Storm {
   /** Canvas-space position, the same space as Village.position. */
   x: number
   y: number
-  /** Radians; 0 points east, positive turns towards +y. */
+  /** Radians off due east; positive drifts towards +y. Sets drift only. */
   heading: number
 }
 
@@ -38,37 +39,38 @@ export const STORM_SPAWN_CHANCE = 0.1221
  */
 export const STORM_CROSSING_DAYS = 6
 
-/** Canvas units a storm moves each day. */
+/** Canvas units a storm moves east each day, whatever its heading. */
 export const STORM_SPEED = SOURCE_WIDTH / STORM_CROSSING_DAYS
 
-/** Widest angle off due east a storm may enter at, so every storm crosses. */
+/** Widest angle off due east a storm may drift at. */
 export const STORM_MAX_HEADING = Math.PI / 4
 
 /** Rng draws stepStorms takes every day, whether a storm spawns or not. */
 export const STORM_DRAWS_PER_DAY = 3
 
-function inside(storm: Storm): boolean {
-  return storm.x >= 0 && storm.x <= SOURCE_WIDTH && storm.y >= 0 && storm.y <= SOURCE_HEIGHT
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
 }
 
 /**
- * Move every storm one day along its heading, drop those that left the map,
- * then maybe spawn one on the west edge. Always draws STORM_DRAWS_PER_DAY
- * times, so a day's rng step count never depends on the weather.
+ * Move every storm one day east, drifting by its heading but held between
+ * the north and south edges, so each crosses in STORM_CROSSING_DAYS. Drop
+ * those that reached the east edge, then maybe spawn one on the west edge. Always
+ * draws STORM_DRAWS_PER_DAY times, so a day's rng step count never depends
+ * on the weather.
  */
 export function stepStorms(storms: readonly Storm[], rng: RngService): Storm[] {
   const id = `storm_${rng.state().step}`
-  const spawnRoll = rng.next()
-  const entryRoll = rng.next()
-  const headingRoll = rng.next()
+  const [spawnRoll, entryRoll, headingRoll] =
+    Array.from({ length: STORM_DRAWS_PER_DAY }, () => rng.next())
 
   const moved = storms
     .map(s => ({
       ...s,
-      x: s.x + Math.cos(s.heading) * STORM_SPEED,
-      y: s.y + Math.sin(s.heading) * STORM_SPEED,
+      x: s.x + STORM_SPEED,
+      y: clamp(s.y + Math.tan(s.heading) * STORM_SPEED, 0, SOURCE_HEIGHT),
     }))
-    .filter(inside)
+    .filter(s => s.x < SOURCE_WIDTH)
 
   if (spawnRoll >= STORM_SPAWN_CHANCE) return moved
   return [...moved, {

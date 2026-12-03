@@ -6,7 +6,8 @@ import regionsData from '../../data/regions.json'
 import { INITIAL_TROOP_GROUPS } from '../../data/troopGroups'
 import { findChance, FIELD_FIND_SHARE } from '../troops/prospect'
 import {
-  stepStorms, STORM_SPAWN_CHANCE, STORM_DRAWS_PER_DAY, STORM_SPEED, type Storm,
+  stepStorms, STORM_SPAWN_CHANCE, STORM_DRAWS_PER_DAY, STORM_SPEED,
+  STORM_CROSSING_DAYS, type Storm,
 } from './storms'
 
 const SEED = 38
@@ -51,10 +52,30 @@ describe('stepStorms', () => {
     }
   })
 
-  it('moves a storm one day along its heading, keeping its id', () => {
-    const storm: Storm = { id: 'storm_a', x: 100, y: 250, heading: 0 }
+  it('moves a storm one day east, drifting by its heading, keeping its id', () => {
+    const storm: Storm = { id: 'storm_a', x: 100, y: 250, heading: Math.PI / 8 }
     const [moved] = stepStorms([storm], createRng({ seed: SEED, step: 0 }))
-    expect(moved).toEqual({ ...storm, x: 100 + STORM_SPEED })
+    expect(moved.id).toBe('storm_a')
+    expect(moved.x).toBeCloseTo(100 + STORM_SPEED, 9)
+    expect(moved.y).toBeCloseTo(250 + Math.tan(Math.PI / 8) * STORM_SPEED, 9)
+  })
+
+  it('holds a drifting storm at the south edge instead of losing it', () => {
+    const storm: Storm = { id: 'storm_a', x: 100, y: SOURCE_HEIGHT - 1, heading: Math.PI / 4 }
+    const [moved] = stepStorms([storm], createRng({ seed: SEED, step: 0 }))
+    expect(moved.y).toBe(SOURCE_HEIGHT)
+  })
+
+  it('keeps every storm on the map for exactly the crossing days', () => {
+    const { log } = run(SEED, 1000)
+    const days = new Map<string, number>()
+    for (const storm of log.flat()) days.set(storm.id, (days.get(storm.id) ?? 0) + 1)
+    const lastDay = log.length - 1
+    const finished = [...days].filter(([id]) => !log[lastDay].some(s => s.id === id))
+    expect(finished.length).toBeGreaterThan(0)
+    // The spawn day at the west edge, then a step east a day; the step that
+    // reaches the east edge takes it off the map.
+    for (const [, count] of finished) expect(count).toBe(STORM_CROSSING_DAYS)
   })
 
   it('drops a storm once it leaves the map', () => {
