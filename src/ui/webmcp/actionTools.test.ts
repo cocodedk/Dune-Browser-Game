@@ -12,9 +12,10 @@ import { currentNode } from '../../game-engine/DialogueSystem'
 import { travelCheckTo } from '../../game-engine/TravelSystem'
 import { dispatchPick } from '../../runtime/pickDispatch'
 import { INITIAL_CHARACTERS } from '../../data/characters'
+import { buildPendingSettlement } from '../../game-engine/quota/settlement'
 import type { DialogueNode } from '../../types'
 import {
-  ACTION_TOOL_NAMES, NO_CONVERSATION, NO_SUCH_REPLY, SPEED_NOT_OFFERED,
+  ACTION_TOOL_NAMES, NO_CONVERSATION, NO_SUCH_REPLY, SPEED_NOT_OFFERED, TITHE_HOLDS_CLOCK,
   actionToolDefs, chooseOption, pause, selectPlace, setSpeed, speak, travel,
 } from './actionTools'
 
@@ -89,9 +90,19 @@ describe('WebMCP action tools', () => {
     expect(emit).toHaveBeenCalledTimes(2)
   })
 
+  it('set_speed refuses while the tribute decision holds the clock', () => {
+    world.pendingSettlement = buildPendingSettlement(world.quota, world.player.spice)
+    expect(setSpeed({ speed: 2 })).toEqual({ ok: false, reason: TITHE_HOLDS_CLOCK })
+    expect(emit).not.toHaveBeenCalled()
+  })
+
   it('declares one tool per name, none read-only, each answering the closed shape', async () => {
     const defs = actionToolDefs()
     expect(defs.map(d => d.name)).toEqual(Object.values(ACTION_TOOL_NAMES))
+    const required = Object.fromEntries(defs.map(d => [d.name, (d.inputSchema as { required: string[] }).required]))
+    expect(required).toEqual({
+      select_place: ['placeId'], travel: ['placeId'], speak: [], choose_option: ['optionId'], set_speed: ['speed'], pause: [],
+    })
     for (const def of defs) {
       expect(def.annotations.readOnlyHint).toBe(false)
       expect(Object.keys(await def.execute({}) as object).sort()).toEqual(['ok', 'reason'])

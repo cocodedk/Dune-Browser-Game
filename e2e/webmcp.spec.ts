@@ -8,8 +8,8 @@ import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './help
 // (getTools / executeTool); a tool the registry does not list is not proved.
 
 const TOOLS = [
-  'choose_option', 'conversation_options', 'describe', 'location_hotspots', 'map_places',
-  'pause', 'select_place', 'set_speed', 'speak', 'travel',
+  'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
+  'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'travel',
 ]
 
 /** Long enough for the real-time trip from Port Lumen to The Morrow. */
@@ -75,4 +75,7 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   expect(spots.available).toBe(true)
   expect((spots.location as { id: string }).id).toBe('hagg')
   expect(Array.isArray(spots.hotspots)).toBe(true)
+  const people = await callTool(page, 'people_here')
+  expect((people.location as { id: string }).id).toBe('hagg')
+  expect(Array.isArray(people.people)).toBe(true)
 })

@@ -3,16 +3,17 @@ import type { Page, TestInfo } from '@playwright/test'
 import { enterGameFromTitle } from '../helpers'
 import { act, callTool, listTools } from './playThroughTools'
 
-// Saltglass S115: the opening loop played through the page's WebMCP tools
+// Saltglass S115, S119: the opening played through the page's WebMCP tools
 // only — briefing, the trip to the first clan (The Tern's Keel, by way of
-// The Morrow), Harrow's conversation and his first trust. Playwright opens the
+// The Morrow), Harrow's conversation and his first trust, the pledge, the
+// first harvest order and the first tribute paid. Playwright opens the
 // page, takes one screenshot per step and clicks the title screen, which
 // declares no tools (they register with the 2D game page). Playwright's
 // bundled Chromium has no WebMCP, so this runs the installed Chrome.
 
 const TOOLS = [
-  'choose_option', 'conversation_options', 'describe', 'location_hotspots', 'map_places',
-  'pause', 'select_place', 'set_speed', 'speak', 'travel',
+  'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
+  'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'travel',
 ]
 
 /** The briefing replies, in order (data/dialogue/opening-briefing.ts, opening-ledger.ts). */
@@ -25,11 +26,20 @@ const FIRST_CLAN_ID = 'red_wall_sietch'
 const CLAN_LEADER = 'Harrow'
 /** The fastest speed the status bar offers. */
 const FAST_SPEED = 5
-/** Long enough for both hops of the trip plus the title and the briefing. */
-const PLAY_TIMEOUT_MS = 120000
+/** Game days run 60 game seconds, so day 12 at speed 5 is about 144 real seconds. */
+const TITHE_TIMEOUT_MS = 180000
+/** The tithe wait plus both hops of the trip, the title and the briefing. */
+const PLAY_TIMEOUT_MS = 300000
 const HOP_TIMEOUT_MS = 30000
 
-interface Describe { mode: string; playerLocation: { id: string } | null; traveling: boolean; tools: string[] }
+type Decision =
+  | { kind: 'tithe'; due: number; maxPayable: number }
+  | { kind: 'pledge'; placeId: string }
+  | { kind: 'first_harvest'; crewId: string; fieldId: string }
+interface Describe {
+  mode: string; playerLocation: { id: string } | null; traveling: boolean; decision: Decision | null; tools: string[]
+}
+interface People { people: { id: string; name: string }[] }
 interface Options { available: boolean; speaker: string | null; text: string | null; options: { id: string; text: string }[] }
 
 test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'] } })
@@ -51,6 +61,16 @@ async function reply(page: Page, wanted: RegExp): Promise<Options> {
   }, { message: `no reply matching ${wanted}` }).toBe(true)
   await act(page, 'choose_option', { optionId: seen.optionId })
   return seen.line as Options
+}
+
+/** Waits until describe offers a decision of `kind` and returns it. */
+async function decision<K extends Decision['kind']>(page: Page, kind: K, timeout?: number): Promise<Extract<Decision, { kind: K }>> {
+  let seen: Describe | undefined
+  await expect.poll(async () => {
+    seen = await describe(page)
+    return seen.decision?.kind
+  }, { timeout, message: `no ${kind} decision` }).toBe(kind)
+  return seen?.decision as Extract<Decision, { kind: K }>
 }
 
 /** Travels to a place and waits until describe says the player stands there. */
@@ -97,4 +117,25 @@ test('the opening loop plays through WebMCP tools alone', async ({ page }, info)
   expect(acknowledgement.text).toMatch(/Tern’s Keel keeps to its side/)
   await expect.poll(async () => (await conversation(page)).available).toBe(false)
   await shot(page, info, '05-first-trust')
+  const { people } = await callTool<People>(page, 'people_here')
+  expect(people.map(p => p.name)).toContain(CLAN_LEADER)
+
+  // The pledge and the first harvest order, with the ids describe offers.
+  expect((await decision(page, 'pledge')).placeId).toBe(FIRST_CLAN_ID)
+  await act(page, 'pledge')
+  const harvest = await decision(page, 'first_harvest')
+  await act(page, 'order_crew', { crewId: harvest.crewId, fieldId: harvest.fieldId })
+  await shot(page, info, '06-harvest-ordered')
+  await act(page, 'depart')
+  await expect.poll(async () => (await describe(page)).mode).not.toBe('location')
+
+  // The tribute falls due on day 12 and holds the clock until it is paid.
+  const tithe = await decision(page, 'tithe', TITHE_TIMEOUT_MS)
+  await shot(page, info, '07-tithe')
+  const held = await callTool<{ ok: boolean }>(page, 'set_speed', { speed: FAST_SPEED })
+  expect(held.ok).toBe(false)
+  await act(page, 'pay_tithe', { amount: tithe.maxPayable })
+  await expect.poll(async () => (await describe(page)).decision?.kind).not.toBe('tithe')
+  expect((await callTool<{ ok: boolean }>(page, 'pay_tithe', { amount: tithe.maxPayable })).ok).toBe(false)
+  await shot(page, info, '08-tithe-paid')
 })

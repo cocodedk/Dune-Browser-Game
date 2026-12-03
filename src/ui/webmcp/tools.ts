@@ -1,12 +1,17 @@
 // src/ui/webmcp/tools.ts
-// What each WebMCP read tool answers, as pure functions of the world, the
-// scene mode and the open dialogue node. registerTools.ts wires them to the
+// What each WebMCP read tool answers, from the world, the scene mode and
+// the open dialogue node (describe's pledge check reads the live world). registerTools.ts wires them to the
 // page; nothing here touches the DOM or changes the world.
 
 import { hotspotsFor } from '../../scene/location/locationDefs'
 import { INITIAL_CHARACTERS } from '../../data/characters'
+import { residentsAt } from '../../game-engine/dialogue/residents'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
+import { livePrompt } from '../centreGuidance'
+import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
+import { HARVEST_TASK } from './openingTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
+import { OPENING_TOOL_NAMES } from './openingTools'
 
 /** Every read tool the game page declares, by name. */
 export const TOOL_NAMES = {
@@ -14,6 +19,7 @@ export const TOOL_NAMES = {
   places: 'map_places',
   hotspots: 'location_hotspots',
   options: 'conversation_options',
+  people: 'people_here',
 } as const
 
 /** The mode each per-mode tool answers in; outside it the tool says it is not available. */
@@ -22,12 +28,27 @@ export const OPTIONS_MODE: SceneModeId = 'conversation'
 
 export interface PlaceRef { id: string; name: string }
 
+/**
+ * The decision waiting on the player: the tribute (it holds the clock until
+ * paid), else the pledge or first harvest the centre card offers, else null.
+ */
+export type Decision =
+  | { kind: 'tithe'; due: number; stock: number; minimum: number; maxPayable: number }
+  | { kind: 'pledge'; placeId: string; name: string }
+  | { kind: 'first_harvest'; crewId: string; fieldId: string; fieldName: string }
+
 export interface DescribeAnswer {
   page: string
   mode: SceneModeId
   playerLocation: PlaceRef | null
   traveling: boolean
+  decision: Decision | null
   tools: string[]
+}
+
+export interface PeopleAnswer {
+  location: PlaceRef | null
+  people: { id: string; name: string }[]
 }
 
 export interface PlacesAnswer {
@@ -59,14 +80,43 @@ function playerPlace(world: WorldState): PlaceRef | null {
   return here ? { id: here.id, name: here.name } : null
 }
 
+/**
+ * The waiting decision; livePrompt is the same answer the centre card shows.
+ * A first harvest is offered only when order_crew would accept it (the card
+ * also shows a crew the player has walked away from). The pledge check reads
+ * the live world singleton, as centreGuidance.ts notes, not the argument.
+ */
+export function pendingDecision(world: WorldState): Decision | null {
+  const tithe = world.pendingSettlement
+  if (tithe) {
+    return {
+      kind: 'tithe', due: tithe.amountDue, stock: tithe.stock,
+      minimum: tithe.minPartialPayment, maxPayable: tithe.legalRange.max,
+    }
+  }
+  const prompt = livePrompt(world)
+  if (!prompt) return null
+  if (prompt.kind === 'pledge') return { kind: 'pledge', placeId: prompt.villageId, name: prompt.name }
+  if (checkAssignCrew(prompt.groupId, HARVEST_TASK, prompt.fieldId)) return null
+  return { kind: 'first_harvest', crewId: prompt.groupId, fieldId: prompt.fieldId, fieldName: prompt.fieldName }
+}
+
 export function describePage(world: WorldState, mode: SceneModeId): DescribeAnswer {
   return {
     page: PAGE_SUMMARY,
     mode,
     playerLocation: playerPlace(world),
     traveling: world.player.state === 'traveling',
-    tools: [...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES)],
+    decision: pendingDecision(world),
+    tools: [...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES)],
   }
+}
+
+/** Who the player can speak to where they stand, by id; nobody while under way. */
+export function listPeople(world: WorldState): PeopleAnswer {
+  const here = playerPlace(world)
+  if (!here || world.player.state === 'traveling') return { location: null, people: [] }
+  return { location: here, people: residentsAt(INITIAL_CHARACTERS, here.id).map(c => ({ id: c.id, name: c.name })) }
 }
 
 /** Discovered places by name; undiscovered ones only as a count, as the map hides their names. */
