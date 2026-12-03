@@ -87,6 +87,8 @@ npm run sweep                # regenerates docs/PRD/game-completion/baseline/wp0
 
 Drop square images at `public/assets/portraits/<characterId>.png` (512×512
 suggested) and the dialogue UI prefers them over the procedural fallback.
+The build lists the files it finds, so rebuild (or restart the dev server)
+after adding one.
 `public/assets/portraits/README.md` lists every character id.
 
 ## Architecture

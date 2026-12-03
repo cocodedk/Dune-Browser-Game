@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -15,6 +15,13 @@ const pkg = JSON.parse(
 const ATLAS_FILES = ['./public/assets/sprites/atlas.json', './public/assets/sprites/atlas.png']
 const hasSpriteAtlas = ATLAS_FILES.every(f => existsSync(fileURLToPath(new URL(f, import.meta.url))))
 
+/** Names (without `ext`) of the files a public folder ships, so the app requests only those. */
+function shippedNames(dir: string, ext: string): string[] {
+  const path = fileURLToPath(new URL(dir, import.meta.url))
+  if (!existsSync(path)) return []
+  return readdirSync(path).filter(f => f.endsWith(ext)).map(f => f.slice(0, -ext.length))
+}
+
 export default defineConfig({
   plugins: [react()],
   base: './',
@@ -26,6 +33,9 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
     // Without the atlas, atlas.ts requests nothing, so a page load shows no 404.
     __HAS_SPRITE_ATLAS__: JSON.stringify(hasSpriteAtlas),
+    // The same for portraits (data/userPortrait.ts) and recorded sounds (audio/AudioManager.ts).
+    __USER_PORTRAITS__: JSON.stringify(shippedNames('./public/assets/portraits/', '.png')),
+    __AUDIO_KEYS__: JSON.stringify(shippedNames('./public/assets/audio/', '.ogg')),
   },
   resolve: {
     // Shop release seam: game imports the shop public surface only, and

@@ -55,11 +55,12 @@ function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
 
 export default function DialoguePortrait({ portraitId, color, label }: Props) {
   const [broken, setBroken] = useState(false)
+  const url = portraitId ? userPortraitUrl(portraitId, __USER_PORTRAITS__) : null
 
-  if (portraitId && !broken) {
+  if (url && !broken) {
     return (
       <img
-        src={userPortraitUrl(portraitId)}
+        src={url}
         alt={label}
         onError={() => setBroken(true)}
         style={{ ...styles.box, ...styles.image, borderColor: color }}

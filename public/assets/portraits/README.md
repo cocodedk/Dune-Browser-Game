@@ -26,10 +26,10 @@ the character's display name. See the table below.
 
 ## What happens if a file is missing or fails to load
 
-Nothing breaks. The game tries the image first; if it 404s (which is the
-normal case — this folder ships empty), it falls back to the existing
-procedural portrait automatically. Add files whenever you have them, in
-any order, one at a time.
+Nothing breaks. The game asks only for the files it found here when it was
+built, so rebuild (or restart the dev server) after adding one. A speaker
+with no file, or a file that fails to load, gets the procedural portrait
+automatically. Add files whenever you have them, in any order, one at a time.
 
 ## Character id → display name
 

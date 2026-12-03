@@ -5,17 +5,19 @@
 import { describe, it, expect } from 'vitest'
 import { userPortraitUrl } from './userPortrait'
 
+const SHIPPED = ['aurel', 'brannock']
+
 describe('userPortraitUrl', () => {
-  it('builds the relative path from a characterId', () => {
-    expect(userPortraitUrl('aurel')).toBe('assets/portraits/aurel.png')
+  it('builds the relative path for a characterId the build shipped', () => {
+    expect(userPortraitUrl('aurel', SHIPPED)).toBe('assets/portraits/aurel.png')
+    expect(userPortraitUrl('brannock', SHIPPED)).toBe('assets/portraits/brannock.png')
   })
 
-  it('does the same for every other characterId, with no allowlist/validation', () => {
-    expect(userPortraitUrl('brannock')).toBe('assets/portraits/brannock.png')
-    expect(userPortraitUrl('harrow')).toBe('assets/portraits/harrow.png')
+  it('gives no URL for a characterId with no shipped PNG, so nothing is requested', () => {
+    expect(userPortraitUrl('harrow', SHIPPED)).toBeNull()
   })
 
   it('has no leading slash, matching AudioManager.ts\'s relative ASSET_BASE convention', () => {
-    expect(userPortraitUrl('brannock').startsWith('/')).toBe(false)
+    expect(userPortraitUrl('brannock', SHIPPED)?.startsWith('/')).toBe(false)
   })
 })
