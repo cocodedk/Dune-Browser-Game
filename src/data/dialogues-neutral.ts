@@ -52,7 +52,7 @@ export const neutralSettlement: DialogueNode[] = [
     choices: [
       {
         id: 'neutral_glass_for_loyalty',
-        text: 'Saltglass from my stores for your loyalty and manpower.',
+        text: 'Saltglass from my stores for your trust and manpower.',
         nextId: 'neutral_decided',
         effect: { glassDelta: -15, loyaltyDelta: 15, influenceDelta: 5 },
       },

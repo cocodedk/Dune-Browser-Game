@@ -103,7 +103,7 @@ export function runActCheck(): void {
       ...world.tithe,
       amount: Math.round(world.tithe.amount * actTitheMultiplier(nextAct)),
     }
-    pushEvent('poc_goal_achieved', `The story turns. (${nextAct})`)
+    pushEvent('poc_goal_achieved', `The story turns: chapter ${actNumber(nextAct)} begins.`)
   }
 }
 

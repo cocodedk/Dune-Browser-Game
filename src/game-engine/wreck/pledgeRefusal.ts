@@ -19,7 +19,7 @@ import type { PledgeRefusal } from '../WreckSystem'
 export function pledgeChainRefusalMessage(reason: PledgeRefusal): string {
   switch (reason) {
     case 'not-present':
-      return 'You must stand among them to pledge their loyalty.'
+      return 'Travel to this clan to ask for their pledge.'
     case 'no-wreck':
       return 'There is no clan here to pledge.'
     case 'not-fremen':

@@ -38,7 +38,7 @@ export const OBJECTIVE_COPY: Record<ObjectiveId, ObjectiveCopy> = {
   },
   'act1.earn_trust': {
     title: 'Earn Harrow’s trust',
-    substeps: ['Loyalty must reach 60 before a pledge is offered'],
+    substeps: ['Trust must reach 60 before a pledge is offered'],
     why: 'A pledge is a wreck clan putting its own people under your ' +
       'orders. A clan does not give one to a stranger who simply asks.',
   },

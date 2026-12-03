@@ -43,9 +43,12 @@ const DUNE_NOUNS = new RegExp('\\b(' + [
 
 /** S49: old engine words the bible replaced (saltglass, wreck, tithe, skiff, the Grey). */
 const OLD_TERMS = new RegExp('\\b(' + [
-  'spice', 'sietch(es)?', 'tribute', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
+  'spice', 'sietch(es)?', 'tribute', 'loyalty', 'makers?', 'wormsign', 'worms?', 'blow', 'thopter',
   'ornithopter', 'Fedaykin', 'Krys', 'palace', 'dunes', 'sand', 'ecology', 'solaris?',
 ].join('|') + ')\\b', 'i')
+
+/** S134: one word per thing in player text: trust, not loyalty; tithe, not tribute. */
+const RETIRED_WORDS = /\b(tribute|loyalty)\b/i
 
 /** Pathfinder seed 1 reaches act 2 (sim/agents/pathfinder.test.ts). */
 const SIM_SEED = 1
@@ -79,6 +82,10 @@ describe('proper nouns in visible text', () => {
 
   it('keeps every listed Dune noun out of roster and objective copy', () => {
     expect(copyStrings().filter(s => DUNE_NOUNS.test(s))).toEqual([])
+  })
+
+  it('says trust and tithe, never loyalty or tribute', () => {
+    expect([...dialogueStrings(), ...copyStrings()].filter(s => RETIRED_WORDS.test(s))).toEqual([])
   })
 })
 

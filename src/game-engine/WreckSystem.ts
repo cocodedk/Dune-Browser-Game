@@ -95,6 +95,6 @@ export function pledgePlayerWreck(villageId: VillageId): void {
   world.charisma += CHARISMA_PER_PLEDGE
   pushEvent(
     'wreck_pledged',
-    `The clan at ${village.name} pledges its loyalty to you.`,
+    `The clan at ${village.name} pledges itself to you.`,
   )
 }

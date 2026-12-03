@@ -40,7 +40,7 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   // Second leg: The Morrow -> Red Wall, now in range.
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(redWallAtHagg).toBeEnabled()
-  await expect(redWallAtHagg).toContainText(/\d+ sec away/)
+  await expect(redWallAtHagg).toContainText(/(half a day|\d+½? days?) away/)
   await redWallAtHagg.dispatchEvent('click')
   await advanceUntilArrived(page, 'terns_keel')
 

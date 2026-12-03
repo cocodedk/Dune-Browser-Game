@@ -45,7 +45,7 @@ export default function SettingsPanel({ onBack }: { onBack: () => void }) {
       </label>
       <p style={titleStyles.note}>
         Disabling guidance removes coach marks and highlighted controls. It never skips
-        dialogue, flags, travel, pledges, or tribute.
+        dialogue, flags, travel, pledges, or tithe.
       </p>
 
       <button style={titleStyles.backButton} onClick={onBack}>Back</button>

@@ -1,5 +1,5 @@
 // src/data/dialogue/opening-ledger.ts
-// Beat 2 — Thufir's tribute ledger (docs/PRD/game-completion/
+// Beat 2 — Thufir's tithe ledger (docs/PRD/game-completion/
 // 03-opening-experience.md "Teaching sequence" Beat 2). Own dedicated tree
 // (LEDGER_TREE_ID), for the same reason opening-briefing.ts states.
 //
@@ -63,7 +63,7 @@ export const LEDGER_NODES: DialogueNode[] = [
     speaker: 'Castellan Brannock',
     text:
       'A crew — and a crew needs a wreck that has pledged to you first. Pay ' +
-      'the tribute in full and the Company’s patience holds. Pay part of it ' +
+      'the tithe in full and the Company’s patience holds. Pay part of it ' +
       'and it holds a little longer, at a price. Pay too little, or ' +
       'nothing, and it does not hold at all; watch the pips on the ledger ' +
       'for that answer, not my face. I will keep it all in front of you ' +

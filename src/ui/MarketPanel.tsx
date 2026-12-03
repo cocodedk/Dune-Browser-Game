@@ -77,7 +77,7 @@ export default function MarketPanel() {
         >
           <option value="">choose a crew…</option>
           {troopGroups.map(g => (
-            <option key={g.id} value={g.id}>{g.homeWreckId} ({g.size} hands)</option>
+            <option key={g.id} value={g.id}>{world.villages.find(v => v.id === g.homeWreckId)?.name ?? g.homeWreckId} ({g.size} hands)</option>
           ))}
         </select>
       )}

@@ -87,7 +87,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
       'wrong, only incomplete. Every name you learn out there is worth a column ' +
       'of it.',
     choices: [
-      { id: 'maren_c1', text: 'Names do not pay tribute.', nextId: 'maren_names' },
+      { id: 'maren_c1', text: 'Names do not pay tithe.', nextId: 'maren_names' },
       { id: 'maren_c2', text: 'Whose name should I learn next?', nextId: 'maren_next',
         effect: { influenceDelta: 2 } },
     ],
@@ -96,7 +96,7 @@ export const ACT2_NODES_B: DialogueNode[] = [
     id: 'maren_names',
     speaker: 'Odile Orrin',
     text:
-      'No. They pay everything after the tribute. The Malvanes held this ' +
+      'No. They pay everything after the tithe. The Malvanes held this ' +
       'planet for eighty years and could not raise a single wreck to fight for ' +
       'them. That was not a failure of arms.',
     choices: [{ id: 'maren_n1', text: 'I take the point.', nextId: null,
