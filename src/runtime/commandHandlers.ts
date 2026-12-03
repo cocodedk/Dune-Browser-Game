@@ -108,9 +108,9 @@ export const onSpeed = ({ speed }: BusEvents['game:speed']): void => {
  * the event policy layer (toastPolicy.ts) already displays. Full pledge
  * UI (disabling the button, showing WHY before the click) is WP03.
  */
-export const onPledge = ({ villageId }: BusEvents['player:pledge_sietch']): void => {
+export const onPledge = ({ villageId }: BusEvents['player:pledge_wreck']): void => {
   const outcome = runPledgeCommand(villageId)
-  if (!outcome.ok) pushEvent('sietch_pledged', pledgeChainRefusalMessage(outcome.reason))
+  if (!outcome.ok) pushEvent('wreck_pledged', pledgeChainRefusalMessage(outcome.reason))
 }
 /**
  * Same refusal-mapping shape as onPledge (chunk W2g — closes C3-FAIL,
@@ -118,9 +118,9 @@ export const onPledge = ({ villageId }: BusEvents['player:pledge_sietch']): void
  * has already pushed its own event from inside it, so a refusal is the one
  * place this becomes player-visible text instead of a silent no-op.
  */
-export const onGift = ({ villageId }: BusEvents['player:gift_sietch']): void => {
+export const onGift = ({ villageId }: BusEvents['player:gift_wreck']): void => {
   const outcome = giftPlayerSietch(villageId)
-  if (!outcome.ok) pushEvent('sietch_pledged', giftRefusalMessage(outcome.reason))
+  if (!outcome.ok) pushEvent('wreck_pledged', giftRefusalMessage(outcome.reason))
 }
 /**
  * Crew assignment (commands/assignCrewCommand.ts) and issue-equipment
@@ -131,14 +131,14 @@ export const onGift = ({ villageId }: BusEvents['player:gift_sietch']): void => 
  */
 export const onAssignCrew = ({ groupId, task, targetId }: BusEvents['player:assign_crew']): void => {
   const outcome = runAssignCrewCommand(groupId, task, targetId)
-  if (!outcome.ok) pushEvent('sietch_task_assigned', assignCrewRefusalMessage(outcome.reason))
+  if (!outcome.ok) pushEvent('wreck_task_assigned', assignCrewRefusalMessage(outcome.reason))
 }
 export const onBuy = ({ kind }: BusEvents['player:buy_equipment']): void => {
   buyEquipment(kind)
 }
 export const onIssue = ({ equipmentId, groupId }: BusEvents['player:issue_equipment']): void => {
   const outcome = runIssueEquipmentCommand(equipmentId, groupId)
-  if (!outcome.ok) pushEvent('sietch_task_assigned', issueRefusalMessage(outcome.reason))
+  if (!outcome.ok) pushEvent('wreck_task_assigned', issueRefusalMessage(outcome.reason))
 }
 export const onAssault = ({ fortId }: BusEvents['player:assault_fort']): void => {
   const outcome = runAssaultCommand(fortId)

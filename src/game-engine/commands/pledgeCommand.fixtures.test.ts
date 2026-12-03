@@ -25,7 +25,7 @@ function freshAtTabr(): ReturnType<typeof createInitialState> {
 describe('pledge-below-threshold: loyalty 59, free capacity', () => {
   it('refuses, mutates nothing, and leaves no success toast', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 59 } : s)
+    state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 59 } : s)
     setWorld(state)
 
     const outcome = runPledgeCommand('saint_ebba')
@@ -33,14 +33,14 @@ describe('pledge-below-threshold: loyalty 59, free capacity', () => {
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     expect(world.charisma).toBe(20)
     expect(world.troopGroups).toHaveLength(0)
-    expect(world.events.some(e => e.type === 'sietch_pledged')).toBe(false)
+    expect(world.events.some(e => e.type === 'wreck_pledged')).toBe(false)
   })
 })
 
 describe('pledge-at-threshold: loyalty 60', () => {
   it('grants one pledge, one crew, one charisma award, and updates the objective projection', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
+    state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
     const outcome = runPledgeCommand('saint_ebba')
@@ -50,9 +50,9 @@ describe('pledge-at-threshold: loyalty 60', () => {
     // doc) — 20 + 4 = 24, not the pre-W3g 25.
     expect(world.charisma).toBe(20 + CHARISMA_PER_PLEDGE)
     expect(world.troopGroups).toHaveLength(1)
-    // The act machine's projection reads world.sietches live (actRun.ts's
+    // The act machine's projection reads world.wrecks live (actRun.ts's
     // actView), so it reflects this pledge with no separate write.
-    expect(world.sietches.filter(s => s.pledgedToPlayer)).toHaveLength(1)
+    expect(world.wrecks.filter(s => s.pledgedToPlayer)).toHaveLength(1)
     // Opening objective seam (acts/openingObjectives.ts): act1.earn_trust.
     expect(world.flags[EARNED_TRUST_FLAG]).toBe(true)
   })
@@ -61,7 +61,7 @@ describe('pledge-at-threshold: loyalty 60', () => {
 describe('pledge-replayed: the same successful command sent twice', () => {
   it('grants nothing the second time', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
+    state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
     runPledgeCommand('saint_ebba')
@@ -79,7 +79,7 @@ describe('pledge-replayed: the same successful command sent twice', () => {
 describe('crew id determinism across a save/load round-trip', () => {
   it('keeps the same crew id after serializeWorld/deserializeWorld', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
+    state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
     runPledgeCommand('saint_ebba')
     const idBefore = world.troopGroups[0].id
@@ -89,14 +89,14 @@ describe('crew id determinism across a save/load round-trip', () => {
     expect(reloaded.troopGroups).toHaveLength(1)
     expect(reloaded.troopGroups[0].id).toBe(idBefore)
     expect(reloaded.troopGroups[0].id).toBe('group_saint_ebba')
-    expect(reloaded.sietches.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([idBefore])
+    expect(reloaded.wrecks.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([idBefore])
   })
 })
 
 describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
   it('never manufactures a second crew for the same sietch', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
+    state.wrecks = state.wrecks.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
     runPledgeCommand('saint_ebba')
@@ -109,11 +109,11 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     // (31 would land exactly on 30 and stay pledged).
     world.time = NEGLECT_DAYS * 60 // TimeSystem.DAY_SECONDS=60, inlined to
     // keep this fixture free of a cross-module import for one constant.
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 30 } : s,
     )
     runSietchLoyaltyDay()
-    const afterDecay = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const afterDecay = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(afterDecay?.pledgedToPlayer).toBe(false)
     expect(afterDecay?.loyalty).toBe(29)
     // The opening objective seam stays complete even though nothing is
@@ -122,7 +122,7 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     expect(world.flags[EARNED_TRUST_FLAG]).toBe(true)
 
     // Win back: loyalty recovers, re-pledge through the real chain.
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
     const outcome = runPledgeCommand('saint_ebba')
@@ -130,7 +130,7 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
     expect(world.troopGroups).toHaveLength(1) // not 2
     expect(world.troopGroups[0].id).toBe(originalCrewId)
-    expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([originalCrewId])
+    expect(world.wrecks.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([originalCrewId])
   })
 })
 

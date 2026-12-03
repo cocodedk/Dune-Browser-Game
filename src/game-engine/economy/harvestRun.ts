@@ -61,10 +61,10 @@ export function runHarvestDay(): void {
     if (burial.hit) {
       if (burial.casualtyFraction > 0) {
         const lost = Math.max(1, Math.round(group.size * burial.casualtyFraction))
-        const result = applyCasualty(world.troopGroups, world.equipment, world.sietches, group.id, lost)
+        const result = applyCasualty(world.troopGroups, world.equipment, world.wrecks, group.id, lost)
         world.troopGroups = result.groups
         world.equipment = result.equipment
-        world.sietches = result.sietches
+        world.wrecks = result.wrecks
 
         const lostText = `A Grey storm buried your crew at ${fieldDisplayName(field.id)}. ${lost} lost.`
         pushEvent('attack', result.outcome === 'shrunk' ? `${lostText} The rest wait for new orders.` : lostText)
@@ -116,6 +116,6 @@ function runStormFields(): void {
   const { fields, added } = stormFieldsDay(world.spiceFields, world.storms, world.villages, currentDay())
   world.spiceFields = fields
   for (const field of added) {
-    pushEvent('sietch_task_assigned', `A Grey storm left a new glass field: ${fieldDisplayName(field.id)}. It fades within ${STORM_FIELD_DAYS} days, so send a crew soon.`)
+    pushEvent('wreck_task_assigned', `A Grey storm left a new glass field: ${fieldDisplayName(field.id)}. It fades within ${STORM_FIELD_DAYS} days, so send a crew soon.`)
   }
 }

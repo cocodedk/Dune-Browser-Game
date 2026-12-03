@@ -17,7 +17,7 @@ describe('opening-low-trust: Red Wall forced to loyalty 59', () => {
   it('refuses not-loyal-enough, exposes the current/required values, and mutates nothing', () => {
     const state = createInitialState()
     state.player.location = 'terns_keel'
-    state.sietches = state.sietches.map(s =>
+    state.wrecks = state.wrecks.map(s =>
       s.villageId === 'terns_keel' ? { ...s, loyalty: 59 } : s,
     )
     setWorld(state)
@@ -27,12 +27,12 @@ describe('opening-low-trust: Red Wall forced to loyalty 59', () => {
 
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     // Current/required — PledgePanel.tsx renders exactly these two numbers.
-    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.loyalty).toBe(59)
+    expect(world.wrecks.find(s => s.villageId === 'terns_keel')?.loyalty).toBe(59)
     expect(PLEDGE_THRESHOLD).toBe(60)
     // No mutation on refusal.
     expect(world.charisma).toBe(charismaBefore)
     expect(world.troopGroups).toHaveLength(0)
-    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(false)
+    expect(world.wrecks.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(false)
   })
 })
 
@@ -40,7 +40,7 @@ describe('opening-charisma-cap: two real pledges fill the cap, a third is refuse
   it('refuses charisma-cap on the third attempt via the real chain, with no mutation', () => {
     const state = createInitialState()
     state.player.location = 'terns_keel'
-    state.sietches = state.sietches.map(s => {
+    state.wrecks = state.wrecks.map(s => {
       if (s.villageId === 'terns_keel') return { ...s, loyalty: PLEDGE_THRESHOLD }
       if (s.villageId === 'saint_ebba') return { ...s, loyalty: PLEDGE_THRESHOLD }
       return s
@@ -73,9 +73,9 @@ describe('opening-charisma-cap: two real pledges fill the cap, a third is refuse
     expect(outcome).toEqual({ ok: false, reason: 'charisma-cap' })
     expect(world.charisma).toBe(charismaBeforeThird) // no mutation
     expect(world.troopGroups).toHaveLength(troopGroupsBeforeThird)
-    expect(world.sietches.find(s => s.villageId === 'grey_heron')?.pledgedToPlayer).toBe(false)
+    expect(world.wrecks.find(s => s.villageId === 'grey_heron')?.pledgedToPlayer).toBe(false)
     // Existing pledges remain safe (03 recovery row 2's own wording).
-    expect(world.sietches.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(true)
-    expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.pledgedToPlayer).toBe(true)
+    expect(world.wrecks.find(s => s.villageId === 'terns_keel')?.pledgedToPlayer).toBe(true)
+    expect(world.wrecks.find(s => s.villageId === 'saint_ebba')?.pledgedToPlayer).toBe(true)
   })
 })

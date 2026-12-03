@@ -27,8 +27,8 @@ describe('createInitialState: new-campaign-normal fixture', () => {
 
   it('has no pledged sietches', () => {
     const world = createInitialState()
-    expect(world.sietches.length).toBeGreaterThan(0)
-    expect(world.sietches.every(s => s.pledgedToPlayer === false)).toBe(true)
+    expect(world.wrecks.length).toBeGreaterThan(0)
+    expect(world.wrecks.every(s => s.pledgedToPlayer === false)).toBe(true)
   })
 
   it('has no operational crew', () => {

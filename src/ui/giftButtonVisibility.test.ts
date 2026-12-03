@@ -9,9 +9,9 @@
 import { describe, it, expect } from 'vitest'
 import { giftButtonVisible, type GiftButtonState } from './giftButtonVisibility'
 import { GIFT_SPICE_COST, GIFT_PER_VISIT_CAP } from '../game-engine/sietch/loyalty'
-import type { SietchState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/sietch/types'
 
-function baseSietch(overrides: Partial<SietchState> = {}): SietchState {
+function baseSietch(overrides: Partial<WreckState> = {}): WreckState {
   return {
     villageId: 'saint_ebba',
     pledgedToPlayer: false,

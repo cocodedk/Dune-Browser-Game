@@ -168,8 +168,8 @@ export function createCampaignRunner(seed: number, difficulty: Difficulty = 'nor
     },
     setSpeed: speed => dispatch('game:speed', { speed }, () => onSpeed({ speed })),
     setPaused: paused => dispatch('game:pause', { paused }, () => onPause({ paused })),
-    pledge: villageId => dispatch('player:pledge_sietch', { villageId }, () => onPledge({ villageId })),
-    gift: villageId => dispatch('player:gift_sietch', { villageId }, () => onGift({ villageId })),
+    pledge: villageId => dispatch('player:pledge_wreck', { villageId }, () => onPledge({ villageId })),
+    gift: villageId => dispatch('player:gift_wreck', { villageId }, () => onGift({ villageId })),
     assignCrew: (groupId, task, targetId) =>
       dispatch('player:assign_crew', { groupId, task, targetId }, () => onAssignCrew({ groupId, task, targetId })),
     buyEquipment: kind => dispatch('player:buy_equipment', { kind }, () => onBuy({ kind })),

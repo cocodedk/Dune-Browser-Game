@@ -18,7 +18,7 @@ vi.mock('../EventBus', () => ({
 }))
 
 function redWallLoyalty(): number {
-  return world.sietches.find(s => s.villageId === 'terns_keel')!.loyalty ?? 0
+  return world.wrecks.find(s => s.villageId === 'terns_keel')!.loyalty ?? 0
 }
 
 describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree, node)', () => {

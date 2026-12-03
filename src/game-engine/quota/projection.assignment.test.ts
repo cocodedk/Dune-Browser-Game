@@ -11,7 +11,7 @@ import type { SpiceField, TroopGroup, Equipment } from '../troops/types'
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1',
-    homeSietchId: 'saint_ebba',
+    homeWreckId: 'saint_ebba',
     locationId: 'saint_ebba',
     size: 30,
     skills: { spice: 40, prospect: 20, military: 20, ecology: 20 },

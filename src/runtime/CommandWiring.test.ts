@@ -58,8 +58,8 @@ describe('wireCommands', () => {
     expect(chooseDialogue).toHaveBeenCalledWith('offer_help')
   })
 
-  it('routes player:pledge_sietch through the runPledgeCommand dispatch seam', () => {
-    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' })
+  it('routes player:pledge_wreck through the runPledgeCommand dispatch seam', () => {
+    EventBus.emit('player:pledge_wreck', { villageId: 'saint_ebba' })
     expect(runPledgeCommand).toHaveBeenCalledWith('saint_ebba')
   })
 
@@ -67,16 +67,16 @@ describe('wireCommands', () => {
     vi.mocked(runPledgeCommand).mockReturnValueOnce({ ok: false, reason: 'not-loyal-enough' })
     const before = world.events.length
 
-    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' })
+    EventBus.emit('player:pledge_wreck', { villageId: 'saint_ebba' })
     expect(world.events.length).toBe(before + 1)
     expect(world.events[0].message).toBe('They do not trust you enough yet.')
 
-    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' }) // default mock: success
+    EventBus.emit('player:pledge_wreck', { villageId: 'saint_ebba' }) // default mock: success
     expect(world.events.length).toBe(before + 1) // no second event from this seam
   })
 
-  it('routes player:gift_sietch to giftPlayerSietch', () => {
-    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
+  it('routes player:gift_wreck to giftPlayerSietch', () => {
+    EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(giftPlayerSietch).toHaveBeenCalledWith('saint_ebba')
   })
 
@@ -84,11 +84,11 @@ describe('wireCommands', () => {
     vi.mocked(giftPlayerSietch).mockReturnValueOnce({ ok: false, reason: 'gift-cap-reached' })
     const before = world.events.length
 
-    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
+    EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' })
     expect(world.events.length).toBe(before + 1)
     expect(world.events[0].message).toBe('They have accepted all they will take from you this visit.')
 
-    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' }) // default mock: success
+    EventBus.emit('player:gift_wreck', { villageId: 'saint_ebba' }) // default mock: success
     expect(world.events.length).toBe(before + 1) // no second event from this seam
   })
 

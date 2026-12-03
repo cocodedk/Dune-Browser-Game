@@ -42,7 +42,7 @@ export default function MarketPanel() {
         >
           <option value="">choose a crew…</option>
           {troopGroups.map(g => (
-            <option key={g.id} value={g.id}>{g.homeSietchId} ({g.size} hands)</option>
+            <option key={g.id} value={g.id}>{g.homeWreckId} ({g.size} hands)</option>
           ))}
         </select>
       )}

@@ -40,7 +40,7 @@ function riggedSietchRoll(): void {
   // fixture, not an opening-state one, so it stands up its own crew rather
   // than relying on the old default starting crew.
   world.troopGroups = [{
-    id: 'group_saint_ebba_1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
+    id: 'group_saint_ebba_1', homeWreckId: 'saint_ebba', locationId: 'saint_ebba',
     size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
   }]
@@ -67,7 +67,7 @@ describe('runProspectDay: hidden sietch finds', () => {
     runProspectDay(rng)
 
     expect(firstHidden!.discovered).toBe(true)
-    expect(world.sietches.some(s => s.villageId === firstHidden!.id)).toBe(true)
+    expect(world.wrecks.some(s => s.villageId === firstHidden!.id)).toBe(true)
     expect(world.flags['finds.saint_ebba']).toBe(1)
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('wreck')

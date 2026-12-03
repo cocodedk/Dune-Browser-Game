@@ -78,7 +78,7 @@ export function runAssignCrewCommand(
     : task === 'harvest'
       ? `harvest ${target ? fieldDisplayName(target.id) : ''}`.trim()
       : TASK_WORDS[task] ?? task
-  pushEvent('sietch_task_assigned', `Crew ordered to ${label}.`)
+  pushEvent('wreck_task_assigned', `Crew ordered to ${label}.`)
 
   // Opening objective seam: the first-ever harvest order completes
   // act1.order_first_harvest (acts/openingObjectives.ts) and stays complete

@@ -5,7 +5,7 @@ import { dioramaFor, hotspotsFor } from './locationDefs'
 import type { LocationKind } from '../../types'
 
 const ALL_KINDS: LocationKind[] = [
-  'palace', 'sietch', 'smuggler_den', 'fort', 'field_camp', 'station',
+  'palace', 'wreck', 'smuggler_den', 'fort', 'field_camp', 'station',
 ]
 
 describe('dioramaFor', () => {
@@ -47,7 +47,7 @@ describe('dioramaFor', () => {
   it('encloses interiors more than open sites', () => {
     expect(dioramaFor('smuggler_den').enclosure)
       .toBeGreaterThan(dioramaFor('field_camp').enclosure)
-    expect(dioramaFor('sietch').enclosure)
+    expect(dioramaFor('wreck').enclosure)
       .toBeGreaterThan(dioramaFor('fort').enclosure)
   })
 
@@ -65,8 +65,8 @@ describe('hotspotsFor', () => {
   })
 
   it('offers speech only where someone is present', () => {
-    expect(hotspotsFor('sietch', true).map(h => h.id)).toContain('talk')
-    expect(hotspotsFor('sietch', false).map(h => h.id)).not.toContain('talk')
+    expect(hotspotsFor('wreck', true).map(h => h.id)).toContain('talk')
+    expect(hotspotsFor('wreck', false).map(h => h.id)).not.toContain('talk')
   })
 
   it('offers trade only at the smuggler den', () => {

@@ -3,14 +3,14 @@
 //
 // canAssignTask/assignTask coverage removed in WP02e along with the
 // functions themselves (legacy-authority-inventory.md category 2) —
-// SietchState.currentTask/outputProgress production is gone; crews are the
+// WreckState.currentTask/outputProgress production is gone; crews are the
 // sole production authority now.
 
 import { describe, it, expect } from 'vitest'
-import type { SietchState } from './types'
+import type { WreckState } from './types'
 import { pledgeSietch } from './assignTask'
 
-function makeSietch(overrides: Partial<SietchState> = {}): SietchState {
+function makeSietch(overrides: Partial<WreckState> = {}): WreckState {
   return {
     villageId: 'saint_ebba',
     pledgedToPlayer: false,

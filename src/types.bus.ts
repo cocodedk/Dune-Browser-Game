@@ -35,8 +35,8 @@ export interface BusEvents {
   // seam impossible to add back without this comment moving with it.
   'territory:selected': { regionId: RegionId };
   'audio:mute': void;
-  'player:pledge_sietch': { villageId: VillageId };
-  'player:gift_sietch': { villageId: VillageId };
+  'player:pledge_wreck': { villageId: VillageId };
+  'player:gift_wreck': { villageId: VillageId };
   'game:pause': { paused: boolean };
   'player:assign_crew': { groupId: string; task: TroopTask; targetId: string | null };
   'player:assault_fort': { fortId: string };

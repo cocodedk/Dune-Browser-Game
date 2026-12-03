@@ -1,20 +1,20 @@
-import type { SietchState } from '../game-engine/sietch/types'
+import type { WreckState } from '../game-engine/sietch/types'
 import { MORALE_NEUTRAL } from '../game-engine/sietch/morale'
 
 /**
- * Seed data for world.sietches — one entry per village id (see
+ * Seed data for world.wrecks — one entry per village id (see
  * GameState.createInitialState), matching data/villages.ts today.
  *
  * `loyalty` is snapshotted from each corresponding village's own `loyalty`
  * value at authoring time: docs/PRD/game-completion/
- * 02-runtime-consolidation.md "Sietches and loyalty" makes SietchState the
+ * 02-runtime-consolidation.md "Sietches and loyalty" makes WreckState the
  * sole authority for a sietch's loyalty, so this is the one place that
  * authority now starts from. `morale`/`lastVisitedDay`/`giftedThisVisit`/
  * `lastMoraleVisitDay`/`crewIds` are new fields this chunk adds to every
  * entry explicitly, so a fresh campaign never depends on the `?? default`
  * fallback that only pre-existing test fixtures and old saves still need.
  */
-function seed(villageId: string, fremenWorkers: number, loyalty: number): SietchState {
+function seed(villageId: string, fremenWorkers: number, loyalty: number): WreckState {
   return {
     villageId,
     pledgedToPlayer: false,
@@ -28,7 +28,7 @@ function seed(villageId: string, fremenWorkers: number, loyalty: number): Sietch
   }
 }
 
-export const INITIAL_SIETCHES: SietchState[] = [
+export const INITIAL_SIETCHES: WreckState[] = [
   seed('morrow', 20, 60),
   seed('port_lumen', 30, 35),
   seed('pale_cistern', 40, 55),

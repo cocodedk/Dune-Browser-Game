@@ -1,6 +1,6 @@
 // src/game-engine/SietchVisitSystem.test.ts
 // visitPlayerSietch (arrival) and giftPlayerSietch (the giveGift command
-// seam) — the two live SietchState loyalty writers chunk W2b adds outside
+// seam) — the two live WreckState loyalty writers chunk W2b adds outside
 // the pledge chain itself.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
@@ -20,13 +20,13 @@ describe('visitPlayerSietch', () => {
   })
 
   it('resets the per-visit gift budget and tracks the visit day, granting no automatic loyalty', () => {
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 45, giftedThisVisit: 24, lastVisitedDay: 0 } : s,
     )
 
     visitPlayerSietch('saint_ebba')
 
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.loyalty).toBe(45) // unchanged — arrival alone grants nothing
     expect(sietch?.giftedThisVisit).toBe(0)
     expect(sietch?.lastVisitedDay).toBe(5)
@@ -52,7 +52,7 @@ describe('giftPlayerSietch', () => {
 
     expect(outcome).toEqual({ ok: true, code: 'gifted' })
     expect(world.player.spice).toBe(spiceBefore - GIFT_SPICE_COST)
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.loyalty).toBeGreaterThan(45)
     expect(sietch?.giftedThisVisit).toBeGreaterThan(0)
   })
@@ -76,7 +76,7 @@ describe('giftPlayerSietch', () => {
   })
 
   it('refuses gift-cap-reached once the per-visit cap is exhausted', () => {
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, giftedThisVisit: GIFT_PER_VISIT_CAP } : s,
     )
 

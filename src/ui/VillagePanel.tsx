@@ -31,12 +31,12 @@ export default function VillagePanel() {
   const isHere = world.player.location === selectedVillage.id
   const isTraveling = world.player.state === 'traveling'
   const sietch = selectSietch(world, selectedVillage.id)
-  // Sietch-kind locations: SietchState is now the sole loyalty authority
+  // Sietch-kind locations: WreckState is now the sole loyalty authority
   // (docs/PRD/game-completion/02-runtime-consolidation.md "Sietches and
   // loyalty") — Village.loyalty is a stale legacy copy for these. Every
   // other kind still reads Village.loyalty, which the (untouched) village
   // diplomacy systems keep mutating.
-  const loyalty = selectedVillage.kind === 'sietch'
+  const loyalty = selectedVillage.kind === 'wreck'
     ? sietch?.loyalty ?? selectedVillage.loyalty
     : selectedVillage.loyalty
 

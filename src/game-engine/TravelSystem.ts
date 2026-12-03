@@ -126,14 +126,14 @@ export function checkTravelArrival(): void {
   // back a selection update off of.
   EventBus.emit('village:selected', { villageId: arrivedAt });
 
-  // Sietch-kind arrivals: SietchState is the sole loyalty authority (02
+  // Sietch-kind arrivals: WreckState is the sole loyalty authority (02
   // "Sietches and loyalty"). Its authored visit rule (loyalty.ts's
   // onArrival) does NOT grant a flat loyalty bump \u2014 visitVillage's legacy
   // +5 is superseded here, not moved, because the authored rule only resets
   // the neglect clock and the per-visit gift budget; loyalty itself moves
   // through gifts and dialogue. Every other kind keeps the legacy path,
   // since Village.loyalty is still that kind's authority.
-  if (village?.kind === 'sietch') {
+  if (village?.kind === 'wreck') {
     visitPlayerSietch(arrivedAt);
   } else {
     visitVillage(arrivedAt);

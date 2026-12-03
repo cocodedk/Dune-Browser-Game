@@ -19,7 +19,7 @@ describe('pathfinder agent', () => {
       throughDay: CAMPAIGN_THROUGH_DAY,
       onStep: view => {
         if (view.act === 'act2' && pledgedAtActTwo === 0) {
-          pledgedAtActTwo = view.sietches.filter(s => s.pledgedToPlayer).length
+          pledgedAtActTwo = view.wrecks.filter(s => s.pledgedToPlayer).length
         }
       },
     })

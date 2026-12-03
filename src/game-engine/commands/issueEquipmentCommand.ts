@@ -31,7 +31,7 @@ export function runIssueEquipmentCommand(
 
   // check.ok guarantees item and groupId are both non-null past this point.
   world.equipment[index] = issueTo(item!, groupId!)
-  pushEvent('sietch_task_assigned', 'Equipment issued to the crew.')
+  pushEvent('wreck_task_assigned', 'Equipment issued to the crew.')
 
   return ok('issued')
 }

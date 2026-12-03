@@ -23,7 +23,7 @@ const RED_WALL = 'terns_keel'
 function atRedWall(loyalty: number): WorldState {
   const state = createInitialState()
   state.player.location = RED_WALL
-  state.sietches = state.sietches.map(s => (s.villageId === RED_WALL ? { ...s, loyalty } : s))
+  state.wrecks = state.wrecks.map(s => (s.villageId === RED_WALL ? { ...s, loyalty } : s))
   setWorld(state)
   return state
 }
@@ -31,7 +31,7 @@ function atRedWall(loyalty: number): WorldState {
 function idleCrew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'group_terns_keel',
-    homeSietchId: RED_WALL,
+    homeWreckId: RED_WALL,
     locationId: RED_WALL,
     size: 24,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
@@ -46,7 +46,7 @@ function idleCrew(overrides: Partial<TroopGroup> = {}): TroopGroup {
 /** Red Wall pledged, one idle crew raised — the state right after Beat 4. */
 function withIdleCrew(crew: TroopGroup = idleCrew()): WorldState {
   const state = atRedWall(60)
-  state.sietches = state.sietches.map(s =>
+  state.wrecks = state.wrecks.map(s =>
     s.villageId === RED_WALL ? { ...s, pledgedToPlayer: true } : s)
   state.troopGroups = [crew]
   setWorld(state)
@@ -94,7 +94,7 @@ describe('livePrompt — the pledge card', () => {
 
   it('stays silent once that wreck has already pledged', () => {
     const state = atRedWall(60)
-    state.sietches = state.sietches.map(s =>
+    state.wrecks = state.wrecks.map(s =>
       s.villageId === RED_WALL ? { ...s, pledgedToPlayer: true } : s)
     setWorld(state)
     expect(livePrompt(state)).toBeNull()

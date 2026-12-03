@@ -5,7 +5,7 @@ import { FAR_SIDE_VILLAGES } from './villages.farside'
 export const INITIAL_VILLAGES: Village[] = [
   {
     id: 'morrow',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: true,
     regionId: 'morrow',
     name: 'The Morrow',
@@ -47,7 +47,7 @@ export const INITIAL_VILLAGES: Village[] = [
   },
   {
     id: 'terns_keel',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: true,
     regionId: 'terns_keel',
     name: "The Tern's Keel",
@@ -84,7 +84,7 @@ export const INITIAL_VILLAGES: Village[] = [
   },
   {
     id: 'saint_ebba',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: true,
     regionId: 'saint_ebba',
     name: 'Saint Ebba',

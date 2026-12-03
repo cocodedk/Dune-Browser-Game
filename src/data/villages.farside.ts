@@ -16,7 +16,7 @@ export const FAR_SIDE_VILLAGES: Village[] = [
   // and longitude wraps.
   {
     id: 'stillwater',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'stillwater',
     name: 'Stillwater',
@@ -30,7 +30,7 @@ export const FAR_SIDE_VILLAGES: Village[] = [
   },
   {
     id: 'grey_heron',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'grey_heron',
     name: 'Grey Heron',
@@ -44,7 +44,7 @@ export const FAR_SIDE_VILLAGES: Village[] = [
   },
   {
     id: 'long_patience',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'long_patience',
     name: 'Long Patience',
@@ -58,7 +58,7 @@ export const FAR_SIDE_VILLAGES: Village[] = [
   },
   {
     id: 'widows_lantern',
-    kind: 'sietch',
+    kind: 'wreck',
     discovered: false,
     regionId: 'widows_lantern',
     name: "The Widow's Lantern",

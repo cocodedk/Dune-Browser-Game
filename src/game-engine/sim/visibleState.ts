@@ -56,7 +56,7 @@ export function visibleState(): VisibleState {
     equipment: world.equipment.map(e => ({ id: e.id, kind: e.kind, groupId: e.groupId })),
     crews: world.troopGroups.map(g => ({
       id: g.id,
-      homeSietchId: g.homeSietchId,
+      homeWreckId: g.homeWreckId,
       locationId: g.locationId,
       size: g.size,
       task: g.task,
@@ -64,12 +64,12 @@ export function visibleState(): VisibleState {
       morale: g.morale,
       changeoverDaysLeft: g.changeoverDaysLeft,
     })),
-    sietches: world.sietches.map(s => ({
+    wrecks: world.wrecks.map(s => ({
       villageId: s.villageId,
       owner: world.villages.find(v => v.id === s.villageId)?.owner ?? 'pantowns',
       pledgedToPlayer: s.pledgedToPlayer,
       // sietch/loyaltyState.ts's own default for an unmigrated/fixture
-      // SietchState with no loyalty field yet.
+      // WreckState with no loyalty field yet.
       loyalty: s.loyalty ?? 0,
       giftedThisVisit: s.giftedThisVisit ?? 0,
     })),

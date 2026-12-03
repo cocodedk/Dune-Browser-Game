@@ -24,7 +24,7 @@ vi.mock('../../EventBus', () => ({
 
 function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
-    id: 'g1', homeSietchId: 'sietch_a', locationId: 'sietch_a', size: 30,
+    id: 'g1', homeWreckId: 'sietch_a', locationId: 'sietch_a', size: 30,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
@@ -100,10 +100,10 @@ describe('assign-crew refusals', () => {
 
   it('refuses a crew a casualty has just dissolved — unknown-crew, and it cannot be re-selected', () => {
     freshWithCrew()
-    const result = applyCasualty(world.troopGroups, world.equipment, world.sietches, 'g1', 999)
+    const result = applyCasualty(world.troopGroups, world.equipment, world.wrecks, 'g1', 999)
     world.troopGroups = result.groups
     world.equipment = result.equipment
-    world.sietches = result.sietches
+    world.wrecks = result.wrecks
     expect(result.outcome).toBe('dissolved')
     expect(world.troopGroups.find(g => g.id === 'g1')).toBeUndefined()
 

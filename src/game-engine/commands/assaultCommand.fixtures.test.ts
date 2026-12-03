@@ -20,7 +20,7 @@ const FORT_ID = 'ninefathom' // strength 160, not capital — see data/forts.ts
 
 function attacker(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
-    id: 'g1', homeSietchId: 'sietch_a', locationId: FORT_ID, size: 40,
+    id: 'g1', homeWreckId: 'sietch_a', locationId: FORT_ID, size: 40,
     skills: { spice: 30, prospect: 25, military: 70, ecology: 15 }, morale: 70,
     task: 'garrison', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,

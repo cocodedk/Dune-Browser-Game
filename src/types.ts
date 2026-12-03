@@ -1,6 +1,6 @@
 // src/types.ts — All shared types for the Dune Browser Game PoC
 import type { DesertSite } from './game-engine/desert/sites';
-import type { SietchState } from './game-engine/sietch/types'
+import type { WreckState } from './game-engine/sietch/types'
 import type { QuotaState, PendingSettlement } from './game-engine/quota/quota'
 import type { ActId, EndingId } from './game-engine/acts/transitions'
 import type { RegionEcology } from './game-engine/ecology/ecology'
@@ -14,7 +14,7 @@ export type VillageId = string;
 export type FactionId = 'player' | 'malvane' | 'pantowns' | 'clans' | 'orrin' | 'runners' | 'company';
 
 export type LocationKind =
-  | 'palace' | 'sietch' | 'smuggler_den' | 'fort' | 'field_camp' | 'station';
+  | 'palace' | 'wreck' | 'smuggler_den' | 'fort' | 'field_camp' | 'station';
 
 export interface Village {
   id: VillageId;
@@ -54,7 +54,7 @@ export type GameEventType =
   | 'alliance_offer' | 'attack' | 'dialogue_start' | 'dialogue_end'
   | 'village_selected' | 'travel_start' | 'travel_complete'
   | 'tribute_refused' | 'poc_goal_achieved'
-  | 'sietch_pledged' | 'sietch_task_assigned' | 'spice_shipment_received' | 'fedaykin_ready'
+  | 'wreck_pledged' | 'wreck_task_assigned' | 'spice_shipment_received' | 'fedaykin_ready'
   /** Dialogue spiceDelta effects — distinct from harvest income (02 "Crew lifecycle"). */
   | 'story_reward';
 
@@ -97,7 +97,7 @@ export interface WorldState {
   // that used to pin the last non-test constructors were themselves deleted
   // in WP02e, closing the reason the field stayed optional instead of gone.
   regions: Region[];
-  sietches: SietchState[];
+  wrecks: WreckState[];
   difficulty: Difficulty;
   scoutedDefense: Record<VillageId, number>;
   /** Explicit player pause. Dialogue and run-end pause independently. */

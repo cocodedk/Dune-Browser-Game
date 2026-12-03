@@ -64,10 +64,10 @@ export function assaultFort(fortId: string, roll: number): void {
   if (attackers.length > 0 && outcome.attackerLosses > 0) {
     const each = Math.floor(outcome.attackerLosses / attackers.length)
     for (const group of attackers) {
-      const result = applyCasualty(world.troopGroups, world.equipment, world.sietches, group.id, each)
+      const result = applyCasualty(world.troopGroups, world.equipment, world.wrecks, group.id, each)
       world.troopGroups = result.groups
       world.equipment = result.equipment
-      world.sietches = result.sietches
+      world.wrecks = result.wrecks
     }
   }
 

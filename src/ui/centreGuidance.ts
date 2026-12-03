@@ -63,7 +63,7 @@ function pledgePrompt(world: WorldState): LivePrompt | null {
   const villageId = world.player.location
   const village = world.villages.find(v => v.id === villageId)
   if (!village || village.owner !== 'clans') return null
-  const sietch = world.sietches.find(s => s.villageId === villageId)
+  const sietch = world.wrecks.find(s => s.villageId === villageId)
   if (!sietch || sietch.pledgedToPlayer) return null
   if (!checkPledgeChain(villageId).ok) return null
   return { kind: 'pledge', villageId, name: village.name }

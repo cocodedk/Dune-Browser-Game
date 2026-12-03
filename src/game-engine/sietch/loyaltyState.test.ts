@@ -1,12 +1,12 @@
 // src/game-engine/sietch/loyaltyState.test.ts
-// The SietchState <-> LoyaltyState field-name adapter (the "LoyaltyState.
+// The WreckState <-> LoyaltyState field-name adapter (the "LoyaltyState.
 // pledged naming mismatch" chunk W2b was asked to adapt).
 
 import { describe, it, expect } from 'vitest'
 import { readLoyaltyState, writeLoyaltyState } from './loyaltyState'
-import type { SietchState } from './types'
+import type { WreckState } from './types'
 
-function sietch(overrides: Partial<SietchState> = {}): SietchState {
+function sietch(overrides: Partial<WreckState> = {}): WreckState {
   return {
     villageId: 'v1', pledgedToPlayer: false, fremenWorkers: 20, ...overrides,
   }

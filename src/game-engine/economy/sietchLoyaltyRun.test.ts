@@ -18,43 +18,43 @@ describe('runSietchLoyaltyDay', () => {
 
   it('does nothing before the neglect window', () => {
     world.time = (NEGLECT_DAYS - 1) * 60
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 45, pledgedToPlayer: true } : s,
     )
 
     runSietchLoyaltyDay()
 
-    expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.loyalty).toBe(45)
+    expect(world.wrecks.find(s => s.villageId === 'saint_ebba')?.loyalty).toBe(45)
   })
 
   it('decays a neglected pledged sietch and releases it below UNPLEDGE_THRESHOLD', () => {
     world.time = NEGLECT_DAYS * 60
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 30, pledgedToPlayer: true } : s,
     )
 
     runSietchLoyaltyDay()
 
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.loyalty).toBe(29)
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 
   it('never unpledges a sietch that was never pledged, regardless of loyalty', () => {
     world.time = NEGLECT_DAYS * 60
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 5, pledgedToPlayer: false } : s,
     )
 
     runSietchLoyaltyDay()
 
-    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
+    const sietch = world.wrecks.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 
   it('publishes one event naming the sietch when a pledge is released', () => {
     world.time = NEGLECT_DAYS * 60
-    world.sietches = world.sietches.map(s =>
+    world.wrecks = world.wrecks.map(s =>
       s.villageId === 'saint_ebba' ? { ...s, loyalty: 30, pledgedToPlayer: true } : s,
     )
     const before = world.events.length
