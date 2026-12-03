@@ -3,8 +3,8 @@
 // behavior", all five rules):
 //
 // 1. Targets exactly one control, never blocks the rest of the screen —
-//    the outline is `pointerEvents: 'none'`, no backdrop; only the small
-//    tag beside it takes clicks.
+//    the outline and tag are `pointerEvents: 'none'`, no backdrop; only the
+//    small ✕ takes clicks.
 // 2. Disappears when the player performs the action, not a timer — the
 //    mark is DERIVED from `activeOpeningObjective(world)` every render, so
 //    the instant the objective advances (the real signal) the key changes
@@ -145,7 +145,8 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: 4,
-    pointerEvents: 'auto' as const,
+    // The tag can sit over the map canvas: only its ✕ takes clicks.
+    pointerEvents: 'none' as const,
   },
   label: {
     background: palette.ink,
@@ -167,5 +168,6 @@ const styles = {
     lineHeight: 1,
     padding: '2px 5px',
     cursor: 'pointer' as const,
+    pointerEvents: 'auto' as const,
   },
 }

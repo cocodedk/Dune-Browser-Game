@@ -7,6 +7,10 @@ import { chooseReply, clickButton, enterGameFromTitle, completeOpeningBriefing, 
 // input on screen. The outline is not measured: it wraps its target by
 // design, and a panel target (crew panel, ledger) holds buttons of its own.
 
+/** What the tag must leave uncovered: the same controls coachMarkDom.ts names. */
+const CONTROLS = 'button, input, select, textarea, a[href], [role="button"]'
+/** The longest opening walk in the suite; opening11.spec.ts uses the same budget. */
+const WALK_TIMEOUT_MS = 60000
 /** Game minutes at which day 12's tribute decision opens (opening4.spec.ts). */
 const TITHE_TIME = 12 * 60 + 1
 
@@ -15,10 +19,10 @@ interface MarkReport { shown: string[]; hits: string[]; disabledTargets: string[
 async function markReport(page: Page): Promise<MarkReport> {
   // Two frames so the mark has measured and placed itself.
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
-  return page.evaluate(() => {
+  return page.evaluate(controlSelector => {
     const tags = [...document.querySelectorAll<HTMLElement>('[data-coach-tag]')]
       .filter(t => getComputedStyle(t).visibility === 'visible')
-    const controls = [...document.querySelectorAll<HTMLElement>('button, input')]
+    const controls = [...document.querySelectorAll<HTMLElement>(controlSelector)]
     const report = { shown: [] as string[], hits: [] as string[], disabledTargets: [] as string[] }
     for (const tag of tags) {
       const key = tag.dataset.coachTag ?? ''
@@ -34,7 +38,7 @@ async function markReport(page: Page): Promise<MarkReport> {
       }
     }
     return report
-  })
+  }, CONTROLS)
 }
 
 /** The step's mark is shown, points at an enabled target and covers nothing.
@@ -49,6 +53,7 @@ async function expectClearMark(page: Page, key: string): Promise<void> {
 }
 
 test('at each opening step the coach mark covers no button or input and never points at a disabled row', async ({ page }) => {
+  test.setTimeout(WALK_TIMEOUT_MS)
   await page.goto('/?debug=1')
   await enterGameFromTitle(page)
   await completeOpeningBriefing(page)
