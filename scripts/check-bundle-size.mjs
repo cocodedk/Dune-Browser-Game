@@ -2,6 +2,9 @@ import { readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
 
 const assetsDir = path.resolve('dist/assets')
+// The optional sprite atlas (PNG + JSON frame map), budgeted as one total.
+const spritesDir = path.resolve('public/assets/sprites')
+const SPRITES_MAX_BYTES = 1_000_000
 // First matching pattern wins, so keep the catch-all last.
 const budgets = [
   { pattern: /^three-core-.*\.js$/, maxBytes: 700_000 },
@@ -33,6 +36,18 @@ for (const file of files) {
       `${file}: ${formatKiB(size)} exceeds budget ${formatKiB(budget.maxBytes)}`
     )
   }
+}
+
+const spriteEntries = await readdir(spritesDir, { recursive: true, withFileTypes: true })
+  .catch(() => [])
+let spriteBytes = 0
+for (const entry of spriteEntries) {
+  if (entry.isFile()) spriteBytes += (await stat(path.join(entry.parentPath, entry.name))).size
+}
+if (spriteBytes > SPRITES_MAX_BYTES) {
+  failures.push(
+    `public/assets/sprites: ${formatKiB(spriteBytes)} exceeds budget ${formatKiB(SPRITES_MAX_BYTES)}`
+  )
 }
 
 if (failures.length > 0) {
