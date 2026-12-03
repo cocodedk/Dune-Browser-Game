@@ -19,29 +19,15 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30000,
   reporter: [['list'], ['html', { open: 'never' }]],
-  // CI's runner has no GPU, so the GPU launch flags below route through
-  // Mesa's llvmpipe software rasterizer (via the Xvfb display the CI
-  // workflow now provides) rather than real hardware. Two llvmpipe
-  // instances sharing the runner's ~4 vCPUs is enough contention to push
-  // a few specs past their budget or into a genuine timing race
-  // (measured: 26/30 at 2 workers, 30/30 at 1, 2026-09-24). One worker in
-  // CI removes that contention; locally, with a real GPU, the default
-  // (auto-detected) worker count is unaffected.
+  // One worker under CI: the cap predates the 2D build and is left for a
+  // later slice; locally the worker count is auto-detected.
   workers: process.env.CI ? 1 : undefined,
   use: {
     baseURL: 'http://127.0.0.1:4173',
     screenshot: 'only-on-failure',
     ...devices['Desktop Chrome'],
+    // No GPU flags: the 2D game renders fine on headless software GL.
     headless: true,
-    // Headless Chromium falls back to SwiftShader software GL, and the 3D
-    // location interiors (landscape-shop sets) saturate the main thread under
-    // it — page.evaluate and click handlers starve, and any spec that dwells
-    // inside a location hangs to its 30s timeout while the same steps pass
-    // headed in ~6s (measured on e2e/opening2.spec.ts, 2026-08-11). Let the
-    // headless browser use the real GPU instead.
-    launchOptions: {
-      args: ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist', '--enable-gpu'],
-    },
   },
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173',
@@ -56,8 +42,8 @@ export default defineConfig({
   },
   projects: [
     {
-      // launchOptions inherit from the top-level `use` block above — do not
-      // re-spread devices here or the GPU args get clobbered.
+      // Inherits the top-level `use` block above — do not re-spread devices
+      // here or its settings get clobbered.
       name: 'chromium',
       use: { headless: true },
     },
