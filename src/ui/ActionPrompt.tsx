@@ -26,7 +26,7 @@
 // 'node'` has no access to — and prompt state must never reach WorldState,
 // whose `flags` are hashed by parityView.ts.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { livePrompt, promptKey, type LivePrompt } from './centreGuidance'
@@ -36,7 +36,21 @@ import { pledgeConfirmCopy, orderConfirmCopy, harvestOrderLabel, yieldRangeText 
 import { rangeFor } from './crewCardHelpers'
 import ConfirmModal from './ConfirmModal'
 import { COMMAND_COLUMN_WIDTH, palette, button } from './theme'
-import type { WorldState } from '../types'
+import type { SceneModeId, WorldState } from '../types'
+import { HOTSPOT_RADIUS_PX } from './scene2d/hotspotHit'
+
+/** The layer's padding around the card. */
+const LAYER_PADDING_PX = 32
+/** Clear space between the card's right edge and the Depart spot. */
+const DEPART_GAP_PX = 8
+/**
+ * In a location the card moves to the left and stops short of the scene's
+ * centre line, where the Depart spot sits (locationDefs.ts: x 0.5, low down),
+ * so the card never covers the way out. The layer spans the same width as
+ * the 2D canvas, so 50% of its content box ends exactly at that line.
+ */
+const LOCATION_CARD_MAX_WIDTH =
+  `min(560px, calc(50% - ${HOTSPOT_RADIUS_PX + DEPART_GAP_PX}px))`
 
 type HarvestPrompt = Extract<LivePrompt, { kind: 'first-harvest' }>
 
@@ -72,6 +86,13 @@ export default function ActionPrompt() {
   // otherwise show the previous step's wording over the new prompt.
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
+  const [mode, setMode] = useState<SceneModeId>('strategic')
+
+  useEffect(() => {
+    const onMode = (e: { mode: SceneModeId }) => setMode(e.mode)
+    EventBus.on('scene:mode', onMode)
+    return () => EventBus.off('scene:mode', onMode)
+  }, [])
 
   const prompt = livePrompt(world)
   if (!prompt) return null
@@ -98,8 +119,8 @@ export default function ActionPrompt() {
   }
 
   return (
-    <div style={styles.layer}>
-      <div style={styles.card}>
+    <div style={{ ...styles.layer, ...(mode === 'location' ? styles.layerLocation : {}) }}>
+      <div style={{ ...styles.card, ...(mode === 'location' ? { maxWidth: LOCATION_CARD_MAX_WIDTH } : {}) }}>
         <div style={styles.title}>{copy.title}</div>
         {copy.lines.map(line => (
           <p key={line} style={styles.line}>{line}</p>
@@ -131,10 +152,11 @@ const styles = {
     display: 'flex',
     alignItems: 'flex-end',
     justifyContent: 'center',
-    padding: 32,
+    padding: LAYER_PADDING_PX,
     pointerEvents: 'none' as const,
     zIndex: 90,
   },
+  layerLocation: { justifyContent: 'flex-start' },
   card: {
     pointerEvents: 'auto' as const,
     width: '100%',

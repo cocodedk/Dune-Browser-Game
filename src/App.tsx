@@ -25,6 +25,7 @@ import FlightSkipButton from './ui/FlightSkipButton'
 import CoachMark from './ui/CoachMark'
 import { ledgerDisclosed, destinationsDisclosed, EARNED_TRUST_FLAG } from './game-engine/acts/openingObjectives'
 import { marketDisclosed } from './game-engine/acts/openingDisclosure'
+import { is2DView } from './ui/viewFlag'
 
 // three.js is now the only renderer; Phaser is gone. Kept lazy so the 3D
 // chunk stays out of the initial payload.
@@ -32,10 +33,7 @@ const ThreeContainer = lazy(() => import('./ui/ThreeContainer'))
 const Map2DContainer = lazy(() => import('./ui/Map2DContainer'))
 
 /** ?view=2d swaps the 3D renderer for the plain 2D map. */
-const VIEW_PARAM = 'view'
-const VIEW_2D = '2d'
-const GameContainer =
-  new URLSearchParams(window.location.search).get(VIEW_PARAM) === VIEW_2D ? Map2DContainer : ThreeContainer
+const GameContainer = is2DView(window.location.search) ? Map2DContainer : ThreeContainer
 
 /**
  * The map IS the screen.

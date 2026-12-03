@@ -13,25 +13,11 @@ import { useGameStore } from './store'
 import { dialogueIsCloseable } from '../game-engine/DialogueSystem'
 import type { SceneModeId } from '../types'
 import { palette } from './theme'
+import { hintFor } from './viewHintCopy'
+import { is2DView } from './viewFlag'
 
-const HINTS: Record<SceneModeId, string> = {
-  strategic: 'Click a location to travel · drag to turn Arrakis · scroll to zoom in',
-  surface: 'Click a location to travel · shift-drag to pan · scroll out to leave',
-  location: 'Click Speak to talk · Depart, scroll out or Esc to leave',
-  flight: 'Press Esc to skip ahead',
-  conversation: 'Choose a reply, or press Esc to step away',
-}
-
-/**
- * The 'conversation' hint's truthful variant during one of the opening's
- * mandatory beats (owed from W3c — DialogueSystem.ts's canCloseDialogue is
- * false throughout Duke Leto's briefing, Thufir's ledger, and Beat 4's trust
- * exchange): Escape cannot actually close the dialogue then, so offering it
- * is a lie the player would have to discover by testing it.
- */
-function conversationHint(closeable: boolean): string {
-  return closeable ? HINTS.conversation : 'Choose a reply'
-}
+/** Read once: the view is fixed for the page's life. */
+const IS_2D = is2DView(window.location.search)
 
 export default function ViewHint() {
   const [mode, setMode] = useState<SceneModeId>('strategic')
@@ -47,7 +33,7 @@ export default function ViewHint() {
     return () => EventBus.off('scene:mode', onMode)
   }, [])
 
-  const text = mode === 'conversation' ? conversationHint(closeable) : (HINTS[mode] ?? HINTS.strategic)
+  const text = hintFor(mode, IS_2D, closeable)
 
   return <div style={styles.hint}>{text}</div>
 }
