@@ -21,6 +21,23 @@ import {
 import { nextFind, siteYield } from '../desert/sites'
 import type { RngService } from '../rng/rng'
 import type { FindOutcome } from '../troops/prospect'
+import { SOURCE_HEIGHT, SOURCE_WIDTH } from '../../data/mapSize'
+
+/** A found field lies this far (source units) from its region's place, so its map icon stands clear. */
+const FOUND_FIELD_DISTANCE = 36
+/** Each further find in a region turns by the golden angle, so icons never stack. */
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+
+/** Where a region's `nth` found field lies: round its place, or round the map's middle if it has none. */
+function foundFieldPosition(regionId: string, nth: number): { x: number; y: number } {
+  const place = world.villages.find(v => v.regionId === regionId)
+  const centre = place?.position ?? { x: SOURCE_WIDTH / 2, y: SOURCE_HEIGHT / 2 }
+  const angle = nth * GOLDEN_ANGLE
+  return {
+    x: centre.x + Math.cos(angle) * FOUND_FIELD_DISTANCE,
+    y: centre.y + Math.sin(angle) * FOUND_FIELD_DISTANCE,
+  }
+}
 
 /**
  * How far a crew can range, in days.
@@ -81,7 +98,7 @@ export function runProspectDay(rng: RngService): void {
       world.glassFields.push({
         id: `field_found_${regionId}_${world.glassFields.length}`,
         regionId,
-        position: region ? { x: 0, y: 0 } : { x: 0, y: 0 },
+        position: foundFieldPosition(regionId, world.glassFields.filter(f => f.regionId === regionId).length),
         discovered: true,
         density: outcome.density,
         capacity,

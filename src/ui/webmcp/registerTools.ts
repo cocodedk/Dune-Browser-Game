@@ -55,7 +55,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
       'Says what the game page shows: the scene mode, where the player is, whether they are travelling, the decision waiting on the player (the tribute, a pledge or a first harvest, with the ids to act on it), and the tool names.',
       () => describePage(world, mode)),
     readTool(TOOL_NAMES.places,
-      'Lists the discovered places on the map with id, name, kind and whether the player is there, plus how many are still undiscovered.',
+      'Lists the discovered places on the map with id, name, kind and whether the player is there, the routes the map draws between them (from and to place ids), plus how many places are still undiscovered.',
       () => listPlaces(world)),
     readTool(TOOL_NAMES.hotspots,
       'In location mode, lists the spots the player can use where they stand; in any other mode answers available false with an empty list.',

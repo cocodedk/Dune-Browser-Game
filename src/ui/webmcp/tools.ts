@@ -12,6 +12,7 @@ import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
 import { HARVEST_TASK } from './openingTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
+import { knownRoutes, type Route } from '../map2d/mapRoutes'
 
 /** Every read tool the game page declares, by name. */
 export const TOOL_NAMES = {
@@ -54,6 +55,8 @@ export interface PeopleAnswer {
 
 export interface PlacesAnswer {
   places: { id: string; name: string; kind: string; here: boolean }[]
+  /** The routes the map draws between discovered places (mapRoutes.ts). */
+  routes: Route[]
   undiscovered: number
 }
 
@@ -124,11 +127,12 @@ export function listPeople(world: WorldState): PeopleAnswer {
   return { location: here, people: residentsAt(INITIAL_CHARACTERS, here.id).map(c => ({ id: c.id, name: c.name })) }
 }
 
-/** Discovered places by name; undiscovered ones only as a count, as the map hides their names. */
+/** Discovered places by name and the routes between them; undiscovered ones only as a count, as the map hides their names. */
 export function listPlaces(world: WorldState): PlacesAnswer {
   const known = world.villages.filter(v => v.discovered)
   return {
     places: known.map(v => ({ id: v.id, name: v.name, kind: v.kind, here: v.id === world.player.location })),
+    routes: knownRoutes(world.villages),
     undiscovered: world.villages.length - known.length,
   }
 }
