@@ -173,4 +173,4 @@ describe('harvestDay', () => {
   })
 })
 
-// Worm-risk tests live in harvest.worm.test.ts (split for the 200-line rule).
+// Storm burial (resolveBurial) is tested in grey/stormEffects.test.ts.

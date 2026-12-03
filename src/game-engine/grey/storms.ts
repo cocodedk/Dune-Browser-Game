@@ -43,8 +43,9 @@ export const STORM_CROSSING_DAYS = 6
 export const STORM_SPEED = SOURCE_WIDTH / STORM_CROSSING_DAYS
 
 /**
- * A storm's reach in source units along the map's width (800 wide): it buries
- * crews this close to its path, and the map draws it this big.
+ * A storm's reach in source units (the 800 x 500 map): it buries crews this
+ * close to its path. The map draws it this wide; drawn round in pixels, the
+ * patch reaches further north and south than it buries.
  */
 export const STORM_RADIUS = 40
 
