@@ -18,7 +18,7 @@ vi.mock('../EventBus', () => ({
 
 /** One full smug_greet -> ... -> smug_depart conversation: +25 spice if unpaid. */
 function runSmugglerDeal(): void {
-  startDialogue('smuggler_outpost', 'plaster_basin')
+  startDialogue('smuggler_outpost', 'brine_well')
   chooseDialogue('smug_trade_offer') // -> smug_deal, no reward itself
   chooseDialogue('smug_accept_terms') // smug_deal reward: +15
   chooseDialogue('smug_depart') // smug_settled reward: +10, ends dialogue

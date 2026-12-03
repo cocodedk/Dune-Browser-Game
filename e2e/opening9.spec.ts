@@ -59,7 +59,7 @@ test('arriving at The Morrow selects it in the panel with a DOM Speak/resident p
   await completeOpeningBriefing(page)
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
 
   await expect(page.getByRole('heading', { name: 'The Morrow', exact: true })).toBeVisible()
   await expect(page.locator('text=PEOPLE HERE')).toBeVisible()

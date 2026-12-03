@@ -40,16 +40,16 @@ export function walkOpeningBriefing(rc: CampaignRunner): void {
 /** Beats 3-5: travel Arrakeen -> Hagg -> Red Wall, Beat 4's trust dialogue,
  * pledge, first harvest order. Reserve line: exactly one crew. */
 export function walkToFirstCrew(rc: CampaignRunner): void {
-  rc.travel('hagg')
+  rc.travel('morrow')
   rc.advanceTravel()
-  rc.travel('red_wall_sietch')
+  rc.travel('terns_keel')
   rc.advanceTravel() // Beat 4's trust dialogue auto-opens on this arrival
 
   rc.choose('redwall_trust_transaction') // "a fair exchange" branch
   rc.choose('redwall_trust_ack_transaction_1') // "Agreed."
 
-  rc.pledge('red_wall_sietch')
-  rc.assignCrew('group_red_wall_sietch', 'harvest', 'field_red_wall_pan')
+  rc.pledge('terns_keel')
+  rc.assignCrew('group_terns_keel', 'harvest', 'field_terns_keel_pan')
 }
 
 /**

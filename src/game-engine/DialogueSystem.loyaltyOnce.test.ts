@@ -18,25 +18,25 @@ vi.mock('../EventBus', () => ({
 }))
 
 function redWallLoyalty(): number {
-  return world.sietches.find(s => s.villageId === 'red_wall_sietch')!.loyalty ?? 0
+  return world.sietches.find(s => s.villageId === 'terns_keel')!.loyalty ?? 0
 }
 
 describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree, node)', () => {
   beforeEach(() => {
     const state = createInitialState()
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     setWorld(state)
   })
 
   it('applies shadir_wary_root/shadir_w1 (+6) once; a second conversation at the same node pays nothing', () => {
     const before = redWallLoyalty()
 
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w1')
     expect(redWallLoyalty()).toBe(before + 6)
     expect(world.flags['reward.story.shadir_wary_root']).toBe(true)
 
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w1')
     expect(redWallLoyalty()).toBe(before + 6) // no second gain — was the live pump before this gate
   })
@@ -44,22 +44,22 @@ describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree
   it('keeps applying a negative loyaltyDelta every time — shadir_w3 (-5) is a rebuke, not a reward', () => {
     const before = redWallLoyalty()
 
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w3')
     expect(redWallLoyalty()).toBe(before - 5)
     expect(world.flags['reward.story.shadir_wary_root']).toBeUndefined() // never gated
 
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w3')
     expect(redWallLoyalty()).toBe(before - 10) // applies again
   })
 
   it('the gift command still works after the dialogue reward is consumed, within its own per-visit cap', () => {
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w1') // consumes the dialogue reward, +6
     const afterDialogue = redWallLoyalty()
 
-    const outcome = giftPlayerSietch('red_wall_sietch')
+    const outcome = giftPlayerSietch('terns_keel')
 
     expect(outcome.ok).toBe(true)
     expect(redWallLoyalty()).toBeGreaterThan(afterDialogue) // GIFT_LOYALTY_GAIN, unrelated to the dialogue flag
@@ -67,7 +67,7 @@ describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree
     // A second dialogue reward attempt at the SAME node still pays nothing —
     // proves the gift did not reset or share the dialogue's own gate.
     const afterGift = redWallLoyalty()
-    startDialogue(STORY_TREE_ID, 'red_wall_sietch', 'shadir_wary_root')
+    startDialogue(STORY_TREE_ID, 'terns_keel', 'shadir_wary_root')
     chooseDialogue('shadir_w1')
     expect(redWallLoyalty()).toBe(afterGift)
   })
@@ -76,22 +76,22 @@ describe('dialogue loyalty-once guard: positive loyaltyDelta pays once per (tree
     // Regression for the audit's own near-miss: WP02g gated smug_deal's
     // spice but never touched its loyalty, which kept paying on every
     // repeat even after the spice reward was capped.
-    startDialogue('smuggler_outpost', 'plaster_basin')
-    const before = world.villages.find(v => v.id === 'plaster_basin')!.loyalty
+    startDialogue('smuggler_outpost', 'brine_well')
+    const before = world.villages.find(v => v.id === 'brine_well')!.loyalty
     const spiceBefore = world.player.spice
 
     chooseDialogue('smug_trade_offer') // -> smug_deal
     chooseDialogue('smug_accept_terms') // smug_deal's reward node
 
-    const afterFirst = world.villages.find(v => v.id === 'plaster_basin')!.loyalty
+    const afterFirst = world.villages.find(v => v.id === 'brine_well')!.loyalty
     expect(afterFirst).toBe(before + 5)
     expect(world.player.spice).toBe(spiceBefore + 15)
 
-    startDialogue('smuggler_outpost', 'plaster_basin')
+    startDialogue('smuggler_outpost', 'brine_well')
     chooseDialogue('smug_trade_offer')
     chooseDialogue('smug_accept_terms')
 
-    expect(world.villages.find(v => v.id === 'plaster_basin')!.loyalty).toBe(afterFirst) // no second gain
+    expect(world.villages.find(v => v.id === 'brine_well')!.loyalty).toBe(afterFirst) // no second gain
     expect(world.player.spice).toBe(spiceBefore + 15) // unchanged, as WP02g already proved
   })
 })

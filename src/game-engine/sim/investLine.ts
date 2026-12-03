@@ -35,16 +35,16 @@ export { GIFT_SPICE_COST, PLEDGE_THRESHOLD }
  * recommended field.
  */
 export function walkToSecondCrew(rc: CampaignRunner): void {
-  rc.travel('sietch_tabr')
+  rc.travel('saint_ebba')
   rc.advanceTravel() // story/tabr_dilemma auto-opens on this arrival
 
   rc.choose('tabr_dilemma_root_1') // "Go on."
   rc.choose('tabr_dilemma_ramallo_1') // "And if I don't?"
   rc.choose('tabr_dilemma_close_consider') // nextId: null — ends the tree
 
-  rc.gift('sietch_tabr')
-  rc.gift('sietch_tabr')
+  rc.gift('saint_ebba')
+  rc.gift('saint_ebba')
 
-  rc.pledge('sietch_tabr')
-  rc.assignCrew('group_sietch_tabr', 'harvest', 'field_tabr_shallows')
+  rc.pledge('saint_ebba')
+  rc.assignCrew('group_saint_ebba', 'harvest', 'field_saint_ebba_shallows')
 }

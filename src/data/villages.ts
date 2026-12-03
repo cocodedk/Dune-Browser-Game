@@ -4,10 +4,10 @@ import { FAR_SIDE_VILLAGES } from './villages.farside'
 
 export const INITIAL_VILLAGES: Village[] = [
   {
-    id: 'hagg',
+    id: 'morrow',
     kind: 'sietch',
     discovered: true,
-    regionId: 'hagg',
+    regionId: 'morrow',
     name: 'The Morrow',
     position: { x: 130, y: 80 },
     population: 320,
@@ -18,10 +18,10 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 1.8,
   },
   {
-    id: 'arrakeen',
+    id: 'port_lumen',
     kind: 'palace',
     discovered: true,
-    regionId: 'arrakeen',
+    regionId: 'port_lumen',
     name: 'Port Lumen',
     position: { x: 430, y: 120 },
     population: 800,
@@ -32,10 +32,10 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 1.5,
   },
   {
-    id: 'imperial_basin',
+    id: 'pale_cistern',
     kind: 'station',
     discovered: false,
-    regionId: 'imperial_basin',
+    regionId: 'pale_cistern',
     name: 'Pale Cistern',
     position: { x: 700, y: 100 },
     population: 1200,
@@ -46,10 +46,10 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 3.5,
   },
   {
-    id: 'red_wall_sietch',
+    id: 'terns_keel',
     kind: 'sietch',
     discovered: true,
-    regionId: 'red_wall_sietch',
+    regionId: 'terns_keel',
     name: "The Tern's Keel",
     position: { x: 70, y: 240 },
     population: 280,
@@ -60,7 +60,7 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 1.2,
   },
   {
-    id: 'tsimpo',
+    id: 'ninefathom',
     kind: 'smuggler_den',
     // Known from the start, deliberately. Every other production path into
     // the equipment economy runs through this den's market, and the ONLY
@@ -72,7 +72,7 @@ export const INITIAL_VILLAGES: Village[] = [
     // know is where the Fremen hide. Entering it is still required to trade
     // — see acts/openingDisclosure.ts's marketDisclosed.
     discovered: true,
-    regionId: 'tsimpo',
+    regionId: 'ninefathom',
     name: 'Ninefathom',
     position: { x: 380, y: 285 },
     population: 350,
@@ -83,10 +83,10 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 2.0,
   },
   {
-    id: 'sietch_tabr',
+    id: 'saint_ebba',
     kind: 'sietch',
     discovered: true,
-    regionId: 'sietch_tabr',
+    regionId: 'saint_ebba',
     name: 'Saint Ebba',
     position: { x: 140, y: 390 },
     population: 450,
@@ -97,7 +97,7 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 2.0,
   },
   {
-    id: 'carthag',
+    id: 'cinderhold',
     kind: 'fort',
     // W3a (03-opening-experience.md "Starting contract"): known destinations
     // at new-campaign are Port Lumen, The Tern's Keel and Saint Ebba only,
@@ -106,7 +106,7 @@ export const INITIAL_VILLAGES: Village[] = [
     // Cinderhold is not on any opening route; discovery now comes later, the
     // same way every other non-opening location already worked.
     discovered: false,
-    regionId: 'carthag',
+    regionId: 'cinderhold',
     name: 'Cinderhold',
     position: { x: 640, y: 350 },
     population: 600,
@@ -117,10 +117,10 @@ export const INITIAL_VILLAGES: Village[] = [
     productionRate: 3.0,
   },
   {
-    id: 'cielago_depression',
+    id: 'rakehold',
     kind: 'field_camp',
     discovered: false,
-    regionId: 'cielago_depression',
+    regionId: 'rakehold',
     name: 'Rakehold',
     position: { x: 520, y: 460 },
     population: 180,

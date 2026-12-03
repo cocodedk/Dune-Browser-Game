@@ -32,9 +32,9 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await reachFirstCrew(page) // Beats 3-5: Red Wall pledged, first crew harvesting
 
   // Travel: Red Wall -> Tabr (adjacent — one hop, no waypoint).
-  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba(?! Shallows)/ })
   await tabrAtRedWall.dispatchEvent('click')
-  await advanceUntilArrived(page, 'sietch_tabr')
+  await advanceUntilArrived(page, 'saint_ebba')
 
   // Beat 6: story/tabr_dilemma auto-opens once, unprompted, on arrival.
   await expect(page.locator('text=Isra').first()).toBeVisible()
@@ -63,12 +63,12 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   // Pledge Tabr — second crew.
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
-  await expect(page.locator('text=Saint Ebba').first()).toBeVisible() // CrewCard's home village name
+  await expect(page.getByText('Saint Ebba', { exact: true }).first()).toBeVisible() // CrewCard's home village name
 
   // Order the second crew to its own recommended field — nth=1: both crews'
   // cards list every discovered field, and this one is the Tabr crew's
   // second-in-document-order card (Trap 2).
-  await clickButton(page, 'Tabr Shallows', false, 1)
+  await clickButton(page, 'Saint Ebba Shallows', false, 1)
   await clickButton(page, 'Issue order')
 
   // W4f closure: the giveHarvester debug bridge is GONE — after W4e's

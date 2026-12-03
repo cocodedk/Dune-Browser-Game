@@ -20,8 +20,8 @@ import { UNPLEDGE_THRESHOLD, NEGLECT_DECAY_PER_DAY } from '../../sietch/loyalty'
 import { world } from '../../GameState'
 import type { Difficulty } from '../../../types'
 
-const RED_WALL = 'red_wall_sietch'
-const RED_WALL_FIELD = 'field_red_wall_pan'
+const RED_WALL = 'terns_keel'
+const RED_WALL_FIELD = 'field_terns_keel_pan'
 
 /** 3 points above UNPLEDGE_THRESHOLD — "close to" per 07's "a threatened
  * pledge", not already lost (recovery's own gift-to-protect move must still
@@ -46,9 +46,9 @@ export interface DistressedReading {
   arrears: number
   amountDue: number
   stock: number
-  /** red_wall_sietch's loyalty at the point the fixture is handed off. */
+  /** terns_keel's loyalty at the point the fixture is handed off. */
   pledgeLoyalty: number
-  /** field_red_wall_pan's remaining spice at the point the fixture is
+  /** field_terns_keel_pan's remaining spice at the point the fixture is
    * handed off. */
   fieldRemaining: number
   /** Every field this fixture set directly rather than through a
@@ -101,17 +101,17 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   // alone needs roughly another 19 days beyond day 20 at
   // NEGLECT_DECAY_PER_DAY (1/day), i.e. past day 39 — outside the ~2-cycle
   // window (day 20 -> day 36) invariant 2's own probe tests recovery
-  // inside. Set directly here, on `red_wall_sietch` only.
+  // inside. Set directly here, on `terns_keel` only.
   const sietch = world.sietches.find(s => s.villageId === RED_WALL)!
   sietch.loyalty = NEAR_DECAY_LOYALTY
   handSet.push({
-    field: 'sietches[red_wall_sietch].loyalty',
+    field: 'sietches[terns_keel].loyalty',
     citation: `played value ~49 at day ${SECOND_DEADLINE_DAY} is ${49 - UNPLEDGE_THRESHOLD} points above ` +
       `UNPLEDGE_THRESHOLD; closing that gap needs ~19 more decay-days at ` +
       `${NEGLECT_DECAY_PER_DAY}/day, past day 39 — beyond the probe's own two-settlement window.`,
   })
 
-  // Hand-set 2: damaged field. field_red_wall_pan's own extraction is
+  // Hand-set 2: damaged field. field_terns_keel_pan's own extraction is
   // density x (remaining/capacity) — density-proportional decay, so
   // remaining falls off compounding at this crew's size and skill. WP04
   // chunk W4e's yield-lever rounds (higher density, a bigger crew) speed
@@ -121,12 +121,12 @@ export function distressedCampaign(seed: number, difficulty: Difficulty = 'norma
   // still well beyond the ~2-cycle window. Set directly to 0 (fully worked
   // out) so `recommendedFieldId` stops recommending it and recovery's
   // "reassign to best field" move has a real, observable job —
-  // field_tabr_shallows (the opening's other discovered field, data/
+  // field_saint_ebba_shallows (the opening's other discovered field, data/
   // spiceFields.ts) is the fallback.
   const field = world.spiceFields.find(f => f.id === RED_WALL_FIELD)!
   field.remaining = 0
   handSet.push({
-    field: 'spiceFields[field_red_wall_pan].remaining',
+    field: 'spiceFields[field_terns_keel_pan].remaining',
     citation: 'measured ~80.5% (611.8/760) still remaining at day 20 (WP04 chunk W4e round 2 re-measure; ' +
       'was ~93% of 440 before this round\'s yield levers) — density-proportional extraction still leaves ' +
       'genuine exhaustion unreachable within the probe\'s own window; set to 0 so recommendedFieldId moves off it.',

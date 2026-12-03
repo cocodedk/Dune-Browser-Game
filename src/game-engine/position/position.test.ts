@@ -66,14 +66,14 @@ describe('interpolate', () => {
 
 describe('playerAnchor', () => {
   it('reports where the player stands when idle', () => {
-    const a = playerAnchor(at('sietch_tabr'), toLatLon)!
+    const a = playerAnchor(at('saint_ebba'), toLatLon)!
     expect(a.to).toBeNull()
     expect(a.progress).toBe(0)
     expect(anchorPoint(a)).toEqual(a.from)
   })
 
   it('reports both ends while travelling', () => {
-    const a = playerAnchor(at('sietch_tabr', 'red_wall_sietch', 10), toLatLon)!
+    const a = playerAnchor(at('saint_ebba', 'terns_keel', 10), toLatLon)!
     expect(a.to).not.toBeNull()
   })
 
@@ -82,7 +82,7 @@ describe('playerAnchor', () => {
   })
 
   it('degrades when the destination has vanished', () => {
-    const a = playerAnchor(at('sietch_tabr', 'nowhere', 10), toLatLon)!
+    const a = playerAnchor(at('saint_ebba', 'nowhere', 10), toLatLon)!
     expect(a.to).toBeNull()
   })
 })
@@ -113,21 +113,21 @@ describe('regionDescriptor', () => {
 
 describe('describePosition', () => {
   it('names the place when standing still', () => {
-    const r = describePosition({ world: at('sietch_tabr'), mode: 'strategic', toLatLon })
+    const r = describePosition({ world: at('saint_ebba'), mode: 'strategic', toLatLon })
     expect(r.headline).toContain('Saint Ebba')
     expect(r.detail.length).toBeGreaterThan(0)
   })
 
   it('names both ends while travelling', () => {
     const r = describePosition({
-      world: at('sietch_tabr', 'red_wall_sietch', 10), mode: 'flight', toLatLon,
+      world: at('saint_ebba', 'terns_keel', 10), mode: 'flight', toLatLon,
     })
     expect(r.headline).toContain('Saint Ebba')
     expect(r.headline).toContain("The Tern's Keel")
   })
 
   it('says you are inside when you are inside', () => {
-    const r = describePosition({ world: at('sietch_tabr'), mode: 'location', toLatLon })
+    const r = describePosition({ world: at('saint_ebba'), mode: 'location', toLatLon })
     expect(r.headline).toMatch(/^Inside /)
   })
 

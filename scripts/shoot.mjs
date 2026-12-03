@@ -140,7 +140,7 @@ async function main() {
 
   console.log('\nconversation:')
   // Two characters who should look nothing alike: a Fremen naib and the Baron.
-  for (const [who, village] of [['stilgar', 'red_wall_sietch'], ['baron', 'carthag']]) {
+  for (const [who, village] of [['stilgar', 'terns_keel'], ['baron', 'cinderhold']]) {
     const mode = await M.talkAt(page, village)
     if (mode === 'conversation' || mode === 'location') {
       await M.setTime(page, 30)

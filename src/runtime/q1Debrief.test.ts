@@ -60,7 +60,7 @@ describe('maybeOpenQ1Debrief', () => {
 
   it('does not interrupt an already-open dialogue', () => {
     freshWorld()
-    world.dialogue = { treeId: 'story/briefing', currentNodeId: 'briefing_root', villageId: 'arrakeen' }
+    world.dialogue = { treeId: 'story/briefing', currentNodeId: 'briefing_root', villageId: 'port_lumen' }
     world.flags[Q1_DEBRIEF_PENDING_FLAG] = true
     world.flags[Q1_DEBRIEF_BAND_FLAG] = encodeSettlementBand('short')
 

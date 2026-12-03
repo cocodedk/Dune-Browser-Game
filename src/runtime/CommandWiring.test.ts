@@ -49,8 +49,8 @@ describe('wireCommands', () => {
   })
 
   it('routes player:travel to startTravel', () => {
-    EventBus.emit('player:travel', { targetVillageId: 'arrakeen' })
-    expect(startTravel).toHaveBeenCalledWith('arrakeen')
+    EventBus.emit('player:travel', { targetVillageId: 'port_lumen' })
+    expect(startTravel).toHaveBeenCalledWith('port_lumen')
   })
 
   it('routes player:choose to chooseDialogue', () => {
@@ -59,36 +59,36 @@ describe('wireCommands', () => {
   })
 
   it('routes player:pledge_sietch through the runPledgeCommand dispatch seam', () => {
-    EventBus.emit('player:pledge_sietch', { villageId: 'sietch_tabr' })
-    expect(runPledgeCommand).toHaveBeenCalledWith('sietch_tabr')
+    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' })
+    expect(runPledgeCommand).toHaveBeenCalledWith('saint_ebba')
   })
 
   it('publishes a refusal toast when runPledgeCommand refuses, and nothing on success', () => {
     vi.mocked(runPledgeCommand).mockReturnValueOnce({ ok: false, reason: 'not-loyal-enough' })
     const before = world.events.length
 
-    EventBus.emit('player:pledge_sietch', { villageId: 'sietch_tabr' })
+    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' })
     expect(world.events.length).toBe(before + 1)
     expect(world.events[0].message).toBe('They do not trust you enough yet.')
 
-    EventBus.emit('player:pledge_sietch', { villageId: 'sietch_tabr' }) // default mock: success
+    EventBus.emit('player:pledge_sietch', { villageId: 'saint_ebba' }) // default mock: success
     expect(world.events.length).toBe(before + 1) // no second event from this seam
   })
 
   it('routes player:gift_sietch to giftPlayerSietch', () => {
-    EventBus.emit('player:gift_sietch', { villageId: 'sietch_tabr' })
-    expect(giftPlayerSietch).toHaveBeenCalledWith('sietch_tabr')
+    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
+    expect(giftPlayerSietch).toHaveBeenCalledWith('saint_ebba')
   })
 
   it('publishes a refusal event when giftPlayerSietch refuses, and nothing on success (chunk W2g, C3-FAIL)', () => {
     vi.mocked(giftPlayerSietch).mockReturnValueOnce({ ok: false, reason: 'gift-cap-reached' })
     const before = world.events.length
 
-    EventBus.emit('player:gift_sietch', { villageId: 'sietch_tabr' })
+    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' })
     expect(world.events.length).toBe(before + 1)
     expect(world.events[0].message).toBe('They have accepted all they will take from you this visit.')
 
-    EventBus.emit('player:gift_sietch', { villageId: 'sietch_tabr' }) // default mock: success
+    EventBus.emit('player:gift_sietch', { villageId: 'saint_ebba' }) // default mock: success
     expect(world.events.length).toBe(before + 1) // no second event from this seam
   })
 
@@ -184,7 +184,7 @@ describe('wireCommands', () => {
 
   it('unsubscribe stops routing further commands', () => {
     unwire()
-    EventBus.emit('player:travel', { targetVillageId: 'arrakeen' })
+    EventBus.emit('player:travel', { targetVillageId: 'port_lumen' })
     expect(startTravel).not.toHaveBeenCalled()
   })
 })

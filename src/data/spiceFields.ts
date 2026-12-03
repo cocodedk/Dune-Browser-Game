@@ -29,19 +29,19 @@ function makeField(
 // this same constant, and a real density above it would make that
 // player-facing preview quietly understate a crew's true maximum, the same
 // dishonest-preview class of defect Round 14 fixed for the settlement
-// modal. Round 1 kept Tabr Shallows below Red Wall Pan's density (78 vs 95)
+// modal. Round 1 kept Saint Ebba Shallows below Terns Keel Pan's density (78 vs 95)
 // to preserve their original richer/poorer order; round 2 raises Tabr to
 // the same ceiling too — troopGroups.ts's own round-2 citation explains why
-// (the RECOVERY probe's reassigned crew runs on Tabr Shallows after Red
+// (the RECOVERY probe's reassigned crew runs on Saint Ebba Shallows after Red
 // Wall Pan is hand-set exhausted, and needed the same ceiling reserve's own
 // field already had).
 export const INITIAL_SPICE_FIELDS: SpiceField[] = [
   // Known from the start — the opening income.
-  makeField('field_tabr_shallows', 'sietch_tabr', MAX_AUTHORED_DENSITY, true, { x: 180, y: 400 }),
-  makeField('field_red_wall_pan', 'red_wall_sietch', MAX_AUTHORED_DENSITY, true, { x: 90, y: 300 }),
+  makeField('field_saint_ebba_shallows', 'saint_ebba', MAX_AUTHORED_DENSITY, true, { x: 180, y: 400 }),
+  makeField('field_terns_keel_pan', 'terns_keel', MAX_AUTHORED_DENSITY, true, { x: 90, y: 300 }),
 
   // Found by prospecting.
-  makeField('field_cielago_deep', 'cielago_depression', 80, false, { x: 540, y: 470 }),
-  makeField('field_tsimpo_drift', 'tsimpo', 35, false, { x: 400, y: 330 }),
-  makeField('field_hagg_basin', 'hagg', 65, false, { x: 150, y: 100 }),
+  makeField('field_rakehold_deep', 'rakehold', 80, false, { x: 540, y: 470 }),
+  makeField('field_ninefathom_drift', 'ninefathom', 35, false, { x: 400, y: 330 }),
+  makeField('field_morrow_basin', 'morrow', 65, false, { x: 150, y: 100 }),
 ]

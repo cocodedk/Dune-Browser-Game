@@ -8,7 +8,7 @@ import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 // when the engine says the player arrived. `?debug=1` attaches __DUNE__.
 
 /** The Morrow is the one place in walking range of Port Lumen at the start. */
-const TARGET_ID = 'hagg'
+const TARGET_ID = 'morrow'
 
 test('?view=2d: pick a reachable village on the map and the player reaches it', async ({ page }) => {
   await page.goto('/?view=2d&debug=1')

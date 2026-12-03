@@ -48,7 +48,7 @@ describe('maybeOpenOpeningDialogue', () => {
 
   it('does not interrupt an already-open dialogue', () => {
     freshWorld()
-    world.dialogue = { treeId: 'story/ledger', currentNodeId: 'ledger_root', villageId: 'arrakeen' }
+    world.dialogue = { treeId: 'story/ledger', currentNodeId: 'ledger_root', villageId: 'port_lumen' }
     maybeOpenOpeningDialogue()
     expect(world.dialogue?.currentNodeId).toBe('ledger_root') // unchanged
   })
@@ -62,7 +62,7 @@ describe('maybeOpenOpeningDialogue', () => {
 
   it('does not fire away from Arrakeen', () => {
     freshWorld()
-    world.player.location = 'hagg'
+    world.player.location = 'morrow'
     maybeOpenOpeningDialogue()
     expect(world.dialogue).toBeNull()
   })

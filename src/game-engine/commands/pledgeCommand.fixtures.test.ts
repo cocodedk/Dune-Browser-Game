@@ -20,17 +20,17 @@ import { EARNED_TRUST_FLAG } from '../acts/openingObjectives'
 
 function freshAtTabr(): ReturnType<typeof createInitialState> {
   const state = createInitialState()
-  state.player.location = 'sietch_tabr'
+  state.player.location = 'saint_ebba'
   return state
 }
 
 describe('pledge-below-threshold: loyalty 59, free capacity', () => {
   it('refuses, mutates nothing, and leaves no success toast', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 59 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 59 } : s)
     setWorld(state)
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     expect(world.charisma).toBe(20)
@@ -43,10 +43,10 @@ describe('pledge-below-threshold: loyalty 59, free capacity', () => {
 describe('pledge-at-threshold: loyalty 60', () => {
   it('grants one pledge, one crew, one charisma award, and updates the objective/flag projection', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
     // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (sietch/loyalty.ts's own
@@ -65,15 +65,15 @@ describe('pledge-at-threshold: loyalty 60', () => {
 describe('pledge-replayed: the same successful command sent twice', () => {
   it('grants nothing the second time', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
-    runPledgeCommand('sietch_tabr')
+    runPledgeCommand('saint_ebba')
     const charismaAfterFirst = world.charisma
     const crewCountAfterFirst = world.troopGroups.length
     const flagAfterFirst = world.flags['pledged.count']
 
-    const second = runPledgeCommand('sietch_tabr')
+    const second = runPledgeCommand('saint_ebba')
 
     expect(second).toEqual({ ok: false, reason: 'already-pledged' })
     expect(world.charisma).toBe(charismaAfterFirst)
@@ -85,27 +85,27 @@ describe('pledge-replayed: the same successful command sent twice', () => {
 describe('crew id determinism across a save/load round-trip', () => {
   it('keeps the same crew id after serializeWorld/deserializeWorld', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
-    runPledgeCommand('sietch_tabr')
+    runPledgeCommand('saint_ebba')
     const idBefore = world.troopGroups[0].id
 
     const reloaded = deserializeWorld(serializeWorld(world))
 
     expect(reloaded.troopGroups).toHaveLength(1)
     expect(reloaded.troopGroups[0].id).toBe(idBefore)
-    expect(reloaded.troopGroups[0].id).toBe('group_sietch_tabr')
-    expect(reloaded.sietches.find(s => s.villageId === 'sietch_tabr')?.crewIds).toEqual([idBefore])
+    expect(reloaded.troopGroups[0].id).toBe('group_saint_ebba')
+    expect(reloaded.sietches.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([idBefore])
   })
 })
 
 describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
   it('never manufactures a second crew for the same sietch', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
-    runPledgeCommand('sietch_tabr')
+    runPledgeCommand('saint_ebba')
     expect(world.troopGroups).toHaveLength(1)
     const originalCrewId = world.troopGroups[0].id
 
@@ -116,10 +116,10 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
     world.time = NEGLECT_DAYS * 60 // TimeSystem.DAY_SECONDS=60, inlined to
     // keep this fixture free of a cross-module import for one constant.
     world.sietches = world.sietches.map(s =>
-      s.villageId === 'sietch_tabr' ? { ...s, loyalty: 30 } : s,
+      s.villageId === 'saint_ebba' ? { ...s, loyalty: 30 } : s,
     )
     runSietchLoyaltyDay()
-    const afterDecay = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const afterDecay = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(afterDecay?.pledgedToPlayer).toBe(false)
     expect(afterDecay?.loyalty).toBe(29)
     // The opening objective seam stays complete even though pledged.count
@@ -130,27 +130,27 @@ describe('win-back: decay to unpledge, restore loyalty, re-pledge', () => {
 
     // Win back: loyalty recovers, re-pledge through the real chain.
     world.sietches = world.sietches.map(s =>
-      s.villageId === 'sietch_tabr' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
+      s.villageId === 'saint_ebba' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
     expect(world.troopGroups).toHaveLength(1) // not 2
     expect(world.troopGroups[0].id).toBe(originalCrewId)
-    expect(world.sietches.find(s => s.villageId === 'sietch_tabr')?.crewIds).toEqual([originalCrewId])
+    expect(world.sietches.find(s => s.villageId === 'saint_ebba')?.crewIds).toEqual([originalCrewId])
   })
 })
 
 describe('Water of Life: pledging through the canonical chain satisfies its reader', () => {
   it('opens sova_ritual_root once pledged.count >= 1, via the real dialogue selector', () => {
     const state = freshAtTabr()
-    state.sietches = state.sietches.map(s => s.villageId === 'sietch_tabr' ? { ...s, loyalty: 60 } : s)
+    state.sietches = state.sietches.map(s => s.villageId === 'saint_ebba' ? { ...s, loyalty: 60 } : s)
     setWorld(state)
 
     expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
       .toBe('sova_greeting_root') // before any pledge
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
     expect(rootNodeForCharacter('wenna', INITIAL_DIALOGUE_STATES, world.flags))
@@ -160,29 +160,29 @@ describe('Water of Life: pledging through the canonical chain satisfies its read
 
 describe('playability: a fresh campaign can still pledge, via the real chain', () => {
   it('pledges Red Wall after walking Beat 4 (story/redwall_trust) for real, no gift needed', () => {
-    // red_wall_sietch seeds at loyalty 55 (data/sietches.ts) as of chunk
+    // terns_keel seeds at loyalty 55 (data/sietches.ts) as of chunk
     // W3d — near enough PLEDGE_THRESHOLD (60) that Beat 4's dialogue alone
-    // (either reply, +5) closes the gap; sietch_tabr (45) still needs a
+    // (either reply, +5) closes the gap; saint_ebba (45) still needs a
     // gift on top, unlike this one. This fixture sets player.location
     // directly rather than traveling (TravelSystem.test.ts already proves
     // the arrival trigger), so the tree is opened manually here — the same
     // one production auto-opens on arrival (TravelSystem.ts's
     // maybeOpenRedWallTrustDialogue).
     const state = createInitialState()
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     setWorld(state)
 
-    expect(runPledgeCommand('red_wall_sietch')).toEqual({ ok: false, reason: 'not-loyal-enough' })
+    expect(runPledgeCommand('terns_keel')).toEqual({ ok: false, reason: 'not-loyal-enough' })
 
-    startDialogue(REDWALL_TRUST_TREE_ID, 'red_wall_sietch')
+    startDialogue(REDWALL_TRUST_TREE_ID, 'terns_keel')
     chooseDialogue('redwall_trust_solidarity') // +5: 55 -> 60
     chooseDialogue('redwall_trust_ack_solidarity_1')
     expect(world.dialogue).toBeNull()
 
-    const outcome = runPledgeCommand('red_wall_sietch')
+    const outcome = runPledgeCommand('terns_keel')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    const crew = world.troopGroups.find(g => g.id === 'group_red_wall_sietch')
+    const crew = world.troopGroups.find(g => g.id === 'group_terns_keel')
     expect(crew).toBeDefined()
     expect(crew?.task).toBe('idle') // ready for a production assignCrew command
   })

@@ -41,26 +41,26 @@ describe('opening-reserve-line: pledge Red Wall, harvest, keep the reserve, sett
   it('reaches and resolves Q1 with exactly one crew and no softlock', () => {
     const state = createInitialState()
     state.flags[BRIEFING_COMPLETE_FLAG] = true // skip Beats 1-2's dialogue — playability.test.ts covers that leg
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     state.sietches = state.sietches.map(s =>
-      s.villageId === 'red_wall_sietch' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
+      s.villageId === 'terns_keel' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
     setWorld(state)
     initLoop()
 
     const startingSpice = world.player.spice // 60 — "keep the reserve": never spent on a gift
 
-    expect(runPledgeCommand('red_wall_sietch')).toEqual({ ok: true, code: 'pledged' })
+    expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
     expect(pledgedCount(world.sietches)).toBe(1) // no second pledge — "less capacity"
 
-    expect(runAssignCrewCommand('group_red_wall_sietch', 'harvest', 'field_red_wall_pan'))
+    expect(runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan'))
       .toEqual({ ok: true, code: 'assigned' })
 
     for (let d = 0; d <= 12; d++) advanceToDay(d)
 
     expect(world.pendingSettlement).not.toBeNull()
     expect(world.player.spice).toBeGreaterThanOrEqual(startingSpice) // reserve intact, harvest only adds
-    // Measured (not assumed): one crew from day 0 on the denser red_wall_pan
+    // Measured (not assumed): one crew from day 0 on the denser terns_keel_pan
     // field lands in the FULL band by day 12 — at or above the 90 due. Pre-
     // WP04-chunk-W4e this fixture measured 78.89 (PARTIAL) — see this
     // file's own git history and progress.md's round record. Round 1 (data/
@@ -87,29 +87,29 @@ describe('opening-invest-line: pledge Red Wall, gift and pledge Tabr, both crews
   it('proves the mechanics — both crews, gift cost deducted before Q1, campaign continues through settlement', () => {
     const state = createInitialState()
     state.flags[BRIEFING_COMPLETE_FLAG] = true
-    state.player.location = 'red_wall_sietch'
+    state.player.location = 'terns_keel'
     state.sietches = state.sietches.map(s =>
-      s.villageId === 'red_wall_sietch' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
+      s.villageId === 'terns_keel' ? { ...s, loyalty: PLEDGE_THRESHOLD } : s,
     )
     setWorld(state)
     initLoop()
 
-    expect(runPledgeCommand('red_wall_sietch')).toEqual({ ok: true, code: 'pledged' })
-    runAssignCrewCommand('group_red_wall_sietch', 'harvest', 'field_red_wall_pan')
+    expect(runPledgeCommand('terns_keel')).toEqual({ ok: true, code: 'pledged' })
+    runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan')
 
-    world.player.location = 'sietch_tabr' // Tabr seeds at loyalty 45 (data/sietches.ts) — needs a gift
+    world.player.location = 'saint_ebba' // Tabr seeds at loyalty 45 (data/sietches.ts) — needs a gift
     const spiceBeforeGifts = world.player.spice
-    expect(giftPlayerSietch('sietch_tabr')).toEqual({ ok: true, code: 'gifted' })
-    expect(giftPlayerSietch('sietch_tabr')).toEqual({ ok: true, code: 'gifted' })
+    expect(giftPlayerSietch('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
+    expect(giftPlayerSietch('saint_ebba')).toEqual({ ok: true, code: 'gifted' })
     // "Both costs visible before Q1" — the engine-level half of that: the
     // gift's cost has already left player.spice by the time of the pledge.
     expect(world.player.spice).toBe(spiceBeforeGifts - 2 * GIFT_SPICE_COST)
-    const tabr = world.sietches.find(s => s.villageId === 'sietch_tabr')!
+    const tabr = world.sietches.find(s => s.villageId === 'saint_ebba')!
     expect(tabr.loyalty).toBeGreaterThanOrEqual(PLEDGE_THRESHOLD)
 
-    expect(runPledgeCommand('sietch_tabr')).toEqual({ ok: true, code: 'pledged' })
+    expect(runPledgeCommand('saint_ebba')).toEqual({ ok: true, code: 'pledged' })
     expect(pledgedCount(world.sietches)).toBe(2) // both crews
-    runAssignCrewCommand('group_sietch_tabr', 'harvest', 'field_tabr_shallows')
+    runAssignCrewCommand('group_saint_ebba', 'harvest', 'field_saint_ebba_shallows')
 
     for (let d = 0; d <= 12; d++) advanceToDay(d)
 

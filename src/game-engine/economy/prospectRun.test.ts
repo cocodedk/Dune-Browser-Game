@@ -41,13 +41,13 @@ function riggedSietchRoll(): void {
   // fixture, not an opening-state one, so it stands up its own crew rather
   // than relying on the old default starting crew.
   world.troopGroups = [{
-    id: 'group_tabr_1', homeSietchId: 'sietch_tabr', locationId: 'sietch_tabr',
+    id: 'group_saint_ebba_1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
     size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
     morale: 60, task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
   }]
-  const crew = world.troopGroups.find(g => g.id === 'group_tabr_1')!
+  const crew = world.troopGroups.find(g => g.id === 'group_saint_ebba_1')!
   crew.task = 'prospect'
-  crew.taskTargetId = null // regionId falls back to crew.locationId: 'sietch_tabr'
+  crew.taskTargetId = null // regionId falls back to crew.locationId: 'saint_ebba'
   crew.changeoverDaysLeft = 0
 
   rng = queuedRng([
@@ -69,7 +69,7 @@ describe('runProspectDay: sietch outcome gated on Awareness', () => {
 
     const undiscoveredAfter = world.villages.filter(v => !v.discovered).map(v => v.id)
     expect(undiscoveredAfter).toEqual(undiscoveredBefore)
-    expect(world.flags['finds.sietch_tabr']).toBeUndefined()
+    expect(world.flags['finds.saint_ebba']).toBeUndefined()
     expect(world.events).toHaveLength(0)
   })
 
@@ -81,7 +81,7 @@ describe('runProspectDay: sietch outcome gated on Awareness', () => {
     runProspectDay(rng)
 
     expect(firstHidden!.discovered).toBe(true)
-    expect(world.flags['finds.sietch_tabr']).toBe(1)
+    expect(world.flags['finds.saint_ebba']).toBe(1)
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('sietch')
   })

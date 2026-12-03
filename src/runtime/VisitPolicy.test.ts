@@ -19,7 +19,7 @@ function stateAt(overrides: Partial<WorldState> = {}): WorldState {
   // fixtures pin dialogue-routing behavior that is specifically about
   // Sietch Tabr's residents (Chani/isra, then Sova), so they re-establish
   // that precondition explicitly rather than relying on the old default.
-  return { ...base, player: { ...base.player, location: 'sietch_tabr' }, ...overrides }
+  return { ...base, player: { ...base.player, location: 'saint_ebba' }, ...overrides }
 }
 
 /**
@@ -28,7 +28,7 @@ function stateAt(overrides: Partial<WorldState> = {}): WorldState {
  * decideVisit checks residency first, and the default start (Sietch Tabr)
  * has one, which would otherwise mask what these tests mean to assert.
  */
-const UNRESIDED_VILLAGE = 'habbanya_ridge'
+const UNRESIDED_VILLAGE = 'old_ballast'
 
 function stateAtUnresidedVillage() {
   const state = stateAt()
@@ -146,7 +146,7 @@ describe('decideSpeakTo', () => {
 
   it('returns none for a character who is elsewhere', () => {
     const state = stateAt()
-    // Stilgar (harrow) lives at red_wall_sietch; the player starts at sietch_tabr.
+    // Stilgar (harrow) lives at terns_keel; the player starts at saint_ebba.
     const action = decideSpeakTo(state, 'harrow')
     expect(action).toEqual({ kind: 'none', reason: 'not-here' })
   })

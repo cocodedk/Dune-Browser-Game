@@ -46,12 +46,12 @@ function withProspectingCrewAndVillage(seed: number): WorldState {
   state.flags[BRIEFING_COMPLETE_FLAG] = true
   state.troopGroups = [
     {
-      id: 'group_tabr_1', homeSietchId: 'sietch_tabr', locationId: 'sietch_tabr',
+      id: 'group_saint_ebba_1', homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
       size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
     },
     {
-      id: 'group_tabr_2', homeSietchId: 'sietch_tabr', locationId: 'sietch_tabr',
+      id: 'group_saint_ebba_2', homeSietchId: 'saint_ebba', locationId: 'saint_ebba',
       size: 30, skills: { spice: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'harvest', taskTargetId: 'field_session_boundary', changeoverDaysLeft: 0,
     },
@@ -59,7 +59,7 @@ function withProspectingCrewAndVillage(seed: number): WorldState {
   state.spiceFields = [
     ...state.spiceFields,
     {
-      id: 'field_session_boundary', regionId: 'sietch_tabr', position: { x: 0, y: 0 },
+      id: 'field_session_boundary', regionId: 'saint_ebba', position: { x: 0, y: 0 },
       discovered: true, density: 60, capacity: 1000, remaining: 1000,
     },
   ]

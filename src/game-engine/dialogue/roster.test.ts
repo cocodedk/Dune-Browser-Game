@@ -78,9 +78,9 @@ describe('roster gating', () => {
   it('moves Shadir from wary to considering to pledged', () => {
     const states = statesFor('harrow')
     expect(selectFirstMatch(states, {})?.id).toBe('harrow.wary')
-    expect(selectFirstMatch(states, { 'loyalty.red_wall_sietch': 45 })?.id)
+    expect(selectFirstMatch(states, { 'loyalty.terns_keel': 45 })?.id)
       .toBe('harrow.considering')
-    expect(selectFirstMatch(states, { 'pledged.red_wall_sietch': true })?.id)
+    expect(selectFirstMatch(states, { 'pledged.terns_keel': true })?.id)
       .toBe('harrow.pledged')
   })
 

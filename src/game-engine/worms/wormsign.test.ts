@@ -92,6 +92,6 @@ describe('fieldIsDangerous', () => {
   })
 
   it('does not flag a different field', () => {
-    expect(fieldIsDangerous([at('tabr', 0)], 'hagg', 0, DAY)).toBe(false)
+    expect(fieldIsDangerous([at('tabr', 0)], 'morrow', 0, DAY)).toBe(false)
   })
 })

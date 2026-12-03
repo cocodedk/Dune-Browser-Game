@@ -42,7 +42,7 @@ export const BRIEFING_COMPLETE_FLAG = 'briefing.complete'
 /** Set by data/dialogue/opening-ledger.ts's closing choice (Thufir Hawat). */
 export const LEDGER_READ_FLAG = 'ledger.read'
 /** Written once, at arrival — see TravelSystem.ts's checkTravelArrival. */
-export const TRAVEL_RED_WALL_FLAG = 'travel.red_wall_sietch'
+export const TRAVEL_TERNS_KEEL_FLAG = 'travel.terns_keel'
 /**
  * Written once, at the pledge command (commands/pledgeCommand.ts).
  * Deliberately NOT derived from `world.flags['pledged.count']`
@@ -117,7 +117,7 @@ function isComplete(id: ObjectiveId, world: WorldState): boolean {
   switch (id) {
     case 'act1.receive_briefing': return flagIsTrue(world, BRIEFING_COMPLETE_FLAG)
     case 'act1.read_ledger': return flagIsTrue(world, LEDGER_READ_FLAG)
-    case 'act1.travel_red_wall': return flagIsTrue(world, TRAVEL_RED_WALL_FLAG)
+    case 'act1.travel_red_wall': return flagIsTrue(world, TRAVEL_TERNS_KEEL_FLAG)
     case 'act1.earn_trust': return flagIsTrue(world, EARNED_TRUST_FLAG)
     case 'act1.order_first_harvest': return flagIsTrue(world, FIRST_HARVEST_FLAG)
     case 'act1.prepare_q1': return quotaCycle(world) >= 1
@@ -127,10 +127,10 @@ function isComplete(id: ObjectiveId, world: WorldState): boolean {
 
 function targetHint(id: ObjectiveId): ObjectiveTargetHint {
   switch (id) {
-    case 'act1.receive_briefing': return { kind: 'location', id: 'arrakeen' }
+    case 'act1.receive_briefing': return { kind: 'location', id: 'port_lumen' }
     case 'act1.read_ledger': return { kind: 'panel', key: 'quota-ledger' }
-    case 'act1.travel_red_wall': return { kind: 'location', id: 'red_wall_sietch' }
-    case 'act1.earn_trust': return { kind: 'location', id: 'red_wall_sietch' }
+    case 'act1.travel_red_wall': return { kind: 'location', id: 'terns_keel' }
+    case 'act1.earn_trust': return { kind: 'location', id: 'terns_keel' }
     case 'act1.order_first_harvest': return { kind: 'panel', key: 'crew-panel' }
     case 'act1.prepare_q1': return { kind: 'panel', key: 'quota-ledger' }
     case 'opening.complete': return { kind: 'panel', key: 'quota-ledger' }

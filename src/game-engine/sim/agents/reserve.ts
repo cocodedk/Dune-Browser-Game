@@ -17,8 +17,8 @@ import { canPledgeNow, canGiftNow, idleCrewsHere, fullAvailable, travelToward } 
 import type { Agent, AgentAction } from './types'
 import type { VisibleState } from '../visibleTypes'
 
-const RED_WALL = 'red_wall_sietch'
-const SECOND_TARGET = 'sietch_tabr'
+const RED_WALL = 'terns_keel'
+const SECOND_TARGET = 'saint_ebba'
 /** A second pledge costs up to two gifts (Tabr's own PLEDGE_THRESHOLD gap,
  * investLine.ts's own citation) plus the crew's own upkeep headroom — only
  * pursued once the forecast clears cost-plus-a-margin, not merely cost. */

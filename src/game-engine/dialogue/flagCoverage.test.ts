@@ -22,7 +22,7 @@ import { STORY_NODES } from '../../data/dialogue'
  * entry has to happen alongside actually wiring up its write path, not by
  * accident.
  *
- *   - 'pledged.red_wall_sietch' / 'loyalty.red_wall_sietch'
+ *   - 'pledged.terns_keel' / 'loyalty.terns_keel'
  *     (harrow.pledged, harrow.considering): no per-sietch pledge or loyalty
  *     flag is ever written; only the aggregate pledged.count is (this fix).
  *   - 'recruited.isra' (isra.recruited): no Chani dialogue choice sets it.
@@ -31,8 +31,8 @@ import { STORY_NODES } from '../../data/dialogue'
  *     flag either, despite types.ts citing it as the example dotted key.
  */
 const PRE_EXISTING_UNREACHABLE_GATES = new Set<string>([
-  'pledged.red_wall_sietch',
-  'loyalty.red_wall_sietch',
+  'pledged.terns_keel',
+  'loyalty.terns_keel',
   'recruited.isra',
   'beat.duke_departed',
   'beat.duke_revelation',

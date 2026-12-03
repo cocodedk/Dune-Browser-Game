@@ -7,16 +7,16 @@ describe('speakerCharacter', () => {
     // The regression this closes: Arrakeen lists aurel first in
     // INITIAL_CHARACTERS, so a location-only lookup always returns him,
     // even for Thufir's own conversation.
-    const result = speakerCharacter(INITIAL_CHARACTERS, 'Castellan Brannock', 'arrakeen')
+    const result = speakerCharacter(INITIAL_CHARACTERS, 'Castellan Brannock', 'port_lumen')
     expect(result?.id).toBe('brannock')
   })
 
   it('matches the Duke by name at the same location', () => {
-    expect(speakerCharacter(INITIAL_CHARACTERS, 'Lord Aurel Orrin', 'arrakeen')?.id).toBe('aurel')
+    expect(speakerCharacter(INITIAL_CHARACTERS, 'Lord Aurel Orrin', 'port_lumen')?.id).toBe('aurel')
   })
 
   it('falls back to the first character at the location for a generic placeholder speaker', () => {
-    expect(speakerCharacter(INITIAL_CHARACTERS, 'Village Elder', 'arrakeen')?.id).toBe('aurel')
+    expect(speakerCharacter(INITIAL_CHARACTERS, 'Village Elder', 'port_lumen')?.id).toBe('aurel')
   })
 
   it('returns undefined for an unknown speaker at a location with nobody at all', () => {
@@ -24,6 +24,6 @@ describe('speakerCharacter', () => {
   })
 
   it('resolves Harrow correctly at Red Wall, where he is the only resident', () => {
-    expect(speakerCharacter(INITIAL_CHARACTERS, 'Harrow', 'red_wall_sietch')?.id).toBe('harrow')
+    expect(speakerCharacter(INITIAL_CHARACTERS, 'Harrow', 'terns_keel')?.id).toBe('harrow')
   })
 })

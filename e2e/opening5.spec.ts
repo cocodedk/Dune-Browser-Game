@@ -28,10 +28,10 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.locator('text=Travel here')).toHaveCount(0)
 
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
 
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
@@ -62,13 +62,13 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.getByRole('button', { name: 'Send them to work', exact: true }))
     .toHaveCount(0)
 
-  await clickButton(page, 'Red Wall Pan', false)
+  await clickButton(page, 'Terns Keel Pan', false)
   await clickButton(page, 'Issue order')
 
   // Investment line through to Q1, same balance shape as opening3.spec.ts.
-  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba/ })
+  const tabrAtRedWall = page.getByRole('button', { name: /^Saint Ebba(?! Shallows)/ })
   await tabrAtRedWall.dispatchEvent('click')
-  await advanceUntilArrived(page, 'sietch_tabr')
+  await advanceUntilArrived(page, 'saint_ebba')
   await expect(page.locator('text=Isra').first()).toBeVisible()
   await clickButton(page, '×') // decline the dilemma dialogue itself — legal
 
@@ -83,7 +83,7 @@ test('with guidance disabled from the start, every step stays discoverable and t
   await expect(page.locator('text=Trust 61 / need 60')).toBeVisible()
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
-  await clickButton(page, 'Tabr Shallows', false, 1)
+  await clickButton(page, 'Saint Ebba Shallows', false, 1)
   await clickButton(page, 'Issue order')
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)

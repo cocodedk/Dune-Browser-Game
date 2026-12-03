@@ -16,7 +16,7 @@ import { BRIEFING_TREE_ID, REDWALL_TRUST_TREE_ID } from '../../data/dialogue'
 import { startTravel } from '../TravelSystem'
 import { DAY_SECONDS } from '../TimeSystem'
 import {
-  BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_RED_WALL_FLAG, EARNED_TRUST_FLAG,
+  BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_TERNS_KEEL_FLAG, EARNED_TRUST_FLAG,
   FIRST_HARVEST_FLAG, OPENING_COMPLETE_FLAG,
 } from '../acts/openingObjectives'
 
@@ -42,7 +42,7 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     // (DialogueSystem.ts's endDialogue); Beat 2's own closing choice sets
     // ledger.read and ends the conversation, lifting pause.ts's
     // briefingPending gate.
-    startDialogue(BRIEFING_TREE_ID, 'arrakeen')
+    startDialogue(BRIEFING_TREE_ID, 'port_lumen')
     chooseDialogue('briefing_understand')
     chooseDialogue('briefing_ack_practical_1')
     expect(world.flags[BRIEFING_COMPLETE_FLAG]).toBe(true)
@@ -60,15 +60,15 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     // Two production hops — Arrakeen and Red Wall are not directly
     // adjacent (data/regionAdjacency.ts); Hagg is the required waypoint
     // (03 "Starting contract": "only routes valid for the opening").
-    startTravel('hagg')
+    startTravel('morrow')
     expect(world.player.state).toBe('traveling')
     update(10) // well over the ~6s hop
-    expect(world.player.location).toBe('hagg')
+    expect(world.player.location).toBe('morrow')
 
-    startTravel('red_wall_sietch')
+    startTravel('terns_keel')
     update(10) // well over the ~4s hop
-    expect(world.player.location).toBe('red_wall_sietch')
-    expect(world.flags[TRAVEL_RED_WALL_FLAG]).toBe(true)
+    expect(world.player.location).toBe('terns_keel')
+    expect(world.flags[TRAVEL_TERNS_KEEL_FLAG]).toBe(true)
 
     // Beat 4 (chunk W3d): TravelSystem.ts's maybeOpenRedWallTrustDialogue
     // auto-opens story/redwall_trust the instant arrival resolves — walked
@@ -83,14 +83,14 @@ describe('playability: a fresh campaign can hear the briefing, read the ledger, 
     chooseDialogue('redwall_trust_ack_transaction_1')
     expect(world.dialogue).toBeNull()
 
-    const pledge = runPledgeCommand('red_wall_sietch')
+    const pledge = runPledgeCommand('terns_keel')
     expect(pledge).toEqual({ ok: true, code: 'pledged' })
     expect(world.flags[EARNED_TRUST_FLAG]).toBe(true)
 
-    const assign = runAssignCrewCommand('group_red_wall_sietch', 'harvest', 'field_red_wall_pan')
+    const assign = runAssignCrewCommand('group_terns_keel', 'harvest', 'field_terns_keel_pan')
     expect(assign).toEqual({ ok: true, code: 'assigned' })
     expect(world.flags[FIRST_HARVEST_FLAG]).toBe(true)
-    const crew = world.troopGroups.find(g => g.id === 'group_red_wall_sietch')
+    const crew = world.troopGroups.find(g => g.id === 'group_terns_keel')
     expect(crew?.task).toBe('harvest')
 
     // single-harvest-authority (02 "Deterministic fixtures": "spice equals

@@ -20,7 +20,7 @@ test('reload during flight restores the same travel, and the flight completes no
   await chooseReply(page, /The Morrow/)
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.player?.().state)).toBe('traveling')
   const travelTargetBefore = await page.evaluate(() => window.__DUNE__?.player?.().travelTarget)
-  expect(travelTargetBefore).toBe('hagg')
+  expect(travelTargetBefore).toBe('morrow')
 
   // The travel-start autosave (commandHandlers.ts's onTravel) is
   // fire-and-forget IndexedDB I/O — give it time to land before reloading,
@@ -39,8 +39,8 @@ test('reload during flight restores the same travel, and the flight completes no
   // traveling, to the same target, not duplicated or reset.
   const restored = await page.evaluate(() => window.__DUNE__?.player?.())
   expect(restored?.state).toBe('traveling')
-  expect(restored?.travelTarget).toBe('hagg')
+  expect(restored?.travelTarget).toBe('morrow')
 
   // The flight completes normally from the restored state.
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
 })

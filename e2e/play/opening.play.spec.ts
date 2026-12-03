@@ -21,8 +21,8 @@ const BRIEFING_REPLIES = [
   /understand the numbers first/i, /hear him out/i, /show me the rest/i,
   /what it becomes/i, /we are short/i, /closes it/i, /go earn one/i,
 ]
-const WAYPOINT_ID = 'hagg'
-const FIRST_CLAN_ID = 'red_wall_sietch'
+const WAYPOINT_ID = 'morrow'
+const FIRST_CLAN_ID = 'terns_keel'
 const CLAN_LEADER = 'Harrow'
 /** The fastest speed the status bar offers. */
 const FAST_SPEED = 5
@@ -98,7 +98,7 @@ test('the opening loop plays through WebMCP tools alone', async ({ page }, info)
   await shot(page, info, '02-briefing')
   for (const wanted of BRIEFING_REPLIES) await reply(page, wanted)
   await expect.poll(async () => (await describe(page)).mode).toBe('strategic')
-  expect((await describe(page)).playerLocation?.id).toBe('arrakeen')
+  expect((await describe(page)).playerLocation?.id).toBe('port_lumen')
 
   // Two hops to the first clan; The Morrow is the waypoint in walking range.
   await act(page, 'set_speed', { speed: FAST_SPEED })

@@ -15,7 +15,7 @@ vi.mock('../../EventBus', () => ({
 
 function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
-    id: 'g1', homeSietchId: 'sietch_a', locationId: 'arrakeen', size: 30,
+    id: 'g1', homeSietchId: 'sietch_a', locationId: 'port_lumen', size: 30,
     skills: { spice: 30, prospect: 25, military: 20, ecology: 15 }, morale: 60,
     task: 'idle', taskTargetId: null, changeoverDaysLeft: 0,
     ...overrides,
@@ -23,7 +23,7 @@ function crew(overrides: Partial<TroopGroup> = {}): TroopGroup {
 }
 
 function item(overrides: Partial<Equipment> = {}): Equipment {
-  return { id: 'eq1', kind: 'harvester', locationId: 'arrakeen', groupId: null, condition: 100, ...overrides }
+  return { id: 'eq1', kind: 'harvester', locationId: 'port_lumen', groupId: null, condition: 100, ...overrides }
 }
 
 describe('single-holder: issuing moves the item, it is never copied', () => {

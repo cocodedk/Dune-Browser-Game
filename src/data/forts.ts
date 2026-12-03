@@ -6,8 +6,8 @@
 import type { FortState } from '../game-engine/acts/endgame'
 
 export const INITIAL_FORTS: FortState[] = [
-  { locationId: 'tsimpo', strength: 160, isCapital: false, destroyed: false },
-  { locationId: 'cielago_depression', strength: 220, isCapital: false, destroyed: false },
-  { locationId: 'imperial_basin', strength: 280, isCapital: false, destroyed: false },
-  { locationId: 'carthag', strength: 400, isCapital: true, destroyed: false },
+  { locationId: 'ninefathom', strength: 160, isCapital: false, destroyed: false },
+  { locationId: 'rakehold', strength: 220, isCapital: false, destroyed: false },
+  { locationId: 'pale_cistern', strength: 280, isCapital: false, destroyed: false },
+  { locationId: 'cinderhold', strength: 400, isCapital: true, destroyed: false },
 ]

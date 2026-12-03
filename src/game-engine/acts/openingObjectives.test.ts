@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest'
 import { createInitialState } from '../GameState'
 import {
   activeOpeningObjective, completedOpeningObjectives, openingObjectiveChain, ledgerDisclosed,
-  BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_RED_WALL_FLAG,
+  BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_TERNS_KEEL_FLAG,
   EARNED_TRUST_FLAG, FIRST_HARVEST_FLAG, OPENING_COMPLETE_FLAG,
 } from './openingObjectives'
 
@@ -39,7 +39,7 @@ describe('activeOpeningObjective: derives from flags, no seed write needed', () 
     world.flags[LEDGER_READ_FLAG] = true
     expect(activeOpeningObjective(world)?.id).toBe('act1.travel_red_wall')
 
-    world.flags[TRAVEL_RED_WALL_FLAG] = true
+    world.flags[TRAVEL_TERNS_KEEL_FLAG] = true
     expect(activeOpeningObjective(world)?.id).toBe('act1.earn_trust')
 
     world.flags[EARNED_TRUST_FLAG] = true
@@ -91,9 +91,9 @@ describe('targetHint: location ids the pick store can select, panel keys as text
     const chain = openingObjectiveChain(createInitialState())
     const byId = Object.fromEntries(chain.map(r => [r.id, r.targetHint]))
 
-    expect(byId['act1.receive_briefing']).toEqual({ kind: 'location', id: 'arrakeen' })
-    expect(byId['act1.travel_red_wall']).toEqual({ kind: 'location', id: 'red_wall_sietch' })
-    expect(byId['act1.earn_trust']).toEqual({ kind: 'location', id: 'red_wall_sietch' })
+    expect(byId['act1.receive_briefing']).toEqual({ kind: 'location', id: 'port_lumen' })
+    expect(byId['act1.travel_red_wall']).toEqual({ kind: 'location', id: 'terns_keel' })
+    expect(byId['act1.earn_trust']).toEqual({ kind: 'location', id: 'terns_keel' })
     expect(byId['act1.read_ledger']).toEqual({ kind: 'panel', key: 'quota-ledger' })
     expect(byId['act1.order_first_harvest']).toEqual({ kind: 'panel', key: 'crew-panel' })
   })

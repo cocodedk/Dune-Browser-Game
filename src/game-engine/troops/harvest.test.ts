@@ -8,8 +8,8 @@ import type { SpiceField, TroopGroup, ExtractionTier } from './types'
 function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
     id: 'g1',
-    homeSietchId: 'sietch_tabr',
-    locationId: 'sietch_tabr',
+    homeSietchId: 'saint_ebba',
+    locationId: 'saint_ebba',
     size: 30,
     skills: { spice: 40, prospect: 20, military: 20, ecology: 20 },
     morale: 70,
@@ -23,7 +23,7 @@ function group(overrides: Partial<TroopGroup> = {}): TroopGroup {
 function field(overrides: Partial<SpiceField> = {}): SpiceField {
   return {
     id: 'field1',
-    regionId: 'sietch_tabr',
+    regionId: 'saint_ebba',
     position: { x: 0, y: 0 },
     discovered: true,
     density: 60,

@@ -99,7 +99,7 @@ export async function chooseReply(page: Page, name: RegExp): Promise<void> {
  *
  * `nth` (chunk W3e) picks among several matches in document order — needed
  * once two CrewCards render identical field-button labels (e.g. two crews
- * both showing a "Red Wall Pan"-shaped recommendation), where the default
+ * both showing a "Terns Keel Pan"-shaped recommendation), where the default
  * first match would always hit crew 1's card.
  */
 export async function clickButton(page: Page, text: string, exact = true, nth = 0): Promise<void> {
@@ -126,11 +126,11 @@ export async function clickButton(page: Page, text: string, exact = true, nth = 
  */
 export async function reachFirstCrew(page: Page): Promise<void> {
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
 
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
 
   await chooseReply(page, /fair exchange/i) // the transaction branch
   await chooseReply(page, /Agreed/i)
@@ -138,7 +138,7 @@ export async function reachFirstCrew(page: Page): Promise<void> {
   await clickButton(page, 'Pledge the clan', false) // opens the confirm step
   await clickButton(page, 'Pledge')
 
-  await clickButton(page, 'Red Wall Pan', false) // the recommended field
+  await clickButton(page, 'Terns Keel Pan', false) // the recommended field
   await clickButton(page, 'Issue order')
 }
 

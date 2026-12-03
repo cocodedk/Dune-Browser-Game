@@ -5,8 +5,8 @@ import { travelDurationFor } from '../../game-engine/travel/rules'
 import type { TravelMode } from '../../game-engine/travel/rules'
 import type { Village, WorldState } from '../../types'
 
-const ORIGIN_ID = 'arrakeen'
-const TARGET_ID = 'hagg'
+const ORIGIN_ID = 'port_lumen'
+const TARGET_ID = 'morrow'
 const START_TIME = 100
 const HALF = 0.5
 const THOPTER: TravelMode = 'thopter'

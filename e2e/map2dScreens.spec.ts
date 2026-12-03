@@ -11,9 +11,9 @@ import { canvasBox, markerBoxes, overlaps, settleFrames } from './screens2dHelpe
 // clock is stopped, and no request for a sprite atlas the build did not ship.
 
 /** The Morrow: in walking range of Port Lumen at the start, and named on the map. */
-const TARGET_ID = 'hagg'
+const TARGET_ID = 'morrow'
 /** Port Lumen, where the player starts: named on the map from the first frame. */
-const LABEL_ID = 'tsimpo'
+const LABEL_ID = 'ninefathom'
 /** A channel sum (R+G+B) under this is ink-dark; over LIGHT_SUM, salt-white halo. */
 const DARK_SUM = 200
 const LIGHT_SUM = 650

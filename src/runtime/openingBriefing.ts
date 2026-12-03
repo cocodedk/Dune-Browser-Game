@@ -52,13 +52,13 @@ import { BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG } from '../game-engine/acts/op
  * frozen with nothing on screen.
  */
 export function maybeOpenOpeningDialogue(): void {
-  if (world.player.location !== 'arrakeen') return
+  if (world.player.location !== 'port_lumen') return
   if (world.lastProcessedDay !== null) return
   if (world.dialogue !== null) return
 
   if (world.flags[BRIEFING_COMPLETE_FLAG] !== true) {
-    startDialogue(BRIEFING_TREE_ID, 'arrakeen')
+    startDialogue(BRIEFING_TREE_ID, 'port_lumen')
   } else if (world.flags[LEDGER_READ_FLAG] !== true) {
-    startDialogue(LEDGER_TREE_ID, 'arrakeen')
+    startDialogue(LEDGER_TREE_ID, 'port_lumen')
   }
 }

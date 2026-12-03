@@ -16,10 +16,10 @@ import { REDWALL_TRUST_TREE_ID, BRIEFING_TREE_ID } from '../data/dialogue'
 describe('startTravel: refused while a mandatory dialogue is open', () => {
   it('refuses travel, leaves the player idle, while the briefing is still open', () => {
     const state = createInitialState()
-    state.dialogue = { treeId: BRIEFING_TREE_ID, currentNodeId: 'briefing_root', villageId: 'arrakeen' }
+    state.dialogue = { treeId: BRIEFING_TREE_ID, currentNodeId: 'briefing_root', villageId: 'port_lumen' }
     setWorld(state)
 
-    startTravel('hagg')
+    startTravel('morrow')
 
     expect(world.player.state).toBe('idle')
     expect(world.player.travelTarget).toBeNull()
@@ -32,10 +32,10 @@ describe('startTravel: refused while a mandatory dialogue is open', () => {
     state.flags[BRIEFING_COMPLETE_FLAG] = true
     setWorld(state)
 
-    startTravel('hagg')
+    startTravel('morrow')
 
     expect(world.player.state).toBe('traveling')
-    expect(world.player.travelTarget).toBe('hagg')
+    expect(world.player.travelTarget).toBe('morrow')
   })
 
   it('does not block travel while an ORDINARY (closeable) dialogue is open', () => {
@@ -43,14 +43,14 @@ describe('startTravel: refused while a mandatory dialogue is open', () => {
     // "a dialogue is open" — an everyday conversation must not freeze travel.
     const state = createInitialState()
     state.flags[BRIEFING_COMPLETE_FLAG] = true
-    state.dialogue = { treeId: REDWALL_TRUST_TREE_ID, currentNodeId: 'redwall_trust_root', villageId: 'arrakeen' }
+    state.dialogue = { treeId: REDWALL_TRUST_TREE_ID, currentNodeId: 'redwall_trust_root', villageId: 'port_lumen' }
     // REDWALL_TRUST_TREE_ID is itself mandatory until acknowledged (see
     // DialogueSystem.ts), so acknowledge it first to get a genuinely
     // closeable dialogue for this boundary case.
     state.flags[REDWALL_TRUST_ACKNOWLEDGED_FLAG] = true
     setWorld(state)
 
-    startTravel('hagg')
+    startTravel('morrow')
 
     expect(world.player.state).toBe('traveling')
   })

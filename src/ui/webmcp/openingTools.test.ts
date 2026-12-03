@@ -9,7 +9,7 @@ import {
 } from './openingTools'
 
 const OK = { ok: true, reason: null }
-const RED_WALL = 'red_wall_sietch'
+const RED_WALL = 'terns_keel'
 const CREW_ID = 'group_red_wall_sietch'
 
 /** The player at the first clan with its loyalty set (centreGuidance.test.ts's fixture). */

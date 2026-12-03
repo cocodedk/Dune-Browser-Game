@@ -3,7 +3,7 @@
 // runPledgeCommand exactly as CommandWiring.ts's onPledge calls it (the
 // "dispatch seam") — every refusal code plus the success mutation set.
 //
-// sietch_tabr's seeded loyalty (45) is below PLEDGE_THRESHOLD (60), so
+// saint_ebba's seeded loyalty (45) is below PLEDGE_THRESHOLD (60), so
 // fixtures that expect success raise it explicitly; fixtures exercising a
 // refusal that doesn't depend on loyalty leave it as shipped.
 
@@ -19,60 +19,60 @@ function withLoyalty(villageId: string, loyalty: number): void {
 describe('runPledgeCommand', () => {
   beforeEach(() => {
     const state = createInitialState()
-    state.player.location = 'sietch_tabr'
+    state.player.location = 'saint_ebba'
     setWorld(state)
   })
 
   it('reports the pledged success code and performs the full mutation set', () => {
-    withLoyalty('sietch_tabr', 60)
+    withLoyalty('saint_ebba', 60)
     const charismaBefore = world.charisma
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'pledged' })
-    const sietch = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(true)
-    expect(sietch?.crewIds).toEqual(['group_sietch_tabr'])
+    expect(sietch?.crewIds).toEqual(['group_saint_ebba'])
     // Chunk W3g: CHARISMA_PER_PLEDGE dropped 5 -> 4 (sietch/loyalty.ts's own
     // doc, citing the opening-charisma-cap fixture).
     expect(world.charisma).toBe(charismaBefore + CHARISMA_PER_PLEDGE)
     expect(world.flags['pledged.count']).toBe(1)
-    const crew = world.troopGroups.find(g => g.id === 'group_sietch_tabr')
+    const crew = world.troopGroups.find(g => g.id === 'group_saint_ebba')
     expect(crew).toBeDefined()
-    expect(crew?.homeSietchId).toBe('sietch_tabr')
+    expect(crew?.homeSietchId).toBe('saint_ebba')
   })
 
   it('refuses not-present without mutating anything', () => {
-    world.player.location = 'hagg'
+    world.player.location = 'morrow'
     const charismaBefore = world.charisma
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-present' })
     expect(world.charisma).toBe(charismaBefore)
-    const sietch = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 
   it('refuses not-fremen for a village not owned by the Fremen', () => {
-    // hagg is a sietch-kind village but orrin-owned in the shipped
+    // morrow is a sietch-kind village but orrin-owned in the shipped
     // roster (data/villages.ts) — it has a SietchState record, so this
     // proves step 2's ownership check, not step 2's existence check.
-    world.player.location = 'hagg'
+    world.player.location = 'morrow'
 
-    const outcome = runPledgeCommand('hagg')
+    const outcome = runPledgeCommand('morrow')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-fremen' })
   })
 
   it('refuses already-pledged on a second pledge of the same sietch', () => {
-    withLoyalty('sietch_tabr', 60)
-    const first = runPledgeCommand('sietch_tabr')
+    withLoyalty('saint_ebba', 60)
+    const first = runPledgeCommand('saint_ebba')
     expect(first.ok).toBe(true)
     const charismaAfterFirst = world.charisma
     const troopGroupsAfterFirst = world.troopGroups.length
 
-    const second = runPledgeCommand('sietch_tabr')
+    const second = runPledgeCommand('saint_ebba')
 
     expect(second).toEqual({ ok: false, reason: 'already-pledged' })
     // Idempotent: repeating the same command grants no second charisma
@@ -85,7 +85,7 @@ describe('runPledgeCommand', () => {
     // Step 1 (presence) runs before step 2 (existence): the player must be
     // "at" the fake location for the chain to even ask whether it has a
     // sietch, so this fixture moves them there rather than leaving them at
-    // sietch_tabr — matching a real player who walked somewhere with no
+    // saint_ebba — matching a real player who walked somewhere with no
     // Fremen record, not one who never went anywhere.
     world.player.location = 'nowhere-on-the-map'
 
@@ -95,10 +95,10 @@ describe('runPledgeCommand', () => {
   })
 
   it('refuses not-loyal-enough below PLEDGE_THRESHOLD, mutating nothing', () => {
-    withLoyalty('sietch_tabr', 59)
+    withLoyalty('saint_ebba', 59)
     const charismaBefore = world.charisma
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-loyal-enough' })
     expect(world.charisma).toBe(charismaBefore)
@@ -111,16 +111,16 @@ describe('runPledgeCommand', () => {
     // (bypassing the chain, isolating this refusal from pledge order).
     world.charisma = 20
     world.sietches = world.sietches.map(s =>
-      s.villageId === 'red_wall_sietch' || s.villageId === 'hagg'
+      s.villageId === 'terns_keel' || s.villageId === 'morrow'
         ? { ...s, pledgedToPlayer: true }
         : s,
     )
-    withLoyalty('sietch_tabr', 60)
+    withLoyalty('saint_ebba', 60)
 
-    const outcome = runPledgeCommand('sietch_tabr')
+    const outcome = runPledgeCommand('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'charisma-cap' })
-    const sietch = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.pledgedToPlayer).toBe(false)
   })
 })

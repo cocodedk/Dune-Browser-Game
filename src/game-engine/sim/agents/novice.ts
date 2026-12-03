@@ -14,7 +14,7 @@ import { canPledgeNow, idleCrewsHere, fullAvailable, travelToward } from './poli
 import type { Agent, AgentAction } from './types'
 import type { VisibleState } from '../visibleTypes'
 
-const RED_WALL = 'red_wall_sietch'
+const RED_WALL = 'terns_keel'
 
 function assignIdleHere(view: VisibleState): AgentAction | null {
   const idle = idleCrewsHere(view)

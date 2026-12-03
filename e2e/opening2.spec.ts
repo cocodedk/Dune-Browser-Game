@@ -35,14 +35,14 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
 
   // First leg: Port Lumen -> The Morrow, the required waypoint.
   await chooseReply(page, /The Morrow/)
-  await advanceUntilArrived(page, 'hagg')
+  await advanceUntilArrived(page, 'morrow')
 
   // Second leg: The Morrow -> Red Wall, now in range.
   const redWallAtHagg = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(redWallAtHagg).toBeEnabled()
   await expect(redWallAtHagg).toContainText(/\d+ sec away/)
   await redWallAtHagg.dispatchEvent('click')
-  await advanceUntilArrived(page, 'red_wall_sietch')
+  await advanceUntilArrived(page, 'terns_keel')
 
   // Beat 4: story/redwall_trust auto-opens once, unprompted, on arrival.
   await expect(page.locator('text=Harrow').first()).toBeVisible()
@@ -63,11 +63,11 @@ test('destinations, Harrow trust, pledge confirm, crew order, and the ledger pro
   // Beat 5: the crew panel is gated on the first pledge — it did not exist
   // before this.
   await expect(page.locator('text=Crews')).toBeVisible()
-  await expect(page.locator('text=/Recommended: Red Wall Pan/')).toBeVisible()
+  await expect(page.locator('text=/Recommended: Terns Keel Pan/')).toBeVisible()
 
   const verdictBefore = await page.locator('text=/short by|to spare/').first().textContent()
 
-  await clickButton(page, 'Red Wall Pan', false) // the recommended field
+  await clickButton(page, 'Terns Keel Pan', false) // the recommended field
   await expect(page.locator('text=/no yield today/')).toBeVisible()
   await clickButton(page, 'Issue order')
 

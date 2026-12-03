@@ -8,7 +8,7 @@ import type { SpiceField } from './types'
 function field(over: Partial<SpiceField> = {}): SpiceField {
   return {
     id: 'field_x',
-    regionId: 'red_wall_sietch',
+    regionId: 'terns_keel',
     position: { x: 0, y: 0 },
     discovered: true,
     density: 55,

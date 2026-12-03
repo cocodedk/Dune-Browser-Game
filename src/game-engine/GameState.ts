@@ -48,7 +48,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     speed: 1,
     villages: INITIAL_VILLAGES.map(v => ({ ...v })),
     player: {
-      location: 'arrakeen',
+      location: 'port_lumen',
       state: 'idle',
       travelTarget: null,
       arrivalTime: 0,

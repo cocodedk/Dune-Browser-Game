@@ -17,7 +17,7 @@ import { livePrompt, promptKey } from './centreGuidance'
 import type { WorldState } from '../types'
 import type { TroopGroup } from '../game-engine/troops/types'
 
-const RED_WALL = 'red_wall_sietch'
+const RED_WALL = 'terns_keel'
 
 /** A world with the player standing at Red Wall Sietch, its loyalty set. */
 function atRedWall(loyalty: number): WorldState {
@@ -30,7 +30,7 @@ function atRedWall(loyalty: number): WorldState {
 
 function idleCrew(overrides: Partial<TroopGroup> = {}): TroopGroup {
   return {
-    id: 'group_red_wall_sietch',
+    id: 'group_terns_keel',
     homeSietchId: RED_WALL,
     locationId: RED_WALL,
     size: 24,
@@ -102,14 +102,14 @@ describe('livePrompt — the pledge card', () => {
 
   it('is never offered remotely — presence is step 1 of the chain', () => {
     const state = atRedWall(60)
-    state.player.location = 'arrakeen'
+    state.player.location = 'port_lumen'
     setWorld(state)
     expect(livePrompt(state)).toBeNull()
   })
 
   it('is not offered at a place with no wreck clan', () => {
     const state = createInitialState()
-    state.player.location = 'carthag'
+    state.player.location = 'cinderhold'
     setWorld(state)
     expect(livePrompt(state)).toBeNull()
   })
@@ -120,9 +120,9 @@ describe('livePrompt — the first-harvest card', () => {
     const state = withIdleCrew()
     expect(livePrompt(state)).toEqual({
       kind: 'first-harvest',
-      groupId: 'group_red_wall_sietch',
-      fieldId: 'field_red_wall_pan',
-      fieldName: 'Red Wall Pan',
+      groupId: 'group_terns_keel',
+      fieldId: 'field_terns_keel_pan',
+      fieldName: 'Terns Keel Pan',
     })
   })
 
@@ -134,7 +134,7 @@ describe('livePrompt — the first-harvest card', () => {
   })
 
   it('ignores a crew that already has work', () => {
-    const state = withIdleCrew(idleCrew({ task: 'harvest', taskTargetId: 'field_red_wall_pan' }))
+    const state = withIdleCrew(idleCrew({ task: 'harvest', taskTargetId: 'field_terns_keel_pan' }))
     expect(livePrompt(state)).toBeNull()
   })
 
@@ -163,7 +163,7 @@ describe('livePrompt — precedence', () => {
     // Standing at an unpledged Red Wall with an idle crew already raised
     // elsewhere: the registry's order decides, and pledge comes first.
     const state = atRedWall(60)
-    state.troopGroups = [idleCrew({ id: 'group_sietch_tabr', locationId: 'sietch_tabr' })]
+    state.troopGroups = [idleCrew({ id: 'group_saint_ebba', locationId: 'saint_ebba' })]
     setWorld(state)
     expect(livePrompt(state)?.kind).toBe('pledge')
   })
@@ -172,14 +172,14 @@ describe('livePrompt — precedence', () => {
 describe('promptKey', () => {
   it('scopes a pledge dismissal to its own wreck', () => {
     expect(promptKey({ kind: 'pledge', villageId: RED_WALL, name: "The Tern's Keel" }))
-      .toBe('prompt.pledge.red_wall_sietch')
-    expect(promptKey({ kind: 'pledge', villageId: 'sietch_tabr', name: 'Saint Ebba' }))
-      .toBe('prompt.pledge.sietch_tabr')
+      .toBe('prompt.pledge.terns_keel')
+    expect(promptKey({ kind: 'pledge', villageId: 'saint_ebba', name: 'Saint Ebba' }))
+      .toBe('prompt.pledge.saint_ebba')
   })
 
   it('gives the one-time harvest card a single key', () => {
     expect(promptKey({
-      kind: 'first-harvest', groupId: 'g', fieldId: 'field_red_wall_pan', fieldName: 'Red Wall Pan',
+      kind: 'first-harvest', groupId: 'g', fieldId: 'field_terns_keel_pan', fieldName: 'Terns Keel Pan',
     })).toBe('prompt.first-harvest')
   })
 })

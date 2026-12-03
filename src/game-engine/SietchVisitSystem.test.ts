@@ -21,12 +21,12 @@ describe('visitPlayerSietch', () => {
 
   it('resets the per-visit gift budget and tracks the visit day, granting no automatic loyalty', () => {
     world.sietches = world.sietches.map(s =>
-      s.villageId === 'sietch_tabr' ? { ...s, loyalty: 45, giftedThisVisit: 24, lastVisitedDay: 0 } : s,
+      s.villageId === 'saint_ebba' ? { ...s, loyalty: 45, giftedThisVisit: 24, lastVisitedDay: 0 } : s,
     )
 
-    visitPlayerSietch('sietch_tabr')
+    visitPlayerSietch('saint_ebba')
 
-    const sietch = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.loyalty).toBe(45) // unchanged — arrival alone grants nothing
     expect(sietch?.giftedThisVisit).toBe(0)
     expect(sietch?.lastVisitedDay).toBe(5)
@@ -40,7 +40,7 @@ describe('visitPlayerSietch', () => {
 describe('giftPlayerSietch', () => {
   beforeEach(() => {
     const state = createInitialState()
-    state.player.location = 'sietch_tabr'
+    state.player.location = 'saint_ebba'
     state.player.spice = 100
     setWorld(state)
   })
@@ -48,20 +48,20 @@ describe('giftPlayerSietch', () => {
   it('spends spice for loyalty and reports the gifted code', () => {
     const spiceBefore = world.player.spice
 
-    const outcome = giftPlayerSietch('sietch_tabr')
+    const outcome = giftPlayerSietch('saint_ebba')
 
     expect(outcome).toEqual({ ok: true, code: 'gifted' })
     expect(world.player.spice).toBe(spiceBefore - GIFT_SPICE_COST)
-    const sietch = world.sietches.find(s => s.villageId === 'sietch_tabr')
+    const sietch = world.sietches.find(s => s.villageId === 'saint_ebba')
     expect(sietch?.loyalty).toBeGreaterThan(45)
     expect(sietch?.giftedThisVisit).toBeGreaterThan(0)
   })
 
   it('refuses not-present without spending spice', () => {
-    world.player.location = 'hagg'
+    world.player.location = 'morrow'
     const spiceBefore = world.player.spice
 
-    const outcome = giftPlayerSietch('sietch_tabr')
+    const outcome = giftPlayerSietch('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'not-present' })
     expect(world.player.spice).toBe(spiceBefore)
@@ -70,17 +70,17 @@ describe('giftPlayerSietch', () => {
   it('refuses insufficient-spice', () => {
     world.player.spice = GIFT_SPICE_COST - 1
 
-    const outcome = giftPlayerSietch('sietch_tabr')
+    const outcome = giftPlayerSietch('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'insufficient-spice' })
   })
 
   it('refuses gift-cap-reached once the per-visit cap is exhausted', () => {
     world.sietches = world.sietches.map(s =>
-      s.villageId === 'sietch_tabr' ? { ...s, giftedThisVisit: GIFT_PER_VISIT_CAP } : s,
+      s.villageId === 'saint_ebba' ? { ...s, giftedThisVisit: GIFT_PER_VISIT_CAP } : s,
     )
 
-    const outcome = giftPlayerSietch('sietch_tabr')
+    const outcome = giftPlayerSietch('saint_ebba')
 
     expect(outcome).toEqual({ ok: false, reason: 'gift-cap-reached' })
   })

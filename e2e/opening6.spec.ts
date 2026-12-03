@@ -17,7 +17,7 @@ test('reserve line settles Q1 with one crew, and the opening autosave survives a
 
   // Reserve line: exactly one crew — Tabr was never visited.
   await expect(page.locator("text=The Tern's Keel").first()).toBeVisible()
-  await expect(page.locator('text=sietch_tabr')).toHaveCount(0)
+  await expect(page.locator('text=saint_ebba')).toHaveCount(0)
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), 12 * 60 + 1)
   await expect(page.getByRole('button', { name: 'Settle' })).toBeVisible()

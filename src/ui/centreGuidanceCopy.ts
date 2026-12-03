@@ -15,7 +15,7 @@
 //    textContent with an `nth` index, so a duplicate label silently clicks
 //    the wrong control. `Pledge {name}` and `Send them to work` are chosen
 //    to match no existing locator; the field name deliberately stays in the
-//    BODY text, since a "Red Wall Pan" button here would break
+//    BODY text, since a "Terns Keel Pan" button here would break
 //    reachFirstCrew and the four specs that run through it.
 // 2. No line may repeat a phrase an e2e `text=` locator resolves strictly —
 //    `one crew`, `no yield today`, `Recommended:`, `Crews`, `Loyalty`,
