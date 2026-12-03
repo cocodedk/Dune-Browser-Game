@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createInitialState } from '../../game-engine/GameState'
 import type { DialogueNode } from '../../types'
-import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces } from './tools'
+import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPlaces, listStorms } from './tools'
 import { registerWebMcpTools } from './registerTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
@@ -36,6 +36,15 @@ describe('WebMCP tool answers', () => {
     expect(listPeople(world)).toEqual({ location: { id: here.id, name: here.name }, people })
     world.player.state = 'traveling'
     expect(listPeople(world)).toEqual({ location: null, people: [] })
+  })
+
+  it('map_storms lists each storm with id, position and heading, and nothing on a calm map', () => {
+    const world = createInitialState()
+    expect(listStorms(world)).toEqual({ storms: [] })
+    world.storms = [{ id: 'storm_9', x: 133, y: 217, heading: -0.2 }]
+    const answer = listStorms(world)
+    expect(answer).toEqual({ storms: [{ id: 'storm_9', x: 133, y: 217, heading: -0.2 }] })
+    expect(answer.storms[0]).not.toBe(world.storms[0])
   })
 
   it('map_places lists discovered places only and counts the rest', () => {
@@ -99,7 +108,7 @@ describe('registerWebMcpTools', () => {
     await Promise.resolve()
     const actions: string[] = [...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES)]
     expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length + actions.length)
-    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options, TOOL_NAMES.people, ...actions])
+    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options, TOOL_NAMES.people, TOOL_NAMES.storms, ...actions])
     for (const [tool] of registerTool.mock.calls) {
       if (actions.includes(tool.name)) continue // executing them would change the world
       expect(tool.annotations.readOnlyHint).toBe(true)

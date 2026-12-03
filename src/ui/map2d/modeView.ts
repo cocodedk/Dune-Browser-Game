@@ -41,7 +41,7 @@ function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, 
 const VIEWS: Record<ViewId, ModeView> = {
   map: {
     draw(canvas, world) {
-      drawMap(canvas, world.villages, world.time)
+      drawMap(canvas, world.villages, world.storms, world.time)
       drawPlayerMarker(canvas, world)
     },
     pick(canvas, world, x, y) {

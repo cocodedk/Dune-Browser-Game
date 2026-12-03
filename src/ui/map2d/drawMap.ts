@@ -1,6 +1,7 @@
 // src/ui/map2d/drawMap.ts
-// Draws the 2D map: a salt-flat backdrop, a time-of-day tint, one marker per
-// place coloured by owner, and the names of discovered places.
+// Draws the 2D map: a salt-flat backdrop, a time-of-day tint, Grey storms as
+// ASCII patches, one marker per place coloured by owner, and the names of
+// discovered places.
 // The backdrop is drawn once, at a fixed size, to an offscreen canvas and
 // scaled onto the map each frame, so a window resize never redraws it.
 
@@ -13,6 +14,9 @@ import { LABEL_FILL, LABEL_HALO, MARKER_RADIUS_PX, SALT_WHITE } from './mapStyle
 import { drawSprite } from '../sprites/drawSprite'
 import { SPRITE_FOR_KIND } from '../sprites/spriteIds'
 import type { Village } from '../../types'
+import type { Storm } from '../../game-engine/grey/storms'
+import { seededRandom } from './seededRandom'
+import { STORM_BLANK, STORM_FONT_FAMILY, stormCellPx, stormCells, stormPatches, stormSeed, type StormPatch } from './asciiStorm'
 
 // World bible palette: bleached salt white (mapStyle.ts), rust, deep teal dusk, amber.
 const RUST = '#9c4a2c'
@@ -35,10 +39,6 @@ const GRAIN_SEED = 1013
 /** How strongly the hour's light colour shades the map (0 none, 1 full). */
 const TINT_ALPHA = 0.35
 const CHANNEL_MAX = 255
-// Numerical Recipes LCG constants, modulus 2^32.
-const LCG_MULTIPLIER = 1664525
-const LCG_INCREMENT = 1013904223
-const LCG_MODULUS = 4294967296
 /** Half the grain specks are teal, half rust. */
 const TEAL_GRAIN_SHARE = 0.5
 
@@ -50,15 +50,17 @@ const LABEL_FONT = '600 13px system-ui, sans-serif'
 const LABEL_GAP_PX = 4
 const LABEL_OUTLINE_PX = 4
 
-let backdrop: HTMLCanvasElement | null = null
+/** Grey storm characters: the world bible's grey salt, mostly opaque. */
+const STORM_INK = '#5b6366'
+const STORM_ALPHA = 0.85
 
-/** A small deterministic random source (linear congruential), 0..1. */
-function seededRandom(seed: number): () => number {
-  let state = seed
-  return () => {
-    state = (state * LCG_MULTIPLIER + LCG_INCREMENT) % LCG_MODULUS
-    return state / LCG_MODULUS
-  }
+let backdrop: HTMLCanvasElement | null = null
+/** The storm patches the last frame drew, for the debug handle's inspect. */
+let drawnStorms: readonly StormPatch[] = []
+
+/** The storm patches the last drawMap call drew, in canvas pixels. */
+export function lastDrawnStorms(): readonly StormPatch[] {
+  return drawnStorms
 }
 
 function waveY(band: number, x: number, width: number, height: number): number {
@@ -146,13 +148,37 @@ function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: n
   ctx.fillText(label, x, y)
 }
 
-/** Draw the whole 2D map for engine time `time` (game-seconds). */
-export function drawMap(canvas: HTMLCanvasElement, villages: Village[], time: number): void {
+/** Each storm as a patch of seeded ASCII characters centred on its position, shaded by the tint after. */
+function drawStorms(ctx: CanvasRenderingContext2D, storms: readonly Storm[], width: number, height: number, time: number): void {
+  const cellPx = stormCellPx(width)
+  ctx.font = `bold ${cellPx}px ${STORM_FONT_FAMILY}`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = STORM_INK
+  ctx.globalAlpha = STORM_ALPHA
+  drawnStorms = stormPatches(storms, width, height)
+  for (const patch of drawnStorms) {
+    const rows = stormCells(stormSeed(patch.id, time))
+    const half = rows.length / 2
+    rows.forEach((row, r) => [...row].forEach((glyph, c) => {
+      if (glyph === STORM_BLANK) return
+      ctx.fillText(glyph, patch.x + (c + 0.5 - half) * cellPx, patch.y + (r + 0.5 - half) * cellPx)
+    }))
+  }
+  ctx.globalAlpha = 1
+}
+
+/**
+ * Draw the whole 2D map for engine time `time` (game-seconds). Storms go
+ * under the markers and labels, so place names stay readable.
+ */
+export function drawMap(canvas: HTMLCanvasElement, villages: Village[], storms: readonly Storm[], time: number): void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const { width, height } = canvas
   if (width === 0 || height === 0) return
   ctx.drawImage(getBackdrop(), 0, 0, width, height)
+  drawStorms(ctx, storms, width, height, time)
   drawTint(ctx, width, height, time)
   for (const village of villages) {
     const p = positionToCanvas(village.position, width, height)

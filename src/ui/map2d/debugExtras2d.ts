@@ -1,7 +1,8 @@
 // src/ui/map2d/debugExtras2d.ts
 // The 2D map's debug extras for __DUNE__: renderInfo counts the sprites drawn
-// and inspect lists each drawn marker as { id, x, y } in canvas pixels. Both read the
-// same canvas size and villages drawMap draws from, so they match the frame.
+// and inspect lists each drawn marker, then each storm patch, as { id, x, y } in
+// canvas pixels. Both read the same canvas size, villages and storms drawMap
+// draws from; storm patches are the ones the last frame actually drew.
 
 import { positionToCanvas } from './positionToCanvas'
 import type { DebugHandle, DrawnItem } from '../../runtime/debug/DebugHandle'
@@ -27,9 +28,10 @@ export function wireDebugExtras2d(
   debug: DebugHandle | null,
   getCanvas: () => CanvasSize | null,
   getVillages: () => Village[],
+  getStormPatches: () => readonly DrawnItem[],
 ): void {
   if (!debug) return
-  debug.inspect = () => drawnItems(getVillages(), getCanvas())
+  debug.inspect = () => [...drawnItems(getVillages(), getCanvas()), ...getStormPatches()]
   Object.defineProperty(debug, 'renderInfo', {
     get: () => ({ sprites: drawnItems(getVillages(), getCanvas()).length }),
     enumerable: true,

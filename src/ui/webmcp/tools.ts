@@ -20,6 +20,7 @@ export const TOOL_NAMES = {
   hotspots: 'location_hotspots',
   options: 'conversation_options',
   people: 'people_here',
+  storms: 'map_storms',
 } as const
 
 /** The mode each per-mode tool answers in; outside it the tool says it is not available. */
@@ -54,6 +55,10 @@ export interface PeopleAnswer {
 export interface PlacesAnswer {
   places: { id: string; name: string; kind: string; here: boolean }[]
   undiscovered: number
+}
+
+export interface StormsAnswer {
+  storms: { id: string; x: number; y: number; heading: number }[]
 }
 
 export interface HotspotsAnswer {
@@ -126,6 +131,11 @@ export function listPlaces(world: WorldState): PlacesAnswer {
     places: known.map(v => ({ id: v.id, name: v.name, kind: v.kind, here: v.id === world.player.location })),
     undiscovered: world.villages.length - known.length,
   }
+}
+
+/** Every Grey storm on the map: id, map position and heading, as the map draws them. */
+export function listStorms(world: WorldState): StormsAnswer {
+  return { storms: world.storms.map(s => ({ id: s.id, x: s.x, y: s.y, heading: s.heading })) }
 }
 
 /** The spots offered where the player stands, the same list the 3D location scene shows. */

@@ -18,6 +18,7 @@ import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId } from '../../types'
 import { INITIAL_MODE_2D, stepMode } from './modeState'
 import { wireDebugExtras2d } from './debugExtras2d'
+import { lastDrawnStorms } from './drawMap'
 import { startAmbientAudio } from './ambientAudio'
 import { attachInput2D } from './input2d'
 import { mapHidden, paint } from './modeView'
@@ -30,9 +31,10 @@ export function useGameLifecycle(
   useEffect(() => {
     const unwire = wireCommands()
     const debug = attachDebugHandle(dispatchPick)
-    // No map markers are drawn while a location or conversation scene shows.
+    // No map markers or storms are drawn while a location or conversation scene shows.
+    const onMap = (): boolean => !mapHidden(world, modeRef.current)
     wireDebugExtras2d(debug, () => canvasRef.current,
-      () => (mapHidden(world, modeRef.current) ? [] : world.villages))
+      () => (onMap() ? world.villages : []), () => (onMap() ? lastDrawnStorms() : []))
     wireDebugSources(debug)
     initLoop()
     const audio = startAmbientAudio()
