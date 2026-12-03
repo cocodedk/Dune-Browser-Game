@@ -8,6 +8,7 @@ import { INITIAL_CHARACTERS } from '../data/characters'
 import { INITIAL_DIALOGUE_STATES } from '../data/dialogueStates'
 import { STORY_TREE_ID } from '../data/dialogue'
 import { rootNodeForCharacter } from '../game-engine/dialogue/select'
+import { dialogueFlags } from '../game-engine/dialogue/dialogueFlags'
 import { residentsAt } from '../game-engine/dialogue/residents'
 import type { Character } from '../game-engine/dialogue/types'
 import type { FlagStore } from '../game-engine/dialogue/conditions'
@@ -137,7 +138,7 @@ export function decideVisit(world: WorldState, locationId: VillageId): VisitActi
   }
 
   const [resident] = residentsAt(INITIAL_CHARACTERS, locationId)
-  return dialogueForResident(resident, village, world.flags)
+  return dialogueForResident(resident, village, dialogueFlags(world))
 }
 
 /**
@@ -164,5 +165,5 @@ export function decideSpeakTo(world: WorldState, characterId: string): VisitActi
   const village = world.villages.find(v => v.id === world.player.location)
   if (!village) return { kind: 'none', reason: 'unknown-place' }
 
-  return dialogueForResident(character, village, world.flags)
+  return dialogueForResident(character, village, dialogueFlags(world))
 }

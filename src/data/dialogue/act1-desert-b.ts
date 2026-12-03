@@ -30,6 +30,16 @@ export const DESERT_NODES_B: DialogueNode[] = [
     ],
   },
   {
+    // Before the player has any crew: no talk of fields they are not working.
+    id: 'pell_opening_root',
+    speaker: 'Joss',
+    text:
+      'You have no crew yet, so there is nothing to dig with. When a clan ' +
+      'pledges to you, its people become your first crew. Come back then, and ' +
+      'I will teach them to find glass where no one has looked.',
+    choices: [{ id: 'pell_op1', text: 'I will come back.', nextId: null }],
+  },
+  {
     id: 'pell_teach',
     speaker: 'Joss',
     text:
