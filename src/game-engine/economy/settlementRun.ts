@@ -46,7 +46,7 @@ export function applySettlement(paid: number): PaymentOutcome {
   } else {
     pushEvent(
       'tribute_refused',
-      `The Emperor is not paid. Patience ${outcome.quota.patience} of 3 remains.`,
+      `The Company is not paid. Patience ${outcome.quota.patience} of 3 remains.`,
     )
   }
 

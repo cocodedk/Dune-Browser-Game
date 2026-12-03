@@ -11,7 +11,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'aurel',
     name: 'Lord Aurel Orrin',
-    role: 'Your father, and the Emperor’s reluctant tenant',
+    role: 'Your father, and the Company’s reluctant tenant',
     locationId: 'port_lumen',
     recruited: true,
   },
@@ -25,7 +25,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'venn',
     name: 'Auditor Sable Venn',
-    role: 'The Emperor’s envoy, and his patience made flesh',
+    role: 'The Company’s envoy, and its patience made flesh',
     locationId: 'port_lumen',
     recruited: false,
   },
@@ -90,14 +90,14 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'hesper',
     name: 'Lady Hesper Malvane',
-    role: 'Holds Arrakis the way a hand holds a bird',
+    role: 'Holds the salt the way a hand holds a bird',
     locationId: 'cinderhold',
     recruited: false,
   },
   {
     id: 'varga',
     name: 'Pell Varga',
-    role: 'Smuggler, and the only honest price on Arrakis',
+    role: 'Smuggler, and the only honest price on the salt',
     locationId: 'ninefathom',
     recruited: false,
   },
@@ -155,7 +155,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'sorrel',
     name: 'Kit Sorrel',
-    role: 'Swordmaster, and the first of you the Fremen trusted',
+    role: 'Swordmaster, and the first of you the clans trusted',
     locationId: 'sixth_bell',
     recruited: true,
   },

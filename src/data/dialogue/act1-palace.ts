@@ -13,8 +13,8 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'duke_briefing_root',
     speaker: 'Lord Aurel Orrin',
     text:
-      'Spice is the only reason anyone tolerates this planet, and the Emperor ' +
-      'has decided we are the ones who will dig it. The Fremen have been doing ' +
+      'Spice is the only reason anyone tolerates this planet, and the Company ' +
+      'has decided we are the ones who will dig it. The clans have been doing ' +
       'it for generations without our help. Go and ask them for theirs.',
     choices: [
       { id: 'duke_b1', text: 'They have no reason to give it.', nextId: 'duke_briefing_reason' },
@@ -59,11 +59,11 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'duke_after_revelation_root',
     speaker: 'Lord Aurel Orrin',
     text:
-      'We were not given Arrakis. We were placed on it, the way a man places a ' +
+      'We were not given this concession. We were placed on it, the way a man places a ' +
       'coin on a table before turning over his cards. Whatever we build here, ' +
       'build it so it does not need us.',
     choices: [
-      { id: 'duke_r1', text: 'The Fremen already do not need us.', nextId: null,
+      { id: 'duke_r1', text: 'The clans already do not need us.', nextId: null,
         effect: { influenceDelta: 4 } },
       { id: 'duke_r2', text: 'Then we make ourselves expensive to discard.', nextId: null,
         effect: { influenceDelta: 3 } },
@@ -115,11 +115,11 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'corvin_formal_root',
     speaker: 'Auditor Sable Venn',
     text:
-      'His Imperial Majesty conveys his confidence in your administration. ' +
+      'The Company conveys its confidence in your administration. ' +
       'I am instructed to observe, record, and convey. I have conveyed.',
     choices: [
       { id: 'corvin_f1', text: 'And to observe what, exactly?', nextId: 'corvin_observe' },
-      { id: 'corvin_f2', text: 'Thank the Emperor for me.', nextId: null },
+      { id: 'corvin_f2', text: 'Thank the Company for me.', nextId: null },
     ],
   },
   {
@@ -152,7 +152,7 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'corvin_final_warning_root',
     speaker: 'Auditor Sable Venn',
     text:
-      'I am instructed to inform you that His Majesty\'s patience is a finite ' +
+      'I am instructed to inform you that the Company\'s patience is a finite ' +
       'instrument and you are near the end of it. I am also instructed to ' +
       'watch your face while I say it. I have done both.',
     choices: [
@@ -164,7 +164,7 @@ export const PALACE_NODES: DialogueNode[] = [
     id: 'corvin_end',
     speaker: 'Auditor Sable Venn',
     text:
-      'Sardaukar arrive to audit the accounts. They are thorough, and they are ' +
+      'Company marines arrive to audit the accounts. They are thorough, and they are ' +
       'not accountants.',
     choices: [{ id: 'corvin_e1', text: 'Then the accounts will balance.', nextId: null }],
   },

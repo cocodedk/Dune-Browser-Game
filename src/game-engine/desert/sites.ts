@@ -55,7 +55,7 @@ const MESSAGES: Record<SiteKind, string> = {
   wreck: 'A harvester, half-swallowed. The crew did not get out.',
   outcrop: 'Bare rock in an ocean of sand. A crew can sleep here.',
   wormsign: 'Drum sand, and a track a hundred metres wide. Turn back.',
-  cache: 'A sealed cache. Fremen water, and someone will miss it.',
+  cache: 'A sealed cache. Clan water, and someone will miss it.',
 }
 
 export function siteYield(kind: SiteKind): SiteYield {

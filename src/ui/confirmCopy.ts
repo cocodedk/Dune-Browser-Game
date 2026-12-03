@@ -39,7 +39,7 @@ export function pledgeConfirmCopy(villageName: string): ConfirmCopy {
   }
 }
 
-/** CrewCard's own order label, e.g. `cut glass at Terns Keel Pan`. */
+/** CrewCard's own order label, e.g. `cut glass at Tern's Keel Pan`. */
 export function harvestOrderLabel(fieldName: string): string {
   return `cut glass at ${fieldName}`
 }

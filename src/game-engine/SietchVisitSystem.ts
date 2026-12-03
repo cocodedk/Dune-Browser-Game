@@ -64,7 +64,7 @@ export function giftPlayerSietch(villageId: VillageId): CommandOutcome<'gifted',
   const village = world.villages.find(v => v.id === villageId)
   pushEvent(
     'sietch_pledged',
-    `The Fremen at ${village?.name ?? villageId} accept your gift. (+${result.loyaltyGained} loyalty)`,
+    `The clan at ${village?.name ?? villageId} accepts your gift. (+${result.loyaltyGained} loyalty)`,
   )
   return ok('gifted')
 }

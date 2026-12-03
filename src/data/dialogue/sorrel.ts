@@ -18,7 +18,7 @@ export const SORREL_NODES: DialogueNode[] = [
       'this planet was told to us by people who never left Port Lumen.',
     choices: [
       { id: 'dun_a1', text: 'What did they get wrong?', nextId: 'duncan_wrong' },
-      { id: 'dun_a2', text: 'Can the Fremen be brought to us?',
+      { id: 'dun_a2', text: 'Can the clans be brought to us?',
         nextId: 'duncan_fremen' },
       { id: 'dun_a3', text: 'Come back with me.', nextId: 'duncan_stay' },
     ],
@@ -27,10 +27,10 @@ export const SORREL_NODES: DialogueNode[] = [
     id: 'duncan_wrong',
     speaker: 'Kit Sorrel',
     text:
-      'The numbers. The Imperium counts maybe a few hundred thousand Fremen ' +
+      'The numbers. The Imperium counts maybe a few hundred thousand clansfolk ' +
       'because that is how many it can see. I have walked through sietches that ' +
       'are not on any map holding more than Port Lumen does. If you can hold them ' +
-      'you do not need the Emperor. That is not a strategy yet. It is an ' +
+      'you do not need the Company. That is not a strategy yet. It is an ' +
       'arithmetic problem nobody has done.',
     choices: [
       { id: 'dun_w1', text: 'Then I will do it.', nextId: null,
@@ -65,7 +65,7 @@ export const SORREL_NODES: DialogueNode[] = [
     text:
       'I am more use here than standing behind your chair. Send for me when ' +
       'there is something worth a sword, and I will come at a run. Until then ' +
-      'let me keep being the one Atreides they will talk to.',
+      'let me keep being the one Orrin they will talk to.',
     choices: [{ id: 'dun_st1', text: 'Stay, then.', nextId: null }],
   },
 ]

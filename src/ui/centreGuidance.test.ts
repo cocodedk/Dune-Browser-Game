@@ -122,7 +122,7 @@ describe('livePrompt — the first-harvest card', () => {
       kind: 'first-harvest',
       groupId: 'group_terns_keel',
       fieldId: 'field_terns_keel_pan',
-      fieldName: 'Terns Keel Pan',
+      fieldName: "Tern's Keel Pan",
     })
   })
 
@@ -179,7 +179,7 @@ describe('promptKey', () => {
 
   it('gives the one-time harvest card a single key', () => {
     expect(promptKey({
-      kind: 'first-harvest', groupId: 'g', fieldId: 'field_terns_keel_pan', fieldName: 'Terns Keel Pan',
+      kind: 'first-harvest', groupId: 'g', fieldId: 'field_terns_keel_pan', fieldName: "Tern's Keel Pan",
     })).toBe('prompt.first-harvest')
   })
 })

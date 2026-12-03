@@ -71,10 +71,10 @@ export const ACT3_NODES: DialogueNode[] = [
     text:
       'A proposal, and I will be brief because the shape of it insults us both. ' +
       'I stop raiding. You keep your sietches. In exchange I take a share of ' +
-      'your tonnage, and the Emperor hears from me that you are cooperative.',
+      'your tonnage, and the Company hears from me that you are cooperative.',
     choices: [
-      { id: 'baron_t1', text: 'What does his word buy me?', nextId: 'baron_word' },
-      { id: 'baron_t2', text: 'The Fremen would never forgive it.',
+      { id: 'baron_t1', text: 'What does its word buy me?', nextId: 'baron_word' },
+      { id: 'baron_t2', text: 'The clans would never forgive it.',
         nextId: 'baron_forgive' },
       { id: 'baron_t3', text: 'No.', nextId: 'baron_refused',
         effect: { influenceDelta: 4 } },
@@ -84,7 +84,7 @@ export const ACT3_NODES: DialogueNode[] = [
     id: 'baron_word',
     speaker: 'Lady Hesper Malvane',
     text:
-      'Time. Which is the only thing being sold anywhere on this planet. His ' +
+      'Time. Which is the only thing being sold anywhere on this planet. Its ' +
       'patience with you extends; your quota pressure eases. I am offering you ' +
       'exactly what you need and I am not pretending it is a gift.',
     choices: [
@@ -129,7 +129,7 @@ export const ACT3_NODES: DialogueNode[] = [
     speaker: 'Lady Hesper Malvane',
     text:
       'Two of my walls are yours. I notice you did not take the offer and I ' +
-      'notice the Fremen are still with you, which I confess I had not costed ' +
+      'notice the clans are still with you, which I confess I had not costed ' +
       'correctly.',
     choices: [
       { id: 'baron_c1', text: 'You costed them as property.', nextId: 'baron_property',
@@ -159,7 +159,7 @@ export const ACT3_NODES: DialogueNode[] = [
     choices: [
       { id: 'final_1', text: 'Then I will pay what I can and keep my head down.',
         nextId: 'final_submit', effect: { setFlags: { 'act4.choice_submit': true } } },
-      { id: 'final_2', text: 'Tell him the tribute stops.', nextId: 'final_defy',
+      { id: 'final_2', text: 'Tell them the tribute stops.', nextId: 'final_defy',
         effect: { setFlags: { 'act4.choice_defy': true }, influenceDelta: 6 } },
       { id: 'final_3', text: 'What happens to you when you carry that back?',
         nextId: 'final_corvin' },
@@ -169,7 +169,7 @@ export const ACT3_NODES: DialogueNode[] = [
     id: 'final_submit',
     speaker: 'Auditor Sable Venn',
     text:
-      'It buys you time and nothing else. He will send the audit eventually; ' +
+      'It buys you time and nothing else. It will send the audit eventually; ' +
       'you are only choosing when. I will record that you complied.',
     choices: [{ id: 'fs1', text: 'Record it.', nextId: null }],
   },
@@ -177,10 +177,10 @@ export const ACT3_NODES: DialogueNode[] = [
     id: 'final_defy',
     speaker: 'Auditor Sable Venn',
     text:
-      'Then the Sardaukar will be here within a fortnight, and I will not be ' +
+      'Then the Company marines will be here within a fortnight, and I will not be ' +
       'the one they send to explain. I have watched three administrations say ' +
-      'that sentence. You are the first one the Fremen were standing behind.',
-    choices: [{ id: 'fd1', text: 'Go and tell him.', nextId: null }],
+      'that sentence. You are the first one the clans were standing behind.',
+    choices: [{ id: 'fd1', text: 'Go and tell them.', nextId: null }],
   },
   {
     id: 'final_corvin',

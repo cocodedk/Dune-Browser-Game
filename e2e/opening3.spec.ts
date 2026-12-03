@@ -106,7 +106,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
 
   // No victory overlay interrupts play (03 Beat 7 / task reading: nothing
   // like it exists on the opening-completion path).
-  await expect(page.locator('text=Arrakis is yours')).toHaveCount(0)
+  await expect(page.locator('text=The concession is yours')).toHaveCount(0)
   await expect(page.locator('text=Your house falls')).toHaveCount(0)
 
   // Beat 7's debrief: Fenring's state-specific line, then Thufir's summary.

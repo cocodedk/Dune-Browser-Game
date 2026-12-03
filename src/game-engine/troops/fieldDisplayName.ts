@@ -6,13 +6,17 @@
 // assignment event log) alongside otherwise-authored prose. Pure string
 // formatting, not a data addition, so every caller stays a one-line swap.
 
-/** 'field_terns_keel_pan' -> 'Terns Keel Pan'. Drops the leading 'field' token
+/** Id tokens whose place name carries an apostrophe the id cannot hold
+ * ("The Tern's Keel", data/villages.ts). */
+const TOKEN_DISPLAY: Readonly<Record<string, string>> = { terns: "Tern's" }
+
+/** 'field_terns_keel_pan' -> "Tern's Keel Pan". Drops the leading 'field' token
  * and title-cases the rest; any id with no leading 'field_' still formats
  * sensibly (title-cased, underscores to spaces). */
 export function fieldDisplayName(fieldId: string): string {
   return fieldId
     .split('_')
     .filter((token, i) => !(i === 0 && token === 'field'))
-    .map(token => token.length === 0 ? token : token[0].toUpperCase() + token.slice(1))
+    .map(token => TOKEN_DISPLAY[token] ?? (token.length === 0 ? token : token[0].toUpperCase() + token.slice(1)))
     .join(' ')
 }

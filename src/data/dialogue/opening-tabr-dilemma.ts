@@ -28,7 +28,7 @@ export const TABR_DILEMMA_NODES: DialogueNode[] = [
       'Saint Ebba is not the Tern’s Keel. We do not know your name here, and trust is ' +
       'not a thing you win in one conversation. But there is a road open to ' +
       'you if you want it — and it runs through the same stores the ' +
-      'Emperor is already asking you to empty.',
+      'Company is already asking you to empty.',
     choices: [
       { id: 'tabr_dilemma_root_1', text: 'Go on.', nextId: 'tabr_dilemma_ramallo' },
     ],

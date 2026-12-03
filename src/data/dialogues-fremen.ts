@@ -19,7 +19,7 @@ export const fremenSietch: DialogueNode[] = [
       },
       {
         id: 'fremen_demand_water',
-        text: 'I need water and supplies. You Fremen have plenty -- share them.',
+        text: 'I need water and supplies. You clans have plenty -- share them.',
         nextId: 'fremen_reject',
         effect: { loyaltyDelta: -15, reputationAction: { type: 'attack_faction', target: 'clans' } },
       },
@@ -28,11 +28,11 @@ export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_alliance',
     speaker: 'Clan Elder',
-    text: 'You speak of fighting. Every Fremen child learns to fight before they learn to read. But trust is earned in the deep desert, not with words.',
+    text: 'You speak of fighting. Every clan child learns to fight before they learn to read. But trust is earned in the deep desert, not with words.',
     choices: [
       {
         id: 'fremen_pledge_life',
-        text: 'My life for Arrakis. I will prove my worth.',
+        text: 'My life for the salt. I will prove my worth.',
         nextId: 'fremen_bond',
         effect: { loyaltyDelta: 20, influenceDelta: 15, reputationAction: { type: 'honor_agreement', partner: 'clans' } },
       },
@@ -82,7 +82,7 @@ export const fremenSietch: DialogueNode[] = [
       },
       {
         id: 'fremen_leave_hostile',
-        text: 'I do not need Fremen approval.',
+        text: 'I do not need the clans\' approval.',
         nextId: null,
         effect: { loyaltyDelta: -5, influenceDelta: -5, reputationAction: { type: 'break_agreement', partner: 'clans' } },
       },

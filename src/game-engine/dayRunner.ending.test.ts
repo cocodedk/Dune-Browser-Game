@@ -78,6 +78,6 @@ describe('patience-0: the settle command is the ending authority for a payment t
 
     const endingEvents = world.events.filter(e => e.type === 'poc_goal_achieved')
     expect(endingEvents).toHaveLength(1)
-    expect(endingEvents[0].message).toBe('The Emperor recalls you. Arrakis is taken from your house.')
+    expect(endingEvents[0].message).toBe('The Company recalls you. The concession is taken from your house.')
   })
 })

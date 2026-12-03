@@ -24,15 +24,15 @@ export const BRIEFING_NODES: DialogueNode[] = [
     id: 'briefing_root',
     speaker: 'Lord Aurel Orrin',
     text:
-      'Arrakis is not a gift, whatever the Emperor calls it. He has placed us ' +
-      'here to fail where he can watch it happen, and the price of failing ' +
+      'This concession is not a gift, whatever the Company calls it. It has placed us ' +
+      'here to fail where it can watch it happen, and the price of failing ' +
       'starts with the first tribute — spice we have no way to raise ' +
-      'ourselves yet. The Fremen have raised it for generations without our ' +
+      'ourselves yet. The clans have raised it for generations without our ' +
       'help. Learn what the ledger demands of us, then go earn the trust of ' +
       'the Tern’s Keel; without them, we dig nothing at all.',
     choices: [
       { id: 'briefing_understand', text: 'Then I should understand the numbers first.', nextId: 'briefing_ack_practical' },
-      { id: 'briefing_doubt', text: 'The Fremen won’t simply hand it to us.', nextId: 'briefing_ack_skeptical' },
+      { id: 'briefing_doubt', text: 'The clans won’t simply hand it to us.', nextId: 'briefing_ack_skeptical' },
       { id: 'briefing_promise', text: 'I won’t let the house fail on my account.', nextId: 'briefing_ack_personal' },
     ],
   },
@@ -40,7 +40,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
     id: 'briefing_ack_practical',
     speaker: 'Lord Aurel Orrin',
     text:
-      'Good. Thufir has the figures exactly, to the measure — hear him out ' +
+      'Good. Brannock has the figures exactly, to the measure — hear him out ' +
       'before you go anywhere near the desert.',
     choices: [
       { id: 'briefing_ack_practical_1', text: 'I’ll hear him out.', nextId: null,
@@ -62,7 +62,7 @@ export const BRIEFING_NODES: DialogueNode[] = [
   {
     id: 'briefing_ack_personal',
     speaker: 'Lord Aurel Orrin',
-    text: 'Then don’t. Go carefully, and go informed — Thufir first.',
+    text: 'Then don’t. Go carefully, and go informed — Brannock first.',
     choices: [
       { id: 'briefing_ack_personal_1', text: 'I will.', nextId: null,
         effect: { setFlags: { 'briefing.complete': true } } },

@@ -79,7 +79,7 @@ test('at each opening step the coach mark covers no button or input and never po
   await clickButton(page, 'Pledge')
   await expectClearMark(page, 'crew-panel')
 
-  await clickButton(page, 'Terns Keel Pan', false)
+  await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
   await expectClearMark(page, 'quota-ledger')
 

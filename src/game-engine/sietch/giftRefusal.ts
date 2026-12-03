@@ -15,7 +15,7 @@ export function giftRefusalMessage(reason: GiftRefusal): string {
     case 'not-present':
       return 'You must stand among them to offer a gift.'
     case 'no-sietch':
-      return 'There are no Fremen here to gift.'
+      return 'There is no clan here to gift.'
     case 'gift-cap-reached':
       return 'They have accepted all they will take from you this visit.'
     case 'insufficient-spice':

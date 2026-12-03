@@ -94,7 +94,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
 
   await clickButton(page, 'Pledge the clan', false)
   await clickButton(page, 'Pledge')
-  await clickButton(page, 'Terns Keel Pan', false)
+  await clickButton(page, "Tern's Keel Pan", false)
   await clickButton(page, 'Issue order')
 
   // Day 12: the tribute decision opens over the location; Escape leaves it there.

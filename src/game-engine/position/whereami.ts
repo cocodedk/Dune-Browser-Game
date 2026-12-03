@@ -48,7 +48,7 @@ export function describePosition({ world, mode, toLatLon }: ReadoutInput): Posit
 
   // A location id with no village behind it should degrade to something
   // sensible rather than throw in the middle of a render.
-  if (!here) return { headline: 'Somewhere on Arrakis', detail: 'position unknown' }
+  if (!here) return { headline: 'Somewhere on the salt', detail: 'position unknown' }
 
   const target = world.player.travelTarget
     ? world.villages.find(v => v.id === world.player.travelTarget)
