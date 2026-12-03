@@ -27,7 +27,7 @@ export const SORREL_NODES: DialogueNode[] = [
     id: 'duncan_wrong',
     speaker: 'Kit Sorrel',
     text:
-      'The numbers. The Imperium counts maybe a few hundred thousand clansfolk ' +
+      'The numbers. The Company counts maybe a few hundred thousand clansfolk ' +
       'because that is how many it can see. I have walked through sietches that ' +
       'are not on any map holding more than Port Lumen does. If you can hold them ' +
       'you do not need the Company. That is not a strategy yet. It is an ' +
@@ -55,7 +55,7 @@ export const SORREL_NODES: DialogueNode[] = [
     id: 'duncan_slow',
     speaker: 'Kit Sorrel',
     text:
-      'It is the only one. The Harkonnens tried the fast one for eighty years ' +
+      'It is the only one. The Malvanes tried the fast one for eighty years ' +
       'and left with less than they arrived with.',
     choices: [{ id: 'dun_s1', text: 'Noted.', nextId: null }],
   },

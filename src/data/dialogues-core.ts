@@ -8,7 +8,7 @@ export const villageLeader: DialogueNode[] = [
     choices: [
       {
         id: 'offer_help',
-        text: 'I want to help your people. The Harkonnen are your true enemy.',
+        text: 'I want to help your people. The Malvanes are your true enemy.',
         nextId: 'offer_accepted',
         effect: { loyaltyDelta: 15, influenceDelta: 5, reputationAction: { type: 'help_village', factionAffinity: 'clans' } },
       },
@@ -38,7 +38,7 @@ export const villageLeader: DialogueNode[] = [
       },
       {
         id: 'learn_more',
-        text: 'Tell me about the Harkonnen threat.',
+        text: 'Tell me about the Malvane threat.',
         nextId: 'harkonnen_info',
       },
     ],
@@ -46,7 +46,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'demand_rejected',
     speaker: 'Village Elder',
-    text: 'Leave. You are no different from the Harkonnen. The desert will swallow you.',
+    text: 'Leave. You are no different from the Malvanes. The desert will swallow you.',
     choices: [
       {
         id: 'apologize',
@@ -65,7 +65,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'harkonnen_info',
     speaker: 'Village Elder',
-    text: 'The Harkonnen bleed us dry. They take spice and leave hunger. Three villages remain free -- for now. If they fall, the salt is lost.',
+    text: 'The Malvanes bleed us dry. They take spice and leave hunger. Three villages remain free -- for now. If they fall, the salt is lost.',
     choices: [
       {
         id: 'commit',
@@ -83,7 +83,7 @@ export const villageLeader: DialogueNode[] = [
   {
     id: 'sworn',
     speaker: 'Village Elder',
-    text: 'Then we stand together. Shai-Hulud watches. Do not break your word.',
+    text: 'Then we stand together. The Grey watches. Do not break your word.',
     choices: [
       {
         id: 'farewell',
@@ -99,7 +99,7 @@ export const harkonnenStronghold: DialogueNode[] = [
   {
     id: 'hk_start',
     speaker: 'Malvane Overseer',
-    text: 'Halt. This settlement answers to House Harkonnen. State your business -- and choose your words carefully, off-worlder.',
+    text: 'Halt. This settlement answers to House Malvane. State your business -- and choose your words carefully, off-worlder.',
     choices: [
       {
         id: 'hk_trade',
@@ -109,7 +109,7 @@ export const harkonnenStronghold: DialogueNode[] = [
       },
       {
         id: 'hk_challenge',
-        text: 'I answer to no Harkonnen dog. Step aside.',
+        text: 'I answer to no Malvane dog. Step aside.',
         nextId: 'hk_dismissed',
         effect: { loyaltyDelta: -15, reputationAction: { type: 'attack_faction', target: 'malvane' } },
       },
@@ -123,7 +123,7 @@ export const harkonnenStronghold: DialogueNode[] = [
   {
     id: 'hk_suspicious',
     speaker: 'Malvane Overseer',
-    text: 'Curious, are you? Curiosity is expensive out here. The Baron does not appreciate spies in his settlements. Make yourself useful or make yourself scarce.',
+    text: 'Curious, are you? Curiosity is expensive out here. Lady Malvane does not appreciate spies in her settlements. Make yourself useful or make yourself scarce.',
     choices: [
       {
         id: 'hk_offer_info',

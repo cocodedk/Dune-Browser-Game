@@ -29,7 +29,7 @@ export const neutralSettlement: DialogueNode[] = [
   {
     id: 'neutral_help',
     speaker: 'Village Elder',
-    text: 'Help, you say? Many have promised help before. The Harkonnen promised order. The clans promised freedom. We got neither. What makes you different?',
+    text: 'Help, you say? Many have promised help before. House Malvane promised order. The clans promised freedom. We got neither. What makes you different?',
     choices: [
       {
         id: 'neutral_prove_deeds',
@@ -67,7 +67,7 @@ export const neutralSettlement: DialogueNode[] = [
   {
     id: 'neutral_threaten',
     speaker: 'Village Elder',
-    text: 'You sound like every tyrant who has ever marched across our sands. We have endured Harkonnen, Company marines, and sandstorms. We will endure you too -- or you will leave.',
+    text: 'You sound like every tyrant who has ever marched across our sands. We have endured the Malvanes, Company marines, and sandstorms. We will endure you too -- or you will leave.',
     choices: [
       {
         id: 'neutral_rethink',

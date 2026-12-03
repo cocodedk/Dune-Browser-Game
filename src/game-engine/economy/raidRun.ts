@@ -105,7 +105,7 @@ export function runRaidCheck(rng: RngService): void {
       const sietch = world.sietches[sietchIndex]
       world.sietches[sietchIndex] = { ...sietch, pledgedToPlayer: sietch.pledgedToPlayer }
     }
-    pushEvent('attack', `Harkonnen raiders break ${name}. ${outcome.defenderLosses} clansfolk fall.`)
+    pushEvent('attack', `Malvane raiders break ${name}. ${outcome.defenderLosses} clansfolk fall.`)
   } else {
     const repelled = typeof world.flags['raids.repelled'] === 'number'
       ? (world.flags['raids.repelled'] as number) : 0

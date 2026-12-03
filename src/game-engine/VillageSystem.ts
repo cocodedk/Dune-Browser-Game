@@ -21,7 +21,7 @@ export function checkOwnershipTransition(village: Village): void {
     // Village defects from Harkonnen through diplomacy
     village.owner = 'player';
     village.status = 'friendly';
-    pushEvent('alliance_offer', `🤝 ${village.name} defected from the Harkonnen — they stand with you!`);
+    pushEvent('alliance_offer', `🤝 ${village.name} defected from House Malvane — they stand with you!`);
   }
 }
 

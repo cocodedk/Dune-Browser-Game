@@ -13,8 +13,12 @@ import { INITIAL_CHARACTERS } from './characters'
 import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
 import type { DialogueNode } from '../types'
 
-/** The slice's listed nouns; each has a world-bible counterpart. */
-const DUNE_NOUNS = /\b(Thufir|Stilgar|Atreides|Fremen|Sardaukar|Duke|Emperor|Arrakis)\b/
+/** S123's and S130's listed nouns; each is replaced by a world-bible name or a plain word. */
+const DUNE_NOUNS = new RegExp('\\b(' + [
+  'Thufir', 'Stilgar', 'Atreides', 'Fremen', 'Sardaukar', 'Duke', 'Emperor', 'Arrakis',
+  'Harkonnens?', 'Imperial', 'Imperium', 'Empire', 'Kaitain', 'Giedi Prime', 'heighliners?',
+  'Shai-Hulud', 'Usul', 'Baron', 'Guild',
+].join('|') + ')\\b', 'i')
 
 const TREES: DialogueNode[][] = [
   ...Object.values(DIALOGUES), STORY_NODES, BRIEFING_NODES, LEDGER_NODES,

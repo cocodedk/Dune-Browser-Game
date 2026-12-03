@@ -8,7 +8,7 @@ export const fremenSietch: DialogueNode[] = [
     choices: [
       {
         id: 'fremen_seek_alliance',
-        text: 'I seek an alliance. The Harkonnen crush your people -- let me fight beside you.',
+        text: 'I seek an alliance. The Malvanes crush your people -- let me fight beside you.',
         nextId: 'fremen_alliance',
         effect: { loyaltyDelta: 10, influenceDelta: 5, reputationAction: { type: 'help_village', factionAffinity: 'clans' } },
       },
@@ -47,7 +47,7 @@ export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_spice_wisdom',
     speaker: 'Clan Elder',
-    text: 'The spice flows. It gives life, bends time, and poisons those who hoard it without respect. The cycle of Shai-Hulud is sacred. Do you understand?',
+    text: 'The spice flows. It gives life, bends time, and poisons those who hoard it without respect. The cycle of the Grey is sacred. Do you understand?',
     choices: [
       {
         id: 'fremen_respect_cycle',
@@ -91,7 +91,7 @@ export const fremenSietch: DialogueNode[] = [
   {
     id: 'fremen_bond',
     speaker: 'Clan Elder',
-    text: 'Usul. You have a name among us now. The sietch remembers its friends. Walk with care -- the desert knows its enemies too.',
+    text: 'You have a name among us now. The sietch remembers its friends. Walk with care -- the desert knows its enemies too.',
     choices: [
       {
         id: 'fremen_depart_honored',

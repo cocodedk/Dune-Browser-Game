@@ -47,7 +47,7 @@ export const atreidesEmbassy: DialogueNode[] = [
   {
     id: 'atk_caution',
     speaker: 'Orrin Envoy',
-    text: 'Prudence is wise. The Harkonnen ravage the south, the Company watches from above, and the clans wait beneath the sand. We offer partnership -- not subjugation.',
+    text: 'Prudence is wise. The Malvanes ravage the south, the Company watches from above, and the clans wait beneath the sand. We offer partnership -- not subjugation.',
     choices: [
       {
         id: 'atk_join_cautious',

@@ -116,7 +116,7 @@ function endingMessage(ending: EndingId): string {
     case 'loss_abandoned':
       return 'The last sietch turns from you. You rule nothing but sand.'
     case 'win_military':
-      return 'The Harkonnen capital falls. The concession is yours.'
+      return 'The Malvane capital falls. The concession is yours.'
     case 'win_ecology':
       return 'The desert greens and the clans rise. The occupation is over.'
   }
