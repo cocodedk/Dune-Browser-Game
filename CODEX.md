@@ -50,8 +50,9 @@ src/
   Dragonfly sprite bake renders. Game code may import only a shop's public surface
   (`src/model/**`, `contracts.ts`, `spec.ts`) via the `@shop` alias, never a bare path;
   ESLint enforces the fence. The character, landscape and harvester workshops were removed
-  in S32; restore them with
-  `git checkout saltglass-pre-3d-removal -- character-shop landscape-shop vehicle-shop/harvester`.
+  in S32. Reverting the S32 commit brings them back with their scripts, aliases and checks;
+  `git checkout saltglass-pre-3d-removal -- character-shop landscape-shop vehicle-shop/harvester`
+  restores the folders alone.
 
 ## Working Rules
 
