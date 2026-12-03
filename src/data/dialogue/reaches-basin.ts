@@ -43,7 +43,7 @@ export const REACHES_BASIN_NODES: DialogueNode[] = [
     id: 'krail_relief',
     speaker: 'Overseer Dunmore',
     text:
-      'Cinderhold, when Lady Malvane remembers we exist. A ship every ' +
+      'From far off, when Lady Malvane remembers we exist. A ship every ' +
       'seventy days, and every one of them arrives full of men who have never ' +
       'seen sand. That is not a secret. Look up on a clear night and you can ' +
       'see where they come from.',
