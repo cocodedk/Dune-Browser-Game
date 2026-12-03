@@ -60,7 +60,7 @@ test('at each opening step the coach mark covers no button or input and never po
 
   // Port Lumen: the starred Tern's Keel row is out of walking range, so no
   // mark points at it.
-  const keel = page.getByRole('button', { name: /The Tern's Keel/ })
+  const keel = page.getByRole('button', { name: /^The Tern's Keel/ })
   await expect(keel).toContainText('★')
   await expect(keel).toBeDisabled()
   expect((await markReport(page)).shown).toEqual([])
@@ -69,7 +69,7 @@ test('at each opening step the coach mark covers no button or input and never po
   await advanceUntilArrived(page, 'hagg')
   await expectClearMark(page, 'destination-red_wall_sietch')
 
-  await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
+  await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)

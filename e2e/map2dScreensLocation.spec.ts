@@ -75,7 +75,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await chooseReply(page, /The Morrow/)
   await advanceUntilArrived(page, 'hagg')
   await awaitConversationClosed(page)
-  await page.getByRole('button', { name: /The Tern's Keel/ }).dispatchEvent('click')
+  await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'red_wall_sietch')
   await chooseReply(page, /fair exchange/i)
   await chooseReply(page, /Agreed/i)
@@ -105,7 +105,7 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   expect(await page.evaluate(() => window.__DUNE__?.mode)).toBe('location')
 
   // Settle and close the debrief, so every opening step is in the list.
-  await clickButton(page, 'Full (', false)
+  await clickButton(page, 'Pay in full (', false)
   await clickButton(page, 'Settle')
   await chooseReply(page, /Go on/i)
   await chooseReply(page, /Understood/i)
