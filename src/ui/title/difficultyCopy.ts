@@ -16,7 +16,7 @@
 // baseline/captures.md), so it is not opening-reachable.
 // `aiActionChanceMultiplier`, `unrestMultiplier` and
 // `reputationDecayMultiplier` have zero production callers at all today
-// (AISystem.updateAI and territory.ts's accumulateUnrest are both
+// (AISystem was cut in S34; territory.ts's accumulateUnrest is
 // unreachable from the campaign day path — see dayRunner.ts's step list).
 // The one-sentence copy below names only the two live, opening-reachable
 // levers; the details expander shows every configured number, including the
