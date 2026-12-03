@@ -74,3 +74,16 @@ The "Waits for Babak" line above is replaced by:
 - **S22:** the Dragonfly frames are baked (`docs/PRD/saltglass/dragonfly-contact-sheet.png`). Read by the session: an insect-like craft with no rear rotor and distinct headings, body short against the wings. **Look not signed off by Babak.**
 - **S28 holds met:** S22, S120 and S127 landed; the second replay (`06-replay-2-report.md`) found no medium-or-worse 2D defect; tag `saltglass-pre-3d-removal` pushed. S28 started.
 - The replay's story mismatches (Joss talks of crews before any exist; the Auditor speaks away from Port Lumen) go to the P8 story slices; its small screen defects are S129.
+
+## Update (advisor, 2026-12-03, mid-afternoon)
+
+- **Prospecting reveal order — a reach rule (advisor, delegated).** A sietch find reveals hidden clan-owned
+  places first, then any other hidden place in list order, so every place stays findable. (S36 had briefly
+  limited it to clan places; fixed the same day.)
+- **S31: yes** — delete `src/game-render` (the tag `saltglass-pre-3d-removal` keeps it). The Dragonfly
+  bake and the ornithopter workshop must keep working.
+- **S39: yes** — storms bury crews and leave fading fields, and do not block travel. Which crews: those the
+  worm roll could take, with the same outcome, unless the bible says otherwise; the opening crew must survive
+  to the first tithe across many seeds. Storm fields come on top of prospecting finds; the combined rate goes
+  to S111.
+- **S99:** decided earlier (name Saltglass, repo and domain unchanged); marked decided on the board.
