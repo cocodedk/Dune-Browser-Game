@@ -16,6 +16,18 @@ process.env.NO_PROXY = process.env.NO_PROXY
   : LOOPBACK
 process.env.no_proxy = process.env.NO_PROXY
 
+// Saltglass S124: specs that open ?view=2d themselves, and the WebMCP play
+// scripts (also 2D), would only repeat their 2D run in the 3D project.
+const VIEW_2D_ONLY_SPECS = [
+  '**/map2d.spec.ts',
+  '**/map2dAudio.spec.ts',
+  '**/map2dLocation.spec.ts',
+  '**/map2dLoop.spec.ts',
+  '**/map2dTravel.spec.ts',
+  '**/webmcp.spec.ts',
+  '**/play/**',
+]
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 30000,
@@ -66,8 +78,9 @@ export default defineConfig({
     {
       // Saltglass S27: every spec again with ?view=3d, appended by
       // e2e/helpers.ts's enterGameFromTitle and projectUrl, until S28
-      // removes the 3D path.
+      // removes the 3D path. The 2D-only specs run in chromium alone (S124).
       name: VIEW_3D_PROJECT,
+      testIgnore: VIEW_2D_ONLY_SPECS,
       use: { headless: true },
     },
   ],

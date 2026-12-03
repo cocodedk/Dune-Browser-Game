@@ -122,10 +122,15 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
   includes every `vehicle-shop/**/*.test.ts`, `character-shop/**/*.test.ts` and
   `landscape-shop/**/*.test.ts`, not just `src/`
-- `npm test` runs Playwright E2E tests against `vite preview`, every spec twice: the
-  `chromium` project on the default 2D view, and the `view-3d` project, which enters the
-  game with `?view=3d` until S28 removes the 3D path (`e2e/helpers.ts`: `enterGameFromTitle`,
-  `projectUrl`; the title screen is the same in both views). `--project=<name>` runs one
+- `npm test` runs Playwright E2E tests against `vite preview` in two projects: the
+  `chromium` project runs every spec on the default 2D view, and the `view-3d` project
+  runs them again entering the game with `?view=3d` until S28 removes the 3D path
+  (`e2e/helpers.ts`: `enterGameFromTitle`, `projectUrl`; the title screen is the same in
+  both views). Specs that open `?view=2d` themselves and the play scripts (`e2e/play/`) run
+  in `chromium` only (`VIEW_2D_ONLY_SPECS` in `playwright.config.ts`). Expected count
+  (S124): 42 in `chromium`, 35 in `view-3d`, 77 in all, counting runtime skips;
+  `npx playwright test --list --project=<name>` prints one project's total, and a different
+  number means a test was added, removed or ignored. `--project=<name>` runs one project
 - `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
   the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
   This is the screen-tier proof; `npm test` runs them too
