@@ -59,6 +59,8 @@ export function dioramaFor(kind: LocationKind): DioramaDef {
 
 /** The spot that starts a conversation with someone here. */
 export const TALK_SPOT = 'talk'
+/** The spot that opens the place's market. */
+export const TRADE_SPOT = 'trade'
 /** The spot that steps back out to the desert. */
 export const LEAVE_SPOT = 'leave'
 
@@ -81,7 +83,7 @@ export function hotspotsFor(kind: LocationKind, hasSpeaker: boolean): Hotspot[] 
   const spots: Hotspot[] = []
   if (hasSpeaker) spots.push({ id: TALK_SPOT, label: 'Speak', x: 0.5, y: 0.42 })
   if (kind === 'smuggler_den') {
-    spots.push({ id: 'trade', label: 'Trade', x: 0.74, y: 0.36 })
+    spots.push({ id: TRADE_SPOT, label: 'Trade', x: 0.74, y: 0.36 })
   }
   spots.push({ id: LEAVE_SPOT, label: 'Depart', x: 0.5, y: 0.12 })
   return spots

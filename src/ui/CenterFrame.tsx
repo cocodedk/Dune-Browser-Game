@@ -53,6 +53,8 @@ export const CENTER_FRAME_WIDTH_CSS = `min(${CENTER_FRAME_MAX_WIDTH_PX}px, ${NAR
 export const CENTER_LAYER = {
   /** The decision card: an open conversation covers it. */
   prompt: 90,
+  /** The market: an open conversation covers it. */
+  market: 95,
   dialogue: 100,
   /** The tithe decision: one decision at a time. */
   settlement: 150,

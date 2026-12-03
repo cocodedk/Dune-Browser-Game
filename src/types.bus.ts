@@ -48,5 +48,7 @@ export interface BusEvents {
   'player:set_auto_ship': { enabled: boolean; amount?: number };
   // Render -> React only. No engine command may be added here.
   'scene:mode': { mode: SceneModeId };
+  /** The Trade spot was clicked: the market opens in the centre frame. */
+  'scene:open_market': void;
   'assets:progress': { loaded: number; total: number };
 }
