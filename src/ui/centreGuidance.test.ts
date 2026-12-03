@@ -12,7 +12,6 @@
 
 import { describe, it, expect } from 'vitest'
 import { createInitialState, setWorld } from '../game-engine/GameState'
-import { FIRST_HARVEST_FLAG } from '../game-engine/acts/openingObjectives'
 import { livePrompt, promptKey } from './centreGuidance'
 import type { WorldState } from '../types'
 import type { TroopGroup } from '../game-engine/troops/types'
@@ -126,11 +125,9 @@ describe('livePrompt — the first-harvest card', () => {
     })
   })
 
-  it('retires for good once the first harvest order has been given', () => {
+  it('stays silent for a crew whose card was put away', () => {
     const state = withIdleCrew()
-    state.flags[FIRST_HARVEST_FLAG] = true
-    setWorld(state)
-    expect(livePrompt(state)).toBeNull()
+    expect(livePrompt(state, key => key === 'prompt.first-harvest.group_terns_keel')).toBeNull()
   })
 
   it('ignores a crew that already has work', () => {
@@ -177,9 +174,9 @@ describe('promptKey', () => {
       .toBe('prompt.pledge.saint_ebba')
   })
 
-  it('gives the one-time harvest card a single key', () => {
+  it('scopes a harvest card to its own crew', () => {
     expect(promptKey({
       kind: 'first-harvest', groupId: 'g', fieldId: 'field_terns_keel_pan', fieldName: "Tern's Keel Pan",
-    })).toBe('prompt.first-harvest')
+    })).toBe('prompt.first-harvest.g')
   })
 })

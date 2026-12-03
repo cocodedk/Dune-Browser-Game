@@ -8,8 +8,6 @@ import { INITIAL_CHARACTERS } from '../../data/characters'
 import { residentsAt } from '../../game-engine/dialogue/residents'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
 import { livePrompt } from '../centreGuidance'
-import { checkAssignCrew } from '../../game-engine/commands/assignCrewCommand'
-import { HARVEST_TASK } from './openingTools'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
 import { knownRoutes, type Route } from '../map2d/mapRoutes'
@@ -90,8 +88,8 @@ function playerPlace(world: WorldState): PlaceRef | null {
 
 /**
  * The waiting decision; livePrompt is the same answer the centre card shows.
- * A first harvest is offered only when order_crew would accept it (the card
- * also shows a crew the player has walked away from). The pledge check reads
+ * A first harvest is offered only when order_crew would accept it, which
+ * livePrompt already checks (checkAssignCrew). The pledge check reads
  * the live world singleton, as centreGuidance.ts notes, not the argument.
  */
 export function pendingDecision(world: WorldState): Decision | null {
@@ -105,7 +103,6 @@ export function pendingDecision(world: WorldState): Decision | null {
   const prompt = livePrompt(world)
   if (!prompt) return null
   if (prompt.kind === 'pledge') return { kind: 'pledge', placeId: prompt.villageId, name: prompt.name }
-  if (checkAssignCrew(prompt.groupId, HARVEST_TASK, prompt.fieldId)) return null
   return { kind: 'first_harvest', crewId: prompt.groupId, fieldId: prompt.fieldId, fieldName: prompt.fieldName }
 }
 

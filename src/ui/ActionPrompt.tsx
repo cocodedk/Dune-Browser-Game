@@ -73,13 +73,14 @@ export default function ActionPrompt() {
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
 
-  const prompt = livePrompt(world)
+  // isMarkDismissed is the durable answer, read fresh every render (no cache
+  // to invalidate); passing it in lets a put-away crew yield to the next one.
+  const prompt = livePrompt(world, isMarkDismissed)
   if (!prompt) return null
   if (!getGuidanceEnabled()) return null
 
   const key = promptKey(prompt)
-  // deferredKey hides the card on the same tick as the click; isMarkDismissed
-  // is the durable answer, read fresh every render (no cache to invalidate).
+  // deferredKey hides the card on the same tick as the click.
   if (deferredKey === key || isMarkDismissed(key)) return null
 
   const copy = promptCopy(prompt)
