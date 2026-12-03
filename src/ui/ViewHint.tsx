@@ -12,7 +12,7 @@ import { EventBus } from '../EventBus'
 import { useGameStore } from './store'
 import { dialogueIsCloseable } from '../game-engine/DialogueSystem'
 import type { SceneModeId } from '../types'
-import { palette } from './theme'
+import { type, textPlate } from './theme'
 import { hintFor } from './viewHintCopy'
 
 export default function ViewHint() {
@@ -31,24 +31,18 @@ export default function ViewHint() {
 
   const text = hintFor(mode, closeable)
 
-  return <div style={styles.hint}>{text}</div>
+  return <div style={styles.hint} data-testid="view-hint">{text}</div>
 }
 
-/** Tight opaque halo plus a wide soft one — legible over sand or sky. */
-const HALO = [
-  '0 0 2px rgba(8,5,2,0.95)',
-  '0 1px 3px rgba(8,5,2,0.9)',
-  '0 2px 12px rgba(8,5,2,0.75)',
-].join(', ')
+// Saltglass S135: a dark plate, not a text halo, keeps the hint readable on sand.
 
 const styles = {
   hint: {
     position: 'absolute' as const,
     bottom: 12,
     left: 20,
-    color: palette.textDim,
-    fontSize: 11,
-    textShadow: HALO,
+    ...type.readable,
+    ...textPlate,
     pointerEvents: 'none' as const,
   },
 }

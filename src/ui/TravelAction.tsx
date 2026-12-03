@@ -11,7 +11,7 @@
 import { travelCheckTo } from '../game-engine/TravelSystem'
 import { rejectionMessage } from '../game-engine/travel/rules'
 import type { VillageId } from '../types'
-import { palette } from './theme'
+import { palette, type } from './theme'
 
 export interface TravelActionProps {
   id: VillageId
@@ -62,11 +62,5 @@ const styles = {
     // Reads as unavailable rather than broken: still a button, visibly inert.
     opacity: 0.75,
   },
-  reason: {
-    margin: '6px 2px 0',
-    color: palette.textDim,
-    fontSize: 11.5,
-    fontStyle: 'italic' as const,
-    lineHeight: 1.35,
-  },
+  reason: { ...type.readable, margin: '6px 2px 0', lineHeight: 1.35 },
 }

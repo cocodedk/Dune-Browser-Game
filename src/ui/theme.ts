@@ -31,6 +31,9 @@ export const palette = {
   good: '#5a9e52',
 } as const
 
+/** The smallest body text a player is asked to read, in pixels. */
+export const MIN_BODY_TEXT_PX = 13
+
 export const type = {
   // A single display treatment for every panel heading.
   heading: {
@@ -61,9 +64,26 @@ export const type = {
     fontSize: 10,
     fontStyle: 'italic' as const,
   },
+  // Text the player must read to act (S135): upright, full body size, and
+  // textDim, which clears 4.5:1 on every panel (textFaint does not).
+  readable: {
+    color: palette.textDim,
+    fontSize: MIN_BODY_TEXT_PX,
+    fontStyle: 'normal' as const,
+  },
 } as const
 
 export const space = { xs: 3, sm: 6, md: 10, lg: 16 } as const
+
+/**
+ * A dark plate under text that sits straight on the map's light sand, so the
+ * text keeps its contrast whatever is drawn beneath it.
+ */
+export const textPlate = {
+  background: `${palette.panel}e6`,
+  padding: `${space.xs}px ${space.sm}px`,
+  borderRadius: space.xs,
+} as const
 
 /**
  * Width of the floating command column, in pixels.

@@ -34,7 +34,7 @@ export default function DifficultyCard({
       >
         {summary.label}
       </button>
-      <p style={{ ...type.note, marginTop: space.xs }}>{summary.sentence}</p>
+      <p style={{ ...type.readable, marginTop: space.xs }} data-testid="difficulty-sentence">{summary.sentence}</p>
       <details>
         <summary style={{ ...type.label, cursor: 'pointer' }}>Exact settings</summary>
         <div style={{ marginTop: space.xs }}>
