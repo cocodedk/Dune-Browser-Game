@@ -6,8 +6,9 @@
 import { hotspotsFor } from '../../game-render/modes/location/locationDefs'
 import { INITIAL_CHARACTERS } from '../../data/characters'
 import type { DialogueNode, SceneModeId, WorldState } from '../../types'
+import { ACTION_TOOL_NAMES } from './actionTools'
 
-/** Every tool the game page declares, by name. */
+/** Every read tool the game page declares, by name. */
 export const TOOL_NAMES = {
   describe: 'describe',
   places: 'map_places',
@@ -64,7 +65,7 @@ export function describePage(world: WorldState, mode: SceneModeId): DescribeAnsw
     mode,
     playerLocation: playerPlace(world),
     traveling: world.player.state === 'traveling',
-    tools: Object.values(TOOL_NAMES),
+    tools: [...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES)],
   }
 }
 

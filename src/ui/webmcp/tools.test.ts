@@ -3,6 +3,7 @@ import { createInitialState } from '../../game-engine/GameState'
 import type { DialogueNode } from '../../types'
 import { TOOL_NAMES, describePage, listHotspots, listOptions, listPlaces } from './tools'
 import { registerWebMcpTools } from './registerTools'
+import { ACTION_TOOL_NAMES } from './actionTools'
 
 const keys = (o: object): string[] => Object.keys(o).sort()
 
@@ -19,7 +20,7 @@ describe('WebMCP tool answers', () => {
     expect(answer.mode).toBe('strategic')
     expect(answer.playerLocation?.id).toBe(world.player.location)
     expect(keys(answer.playerLocation!)).toEqual(['id', 'name'])
-    expect(answer.tools).toEqual(Object.values(TOOL_NAMES))
+    expect(answer.tools).toEqual([...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES)])
   })
 
   it('map_places lists discovered places only and counts the rest', () => {
@@ -66,7 +67,7 @@ describe('registerWebMcpTools', () => {
     expect(() => registerWebMcpTools()()).not.toThrow()
   })
 
-  it('registers every tool read-only even when some are refused, and withdraws them', async () => {
+  it('registers every tool, read tools read-only, even when some are refused, and withdraws them', async () => {
     type Tool = { name: string; annotations: { readOnlyHint: boolean }; execute: () => Promise<unknown> }
     const tools: Tool[] = []
     const signals: AbortSignal[] = []
@@ -81,9 +82,11 @@ describe('registerWebMcpTools', () => {
     vi.stubGlobal('document', { modelContext: { registerTool } })
     const withdraw = registerWebMcpTools()
     await Promise.resolve()
-    expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length)
-    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options])
+    const actions: string[] = Object.values(ACTION_TOOL_NAMES)
+    expect(registerTool).toHaveBeenCalledTimes(Object.values(TOOL_NAMES).length + actions.length)
+    expect(tools.map(t => t.name)).toEqual([TOOL_NAMES.hotspots, TOOL_NAMES.options, ...actions])
     for (const [tool] of registerTool.mock.calls) {
+      if (actions.includes(tool.name)) continue // executing them would change the world
       expect(tool.annotations.readOnlyHint).toBe(true)
       expect(await tool.execute()).toBeTypeOf('object')
     }
