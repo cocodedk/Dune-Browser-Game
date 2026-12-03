@@ -11,7 +11,7 @@
 import type { VillageId } from '../../../types'
 import type { TroopTask, EquipmentKind } from '../../troops/types'
 import type { VisibleState } from '../visibleTypes'
-import type { EndingId } from '../../acts/transitions'
+import type { ActId, EndingId } from '../../acts/transitions'
 import type { CommandTrace, HashStep } from '../trace'
 
 /** Exactly one production command a decision point may issue — the "pick
@@ -63,6 +63,8 @@ export interface AgentRunResult {
   difficulty: 'easy' | 'normal' | 'hard'
   settlements: SettlementRecord[]
   ending: EndingId | null
+  /** The act the run stood in when it stopped (S131: did it leave act 1?). */
+  finalAct: ActId
   finalDay: number
   /** Count per AgentAction['kind'], plus a synthetic `'idle'` entry for a
    * null decide() (harness.ts's own count site) — the smoke matrix's

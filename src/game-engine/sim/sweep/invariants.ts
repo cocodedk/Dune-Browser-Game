@@ -7,6 +7,7 @@
 
 import type { CohortAggregate } from './aggregate'
 import type { SweepRunSummary } from './types'
+import { invariant3ActExit, PATHFINDER } from './actExit'
 
 export interface InvariantVerdict {
   id: number
@@ -111,7 +112,7 @@ function invariant6(cohorts: CohortAggregate[]): InvariantVerdict {
  * as this window's own "both cycles full" share per Normal agent instead —
  * per this chunk's own task wording. */
 function invariant7(cohorts: CohortAggregate[]): InvariantVerdict {
-  const normals = cohorts.filter(c => c.difficulty === 'normal' && c.agentName !== 'recovery')
+  const normals = cohorts.filter(c => c.difficulty === 'normal' && c.agentName !== 'recovery' && c.agentName !== PATHFINDER)
   const rows = normals.map(c => `${c.agentName}: ${(c.bothFullShare * 100).toFixed(0)}% ` +
     `(${Math.round(c.bothFullShare * c.seedCount)}/${c.seedCount})`)
   return {
@@ -140,7 +141,9 @@ function invariant9(): InvariantVerdict {
       'consumers through day 22 are the daily storm draws (runner.determinism.test.ts\'s own proven claim: ' +
       'fixed draw count per day regardless of the roll\'s value). A storm buries only harvester crews on its ' +
       'path, shown on the map a day before it first moves; a burial costs a fifth of one crew and idles it, ' +
-      'which decides no run. Hand crews, the opening\'s, are never buried.',
+      'which decides no run. Hand crews, the opening\'s, are never buried. ' +
+      'Scope: the opening configs only; pathfinder-normal plays on to day 44 with seeded prospecting and, ' +
+      'once in act 2, raid draws, which this verdict does not audit.',
   }
 }
 
@@ -175,5 +178,5 @@ function invariant10(cohorts: CohortAggregate[], runs: SweepRunSummary[]): Invar
  * invariant, since 07's own checklist does not name a "determinism"
  * invariant; it is evidence the OTHER six numbers here are trustworthy. */
 export function computeInvariants(cohorts: CohortAggregate[], runs: SweepRunSummary[]): InvariantVerdict[] {
-  return [invariant1(cohorts), invariant2(cohorts), invariant6(cohorts), invariant7(cohorts), invariant9(), invariant10(cohorts, runs)]
+  return [invariant1(cohorts), invariant2(cohorts), invariant3ActExit(runs), invariant6(cohorts), invariant7(cohorts), invariant9(), invariant10(cohorts, runs)]
 }

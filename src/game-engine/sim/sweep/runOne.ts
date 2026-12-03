@@ -24,6 +24,11 @@ export const OPENING_THROUGH_DAY = SECOND_DEADLINE_DAY + 2
  * on day 28 and day 36, matching recoveryProbe.test.ts's own THROUGH_DAY. */
 export const RECOVERY_THROUGH_DAY = SECOND_DEADLINE_DAY + 2 * CYCLE_DAYS
 
+/** Day 44 — three tithe cycles past the second deadline: the third tithe
+ * (day 28) is the earliest act 1 can end, and this leaves two more cycles
+ * for a prospecting crew to turn up the third clan sietch (S131). */
+export const CAMPAIGN_THROUGH_DAY = SECOND_DEADLINE_DAY + 3 * CYCLE_DAYS
+
 export interface RunOneOptions {
   /** Selects this seed for the save/reload parity spot-audit — see
    * sweep.ts's own 1-in-10 selection. */
@@ -59,6 +64,7 @@ export function runOne(config: SweepConfigDef, seed: number, opts: RunOneOptions
     difficulty: config.difficulty,
     seed,
     ending: straight.result.ending,
+    finalAct: straight.result.finalAct,
     endingDay: straight.result.ending !== null ? straight.result.finalDay : null,
     finalDay: straight.result.finalDay,
     settlements: straight.result.settlements,
@@ -116,7 +122,7 @@ function runConfig(
   }
 
   const result = runAgentCampaign(config.agent, seed, config.difficulty, {
-    throughDay: OPENING_THROUGH_DAY,
+    throughDay: config.kind === 'campaign' ? CAMPAIGN_THROUGH_DAY : OPENING_THROUGH_DAY,
     onStep: extra.onStep,
     reloadAtDay: extra.reload ? 6 : undefined, // runner.determinism.test.ts's own day-6 precedent
   })
