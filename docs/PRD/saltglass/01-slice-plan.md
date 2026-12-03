@@ -1581,6 +1581,29 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: e2e checks for each; both Playwright suites green.
 - **Out of scope**: Story text; art.
 
+### S130 — Second proper-noun pass
+
+- **Goal**: No franchise name the S123 review listed (Harkonnen, Imperial, Imperium, Empire, Kaitain, Giedi Prime, heighliner, Shai-Hulud, Usul, Baron, Guild) appears in text a player can see.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S123, S37
+- **Steps**:
+  1. Replace each with its bible counterpart, names only, no story rewrite.
+  2. Add the names to the properNouns scan test.
+  3. Run customer-words; list old -> new in the PR body.
+- **Files**: `src/data/`, `src/data/properNouns.test.ts`
+- **Tests**: The scan test passes; e2e green.
+- **Out of scope**: Identifiers, comments, the word spice (S57).
+
+### S131 — A sim policy that leaves act 1
+
+- **Goal**: At least one automated sim policy plays past the first tithe and leaves act 1, so later rule changes are proved by npm run sweep.
+- **Builder**: session · **Gate**: 0.9 · **Depends on**: S37
+- **Steps**:
+  1. Add a policy in src/game-engine/sim/agents that pledges, crews, prospects for the third pledge and pays tithes until act 2 starts.
+  2. Add it to the sweep with a named invariant: some runs reach act 2.
+- **Files**: `src/game-engine/sim/agents/`, `scripts/sweep*`
+- **Tests**: Unit: the policy reaches act 2 on a fixed seed; npm run sweep reports act-2 runs.
+- **Out of scope**: Balance changes.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.

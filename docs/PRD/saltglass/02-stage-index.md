@@ -53,16 +53,16 @@ tests) live in the plan; this board holds only status.
 | S28 | Remove the 3D runtime path | P3 | S27 | session |  | **BUILT** |
 | S29 | Bundle without three | P3 | S28 | session |  | **BUILT** |
 | S30 | CI and Playwright without GPU | P3 | S28 | session |  | **BUILT** |
-| S31 | Delete dead 3D render code | P3 | S29, S30 | session | ❓ | IN PROGRESS |
+| S31 | Delete dead 3D render code | P3 | S29, S30 | session | ❓ | **BUILT** |
 | S32 | Delete unused shops | P3 | S22, S31 | session | ❓ | TODO |
 | S33 | Fresh Saltglass save store | P4 | S02 | session | ❓ | **BUILT** |
 | S34 | Cut the faction sandbox | P4 | S33 | session |  | **BUILT** |
 | S35 | Prepare the prescience cut | P4 | S33 | oc-agent |  | **BUILT** |
 | S36 | Replace the four prescience gates | P4 | S35, S34 | session | ❓ | **BUILT** |
-| S37 | Delete prescience | P4 | S36 | session |  | IN PROGRESS |
+| S37 | Delete prescience | P4 | S36 | session |  | **BUILT** |
 | S38 | Grey storm state | P4 | S33 | session | ❓ | **BUILT** |
-| S39 | Grey storm effects | P4 | S38 | session | ❓ | TODO |
-| S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | IN PROGRESS |
+| S39 | Grey storm effects | P4 | S38 | session | ❓ | IN PROGRESS |
+| S40 | Draw the Grey on the map | P4 | S38, S19 | session |  | **BUILT** |
 | S41 | Speaker guard test | P5 | S02 | oc-agent |  | **BUILT** |
 | S42 | Rename characters and speakers | P5 | S41, S03 | session |  | **BUILT** |
 | S43 | Place mapping table | P5 | S02 | session | ❓ | **BUILT** |
@@ -121,13 +121,13 @@ tests) live in the plan; this board holds only status.
 | S96 | ASCII Company terminal ledger | P9 | S58 | session |  | TODO |
 | S97 | Dragonfly on the map | P9 | S22, S64 | session |  | TODO |
 | S98 | Ending scenes on screen | P9 | S91, S93 | session |  | TODO |
-| S99 | Name and address decision | P10 | S02 | babak | ❓ | DECIDED (advisor: name Saltglass; repo and domain unchanged) |
+| S99 | Name and address decision | P10 | S02 | babak | ❓ | **BUILT** |
 | S100 | Product names in code | P10 | S99, S32, S98 | oc-agent |  | TODO |
 | S101 | Site without third-party loads | P10 | S99 | session | ❓ | TODO |
 | S102 | English site copy | P10 | S101 | session |  | TODO |
 | S103 | Persian site copy | P10 | S102 | session |  | TODO |
 | S104 | Social card | P10 | S102 | session |  | TODO |
-| S105 | README and llms.txt | P10 | S99, S29 | session |  | TODO |
+| S105 | README and llms.txt | P10 | S99, S29 | session |  | IN PROGRESS |
 | S106 | Game WebMCP action tools | P10 | S10, S95, S28 | session |  | TODO |
 | S107 | Site WebMCP and llms.txt section | P10 | S102, S105, S106 | session |  | TODO |
 | S108 | CODEX layout for the 2D architecture | P10 | S31, S32 | session |  | TODO |
@@ -152,3 +152,5 @@ tests) live in the plan; this board holds only status.
 | S127 | Place scene opens when a trip starts as a dialogue closes | P1 | S120 | session |  | **BUILT** |
 | S128 | No 404s on load and a readable objective on the light map | P1 | S120 | session |  | **BUILT** |
 | S129 | Small screen defects from the second replay | P1 | S128 | session |  | **BUILT** |
+| S130 | Second proper-noun pass | P5 | S123, S37 | session |  | IN PROGRESS |
+| S131 | A sim policy that leaves act 1 | P7 | S37 | session |  | IN PROGRESS |
