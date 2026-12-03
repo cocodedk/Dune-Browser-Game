@@ -13,7 +13,7 @@ with them, which is the point.
 - Runtime: Node.js 20
 - Language: TypeScript 5
 - UI shell: React 18
-- Game runtime: 2D canvas (three.js is a devDependency, used only by the Dragonfly sprite bake)
+- Game runtime: 2D canvas (three.js is a devDependency, used only by the `vehicle-shop/ornihopter` sub-app the Dragonfly sprite bake drives, and its tests)
 - Bundler: Vite 6
 - Package manager: npm
 - Lint: ESLint flat config
@@ -33,8 +33,8 @@ src/
 ├── types*.ts               # shared types and bus contracts
 ├── data/                   # static game data
 ├── game-engine/            # game state and simulation rules
-├── runtime/                # command wiring, game driver, frame loop, debug/ handle
-├── scene/                  # render-neutral scene modes, atmosphere, location/ defs
+├── runtime/                # command wiring, game driver, frame loop, debug handle (debug/)
+├── scene/                  # render-neutral scene modes, atmosphere, location defs (location/)
 ├── audio/                  # render-neutral WebAudio ambient loop
 └── ui/                     # React panels, store, and the 2D renderer
     ├── Map2DContainer.tsx  # lazy-loaded host of the 2D canvas
@@ -59,8 +59,9 @@ src/
 - `src/EventBus.ts`: the contract boundary between the renderer and React
 - `src/data/`: static authored content only
 - Nothing under `src/` may import three (ESLint enforces it)
-- `vehicle-shop/ornihopter/`: a standalone three.js sub-app that only the Dragonfly sprite
-  bake (`npm run dragonfly:bake`) renders; the game does not import it
+- `vehicle-shop/ornihopter/`: a standalone three.js sub-app with its own tests
+  (run by `npm run test:unit`, type-checked by `npm run shop:check`) that the Dragonfly
+  sprite bake (`npm run dragonfly:bake`) renders; the game does not import it
 
 ## Working Rules
 
