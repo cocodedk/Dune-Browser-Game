@@ -11,7 +11,7 @@ import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers
 // buy buttons read "Buy (price)", and × or Escape closes it.
 
 const DEN_ID = 'ninefathom'
-/** Clock steps of one game-minute while the crew earns; ten stay well before the day-12 tithe. */
+/** Clock steps of one game-day while the crew earns; ten end by day 11, before the day-12 tithe. */
 const EARN_STEP_S = 60
 const EARN_STEPS = 10
 /** Lets each clock step land before the next. */

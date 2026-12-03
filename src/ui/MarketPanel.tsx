@@ -22,6 +22,8 @@ export default function MarketPanel() {
   const { world, selectedGroupId, selectGroup } = useGameStore()
   const { player, equipment, troopGroups } = world
   const [open, setOpen] = useState(false)
+  const here = world.villages.find(v => v.id === player.location)
+  const atDen = here?.kind === DEN_KIND && player.state === 'idle'
 
   useEffect(() => {
     const show = () => setOpen(true)
@@ -29,8 +31,17 @@ export default function MarketPanel() {
     return () => EventBus.off('scene:open_market', show)
   }, [])
 
+  const shown = open && atDen && here !== undefined
+  // Escape belongs to the market only while it is the box in front: not
+  // while it is hidden (the player set off) nor under a conversation or the
+  // tithe decision, which handle Escape themselves.
+  const ownsEscape = shown && world.dialogue === null && world.pendingSettlement === null
+
+  // Setting off from the den closes the market, so it never reopens by itself.
+  useEffect(() => { if (!atDen) setOpen(false) }, [atDen])
+
   useEffect(() => {
-    if (!open) return
+    if (!ownsEscape) return
     // Captured and stopped, so the same press does not also leave the place
     // (map2d/input2d.ts backs out of a location on Escape): one press, one step.
     const onKey = (e: KeyboardEvent) => {
@@ -40,10 +51,7 @@ export default function MarketPanel() {
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [open])
-
-  const here = world.villages.find(v => v.id === player.location)
-  const atDen = here?.kind === DEN_KIND && player.state === 'idle'
+  }, [ownsEscape])
 
   const unissued = equipment.filter(e => e.groupId === null)
   const standing = typeof world.flags[STANDING_FLAG] === 'number' ? (world.flags[STANDING_FLAG] as number) : 0
@@ -90,7 +98,7 @@ export default function MarketPanel() {
     </div>
   )
 
-  if (!open || !atDen || !here) return null
+  if (!shown || !here) return null
 
   return (
     <CenterFrame zIndex={CENTER_LAYER.market} backdrop="scene">
