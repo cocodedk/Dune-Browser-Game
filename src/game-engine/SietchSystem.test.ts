@@ -26,7 +26,7 @@ describe('pledgePlayerSietch: pledged.count', () => {
   })
 
   it('sets pledged.count to 1 after pledging the player\'s starting sietch', () => {
-    // Player stands at sietch_tabr, a fremen-owned, unpledged, loyal-enough
+    // Player stands at sietch_tabr, a clans-owned, unpledged, loyal-enough
     // sietch — pledging it should need no other setup.
     pledgePlayerSietch('sietch_tabr')
     expect(world.flags['pledged.count']).toBe(1)

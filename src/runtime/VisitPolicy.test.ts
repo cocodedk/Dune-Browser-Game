@@ -73,7 +73,7 @@ describe('decideVisit', () => {
     expect(action).toEqual({ kind: 'event', message: `You are at ${here.name} — your territory.` })
   })
 
-  it('opens the harkonnen_stronghold dialogue at a harkonnen-held current location', () => {
+  it('opens the harkonnen_stronghold dialogue at a malvane-held current location', () => {
     const { state, here } = stateAtUnresidedVillage()
     here.owner = 'malvane'
     const action = decideVisit(state, here.id)
@@ -85,7 +85,7 @@ describe('decideVisit', () => {
   // exactly the defect. Written as a description of what the code did rather
   // than of what the game should do, they made the bug permanent: any fix
   // would fail the suite and read as a regression.
-  it('opens the fremen tree at a fremen-held current location', () => {
+  it('opens the fremen tree at a clans-held current location', () => {
     const { state, here } = stateAtUnresidedVillage()
     here.owner = 'clans'
     const action = decideVisit(state, here.id)
