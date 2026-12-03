@@ -10,8 +10,10 @@ import { positionToCanvas, type Point } from './positionToCanvas'
 import { seededRandom } from './seededRandom'
 
 /**
- * A storm's drawn radius in source units (the 800-wide map space). Drawing
- * only: what a storm buries is S39's rule, which should become the one source.
+ * A storm's drawn radius in source units along the map's width (800 wide).
+ * Cells are square on screen, so a patch is round in pixels even though the
+ * map stretches height differently. Drawing only: what a storm buries is
+ * S39's rule, which should become the one source.
  */
 export const STORM_RADIUS = 40
 /** One character cell's side in source units. */

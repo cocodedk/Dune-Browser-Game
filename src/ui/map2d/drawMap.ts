@@ -16,7 +16,7 @@ import { SPRITE_FOR_KIND } from '../sprites/spriteIds'
 import type { Village } from '../../types'
 import type { Storm } from '../../game-engine/grey/storms'
 import { seededRandom } from './seededRandom'
-import { STORM_BLANK, STORM_FONT_FAMILY, stormCellPx, stormCells, stormPatches, stormSeed } from './asciiStorm'
+import { STORM_BLANK, STORM_FONT_FAMILY, stormCellPx, stormCells, stormPatches, stormSeed, type StormPatch } from './asciiStorm'
 
 // World bible palette: bleached salt white (mapStyle.ts), rust, deep teal dusk, amber.
 const RUST = '#9c4a2c'
@@ -55,6 +55,13 @@ const STORM_INK = '#5b6366'
 const STORM_ALPHA = 0.85
 
 let backdrop: HTMLCanvasElement | null = null
+/** The storm patches the last frame drew, for the debug handle's inspect. */
+let drawnStorms: readonly StormPatch[] = []
+
+/** The storm patches the last drawMap call drew, in canvas pixels. */
+export function lastDrawnStorms(): readonly StormPatch[] {
+  return drawnStorms
+}
 
 function waveY(band: number, x: number, width: number, height: number): number {
   const phase = (x / width) * Math.PI * 2 * DUNE_WAVE_TURNS + band
@@ -141,7 +148,7 @@ function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: n
   ctx.fillText(label, x, y)
 }
 
-/** Each storm as a patch of seeded ASCII characters centred on its position. */
+/** Each storm as a patch of seeded ASCII characters centred on its position, shaded by the tint after. */
 function drawStorms(ctx: CanvasRenderingContext2D, storms: readonly Storm[], width: number, height: number, time: number): void {
   const cellPx = stormCellPx(width)
   ctx.font = `bold ${cellPx}px ${STORM_FONT_FAMILY}`
@@ -149,7 +156,8 @@ function drawStorms(ctx: CanvasRenderingContext2D, storms: readonly Storm[], wid
   ctx.textBaseline = 'middle'
   ctx.fillStyle = STORM_INK
   ctx.globalAlpha = STORM_ALPHA
-  for (const patch of stormPatches(storms, width, height)) {
+  drawnStorms = stormPatches(storms, width, height)
+  for (const patch of drawnStorms) {
     const rows = stormCells(stormSeed(patch.id, time))
     const half = rows.length / 2
     rows.forEach((row, r) => [...row].forEach((glyph, c) => {
@@ -170,8 +178,8 @@ export function drawMap(canvas: HTMLCanvasElement, villages: Village[], storms: 
   const { width, height } = canvas
   if (width === 0 || height === 0) return
   ctx.drawImage(getBackdrop(), 0, 0, width, height)
-  drawTint(ctx, width, height, time)
   drawStorms(ctx, storms, width, height, time)
+  drawTint(ctx, width, height, time)
   for (const village of villages) {
     const p = positionToCanvas(village.position, width, height)
     drawMarker(ctx, village, p.x, p.y)

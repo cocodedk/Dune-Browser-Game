@@ -1,12 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { drawnItems, drawnStorms, wireDebugExtras2d } from './debugExtras2d'
+import { drawnItems, wireDebugExtras2d } from './debugExtras2d'
 import { positionToCanvas } from './positionToCanvas'
 import type { DebugHandle } from '../../runtime/debug/DebugHandle'
 import type { Village } from '../../types'
-import type { Storm } from '../../game-engine/grey/storms'
 
 const CANVAS = { width: 1600, height: 1000 }
-const STORMS: Storm[] = [{ id: 'storm_7', x: 200, y: 300, heading: 0 }]
+const PATCHES = [{ id: 'storm_7', x: 320, y: 410 }]
 const VILLAGES = [
   { id: 'a', position: { x: 100, y: 50 } },
   { id: 'b', position: { x: 400, y: 250 } },
@@ -37,19 +36,17 @@ describe('debugExtras2d', () => {
     expect(debug.renderInfo).toEqual({ sprites: VILLAGES.length - 1 })
   })
 
-  it('inspect lists each storm patch after the markers, at its canvas position', () => {
+  it('inspect lists the drawn storm patches after the markers, and renderInfo counts only sprites', () => {
     const debug = bareHandle()
-    wireDebugExtras2d(debug, () => CANVAS, () => [], () => STORMS)
-    const p = positionToCanvas(STORMS[0], CANVAS.width, CANVAS.height)
-    expect(debug.inspect?.()).toEqual([{ id: 'storm_7', x: p.x, y: p.y }])
-    expect(debug.renderInfo).toEqual({ sprites: 0 })
+    wireDebugExtras2d(debug, () => CANVAS, () => VILLAGES.slice(0, 1), () => PATCHES)
+    const p = positionToCanvas(VILLAGES[0].position, CANVAS.width, CANVAS.height)
+    expect(debug.inspect?.()).toEqual([{ id: 'a', x: p.x, y: p.y }, ...PATCHES])
+    expect(debug.renderInfo).toEqual({ sprites: 1 })
   })
 
   it('reports nothing drawn when the canvas is missing or empty', () => {
     expect(drawnItems(VILLAGES, null)).toEqual([])
     expect(drawnItems(VILLAGES, { width: 0, height: 0 })).toEqual([])
-    expect(drawnStorms(STORMS, null)).toEqual([])
-    expect(drawnStorms(STORMS, { width: 0, height: 0 })).toEqual([])
   })
 
   it('does nothing without a handle', () => {

@@ -19,7 +19,7 @@ const STORM_SEED = 1
 /** Game seconds in a day (TimeSystem.ts's DAY_SECONDS). */
 const DAY_SECONDS = 60
 /** Canvas pixels a drawn patch may sit from the tool's position, for float rounding. */
-const PIXEL_DIGITS = 3
+const PIXEL_TOLERANCE = 0.001
 
 /** Long enough for the real-time trip from Port Lumen to The Morrow. */
 const TRIP_TIMEOUT_MS = 30000
@@ -107,21 +107,22 @@ test('map_storms reports each storm at the spot the map draws its patch', async 
 
   let storms: StormRef[] = []
   let day = 0
-  while (storms.length === 0 && day < FIRST_DEADLINE_DAY - 1) storms = await stormsOnDay(page, ++day)
+  while (storms.length === 0 && day < FIRST_DEADLINE_DAY - 2) storms = await stormsOnDay(page, ++day)
   expect(storms.length, 'no storm before the first tribute').toBeGreaterThan(0)
-  // One more day carries the new storm off the west edge, into open map.
+  // One more day carries the new storm off the west edge, still before the tribute day.
   storms = await stormsOnDay(page, day + 1)
   expect(storms.length).toBeGreaterThan(0)
 
-  const seen = await page.evaluate(() => {
-    const canvas = document.querySelector('#scene-container canvas') as HTMLCanvasElement
-    return { drawn: window.__DUNE__?.inspect?.() ?? [], width: canvas.width, height: canvas.height }
-  })
-  for (const storm of storms) {
-    const at = positionToCanvas(storm, seen.width, seen.height)
-    const patch = (seen.drawn as StormRef[]).find(item => item.id === storm.id)
-    expect(patch, `storm ${storm.id} not drawn`).toBeDefined()
-    expect(patch!.x).toBeCloseTo(at.x, PIXEL_DIGITS)
-    expect(patch!.y).toBeCloseTo(at.y, PIXEL_DIGITS)
-  }
+  // The patches are the ones the last frame drew, so poll until a frame has drawn this day.
+  await expect.poll(async () => {
+    const seen = await page.evaluate(() => {
+      const canvas = document.querySelector('#scene-container canvas') as HTMLCanvasElement
+      return { drawn: (window.__DUNE__?.inspect?.() ?? []) as StormRef[], width: canvas.width, height: canvas.height }
+    })
+    return storms.filter(storm => {
+      const at = positionToCanvas(storm, seen.width, seen.height)
+      const patch = seen.drawn.find(item => item.id === storm.id)
+      return !patch || Math.abs(patch.x - at.x) > PIXEL_TOLERANCE || Math.abs(patch.y - at.y) > PIXEL_TOLERANCE
+    }).map(storm => storm.id)
+  }, { message: 'storms not drawn where map_storms says' }).toEqual([])
 })
