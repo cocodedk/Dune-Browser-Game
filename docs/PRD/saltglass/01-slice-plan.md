@@ -1438,6 +1438,19 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - **Tests**: Behaviour unchanged: unit and both Playwright projects green.
 - **Out of scope**: New behaviour.
 
+### S118 — 2D readiness pass
+
+- **Goal**: ?view=2d has no known defect from the builders' reports, and an independent agent has played it from title to the first tithe through the WebMCP tools and read every screenshot.
+- **Builder**: session · **Gate**: simplicity 0.9 · **Depends on**: S117, S50, S33
+- **Steps**:
+  1. Fix the 2D hints: no "drag to turn Arrakis · scroll to zoom" on the map, no "scroll out" in the location hint.
+  2. The in-game Load button says in one line when there is no readable save.
+  3. The "Travel here" popup no longer covers a Known Destinations row; the action prompt card does not cover the Depart spot.
+  4. A non-builder agent plays ?view=2d from the title to the first tithe through the tools, reads each screenshot (title screen included) and lists defects; each becomes a fix here or a new slice.
+- **Files**: `src/ui/ViewHint.tsx`, `src/ui/StatusBar.tsx`, `src/ui/DestinationList.tsx`, `src/ui/ActionPrompt.tsx`
+- **Tests**: Playwright both projects green; the play report is attached to the PR.
+- **Out of scope**: Art, story.
+
 ## Open questions
 
 - S01 keeps its id and definition as given, but now runs after S02 (gate check and board), S04 (dispatchPick move) and S05 (helper moves): for these slices, id order is not run order. Its click step calls the moved runtime dispatchPick instead of copying it, which answers the critique's "code written twice" point.

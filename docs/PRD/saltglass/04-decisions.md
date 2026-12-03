@@ -19,3 +19,20 @@ a new slice.
 - **Waits for Babak**: S26 (his play of the 2D path) and everything behind it (S27–S32, the 3D
   retirement, including the ornithopter shop), his art batches (S23–S25), S99, the playtest (S110)
   and go-live (S113).
+
+## Update (advisor, 2026-12-03, after Babak said "build until it makes sense to the advisor")
+
+The "Waits for Babak" line above is replaced by:
+
+- **S26** (his play): go, behind a readiness slice **S118** (known 2D defects fixed, an independent
+  agent plays title → first tithe through the tools and reads every screenshot). Then S27; a git tag is
+  pushed before S28, then S28–S31.
+- **S32**: keep `vehicle-shop/ornihopter` (the Dragonfly bake source; Babak asked not to lose it).
+- **S21**: write the art spec; the art source stays "placeholders ship" (no image tool here, nothing
+  from the web goes into this public repo). S23–S25 cannot be agent-built.
+- **S22**: build the Dragonfly bake alone (it opens a 3D page); the contact sheet is kept in docs/.
+  Look not signed off by Babak.
+- **S38**: storm numbers are set so new glass fields appear at today's rate (worm and field constants);
+  checked with acts/reachability.test.ts and npm run sweep before and after S39.
+- **S99**: the name is "Saltglass"; repo and domain stay as they are (parked: outward-facing, and
+  "Saltglass Reach" and "Saltglass Duel" exist). S100, S101 and S105 may proceed.
