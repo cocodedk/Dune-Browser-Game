@@ -7,7 +7,7 @@
 
 import {
   Group, Mesh, Sprite, SpriteMaterial, CanvasTexture, LinearFilter,
-  ConeGeometry, OctahedronGeometry, TorusGeometry, MeshBasicMaterial,
+  ConeGeometry, OctahedronGeometry, MeshBasicMaterial,
   Vector3, type BufferGeometry,
 } from 'three'
 import type { DesertSite, SiteKind } from '../../game-engine/desert/sites'
@@ -18,7 +18,6 @@ const KIND_COLOR: Record<SiteKind, number> = {
   spice_blow: 0xe8913a,
   wreck: 0x8a8f96,
   outcrop: 0x6e5a44,
-  wormsign: 0x8e2318,
   cache: 0x4fb3c8,
 }
 
@@ -26,7 +25,6 @@ const KIND_LABEL: Record<SiteKind, string> = {
   spice_blow: 'spice blow',
   wreck: 'wreck',
   outcrop: 'outcrop',
-  wormsign: 'wormsign',
   cache: 'cache',
 }
 
@@ -39,8 +37,6 @@ function geometryFor(kind: SiteKind, scale: number): BufferGeometry {
       return new ConeGeometry(scale * 0.9, scale * 2.2, 7)
     case 'wreck':
       return new OctahedronGeometry(scale, 0)
-    case 'wormsign':
-      return new TorusGeometry(scale * 1.1, scale * 0.22, 6, 14)
     case 'cache':
       return new OctahedronGeometry(scale * 0.8, 1)
     default:

@@ -114,7 +114,7 @@ describe('nextFind', () => {
 })
 
 describe('siteYield', () => {
-  const kinds: SiteKind[] = ['spice_blow', 'wreck', 'outcrop', 'wormsign', 'cache']
+  const kinds: SiteKind[] = ['spice_blow', 'wreck', 'outcrop', 'cache']
 
   it('describes every kind', () => {
     for (const kind of kinds) {

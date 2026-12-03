@@ -2,17 +2,15 @@
 // One day of spice extraction, and the worms that interrupt it.
 //
 // Split out of EconomySystem, which had grown past the repository's file
-// limit. The pure maths lives in troops/harvest.ts and worms/wormsign.ts;
+// limit. The pure maths lives in troops/harvest.ts;
 // this is the mutation layer that applies it to `world`.
 
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
-import { DAY_SECONDS } from '../TimeSystem'
 import { getDifficultyConfig } from '../difficulty'
 import { harvestDay, resolveWorm } from '../troops/harvest'
 import { extractionTier } from '../troops/types'
 import { applyCasualty } from '../troops/casualty'
-import { pruneSightings } from '../worms/wormsign'
 import { carriedKinds } from './carried'
 import type { RngService } from '../rng/rng'
 
@@ -61,8 +59,6 @@ export function runHarvestDay(rng: RngService): void {
     const worm = resolveWorm(hasHarvester, hasThopter, rng.next())
 
     if (worm.attacked) {
-      world.wormSightings.push({ fieldId: field.id, atTime: world.time })
-
       if (worm.casualtyFraction > 0) {
         // Equipment condition is out of scope (docs/PRD/game-completion/
         // 02-runtime-consolidation.md "Equipment"): resolveWorm still
@@ -111,10 +107,6 @@ export function runHarvestDay(rng: RngService): void {
       pushEvent('spice_shipment_received', `The sand at ${field.id} is spent. Your crew awaits orders.`)
     }
   }
-
-  // Old wormsign fades off the map. Without this a long game accumulates one
-  // entry per attack forever, and the list is written into every save.
-  world.wormSightings = pruneSightings(world.wormSightings, world.time, DAY_SECONDS)
 
   // Changeover ticks down after production, so the day a crew is reassigned
   // genuinely costs them a day.

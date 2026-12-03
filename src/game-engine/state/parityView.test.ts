@@ -20,22 +20,12 @@ describe('parityHash', () => {
     expect(hashState(a)).not.toBe(hashState(b))
   })
 
-  it('is equal for two worlds differing only in wormSightings', () => {
+  it('differs when storms differ (storms are campaign content)', () => {
     const a = createInitialState(5)
     const b = createInitialState(5)
-    b.wormSightings = [{ fieldId: 'field_terns_keel_pan', atTime: 723.041 }]
+    b.storms = [{ id: 'storm_0', x: 0, y: 120, heading: 0 }]
 
-    expect(parityHash(a)).toBe(parityHash(b))
-    expect(hashState(a)).not.toBe(hashState(b))
-  })
-
-  it('is equal when both events and wormSightings differ at once', () => {
-    const a = createInitialState(5)
-    const b = createInitialState(5)
-    b.events = [{ id: 'evt-9', type: 'attack', message: 'Harkonnen raiders sighted.', timestamp: 60 }]
-    b.wormSightings = [{ fieldId: 'field_saint_ebba_shallows', atTime: 61.2 }]
-
-    expect(parityHash(a)).toBe(parityHash(b))
+    expect(parityHash(a)).not.toBe(parityHash(b))
   })
 
   it('differs when spice differs (a real content change is never hidden)', () => {
@@ -60,12 +50,12 @@ describe('parityHash', () => {
     expect(parityHash(a)).toBe(parityHash(b))
   })
 
-  it('omits events/wormSightings from the view but keeps time, rng, and flags', () => {
+  it('omits events from the view but keeps time, rng, storms, and flags', () => {
     const world = createInitialState(3)
     world.time = 723
     const view = parityView(world) as Record<string, unknown>
     expect(view).not.toHaveProperty('events')
-    expect(view).not.toHaveProperty('wormSightings')
+    expect(view).toHaveProperty('storms')
     expect(view.time).toBe(723)
     expect(view.rng).toEqual({ seed: 3, step: 0 })
     expect(view).toHaveProperty('flags')

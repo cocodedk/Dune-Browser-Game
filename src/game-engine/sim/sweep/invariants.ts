@@ -126,10 +126,9 @@ function invariant7(cohorts: CohortAggregate[]): InvariantVerdict {
 /** Invariant 9: rng cannot decide a campaign before a readable warning.
  * Opening-scope citation (runner.determinism.test.ts's own proven claim):
  * Act 1's raidInterval is null (combat/resolve.ts), so the sole rng
- * consumer in this window is one resolveWorm() draw per active-harvest day
- * — and parityView.ts's own citation records wormSightings (the only
- * production write a worm draw produces) as having ZERO production readers
- * that gate a rule. No rng outcome in this window can decide anything,
+ * consumers in this window are one resolveWorm() draw per active-harvest day
+ * and grey/storms.ts's fixed daily storm draws. Storms gate no rule yet (their
+ * effects are S39's). No rng outcome in this window can decide anything,
  * readable warning or not. */
 function invariant9(): InvariantVerdict {
   return {
@@ -137,9 +136,9 @@ function invariant9(): InvariantVerdict {
     title: 'RNG decides nothing before a readable warning (opening-scope)',
     status: 'HOLDS',
     numbers: 'Act 1 raidInterval is null (combat/resolve.ts) — no raid rng in this window. The sole rng ' +
-      'consumer through day 22 is one resolveWorm() draw per active-harvest day (runner.determinism.test.ts\'s ' +
-      'own proven claim: fixed draw count per day regardless of the roll\'s value); its only write, ' +
-      'wormSightings, has zero production readers that gate a rule (state/parityView.ts\'s own citation). ' +
+      'consumers through day 22 are one resolveWorm() draw per active-harvest day and the daily storm draws ' +
+      '(runner.determinism.test.ts\'s own proven claim: fixed draw count per day regardless of the roll\'s ' +
+      'value); storms gate no rule yet. ' +
       'No rng outcome in this window can decide a run, so the "readable warning" question does not arise here.',
   }
 }

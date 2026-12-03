@@ -89,7 +89,7 @@ export function createInitialState(seed: number = DEFAULT_SEED, difficulty: Diff
     act: 'act1',
     ending: null,
     forts: INITIAL_FORTS.map(f => ({ ...f })),
-    wormSightings: [],
+    storms: [],
     desertSites: generateSites(DESERT_SEED),
     ecology: (regionsData as unknown as Region[]).map(r => ({
       regionId: r.id, vegetation: 0, windtraps: 0,
