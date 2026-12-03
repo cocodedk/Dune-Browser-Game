@@ -1,5 +1,18 @@
 # Second independent replay (2026-12-03, main at a5ce079)
 
-A fresh agent played 2D from the title to the first tithe through the WebMCP tools and paid it. Screenshots were not kept.
+A fresh agent played 2D from the title to the first tithe, mostly through the WebMCP tools, and paid it
+(90 due, 142 held, 52 left; next tithe 100 in 8 days). Screenshots were not kept.
 
-{"isAsync":true,"status":"async_launched","agentId":"a32ff2e78f3d57b80","description":"Independent replay of main in 2D","resolvedModel":"claude-sonnet-5-5","outputFile":"/tmp/claude-1000/-home-cocodedk-0-projects-Dune-Browser-Game/a9b32a3d-db91-4122-8fee-79233a7c33ee/tasks/a32ff2e78f3d57b80.output","canReadOutputFile":true,"canContinueAgent":true,"note":"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\nagentId: a32ff2e78f3d57b80 (internal ID - do not mention to user. Use SendMessage with to: 'a32ff2e78f3d57b80', summary: '<5-10 word recap>' to continue this agent.)\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\noutput_file: /tmp/claude-1000/-home-cocodedk-0-projects-Dune-Browser-Game/a9b32a3d-db91-4122-8fee-79233a7c33ee/tasks/a32ff2e78f3d57b80.output\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification."}
+**Verdict:** no high defect and no clear medium 2D defect.
+
+- **[medium?]** Auditor Sable Venn's conversation opens at The Tern's Keel right after the tithe, though she lives at Port Lumen. → P8 story slices.
+- **[low]** The objective banner still asks to earn Harrow's trust after trust reached 60. → S129 (fixed).
+- **[low]** Joss talks about the player's two fields and crews before any crew exists. → P8 story slices.
+- **[low]** While travelling, the side panel still shows "People here" for the place left behind. → S129 (fixed).
+- **[low]** The location view is a dark, empty box with only Speak and Depart; the opening's slabs look like placeholders. → art batches.
+- **[low]** "Check the ledger" covers the difficulty label; "Assign this crew" is cut off at the bottom. → S129 (fixed).
+- **[low]** Long unreachable rows in Known Destinations wrap into their neighbours. → S129 (fixed).
+- **[low]** The top-left objective text has a heavy blurred shadow on the bright map.
+- **[low]** The crew card says "yield unclear" with a wide range while the ledger shows an exact figure. → S111.
+- **[low]** One 404 in the console. (S128 had removed the known ones; not traced.)
+- **Tool note:** Joss's reply ids are still named `pell_*`, an old character id.
