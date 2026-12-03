@@ -21,8 +21,12 @@
 // Saltglass S140: the pop-up messages (EventToasts.tsx) and the objective
 // banner (ObjectiveBanner.tsx) share this frame's centre line and width, so
 // nothing the player reads sits left of the boxes.
+//
+// Saltglass S141: every open frame publishes its bottom edge, and the
+// messages stack just under the lowest one instead of over its top edge,
+// where they hid a speaker's name and portrait.
 
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { COMMAND_COLUMN_WIDTH, palette } from './theme'
 
@@ -77,13 +81,58 @@ interface Props {
   children: ReactNode
 }
 
+/** The bottom edge, in px from the viewport top, of every open frame. */
+const openBottoms = new Map<object, number>()
+const listeners = new Set<() => void>()
+
+function publish(key: object, bottom: number | null): void {
+  if (bottom === null) openBottoms.delete(key)
+  else openBottoms.set(key, bottom)
+  for (const l of listeners) l()
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
+/** The lowest bottom edge of any open frame, or null with none open. */
+function lowestBottom(): number | null {
+  return openBottoms.size === 0 ? null : Math.max(...openBottoms.values())
+}
+
+/** The lowest open box's bottom edge in px, or null while no box is open. */
+export function useOpenBoxBottom(): number | null {
+  return useSyncExternalStore(subscribe, lowestBottom, () => null)
+}
+
 export default function CenterFrame({ zIndex, backdrop, children }: Props) {
+  const frameRef = useRef<HTMLDivElement>(null)
+
+  // Re-measured when the box changes size (its text grows) and when the
+  // window does (the box is centred on it, so its bottom moves).
+  useLayoutEffect(() => {
+    const el = frameRef.current
+    if (!el) return
+    const key = {}
+    const measure = () => publish(key, el.getBoundingClientRect().bottom)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      publish(key, null)
+    }
+  }, [])
+
   return createPortal(
     <>
       {backdrop !== 'none' && (
         <div style={{ ...styles.backdrop, ...(backdrop === 'scene' ? styles.sceneOnly : {}), zIndex }} />
       )}
-      <div style={{ ...styles.frame, zIndex }} data-center-frame="">
+      <div ref={frameRef} style={{ ...styles.frame, zIndex }} data-center-frame="">
         {children}
       </div>
     </>,
