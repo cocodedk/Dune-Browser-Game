@@ -45,3 +45,15 @@ The "Waits for Babak" line above is replaced by:
   fresh agent replays main with no 2D-only defect of medium or worse; a git tag is pushed.
 - **New slices S119–S123** come from the play report (`05-play-report-s118.md`). Story contradictions
   in dialogue go to the P8 slices; ledger and tribute wording goes to S48; balance stays with S111.
+
+## Update (advisor, 2026-12-03, late morning)
+
+- **S36 — a reach rule, read this first (advisor, delegated):** with prescience gone, remote orders and
+  finding hidden wrecks wait for the repaired Dragonfly (`canUseDragonfly`, false until S64); raids give a
+  fixed warning taken from today's formula at the prescience level sim runs hold. If the sweep shows the
+  campaign can no longer be finished, a temporary day-based stand-in is used, marked "until S64".
+- **S92:** a generic conversation shows the archetype's portrait (for example `village-elder.png`), not
+  the portrait of whoever lives there. Accepted; the six archetype portraits are added to the art spec.
+- **Order from here:** S22 (Dragonfly bake) runs alone after the current wave; then S38, S37 and S125 one
+  at a time (each touches `types.ts`); S123 after S53. Then a fresh agent replays main, a git tag is pushed,
+  and S28 may start.

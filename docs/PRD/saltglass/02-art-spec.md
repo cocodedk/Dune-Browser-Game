@@ -202,3 +202,9 @@ Portraits (20 × 128×128, about 300 KB) sit outside the sprite budget.
 - The map and scene canvases take the window's size and stretch their backdrops to it, so
   backdrops and parallax layers distort on windows of another shape.
 - `public/assets/portraits/` has no size budget.
+
+## Archetype portraits (added after S92)
+
+Generic conversations use one portrait per archetype, in the same slot and size as the cast:
+`public/assets/portraits/<archetype-id>.png` for the six archetype ids in `src/data/portraits.ts`
+(for example `village-elder`).
