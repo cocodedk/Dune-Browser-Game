@@ -1,7 +1,7 @@
 // src/ui/sprites/atlas.ts
 // Loads the optional sprite atlas: a PNG plus a JSON frame map in
-// public/assets/sprites. When either is missing, nothing loads and
-// drawSprite keeps drawing the procedural placeholders.
+// public/assets/sprites. When either is missing at build time, nothing is
+// requested (no 404 on load) and drawSprite keeps drawing the procedural placeholders.
 
 import { frameLookup, type AtlasFrame, type FrameMap } from './frameLookup'
 
@@ -32,7 +32,7 @@ async function load(): Promise<void> {
 
 /** Start loading the atlas once; does nothing where there is no browser. */
 export function ensureAtlas(): void {
-  if (started || typeof Image === 'undefined' || typeof fetch === 'undefined') return
+  if (!__HAS_SPRITE_ATLAS__ || started || typeof Image === 'undefined' || typeof fetch === 'undefined') return
   started = true
   void load()
 }

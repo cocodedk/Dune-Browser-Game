@@ -30,9 +30,13 @@ export function showsConversationScene(world: WorldState, mode: SceneModeId): bo
     && world.villages.some(v => v.id === world.player.location)
 }
 
-/** Draw the location scene and the place's backdrop sprite, then a dark veil over both. */
+/**
+ * Draw the location scene and the place's backdrop sprite, then a dark veil
+ * over both. The hotspots stay out: they take no clicks here, and the
+ * dialogue box would cover the Speak spot.
+ */
 export function drawConversationScene(canvas: HTMLCanvasElement, world: WorldState): void {
-  drawLocationScene(canvas, world)
+  drawLocationScene(canvas, world, false)
   const ctx = canvas.getContext('2d')
   const here = world.villages.find(v => v.id === world.player.location)
   if (!ctx || !here) return

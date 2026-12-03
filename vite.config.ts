@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -11,6 +11,10 @@ const pkg = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf-8'),
 ) as { version: string }
 
+/** The optional sprite atlas (src/ui/sprites/atlas.ts) ships only when both files exist. */
+const ATLAS_FILES = ['./public/assets/sprites/atlas.json', './public/assets/sprites/atlas.png']
+const hasSpriteAtlas = ATLAS_FILES.every(f => existsSync(fileURLToPath(new URL(f, import.meta.url))))
+
 export default defineConfig({
   plugins: [react()],
   base: './',
@@ -20,6 +24,8 @@ export default defineConfig({
   // declaration in src/vite-env.d.ts.
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    // Without the atlas, atlas.ts requests nothing, so a page load shows no 404.
+    __HAS_SPRITE_ATLAS__: JSON.stringify(hasSpriteAtlas),
   },
   resolve: {
     // Shop release seam: game imports the shop public surface only, and

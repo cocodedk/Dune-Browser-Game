@@ -42,7 +42,7 @@ import { HOTSPOT_RADIUS_PX } from './scene2d/hotspotHit'
 /** The layer's padding around the card. */
 const LAYER_PADDING_PX = 32
 /** Clear space between the card's right edge and the Depart spot. */
-const DEPART_GAP_PX = 8
+const DEPART_GAP_PX = 32
 /**
  * In a location the card moves to the left and stops short of the scene's
  * centre line, where the Depart spot sits (locationDefs.ts: x 0.5, low down),

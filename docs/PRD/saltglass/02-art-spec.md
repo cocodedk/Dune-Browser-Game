@@ -14,7 +14,9 @@ the file goes so the game picks it up. Every number is marked:
 
 ## What the loader reads today
 
-- **Sprites (code):** `src/ui/sprites/atlas.ts` loads exactly two files, relative to the site base:
+- **Sprites (code):** `src/ui/sprites/atlas.ts` loads exactly two files, relative to the site base.
+  The build checks for both (`vite.config.ts`); without them the page requests neither, so
+  rebuild after dropping them in:
   - `public/assets/sprites/atlas.png`: one image holding every frame.
   - `public/assets/sprites/atlas.json`: the frame map, in this shape:
 
