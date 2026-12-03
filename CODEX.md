@@ -199,6 +199,7 @@ Prefer code-splitting, reducing eager imports, or changing chunk boundaries firs
 - Vitest runs unit tests for pure engine functions; use explicit imports (`import { describe, it, expect } from 'vitest'`), do NOT set `globals: true`
 - Test environment is `node`; test files are co-located with source as `*.test.ts` inside `src/`
 - Playwright runs E2E tests against the real built app through `vite preview`
+- Playwright launches headless Chromium with no GPU flags and needs no display (no Xvfb); software GL is enough for the 2D game
 - If UI tests fail after a bundling or lazy-loading change, suspect a runtime boot failure first and inspect browser console errors before rewriting assertions
 
 ## When Changing Core Tooling
