@@ -3,6 +3,8 @@ import { EventBus } from '../EventBus'
 import { useState, useEffect } from 'react'
 import { palette, type as typo, button } from './theme'
 import { dayLabel } from './dayWords'
+import { GAME_SPEEDS } from '../game-engine/pause'
+import WaitButton from './WaitButton'
 
 /** Shown beside Load when there is no save, or the save cannot be read. */
 const NO_READABLE_SAVE_TEXT = 'No saved campaign could be loaded.'
@@ -118,15 +120,17 @@ export default function StatusBar() {
           >
             0×
           </button>
-          {[1, 2, 5].map(s => (
+          {GAME_SPEEDS.map(s => (
             <button
               key={s}
               onClick={() => setSpeed(s)}
+              aria-pressed={!paused && speed === s}
               style={{ ...button.base, ...(!paused && speed === s ? button.active : {}) }}
             >
               {s}×
             </button>
           ))}
+          <WaitButton />
         </span>
       )}
       {/*

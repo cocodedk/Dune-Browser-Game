@@ -6,6 +6,14 @@
 // real playtime is reading while paused, which is how a 24 game-day slice
 // fills 60-90 real minutes. Without it, conversations bleed the tithe clock.
 
+import type { WorldState } from '../types'
+import { BRIEFING_COMPLETE_FLAG } from './acts/openingObjectives'
+
+/** The speeds the status bar offers. */
+export const GAME_SPEEDS: readonly number[] = [1, 2, 5]
+/** Wait runs the clock at the top offered speed (Saltglass S143). */
+export const WAIT_SPEED = Math.max(...GAME_SPEEDS)
+
 export interface PauseInputs {
   /** Explicit player pause (menu, pause button). */
   manual: boolean
@@ -52,6 +60,26 @@ export interface PauseInputs {
 export function shouldPause(inputs: PauseInputs): boolean {
   return inputs.manual || inputs.inDialogue || inputs.ended ||
     inputs.settlementPending || inputs.briefingPending
+}
+
+/** Every pause reason as `world` holds it now. */
+export function pauseInputsFor(world: WorldState): PauseInputs {
+  return {
+    manual: world.paused,
+    inDialogue: world.dialogue !== null,
+    // world.ending is the freeze authority (02 "Campaign status").
+    ended: world.ending !== null,
+    // A pending tribute decision pauses too — 02 "Tribute".
+    settlementPending: world.pendingSettlement !== null,
+    // The opening's briefing gate — see PauseInputs.briefingPending for why
+    // this keys on lastProcessedDay rather than the flag alone.
+    briefingPending: world.lastProcessedDay === null && world.flags[BRIEFING_COMPLETE_FLAG] !== true,
+  }
+}
+
+/** Whether something other than the player's own pause holds the clock. */
+export function clockHeld(world: WorldState): boolean {
+  return shouldPause({ ...pauseInputsFor(world), manual: false })
 }
 
 /**

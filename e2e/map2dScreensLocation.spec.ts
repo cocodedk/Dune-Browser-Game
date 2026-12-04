@@ -4,7 +4,6 @@ import { hotspotsFor, LEAVE_SPOT, TALK_SPOT } from '../src/scene/location/locati
 import { HOTSPOT_RADIUS_PX, hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { DEFER_LABEL } from '../src/ui/centreGuidanceCopy'
 import { INITIAL_VILLAGES } from '../src/data/villages'
-import { POST_OPENING_PLACEHOLDER } from '../src/ui/objectiveCopy'
 import { canvasBox, markerBoxes, overlaps, settleFrames } from './screens2dHelpers'
 
 // Saltglass S120: in a 2D location the pledge card keeps clear of Depart (now
@@ -110,16 +109,15 @@ test('?view=2d: the pledge card keeps clear of Depart; Escape under the tribute 
   await clickButton(page, 'Settle')
   await chooseReply(page, /Go on/i)
   await chooseReply(page, /Understood/i)
-  await expect(page.getByText(POST_OPENING_PLACEHOLDER)).toBeVisible()
+  await expect(page.getByTestId('objective-title')).toHaveText(/fall short of the next tithe|Pay the next tithe in full/)
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location')
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => window.__DUNE__?.mode !== 'location')
 
   // Every marker sits below the completed-step list and the banner.
-  const topRects = await page.evaluate(placeholder => [...document.querySelectorAll('div')]
-    .filter(d => d.children.length === 0 && (d.textContent?.startsWith('✓ ') || d.textContent === placeholder))
-    .map(d => { const r = d.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height } }),
-  POST_OPENING_PLACEHOLDER)
+  const topRects = await page.evaluate(() => [...document.querySelectorAll('div')]
+    .filter(d => d.children.length === 0 && (d.textContent?.startsWith('✓ ') || d.dataset.testid === 'objective-title'))
+    .map(d => { const r = d.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height } }))
   expect(topRects.length).toBeGreaterThan(5)
     for (const rect of topRects) for (const marker of markerBoxes(box)) expect(overlaps(rect, marker)).toBe(false)
 })

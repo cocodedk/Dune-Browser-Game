@@ -18,7 +18,7 @@ import { getDifficultyConfig } from '../difficulty'
 import { CHARISMA_PER_TITHE } from '../wreck/loyalty'
 import { settleTithe } from '../tithe/tithe'
 import type { PaymentOutcome } from '../tithe/tithe'
-import { AUTO_SHIP_UNLOCKED_FLAG } from '../tithe/settlement'
+import { AUTO_SHIP_UNLOCKED_FLAG, PAID_IN_FULL_FLAG, tithesPaidInFull } from '../tithe/settlement'
 
 /** Apply a settlement payment of `paid` glass against `world.tithe`. */
 export function applySettlement(paid: number): PaymentOutcome {
@@ -33,9 +33,7 @@ export function applySettlement(paid: number): PaymentOutcome {
   if (!world.flags[AUTO_SHIP_UNLOCKED_FLAG]) world.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1
 
   if (outcome.band === 'full') {
-    const paidCount = typeof world.flags['tithe.paidInFull'] === 'number'
-      ? (world.flags['tithe.paidInFull'] as number) : 0
-    world.flags['tithe.paidInFull'] = paidCount + 1
+    world.flags[PAID_IN_FULL_FLAG] = tithesPaidInFull(world.flags) + 1
     world.charisma += CHARISMA_PER_TITHE
     pushEvent('tribute_refused', `Tithe paid in full: ${outcome.paid.toFixed(0)} saltglass.`)
   } else if (outcome.band === 'partial') {

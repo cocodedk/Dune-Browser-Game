@@ -35,6 +35,7 @@ Action tools:
 - `trade`: at the smuggler's den, opens the market and lists its stock with prices; given an item, also buys one.
 - `set_speed`: runs game time at speed 1, 2 or 5.
 - `pause`: pauses game time.
+- `wait_for_event`: runs game time at top speed until something happens, then back at the speed before.
 
 ## Documentation
 

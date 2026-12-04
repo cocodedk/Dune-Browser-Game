@@ -15,9 +15,10 @@ import { INITIAL_CHARACTERS } from '../../data/characters'
 import { buildPendingSettlement } from '../../game-engine/tithe/settlement'
 import type { DialogueNode } from '../../types'
 import {
-  ACTION_TOOL_NAMES, NO_CONVERSATION, NO_SUCH_REPLY, SPEED_NOT_OFFERED, TITHE_HOLDS_CLOCK,
-  actionToolDefs, chooseOption, pause, selectPlace, setSpeed, speak, travel,
+  ACTION_TOOL_NAMES, CLOCK_HELD, NO_CONVERSATION, NO_SUCH_REPLY, SPEED_NOT_OFFERED, TITHE_HOLDS_CLOCK,
+  actionToolDefs, chooseOption, pause, selectPlace, setSpeed, speak, travel, waitForEvent,
 } from './actionTools'
+import { BRIEFING_COMPLETE_FLAG } from '../../game-engine/acts/openingObjectives'
 
 const OK = { ok: true, reason: null }
 const UNDER_WAY = 'You are under way — arrive before you speak to anyone.'
@@ -96,12 +97,20 @@ describe('WebMCP action tools', () => {
     expect(emit).not.toHaveBeenCalled()
   })
 
+  it('wait_for_event sends game:wait, and refuses while the clock is held', () => {
+    expect(waitForEvent()).toEqual({ ok: false, reason: CLOCK_HELD })
+    world.flags[BRIEFING_COMPLETE_FLAG] = true
+    expect(waitForEvent()).toEqual(OK)
+    expect(emit).toHaveBeenCalledWith('game:wait', {})
+    expect(emit).toHaveBeenCalledTimes(1)
+  })
+
   it('declares one tool per name, none read-only, each answering the closed shape', async () => {
     const defs = actionToolDefs()
     expect(defs.map(d => d.name)).toEqual(Object.values(ACTION_TOOL_NAMES))
     const required = Object.fromEntries(defs.map(d => [d.name, (d.inputSchema as { required: string[] }).required]))
     expect(required).toEqual({
-      select_place: ['placeId'], travel: ['placeId'], speak: [], choose_option: ['optionId'], set_speed: ['speed'], pause: [],
+      select_place: ['placeId'], travel: ['placeId'], speak: [], choose_option: ['optionId'], set_speed: ['speed'], pause: [], wait_for_event: [],
     })
     for (const def of defs) {
       expect(def.annotations.readOnlyHint).toBe(false)

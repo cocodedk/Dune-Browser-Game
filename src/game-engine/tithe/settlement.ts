@@ -65,6 +65,14 @@ export function validateSettleAmount(
  * unset (a recorded canonical-numbers decision, not an engine invention).
  */
 export const AUTO_SHIP_UNLOCKED_FLAG = 'settlement.autoShipUnlocked'
+/** How many tithes have been paid in full; settlementRun.ts raises it. */
+export const PAID_IN_FULL_FLAG = 'tithe.paidInFull'
+
+/** The paid-in-full count from a world's flags, 0 when never set. */
+export function tithesPaidInFull(flags: Readonly<Record<string, boolean | number>>): number {
+  const paid = flags[PAID_IN_FULL_FLAG]
+  return typeof paid === 'number' ? paid : 0
+}
 export const AUTO_SHIP_ENABLED_FLAG = 'settlement.autoShipEnabled'
 export const AUTO_SHIP_AMOUNT_FLAG = 'settlement.autoShipAmount'
 

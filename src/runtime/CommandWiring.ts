@@ -17,6 +17,7 @@ import {
   onPledge, onGift, onAssignCrew, onBuy, onIssue, onAssault,
   onSettle, onAutoShip, onPause,
 } from './commandHandlers'
+import { wireWait } from './waitRun'
 
 /**
  * Registers every EventBus command handler that drives the engine.
@@ -37,8 +38,10 @@ export function wireCommands(): () => void {
   EventBus.on('game:pause', onPause)
   EventBus.on('player:settle_tribute', onSettle)
   EventBus.on('player:set_auto_ship', onAutoShip)
+  const unwireWait = wireWait()
 
   return () => {
+    unwireWait()
     EventBus.off('player:talk', onTalk)
     EventBus.off('player:speak_to', onSpeakTo)
     EventBus.off('player:travel', onTravel)

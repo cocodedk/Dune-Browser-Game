@@ -38,6 +38,8 @@ export interface BusEvents {
   'player:pledge_wreck': { villageId: VillageId };
   'player:gift_wreck': { villageId: VillageId };
   'game:pause': { paused: boolean };
+  /** Run the clock at top speed until the next event or decision (Saltglass S143). */
+  'game:wait': Record<string, never>;
   'player:assign_crew': { groupId: string; task: TroopTask; targetId: string | null };
   'player:assault_fort': { fortId: string };
   'player:buy_equipment': { kind: EquipmentKind };
