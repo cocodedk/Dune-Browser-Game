@@ -6,8 +6,9 @@
 import { palette } from '../theme'
 import { positionToCanvas } from './positionToCanvas'
 import { knownRoutes } from './mapRoutes'
-import { crewIcons, fieldIcons } from './worldIcons'
+import { crewIcons, fieldIcons, type CrewIcon } from './worldIcons'
 import { MARKER_RADIUS_PX } from './mapStyle'
+import type { Point } from './positionToCanvas'
 import type { WorldState } from '../../types'
 
 const ROUTE_ALPHA = 0.35
@@ -15,14 +16,20 @@ const ROUTE_WIDTH_PX = 1.5
 const ROUTE_DASH_PX = [6, 5]
 const TRIP_WIDTH_PX = 2.5
 /** A field diamond's half-size and a crew dot's radius, in canvas pixels. */
-const FIELD_HALF_PX = 5
-const CREW_RADIUS_PX = 4
+export const FIELD_HALF_PX = 5
+export const CREW_RADIUS_PX = 4
 const EXHAUSTED_ALPHA = 0.4
 const OUTLINE_PX = 1
 /** A crew sits up and right of its spot, so the place or field under it stays visible. */
 const CREW_OFFSET_PX = MARKER_RADIUS_PX + CREW_RADIUS_PX
 /** Further crews on one spot step right by this much. */
 const CREW_STEP_PX = CREW_RADIUS_PX * 2 + 1
+
+/** A crew dot's centre in canvas pixels: up and right of its spot, stepped by its slot. */
+export function crewPoint(crew: CrewIcon, width: number, height: number): Point {
+  const p = positionToCanvas(crew, width, height)
+  return { x: p.x + CREW_OFFSET_PX + crew.slot * CREW_STEP_PX, y: p.y - CREW_OFFSET_PX }
+}
 
 function line(ctx: CanvasRenderingContext2D, a: { x: number; y: number }, b: { x: number; y: number }): void {
   ctx.beginPath()
@@ -81,9 +88,9 @@ export function drawFieldsAndCrews(ctx: CanvasRenderingContext2D, world: WorldSt
   ctx.globalAlpha = 1
   ctx.fillStyle = palette.amberGlass
   for (const crew of crewIcons(world)) {
-    const p = positionToCanvas(crew, width, height)
+    const p = crewPoint(crew, width, height)
     ctx.beginPath()
-    ctx.arc(p.x + CREW_OFFSET_PX + crew.slot * CREW_STEP_PX, p.y - CREW_OFFSET_PX, CREW_RADIUS_PX, 0, Math.PI * 2)
+    ctx.arc(p.x, p.y, CREW_RADIUS_PX, 0, Math.PI * 2)
     ctx.fill()
     ctx.stroke()
   }

@@ -71,6 +71,11 @@ export function stormCellPx(width: number): number {
   return (STORM_CELL / SOURCE_WIDTH) * width
 }
 
+/** A storm patch's radius in pixels on a canvas `width` pixels wide: round, so scaled by width alone. */
+export function stormRadiusPx(width: number): number {
+  return (STORM_RADIUS / SOURCE_WIDTH) * width
+}
+
 /** Where each storm is drawn on a canvas of this size, in canvas pixels. */
 export function stormPatches(storms: readonly Storm[], width: number, height: number): StormPatch[] {
   return storms.map(storm => ({ id: storm.id, ...positionToCanvas(storm, width, height) }))
