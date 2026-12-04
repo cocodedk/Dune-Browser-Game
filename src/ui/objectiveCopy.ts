@@ -89,9 +89,10 @@ export const PANEL_LABELS: Record<string, string> = {
 }
 
 /**
- * Shown once every step of the opening chain — including `opening.complete`
- * itself — is done, i.e. `activeOpeningObjective(world)` returns null
- * (game-engine/acts/openingObjectives.ts). A single placeholder line rather
+ * Shown in Act 1 once every step of the opening chain — including
+ * `opening.complete` itself — is done, i.e. `activeOpeningObjective(world)`
+ * returns null (game-engine/acts/openingObjectives.ts), and actOneStep has no
+ * step to name. A single placeholder line rather
  * than a real Act 1 objective: WP05 owns Act 1's own objective content
  * (docs/PRD/game-completion/progress.md Round 11 — "W3a builds the minimal
  * act1 objective-record seam and WP05 extends it — no parallel-build").
