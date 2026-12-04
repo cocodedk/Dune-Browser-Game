@@ -7,16 +7,11 @@ function regionFinds(regionId: string): number {
   return typeof value === 'number' ? value : 0
 }
 
-/** Prospecting crew-days since the last wreck find, on flags so it survives saves. */
-function daysWithoutWreck(): number {
-  const value = world.flags[DAYS_WITHOUT_WRECK_FLAG]
-  return typeof value === 'number' ? value : 0
-}
-
 import { world } from '../GameState'
 import { pushEvent } from '../EventSystem'
 import {
-  findChance, resolveFind, regionExhausted, findMessage, wreckDue, CACHE_GLASS, DAYS_WITHOUT_WRECK_FLAG,
+  findChance, resolveFind, regionExhausted, findMessage, wreckDue, daysWithoutWreck, CACHE_GLASS,
+  DAYS_WITHOUT_WRECK_FLAG,
 } from '../troops/prospect'
 import { nextFind, siteYield } from '../desert/sites'
 import type { RngService } from '../rng/rng'
@@ -70,25 +65,27 @@ const DEEP_DESERT_CHANCE = 0.18
  */
 export function runProspectDay(rng: RngService): void {
   revealDesertSite(rng)
-  for (const group of world.troopGroups) {
-    if (group.task !== 'prospect') continue
-    if (group.changeoverDaysLeft > 0) continue
-
+  const crews = world.troopGroups.filter(g => g.task === 'prospect' && g.changeoverDaysLeft === 0)
+  if (crews.length === 0) return
+  // One count per day, however many crews prospect (S142).
+  const dryDays = daysWithoutWreck(world.flags) + 1
+  world.flags[DAYS_WITHOUT_WRECK_FLAG] = dryDays
+  let due = world.act === 'act1' && wreckDue(dryDays)
+  for (const group of crews) {
     const regionId = group.taskTargetId ?? group.locationId
-    const dryDays = daysWithoutWreck()
-    world.flags[DAYS_WITHOUT_WRECK_FLAG] = dryDays + 1
     const hiddenClan = world.villages.find(v => !v.discovered && v.owner === 'clans')
-    // A due wreck is outside the region cap, so a closed region still yields it.
-    const due = world.act === 'act1' && wreckDue(dryDays) && hiddenClan !== undefined
-    if (!due && regionExhausted(regionFinds(regionId))) continue
-
-    const region = world.regions.find(r => r.id === regionId)
-    const richness = region?.glass ?? 30
-
-    const chance = findChance(group.skills.prospect, richness, false)
-    const rolled = resolveFind(chance, rng.next(), rng.next(), richness)
-    if (rolled.kind === 'nothing') continue
-    const outcome: FindOutcome = due ? { kind: 'wreck' } : rolled
+    // On the due day the first crew finds the clan with no roll, even in a
+    // region its find cap has closed; the other crews roll as usual.
+    const takesWreck = due && hiddenClan !== undefined
+    if (takesWreck) due = false
+    let outcome: FindOutcome = { kind: 'wreck' }
+    if (!takesWreck) {
+      if (regionExhausted(regionFinds(regionId))) continue
+      const richness = world.regions.find(r => r.id === regionId)?.glass ?? 30
+      const chance = findChance(group.skills.prospect, richness, false)
+      outcome = resolveFind(chance, rng.next(), rng.next(), richness)
+      if (outcome.kind === 'nothing') continue
+    }
 
     // A wreck find reveals a hidden place: clan-owned (pledgeable) ones first,
     // then any other in list order, so every hidden place stays findable.

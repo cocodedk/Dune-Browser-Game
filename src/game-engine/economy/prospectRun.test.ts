@@ -106,9 +106,9 @@ describe('runProspectDay: dry spells and caches (S139)', () => {
     expect(world.flags['finds.saint_ebba']).toBe(2)
   })
 
-  it('turns the next find into the first hidden clan place once the dry spell is long enough', () => {
+  it('finds the first hidden clan place on the day the count is reached, instead of a field', () => {
     const target = firstHiddenClan()!
-    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 1
+    world.flags[DAYS_WITHOUT_WRECK_FLAG] = PROSPECT_DAYS_TO_WRECK - 2
     runProspectDay(hitWith(FIELD_ROLL)) // the last dry day: still a field
     expect(target.discovered).toBe(false)
     runProspectDay(hitWith(FIELD_ROLL))

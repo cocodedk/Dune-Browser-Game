@@ -6,6 +6,9 @@
 // trade — income now against income later, against a deadline — is the
 // central decision of the Act 1 slice.
 
+import type { WorldState } from '../../types'
+import { CYCLE_DAYS } from '../tithe/tithe'
+
 export const BASE_FIND_CHANCE = 0.08
 export const SKILL_FIND_BONUS = 0.002
 export const RICHNESS_FIND_BONUS = 0.001
@@ -13,16 +16,18 @@ export const MAX_FIND_CHANCE = 0.35
 export const TUTOR_MULTIPLIER = 1.5
 export const FINDS_PER_REGION = 3
 /**
- * Crew-days of prospecting with no wreck find after which the next find is
- * the first hidden clan place (S139). Act 1 needs a third pledge, and only
- * two clan places start on the map, so this keeps act 1 finishable; later
- * acts keep the plain find table. With a find every six or seven days, one
- * steady crew turns up the clan about a tithe cycle after it starts (sweep:
- * 2 days 69, 3 days 66, 5 days 57, 9 days 15 of 100 pathfinder runs leave
- * act 1).
+ * Days of prospecting with no wreck find after which a crew finds the first
+ * hidden clan place, with no luck roll (S139, S142). Act 1 needs a third
+ * pledge, and only two clan places start on the map, so this keeps act 1
+ * finishable on a known day; later acts keep the plain find table. A day
+ * counts once however many crews prospect, so one crew finds the clan in
+ * exactly this many days: one tithe cycle, so a crew sent out after one
+ * tithe has the clan by the next. S131 pathfinder sweep, runs of 100 that
+ * leave act 1 by day 44: 3 to 10 days all 100, 12 days and up 5 (the find
+ * then lands too late); one cycle keeps clear of that edge.
  */
-export const PROSPECT_DAYS_TO_WRECK = 3
-/** world.flags key counting prospecting crew-days since the last wreck find. */
+export const PROSPECT_DAYS_TO_WRECK = CYCLE_DAYS
+/** world.flags key counting prospecting days since the last wreck find. */
 export const DAYS_WITHOUT_WRECK_FLAG = 'prospect.daysWithoutWreck'
 /** Saltglass a buried cache holds: one gift's worth. */
 export const CACHE_GLASS = 20
@@ -88,9 +93,32 @@ export function resolveFind(
   return { kind: 'wreck' }
 }
 
-/** Whether enough dry crew-days have already passed that the next find is a wreck. */
+/** Whether today's prospecting day count has reached the guaranteed clan find. */
 export function wreckDue(daysWithoutWreck: number): boolean {
   return daysWithoutWreck >= PROSPECT_DAYS_TO_WRECK
+}
+
+/** Prospecting days left until the guaranteed clan find, counting the day it lands. */
+export function daysToClanFind(daysWithoutWreck: number): number {
+  return Math.max(1, PROSPECT_DAYS_TO_WRECK - daysWithoutWreck)
+}
+
+type ClanFindState = Pick<WorldState, 'act' | 'flags' | 'villages'>
+
+/** Prospecting days counted since the last wreck find, read off the save's flags. */
+export function daysWithoutWreck(flags: Record<string, unknown>): number {
+  const value = flags[DAYS_WITHOUT_WRECK_FLAG]
+  return typeof value === 'number' ? value : 0
+}
+
+/**
+ * Days until a prospecting crew finds a hidden clan, or null when no
+ * countdown runs: past act 1, or with no hidden clan left.
+ */
+export function clanFindCountdown(state: ClanFindState): number | null {
+  if (state.act !== 'act1') return null
+  if (!state.villages.some(v => !v.discovered && v.owner === 'clans')) return null
+  return daysToClanFind(daysWithoutWreck(state.flags))
 }
 
 /**

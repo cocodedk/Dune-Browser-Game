@@ -32,6 +32,8 @@ describe('runProspectDay: found field positions', () => {
       size: 30, skills: { glass: 30, prospect: 25, military: 20, ecology: 15 },
       morale: 60, task: 'prospect', taskTargetId: null, changeoverDaysLeft: 0,
     }]
+    // Past act 1, so no guaranteed clan find (S142) takes a field day.
+    world.act = 'act2'
   })
 
   it('puts each found field near its region place, never on another', () => {
