@@ -23,7 +23,10 @@ function luma(hex: string): number {
   return channels(hex).reduce((sum, c, i) => sum + c * LUMA_WEIGHTS[i], 0) / CHANNEL_MAX
 }
 
-/** Every opaque pixel with its key and its in-grid neighbours' keys. */
+/**
+ * Every opaque pixel with its key and its in-grid neighbours' keys. The grid
+ * edge is not transparency: shoulders are cut off by the frame, not outlined.
+ */
 function opaquePixels(face: FaceGrid): { x: number; y: number; key: string; around: string[] }[] {
   const out = []
   for (let y = 0; y < face.rows.length; y++) {
@@ -75,7 +78,8 @@ describe('the hand-drawn faces', () => {
         for (const row of face.rows) expect(row).toHaveLength(FACE_GRID_PX)
       })
 
-      it('uses only palette keys, and skin keys it really uses', () => {
+      it('uses only palette keys, and names skin keys it really uses', () => {
+        expect(face.skin.length).toBeGreaterThan(0)
         for (const { key, x, y } of pixels) expect(FACE_PALETTE[key], `${key} at ${x},${y}`).toBeDefined()
         for (const key of face.skin) expect(pixels.some(p => p.key === key), key).toBe(true)
       })
@@ -111,7 +115,7 @@ describe('the hand-drawn faces', () => {
 
 describe('drawFace', () => {
   const face = FACES.aurel
-  const opaque = opaquePixels(face).length
+  const opaque = opaquePixels(face)
 
   it('does nothing without a context', () => {
     expect(() => drawFace(null, face, FACE_SCALE)).not.toThrow()
@@ -121,12 +125,16 @@ describe('drawFace', () => {
     for (const scale of [FACE_SCALE + 0.5, 0, -FACE_SCALE]) expect(() => drawFace(null, face, scale)).toThrow()
   })
 
-  it('fills one square per opaque pixel with smoothing off', () => {
-    const rects: number[][] = []
-    const fake = { imageSmoothingEnabled: true, fillStyle: '', fillRect: (...r: number[]) => { rects.push(r) } }
+  it('fills one square per opaque pixel, in its own colour and place, with smoothing off', () => {
+    const drawn: (string | number)[][] = []
+    const fake = {
+      imageSmoothingEnabled: true,
+      fillStyle: '',
+      fillRect(...r: number[]) { drawn.push([this.fillStyle, ...r]) },
+    }
     drawFace(fake as unknown as CanvasRenderingContext2D, face, FACE_SCALE)
     expect(fake.imageSmoothingEnabled).toBe(false)
-    expect(rects).toHaveLength(opaque)
-    expect(rects.every(([, , w, h]) => w === FACE_SCALE && h === FACE_SCALE)).toBe(true)
+    expect(drawn).toEqual(opaque.map(({ x, y, key }) =>
+      [FACE_PALETTE[key].hex, x * FACE_SCALE, y * FACE_SCALE, FACE_SCALE, FACE_SCALE]))
   })
 })
