@@ -36,6 +36,8 @@ const WEIGHT_JITTER = 1.5
 /** Fixed seed, so every storm shares one layout and a frame allocates nothing. */
 const LAYOUT_SEED = 7919
 
+/** Distinct starting angles a storm can take, one per degree. */
+const START_ANGLES = 360
 /** 31, the usual small prime for a string hash. */
 const HASH_MULTIPLIER = 31
 const HASH_MODULUS = 4294967296
@@ -82,7 +84,7 @@ export function forEachStormGlyph(
   id: string, time: number, visit: (dx: number, dy: number, glyph: string) => void, radius: number = STORM_RADIUS,
 ): void {
   const reach = radius - STORM_GLYPH_SIZE / 2
-  const turn = (hashId(id) % 360) / 360 * TAU - time * STORM_SPIN_PER_SECOND
+  const turn = (hashId(id) % START_ANGLES) / START_ANGLES * TAU - time * STORM_SPIN_PER_SECOND
   for (let i = 0; i < STORM_GLYPH_COUNT; i++) {
     const r = LAYOUT_RADIUS[i] * reach
     const angle = LAYOUT_ANGLE[i] + turn

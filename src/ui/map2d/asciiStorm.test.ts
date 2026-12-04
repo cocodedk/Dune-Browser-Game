@@ -1,11 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import {
-  STORM_GLYPHS, STORM_GLYPH_COUNT, STORM_GLYPH_SIZE,
+  STORM_EYE, STORM_GLYPHS, STORM_GLYPH_COUNT, STORM_GLYPH_SIZE,
   forEachStormGlyph, stormPatches, stormRadiusPx, stormScale,
 } from './asciiStorm'
 import { positionToCanvas } from './positionToCanvas'
 import { SOURCE_WIDTH } from '../../data/mapSize'
 import { STORM_RADIUS, type Storm } from '../../game-engine/grey/storms'
+
+/** The outermost character sits at least this share of the way to the rim. */
+const RIM_SHARE = 0.95
 
 interface Glyph { dx: number; dy: number; glyph: string }
 
@@ -26,7 +29,15 @@ describe('asciiStorm', () => {
     for (const time of [0, 3.7, 1000]) {
       for (const g of glyphs('storm_2', time)) expect(Math.hypot(g.dx, g.dy) + STORM_GLYPH_SIZE / 2).toBeLessThanOrEqual(STORM_RADIUS + 1e-9)
     }
-    for (const g of glyphs('storm_2', 0, STORM_RADIUS * 2)) expect(Math.hypot(g.dx, g.dy)).toBeLessThanOrEqual(STORM_RADIUS * 2)
+    const small = STORM_RADIUS / 2
+    for (const g of glyphs('storm_2', 0, small)) expect(Math.hypot(g.dx, g.dy) + STORM_GLYPH_SIZE / 2).toBeLessThanOrEqual(small + 1e-9)
+  })
+
+  it('spreads characters from the calm eye out to the rim', () => {
+    const reach = STORM_RADIUS - STORM_GLYPH_SIZE / 2
+    const distances = glyphs('storm_2', 0).map(g => Math.hypot(g.dx, g.dy))
+    expect(Math.min(...distances)).toBeGreaterThanOrEqual(STORM_EYE * reach - 1e-9)
+    expect(Math.max(...distances)).toBeGreaterThan(RIM_SHARE * reach)
   })
 
   it('turns with time but keeps each character at the same distance from the centre', () => {
