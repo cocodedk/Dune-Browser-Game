@@ -74,7 +74,8 @@ describe('the Act 1 next action', () => {
 
   it('at the charisma cap, a known clan waits: pay the next tithe in full, short or not', () => {
     const state = afterFirstTithe([KEEL, EBBA])
-    state.charisma -= CHARISMA_PER_TITHE // two pledges, no tithe in full yet: 28, room for 2
+    state.flags[PAID_IN_FULL_FLAG] = 0 // tithe 1 paid short: two pledges only, 28, room for 2
+    state.charisma -= CHARISMA_PER_TITHE
     state.villages.find(v => v.id === 'old_ballast')!.discovered = true
     const capped = { kind: 'capped', pledged: 2, charisma: 28, need: 30 }
     expect(actOneStep(state)).toMatchObject(capped)

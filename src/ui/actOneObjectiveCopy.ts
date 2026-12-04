@@ -82,7 +82,10 @@ export function actOneBanner(step: ActOneStep): ActOneBanner {
       }
     case 'capped':
       return {
-        title: `Pay the next tithe in full to win ${nextClan(step.pledged)} clan`,
+        // One tithe in full closes the gap in real play (28 -> 33); the plural
+        // keeps the title true if charisma ever fell further behind.
+        title: `Pay ${step.need - step.charisma <= CHARISMA_PER_TITHE ? 'the next tithe' : 'the tithes'} ` +
+          `in full to win ${nextClan(step.pledged)} clan`,
         substeps: [
           `${glass(step.due)} saltglass due on day ${step.dueDay}. Paying it in full adds ${CHARISMA_PER_TITHE} charisma.`,
           `Charisma ${step.charisma} of ${step.need}: at ${step.need}, ${nextClan(step.pledged)} clan can pledge.`,

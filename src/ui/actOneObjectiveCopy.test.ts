@@ -49,6 +49,8 @@ describe('the Act 1 banner wording', () => {
       'Charisma 28 of 30: at 30, a third clan can pledge.',
     ])
     expect(line.target).toEqual({ kind: 'panel', key: 'tithe-ledger' })
+    const far = actOneBanner({ kind: 'capped', due: 100, dueDay: 20, pledged: 2, charisma: 20, need: 30 })
+    expect(far.title).toBe('Pay the tithes in full to win a third clan')
   })
 
   it('every step fits the banner: a title, at most two lines, a why, no raw ids', () => {
