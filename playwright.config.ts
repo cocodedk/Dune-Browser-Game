@@ -15,13 +15,15 @@ process.env.NO_PROXY = process.env.NO_PROXY
   : LOOPBACK
 process.env.no_proxy = process.env.NO_PROXY
 
+// Local worker cap: more workers make the machine loud for little gain.
+const LOCAL_WORKERS = 4
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 30000,
   reporter: [['list'], ['html', { open: 'never' }]],
-  // One worker under CI: the cap predates the 2D build and is left for a
-  // later slice; locally the worker count is auto-detected.
-  workers: process.env.CI ? 1 : undefined,
+  // One worker under CI: the cap predates the 2D build.
+  workers: process.env.CI ? 1 : LOCAL_WORKERS,
   use: {
     baseURL: 'http://127.0.0.1:4173',
     screenshot: 'only-on-failure',
@@ -30,7 +32,8 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
+    // Build first: preview serves dist/, which is gitignored and goes stale.
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173',
     // Never reuse: a leftover preview server silently serves a stale dist,
     // and the suite then tests OLD code against NEW expectations — this
