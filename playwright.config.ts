@@ -61,6 +61,8 @@ export default defineConfig({
     // it) that vanished the moment the stale server died. The ~1s startup
     // cost buys version coherence on every run.
     reuseExistingServer: false,
+    // Show the build's output: the hook leaves type errors to this build.
+    stdout: 'pipe',
     timeout: 120000,
   },
   projects: [

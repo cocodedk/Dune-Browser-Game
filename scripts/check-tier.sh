@@ -1,7 +1,8 @@
 #!/bin/sh
 # Reads staged paths on stdin and prints the checks they need, one per line.
-# Docs need nothing beyond the length check; engine and data skip build and
-# Playwright; shops add their own type check; anything else runs everything.
+# Docs need nothing beyond the length check; engine, data and unit tests skip
+# build and Playwright; only the shop adds its own type check; anything else
+# runs lint, types, unit, build and Playwright.
 set -eu
 
 LINT=lint
@@ -20,8 +21,8 @@ while IFS= read -r path; do
   case "$path" in
     *.md|docs/*) ;;
     vehicle-shop/*) add "$LINT" "$TYPES" "$SHOP" "$UNIT" ;;
-    src/game-engine/*|src/data/*) add "$LINT" "$TYPES" "$UNIT" ;;
-    *) add "$LINT" "$TYPES" "$SHOP" "$UNIT" "$BUILD" "$E2E" ;;
+    src/game-engine/*|src/data/*|*.test.ts) add "$LINT" "$TYPES" "$UNIT" ;;
+    *) add "$LINT" "$TYPES" "$UNIT" "$BUILD" "$E2E" ;;
   esac
 done
 
