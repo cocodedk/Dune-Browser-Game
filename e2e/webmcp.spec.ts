@@ -10,7 +10,7 @@ import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 // (getTools / executeTool); a tool the registry does not list is not proved.
 
 const TOOLS = [
-  'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
+  'choose_option', 'conversation_options', 'depart', 'describe', 'gift', 'issue_equipment', 'location_hotspots', 'map_places',
   'map_storms', 'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'trade', 'travel', 'wait_for_event',
 ]
 

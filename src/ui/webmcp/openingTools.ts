@@ -16,6 +16,7 @@ import { LEAVE_SPOT } from '../../scene/location/locationDefs'
 import { activateHotspot } from '../scene2d/locationScene'
 import type { EngineSignal } from '../../scene/SceneModes'
 import type { SceneModeId } from '../../types'
+import type { TroopTask } from '../../game-engine/troops/types'
 import type { ToolDef } from './registerTools'
 import { OK, actionTool, field, refused, str, text, type ActionAnswer } from './actionTools'
 
@@ -27,8 +28,11 @@ export const OPENING_TOOL_NAMES = {
   payTithe: 'pay_tithe',
 } as const
 
-/** The only task order_crew gives: the opening's first order is a harvest. */
+/** The tasks order_crew gives: a harvest needs a field, a prospect (a crew with a skiff) does not. */
 export const HARVEST_TASK = 'harvest'
+export const PROSPECT_TASK = 'prospect'
+const ORDER_TASKS: readonly TroopTask[] = [HARVEST_TASK, PROSPECT_TASK]
+export const TASK_NOT_OFFERED = 'Choose the task harvest or prospect.'
 /** The scene mode Depart leaves. */
 export const DEPART_MODE: SceneModeId = 'location'
 export const NOT_AT_A_PLACE = 'Depart works only when you are inside a place.'
@@ -55,13 +59,15 @@ export function pledge(): ActionAnswer {
   return OK
 }
 
-/** Sends a crew to harvest a field, as the crew card's order does. */
+/** Sends a crew to harvest a field, or to prospect, as the crew card's orders do. */
 export function orderCrew(input: unknown): ActionAnswer {
   const groupId = text(input, 'crewId')
-  const targetId = text(input, 'fieldId')
-  const refusal = checkAssignCrew(groupId, HARVEST_TASK, targetId)
+  const task = (field(input, 'task') ?? HARVEST_TASK) as TroopTask
+  if (!ORDER_TASKS.includes(task)) return refused(TASK_NOT_OFFERED)
+  const targetId = task === HARVEST_TASK ? text(input, 'fieldId') : null
+  const refusal = checkAssignCrew(groupId, task, targetId)
   if (refusal) return refused(assignCrewRefusalMessage(refusal))
-  EventBus.emit('player:assign_crew', { groupId, task: HARVEST_TASK, targetId })
+  EventBus.emit('player:assign_crew', { groupId, task, targetId })
   return OK
 }
 
@@ -87,9 +93,13 @@ export function openingToolDefs(host: OpeningHost): ToolDef[] {
       'Asks the clan where the player stands to pledge to them, as the pledge button does. describe shows when a pledge is ready.',
       {}, pledge),
     actionTool(OPENING_TOOL_NAMES.orderCrew,
-      'Sends one crew to harvest one glass field, as the crew card does. describe gives the ids when a first harvest is ready.',
-      { crewId: str('A crew id from describe.'), fieldId: str('A glass field id from describe.') },
-      orderCrew, ['crewId', 'fieldId']),
+      'Sends one crew to harvest one glass field, or (task prospect, with a skiff) to search the desert, as the crew card does. The player must be near the crew. describe gives the ids when a first harvest is ready; issue_equipment lists every crew.',
+      {
+        crewId: str('A crew id from describe or issue_equipment.'),
+        task: { type: 'string', enum: ORDER_TASKS, description: 'harvest (the default) or prospect.' },
+        fieldId: str('For a harvest, a glass field id from describe.'),
+      },
+      orderCrew, ['crewId']),
     actionTool(OPENING_TOOL_NAMES.payTithe,
       'Pays the waiting tribute, as the Settle button does. describe shows the decision and the most you can pay.',
       { amount: { type: 'number', description: 'Saltglass to pay, from 0 up to maxPayable in describe.' } },

@@ -15,6 +15,7 @@ import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPl
 import { actionToolDefs } from './actionTools'
 import { openingToolDefs } from './openingTools'
 import { tradeToolDef } from './tradeTool'
+import { gearToolDefs } from './gearTools'
 
 export interface ToolDef {
   name: string
@@ -53,7 +54,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
 
   const defs = [
     readTool(TOOL_NAMES.describe,
-      'Says what the game page shows: the scene mode, where the player is, whether they are travelling, the decision waiting on the player (the tribute, a pledge or a first harvest, with the ids to act on it), and the tool names.',
+      'Says what the game page shows: the scene mode, the story act (act1 to act4), where the player is, whether they are travelling, the decision waiting on the player (the tribute, a pledge or a first harvest, with the ids to act on it), and the tool names.',
       () => describePage(world, mode)),
     readTool(TOOL_NAMES.places,
       'Lists the discovered places on the map with id, name, kind and whether the player is there, the routes the map draws between them (from and to place ids), plus how many places are still undiscovered.',
@@ -73,6 +74,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
     ...actionToolDefs(),
     ...openingToolDefs({ mode: () => mode, apply }),
     tradeToolDef(),
+    ...gearToolDefs(),
   ]
   for (const def of defs) {
     // One refusal must not stop the rest, and must never reach the page.

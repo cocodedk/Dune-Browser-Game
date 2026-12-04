@@ -5,7 +5,7 @@ import { buildPendingSettlement } from '../../game-engine/tithe/settlement'
 import type { TroopGroup } from '../../game-engine/troops/types'
 import { describePage } from './tools'
 import {
-  HARVEST_TASK, NOT_AT_A_PLACE, OPENING_TOOL_NAMES, depart, openingToolDefs, orderCrew, payTithe, pledge,
+  HARVEST_TASK, NOT_AT_A_PLACE, OPENING_TOOL_NAMES, PROSPECT_TASK, TASK_NOT_OFFERED, depart, openingToolDefs, orderCrew, payTithe, pledge,
 } from './openingTools'
 
 const OK = { ok: true, reason: null }
@@ -66,6 +66,17 @@ describe('WebMCP opening tools', () => {
     expect(describePage(world, 'strategic').decision).toBeNull()
   })
 
+  it('order_crew sends a crew with a skiff to prospect, and refuses one without or an unknown task', () => {
+    atRedWall(60)
+    world.troopGroups = [idleCrew()]
+    expect(orderCrew({ crewId: CREW_ID, task: PROSPECT_TASK })).toMatchObject({ ok: false, reason: expect.stringMatching(/skiff/) })
+    expect(orderCrew({ crewId: CREW_ID, task: 'raid' })).toEqual({ ok: false, reason: TASK_NOT_OFFERED })
+    world.equipment = [{ id: 'eq_skiff_t', kind: 'skiff', locationId: null, groupId: CREW_ID, condition: 100 }]
+    expect(orderCrew({ crewId: CREW_ID, task: PROSPECT_TASK })).toEqual(OK)
+    expect(emit).toHaveBeenCalledWith('player:assign_crew', { groupId: CREW_ID, task: PROSPECT_TASK, targetId: null })
+    expect(emit).toHaveBeenCalledTimes(1)
+  })
+
   it('pay_tithe sends player:settle_tribute for a legal amount only, and describe shows the decision', () => {
     expect(payTithe({ amount: 1 })).toEqual({ ok: false, reason: 'No tithe is waiting to be paid.' })
     world.pendingSettlement = buildPendingSettlement(world.tithe, world.player.glass)
@@ -85,7 +96,7 @@ describe('WebMCP opening tools', () => {
     const defs = openingToolDefs({ mode: () => 'strategic', apply: vi.fn() })
     expect(defs.map(d => d.name)).toEqual(Object.values(OPENING_TOOL_NAMES))
     const required = Object.fromEntries(defs.map(d => [d.name, (d.inputSchema as { required: string[] }).required]))
-    expect(required).toEqual({ depart: [], pledge: [], order_crew: ['crewId', 'fieldId'], pay_tithe: ['amount'] })
+    expect(required).toEqual({ depart: [], pledge: [], order_crew: ['crewId'], pay_tithe: ['amount'] })
     for (const def of defs) {
       expect(def.annotations.readOnlyHint).toBe(false)
       expect(Object.keys(await def.execute({}) as object).sort()).toEqual(['ok', 'reason'])

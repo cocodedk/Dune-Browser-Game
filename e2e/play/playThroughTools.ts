@@ -46,5 +46,6 @@ export async function callTool<T>(page: Page, name: string, input: object = {}):
 /** Calls an action tool and fails at once, with the game's reason, if it refuses. */
 export async function act(page: Page, name: string, input: object = {}): Promise<void> {
   const answer = await callTool<ActionAnswer>(page, name, input)
-  expect(answer, `${name} ${JSON.stringify(input)} refused: ${answer.reason}`).toEqual({ ok: true, reason: null })
+  expect({ ok: answer.ok, reason: answer.reason }, `${name} ${JSON.stringify(input)} refused: ${answer.reason}`)
+    .toEqual({ ok: true, reason: null })
 }
