@@ -23,7 +23,8 @@ describe('e2e-changed.sh', () => {
     const specs = specsFor('src/ui/scene2d/x.ts')
     expect(specs).toContain('e2e/map2d.spec.ts')
     expect(specs).toContain('e2e/map2dTravel.spec.ts')
-    expect(specs.every(s => s.startsWith('e2e/map2d'))).toBe(true)
+    expect(specs).toContain('e2e/scenePledge.spec.ts') // imports src/ui/scene2d
+    expect(specs).toContain('e2e/webmcp.spec.ts') // imports src/ui/map2d
     expect(specsFor('src/ui/map2d/y.ts')).toEqual(specs)
   })
 

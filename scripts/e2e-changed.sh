@@ -5,7 +5,8 @@
 set -eu
 
 SMOKE="e2e/title.spec.ts e2e/game.spec.ts e2e/opening.spec.ts e2e/map2d.spec.ts e2e/map2dLoop.spec.ts e2e/loadClean.spec.ts"
-MAP2D_SPECS="e2e/map2d*.spec.ts"
+# The map2d specs, plus every spec that imports from the map or the scene.
+MAP2D_SPECS="e2e/map2d*.spec.ts $(grep -l -e src/ui/map2d -e src/ui/scene2d e2e/*.spec.ts || true)"
 OPENING_SPECS="e2e/opening*.spec.ts"
 
 specs=""
@@ -22,4 +23,4 @@ while IFS= read -r path; do
   esac
 done
 
-printf '%s\n' $specs | sed '/^$/d' | sort -u
+printf '%s\n' $specs | sed '/^$/d' | LC_ALL=C sort -u

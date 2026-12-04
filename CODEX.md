@@ -128,7 +128,7 @@ spec including both play scripts (about seven minutes).
 - **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`.
 - **Anything else**: all of the above plus the Playwright specs `scripts/e2e-changed.sh` prints,
   which build the game first; with none to run, `npm run build`. `src/ui/map2d/**` and
-  `src/ui/scene2d/**` run the `map2d*` specs, `src/ui/opening/**` the `opening*` specs, a staged
+  `src/ui/scene2d/**` run the `map2d*` specs and every spec that imports from them, `src/ui/opening/**` the `opening*` specs, a staged
   spec runs itself, unit tests (`*.test.ts`) run none, and anything else runs a smoke set (title,
   game, opening, map2d, map2dLoop, loadClean).
 
@@ -204,6 +204,7 @@ If you touch any of these, update docs in the same change:
 - `package.json` scripts
 - `.githooks/pre-commit`
 - `scripts/check-tier.sh`
+- `scripts/e2e-changed.sh`
 - `scripts/check-file-length.sh`
 - `scripts/check-bundle-size.mjs`
 - `vite.config.ts`
@@ -217,8 +218,7 @@ Before claiming work is done, run:
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run test:unit
-npm test
+npm run land   # the unit suite, then every Playwright spec with both play scripts
 ```
 
 If your change affects commits, also consider:
