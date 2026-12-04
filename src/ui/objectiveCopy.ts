@@ -8,6 +8,7 @@
 // the `why` text below is a stand-in until that content exists).
 
 import type { ObjectiveId } from '../game-engine/acts/openingObjectives'
+import type { ActId } from '../game-engine/acts/transitions'
 
 export interface ObjectiveCopy {
   /** One verb-first sentence (03 "Objective presentation"). */
@@ -101,3 +102,13 @@ export const PANEL_LABELS: Record<string, string> = {
  */
 export const POST_OPENING_PLACEHOLDER =
   'Act 1 continues: it ends once three tithes are paid in full and three clans have pledged to you. To find new clans, send a crew with a skiff to prospect.'
+
+/** Saltglass SA1: acts 2 to 4 have no objective steps yet (SA5 to SA7), so
+ * the banner shows this neutral line, never the Act 1 goals above. */
+export const LATER_ACT_PLACEHOLDER =
+  'A new act has begun. Keep your crews at work and pay each tithe when it falls due.'
+
+/** The placeholder line for the current act: Act 1's goals only in Act 1. */
+export function placeholderFor(act: ActId): string {
+  return act === 'act1' ? POST_OPENING_PLACEHOLDER : LATER_ACT_PLACEHOLDER
+}
