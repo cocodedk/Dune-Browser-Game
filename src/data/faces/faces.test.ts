@@ -6,8 +6,8 @@ import {
 } from './faceConstants'
 import { drawFace } from '../../ui/faces/drawFace'
 
-/** The faces drawn so far. */
-const FACE_COUNT = 1
+/** The faces drawn so far: the three reference faces. */
+const FACE_COUNT = 3
 /** Rec. 601 luma weights for red, green and blue. */
 const LUMA_WEIGHTS = [0.299, 0.587, 0.114]
 const CHANNEL_MAX = 255
@@ -58,7 +58,7 @@ describe('the face palette', () => {
 })
 
 describe('the hand-drawn faces', () => {
-  it(`has ${FACE_COUNT} face`, () => {
+  it(`has ${FACE_COUNT} faces`, () => {
     expect(Object.keys(FACES)).toHaveLength(FACE_COUNT)
   })
 

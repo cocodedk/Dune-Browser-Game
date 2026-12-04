@@ -27,8 +27,8 @@ the file goes so the game picks it up. Every number is marked:
     Each key is a sprite id; its list holds the frames in animation order, each a rectangle in
     atlas pixels. An id missing from the map, or a frame with zero size, keeps its placeholder.
 - **Portraits (code):** `DialoguePortrait` shows `public/assets/portraits/<characterId>.png` when
-  the build found that file (S128: rebuild after adding one) and the procedural box otherwise
-  (see that folder's README).
+  the build found that file (S128: rebuild after adding one), else the speaker's hand-drawn 32×32
+  face from `src/data/faces` at exactly 2× (SF1), else the initials box (see that folder's README).
 - **Nothing else is loaded.** Later slices name separate files (`dragonfly.png/json` in S22,
   `map.png/json` in S23, `camps.png/json` in S24, `parallax/` in S25). The loader does not read
   them. Until a code slice teaches it more sheets, pack every frame into `atlas.png` and list it in
