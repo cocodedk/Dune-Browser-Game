@@ -10,6 +10,16 @@
 // SA3 and SA4 fix those; the slice that makes a difficulty pass flips its
 // it.fails to it. To read which act-2 condition each seed still misses,
 // flip one locally: the assertion message lists them per seed.
+//
+// Measured on seeds 1-2 when SA2 landed, with a bulb cache sold for 60
+// and raids weakened by hand (not committed): easy reached act 3 on days
+// 74-81 only once raids were too weak to break an undrilled crew. Two
+// more risks showed up. The tithe grows by half each act-2 cycle and
+// outruns income by about day 76-92 even with no drilling, so every run
+// ends on patience. On normal, glass never covered a bulb cache plus the
+// tithe due. And raids always fall on the harvesting crew's wreck, since
+// that crew never drills. If SA3 and SA4 land and a seed is still red,
+// look at those first.
 
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from '../runner'
