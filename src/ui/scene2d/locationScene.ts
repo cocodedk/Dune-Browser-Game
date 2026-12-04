@@ -19,6 +19,7 @@ import { HOTSPOT_RADIUS_PX, hotspotToCanvas } from './hotspotHit'
 import type { SceneModeId, WorldState } from '../../types'
 import { palette } from '../theme'
 import { drawSprite } from '../sprites/drawSprite'
+import { spriteForSpot } from '../sprites/spriteIds'
 import { giftButtonVisible } from '../giftButtonVisibility'
 
 const LOCATION_MODE: SceneModeId = 'location'
@@ -101,7 +102,7 @@ export function drawLocationScene(canvas: HTMLCanvasElement, world: WorldState, 
   ctx.font = LABEL_FONT
   for (const spot of spotsAt(world)) {
     const p = hotspotToCanvas(spot, width, height)
-    drawSprite(ctx, 'hotspot', p.x, p.y, HOTSPOT_RADIUS_PX)
+    drawSprite(ctx, spriteForSpot(spot.id), p.x, p.y, HOTSPOT_RADIUS_PX)
     ctx.fillStyle = palette.text
     ctx.fillText(spot.label, p.x, p.y + HOTSPOT_RADIUS_PX + LABEL_GAP_PX)
   }

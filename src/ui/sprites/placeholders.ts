@@ -6,6 +6,8 @@
 
 import { palette } from '../theme'
 import type { SpriteId } from './spriteIds'
+import { drawPixelIcon } from './pixelIcon'
+import { DEPART_ICON, GIFT_ICON, SPEAK_ICON } from './spotIconGrids'
 
 /** Draws one sprite centred on (x, y); `colour` replaces its main fill. */
 export type SpriteDrawer = (
@@ -136,6 +138,14 @@ const hotspot: SpriteDrawer = (ctx, x, y, size, colour = palette.amberGlass) => 
   ctx.stroke()
 }
 
+/** A hotspot with its own pixel icon inside the ring (S160). */
+function spotIcon(grid: readonly string[]): SpriteDrawer {
+  return (ctx, x, y, size, colour) => {
+    hotspot(ctx, x, y, size, colour)
+    drawPixelIcon(ctx, grid, x, y, size)
+  }
+}
+
 /** The square frame a speaker's portrait sits in. */
 const portraitFrame: SpriteDrawer = (ctx, x, y, size, colour = palette.amberGlass) => {
   ctx.lineWidth = FRAME_RING_PX
@@ -145,4 +155,7 @@ const portraitFrame: SpriteDrawer = (ctx, x, y, size, colour = palette.amberGlas
 
 export const PLACEHOLDERS: Record<SpriteId, SpriteDrawer> = {
   wreck, pantown, city, unknown, skiff, player, storm, hotspot, portraitFrame,
+  spotGift: spotIcon(GIFT_ICON),
+  spotSpeak: spotIcon(SPEAK_ICON),
+  spotDepart: spotIcon(DEPART_ICON),
 }
