@@ -98,8 +98,8 @@ size on screen and draws at 1:1.
   lands, use the new ids and its updated README table.
 - **Shown at:** 64×64, cropped to a square with `object-fit: cover` (code).
 - **Size (proposed):** 128×128 pixel art, head and shoulders, face centred, plain dusk-teal or
-  salt background. (The portraits README suggests 512×512 for any art; for pixel art 128×128
-  shrinks to the 64×64 slot at an exact 2:1.)
+  salt background. (The slot draws pixelated, so 128×128 shrinks to the 64×64 slot at an exact
+  2:1; the portraits README asks for 64×64 or a whole multiple.)
 - **Frames:** 1 (code: a still image).
 - **Look:** each character's headgear, hair, beard, age, skin tone and rim colour are already set
   per id in `portraits.cast.ts` and `portraits.fremen.ts` (code: the procedural fallback, types in
