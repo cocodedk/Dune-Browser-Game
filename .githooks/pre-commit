@@ -15,7 +15,7 @@ all=$(git diff --cached --name-only --diff-filter=ACMRD)
 present=$(git diff --cached --name-only --diff-filter=ACMR)
 
 # Run only the checks the staged files need (scripts/check-tier.sh).
-# This hook is the only gate; GitHub runs no checks on pull requests.
+# This hook runs a subset; `npm run land` runs every test before a merge.
 needs=$(printf '%s\n' "$all" | scripts/check-tier.sh)
 code=$(printf '%s\n' "$present" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs)$' || true)
 related=$(printf '%s\n' "$present" | grep -E '^(src/|vehicle-shop/)' || true)
@@ -28,5 +28,10 @@ if has unit; then
   if [ -n "$related" ]; then npx vitest related --run --passWithNoTests $related
   else npm run test:unit; fi
 fi
-if has build; then npm run build; fi
-if has e2e; then npm test; fi
+# Only the Playwright specs the staged files need (scripts/e2e-changed.sh).
+# The specs are named one by one, so PLAY_ALL=1 only lets a staged play spec
+# through; Playwright builds before it serves, so it stands in for the build.
+specs=""
+if has e2e; then specs=$(printf '%s\n' "$all" | scripts/e2e-changed.sh); fi
+if [ -n "$specs" ]; then PLAY_ALL=1 npx playwright test $specs
+elif has build; then npm run build; fi
