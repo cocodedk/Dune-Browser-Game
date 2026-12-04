@@ -1,8 +1,9 @@
 # Character portraits — drop-in slot
 
 The dialogue panel shows a small portrait next to whoever is speaking. By
-default it draws a coloured frame with the speaker's initials. Drop a real image in here
-and the game will use it instead, automatically — no code change needed.
+default it shows the speaker's hand-drawn 32×32 face from `src/data/faces` at 2×, or,
+for a speaker with no drawn face yet, a coloured frame with their initials. Drop a real
+image in here and the game will use it instead, automatically — no code change needed.
 
 ## Where to put a file
 
@@ -16,8 +17,9 @@ the character's display name. See the table below.
 ## Framing spec
 
 - **Format:** PNG.
-- **Shape:** square. **512×512** is the suggested size (any square works;
-  the game renders it at 64×64 in the dialogue panel, scaled down).
+- **Shape:** square, shown at 64×64 in the dialogue panel. The panel draws it
+  pixelated (crisp, no smoothing), so pixel art at 64×64 or a whole multiple
+  of it (128×128) reads best; a large painted image will look jagged.
 - **Framing:** face-centered, head and shoulders, filling most of the
   frame — the image is cropped to a square with `object-fit: cover`, so
   anything near the edges may be trimmed.
@@ -28,8 +30,8 @@ the character's display name. See the table below.
 
 Nothing breaks. The game asks only for the files it found here when it was
 built, so rebuild (or restart the dev server) after adding one. A speaker
-with no file, or a file that fails to load, gets the procedural portrait
-automatically. Add files whenever you have them, in any order, one at a time.
+with no file, or a file that fails to load, gets their hand-drawn face, or the
+initials frame when none is drawn yet, automatically. Add files whenever you have them, in any order, one at a time.
 
 ## Character id → display name
 

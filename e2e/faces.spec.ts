@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { FACES } from '../src/data/faces'
+import { FACE_GRID_PX, FACE_SCALE } from '../src/data/faces/faceConstants'
 
 // Saltglass SF2: the dev-only faces contact sheet (portraits.html) shows
 // every hand-drawn face at 1x, at 2x and as a silhouette, and declares two
@@ -11,6 +12,8 @@ import { FACES } from '../src/data/faces'
 const TOOLS = ['describe', 'listFaces']
 const VIEWS_PER_FACE = 3
 const PIXEL_DENSITY = 2
+/** RGBA of a silhouette pixel. */
+const OPAQUE_BLACK = [0, 0, 0, 255]
 
 test.use({
   channel: 'chrome',
@@ -59,6 +62,18 @@ test('the faces contact sheet lists its WebMCP tools and shows every face', asyn
   for (const face of listedFaces) expect(face.colours).toBeGreaterThan(0)
 
   await expect(page.locator('canvas')).toHaveCount(ids.length * VIEWS_PER_FACE)
+  // Each card: the 1x and 2x canvases at their sizes, and the silhouette black where the 2x is not.
+  const cards = await page.locator('figure').evaluateAll(figures => figures.map(figure => {
+    const [one, two, shadow] = [...figure.querySelectorAll('canvas')]
+    const middle = (c: HTMLCanvasElement) => [...c.getContext('2d')!.getImageData(c.width / 2, c.height / 2, 1, 1).data]
+    return { label: one.getAttribute('aria-label'), sizes: [one.width, two.width, shadow.width], face: middle(two), shadow: middle(shadow) }
+  }))
+  expect(cards.map(c => c.label)).toEqual(listedFaces.map(f => `${f.name}, 1x`))
+  for (const card of cards) {
+    expect(card.sizes).toEqual([FACE_GRID_PX, FACE_GRID_PX * FACE_SCALE, FACE_GRID_PX * FACE_SCALE])
+    expect(card.shadow).toEqual(OPAQUE_BLACK)
+    expect(card.face).not.toEqual(OPAQUE_BLACK)
+  }
   const shot = await page.locator('#sheet').screenshot({ path: testInfo.outputPath('faces-contact-sheet.png') })
   expect(shot.byteLength).toBeGreaterThan(0)
 })
