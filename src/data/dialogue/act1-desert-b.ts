@@ -83,7 +83,7 @@ export const DESERT_NODES_B: DialogueNode[] = [
     text:
       'A harvester, if you have a hundred. A skiff for eighty — worth more ' +
       'than the harvester if you cannot find sand to put it on. Blades, cheap.',
-    choices: [{ id: 'meko_s1', text: 'Let me look.', nextId: null }],
+    choices: [{ id: 'meko_s1', text: 'Let me look.', nextId: null, effect: { openMarket: true } }],
   },
   {
     id: 'meko_harkonnen',

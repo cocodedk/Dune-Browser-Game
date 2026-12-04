@@ -6,16 +6,17 @@
 
 import type { Page, Response } from '@playwright/test'
 
+/** The opening briefing's first reply (completeOpeningBriefing's first step). */
+const FIRST_BRIEFING_REPLY = /understand the numbers first/i
+
 /**
  * Click through the title screen's New Campaign path, assuming the page is
  * already on a loaded '/' (or '/?debug=1').
  *
- * The 2s wait is the same buffer every pre-title test in this suite already
- * used after page.goto('/') — the title's own async step (newGame's
- * deleteSave IndexedDB round-trip) plus the lazily-loaded renderer chunk
- * (Map2DContainer) both land inside it, so it moves here rather than disappearing.
- * Waiting on the canvas first makes that buffer additive to actual
- * readiness instead of a blind race against it.
+ * Ready means the canvas is attached and the opening briefing, which every
+ * fresh campaign auto-opens, shows its first reply: by then the title's async
+ * step (newGame's deleteSave round-trip) and the lazily-loaded renderer chunk
+ * (Map2DContainer) have both landed. It replaced a flat 2 s sleep.
  */
 export async function enterGameFromTitle(
   page: Page,
@@ -26,7 +27,7 @@ export async function enterGameFromTitle(
   await page.getByRole('button', { name: 'Start Campaign' }).click()
   await page.getByRole('button', { name: 'Skip', exact: true }).click() // S94's opening
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
-  await page.waitForTimeout(2000)
+  await page.getByRole('button', { name: FIRST_BRIEFING_REPLY }).waitFor({ state: 'visible' })
 }
 
 /**
@@ -157,7 +158,7 @@ export async function advanceUntilArrived(page: Page, targetId: string): Promise
 
 export async function completeOpeningBriefing(page: Page): Promise<void> {
   const replies = [
-    /understand the numbers first/i,
+    FIRST_BRIEFING_REPLY,
     /hear him out/i,
     /show me the rest/i,
     /what it becomes/i,

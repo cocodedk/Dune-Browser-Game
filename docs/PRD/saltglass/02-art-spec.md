@@ -27,8 +27,8 @@ the file goes so the game picks it up. Every number is marked:
     Each key is a sprite id; its list holds the frames in animation order, each a rectangle in
     atlas pixels. An id missing from the map, or a frame with zero size, keeps its placeholder.
 - **Portraits (code):** `DialoguePortrait` shows `public/assets/portraits/<characterId>.png` when
-  the build found that file (S128: rebuild after adding one) and the procedural box otherwise
-  (see that folder's README).
+  the build found that file (S128: rebuild after adding one), else the speaker's hand-drawn 32×32
+  face from `src/data/faces` at exactly 2× (SF1), else the initials box (see that folder's README).
 - **Nothing else is loaded.** Later slices name separate files (`dragonfly.png/json` in S22,
   `map.png/json` in S23, `camps.png/json` in S24, `parallax/` in S25). The loader does not read
   them. Until a code slice teaches it more sheets, pack every frame into `atlas.png` and list it in
@@ -98,8 +98,8 @@ size on screen and draws at 1:1.
   lands, use the new ids and its updated README table.
 - **Shown at:** 64×64, cropped to a square with `object-fit: cover` (code).
 - **Size (proposed):** 128×128 pixel art, head and shoulders, face centred, plain dusk-teal or
-  salt background. (The portraits README suggests 512×512 for any art; for pixel art 128×128
-  shrinks to the 64×64 slot at an exact 2:1.)
+  salt background. (The slot draws pixelated, so 128×128 shrinks to the 64×64 slot at an exact
+  2:1; the portraits README asks for 64×64 or a whole multiple.)
 - **Frames:** 1 (code: a still image).
 - **Look:** each character's headgear, hair, beard, age, skin tone and rim colour are already set
   per id in `portraits.cast.ts` and `portraits.fremen.ts` (code: the procedural fallback, types in

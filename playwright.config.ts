@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { defineConfig, devices } from '@playwright/test'
 
 // Keep the loopback address off any HTTP proxy.
@@ -18,10 +19,22 @@ process.env.no_proxy = process.env.NO_PROXY
 // Local worker cap: more workers make the machine loud for little gain.
 const LOCAL_WORKERS = 4
 
-// The act-1 play spec takes about six minutes, so it runs with
-// `npm run test:play` when a slice lands, not in every commit's hook.
-const SLOW_PLAY_SPECS = ['**/act1.play.spec.ts']
+// Both play specs drive a whole stretch of the game through WebMCP (act 1
+// takes about six minutes), so they run with `npm run land` before a merge,
+// not in the suite the hook picks from.
+const SLOW_PLAY_SPECS = ['**/act1.play.spec.ts', '**/opening.play.spec.ts']
 const RUN_SLOW_PLAY = Boolean(process.env.PLAY_ALL)
+
+// Each checkout gets its own preview port, so builders in parallel worktrees
+// stop fighting over one. E2E_PORT overrides it.
+const PORT_BASE = 4200
+const PORT_SPAN = 700
+const HASH_HEX_DIGITS = 8
+const HEX = 16
+const cwdHash = createHash('sha1').update(process.cwd()).digest('hex')
+const PORT = Number(process.env.E2E_PORT)
+  || PORT_BASE + (parseInt(cwdHash.slice(0, HASH_HEX_DIGITS), HEX) % PORT_SPAN)
+const BASE_URL = `http://127.0.0.1:${PORT}`
 
 export default defineConfig({
   testDir: './e2e',
@@ -31,7 +44,7 @@ export default defineConfig({
   // One worker under CI: the cap predates the 2D build.
   workers: process.env.CI ? 1 : LOCAL_WORKERS,
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: BASE_URL,
     screenshot: 'only-on-failure',
     ...devices['Desktop Chrome'],
     // No GPU flags: the 2D game renders fine on headless software GL.
@@ -39,8 +52,9 @@ export default defineConfig({
   },
   webServer: {
     // Build first: preview serves dist/, which is gitignored and goes stale.
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    // --strictPort: fail rather than drift to another port the url never checks.
+    command: `npm run build && npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
+    url: BASE_URL,
     // Never reuse: a leftover preview server silently serves a stale dist,
     // and the suite then tests OLD code against NEW expectations — this
     // produced two phantom gate failures (W4b's and W4e's reports both hit

@@ -28,7 +28,7 @@ import { actTwoAgent } from './actTwoPolicy'
 import { world } from '../../GameState'
 import { maxWater } from '../../theReturn/theReturn'
 import { ENGINE_WRITTEN_FLAGS } from '../../dialogue/engineFlags'
-import { ACT2_CHARISMA, ACT2_RAIDS_REPELLED, ACT2_WATER, type EndingId } from '../../acts/transitions'
+import { ACT2_CHARISMA, ACT2_RAIDS_REPELLED, ACT2_REGION_WATER, type EndingId } from '../../acts/transitions'
 import type { Difficulty } from '../../../types'
 
 /** The day by which act 3 must have started. */
@@ -85,7 +85,7 @@ function runs(): Run[] {
 function unmet(run: Run): string[] {
   const misses: string[] = []
   if (run.raids < ACT2_RAIDS_REPELLED) misses.push(`raids repelled ${run.raids}/${ACT2_RAIDS_REPELLED}`)
-  if (run.water < ACT2_WATER) misses.push(`water ${run.water.toFixed(1)}/${ACT2_WATER}`)
+  if (run.water < ACT2_REGION_WATER) misses.push(`water ${run.water.toFixed(1)}/${ACT2_REGION_WATER}`)
   if (run.charisma < ACT2_CHARISMA) misses.push(`charisma ${run.charisma}/${ACT2_CHARISMA}`)
   return misses
 }

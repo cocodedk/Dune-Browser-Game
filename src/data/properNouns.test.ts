@@ -10,7 +10,7 @@ import {
   TABR_DILEMMA_NODES, Q1_DEBRIEF_NODES,
 } from './dialogue'
 import { INITIAL_CHARACTERS } from './characters'
-import { OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
+import { LATER_ACT_PLACEHOLDER, OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
 import type { DialogueNode, GameEvent } from '../types'
 import { EventBus } from '../EventBus'
 import { runAgentCampaign } from '../game-engine/sim/agents/harness'
@@ -67,7 +67,7 @@ function dialogueStrings(): string[] {
 function copyStrings(): string[] {
   const roster = INITIAL_CHARACTERS.flatMap(c => [c.name, c.role])
   const objectives = [...Object.values(OBJECTIVE_COPY), TRUST_MET_COPY].flatMap(o => [o.title, ...(o.substeps ?? []), o.why])
-  return [...roster, ...objectives, ...Object.values(PANEL_LABELS), POST_OPENING_PLACEHOLDER]
+  return [...roster, ...objectives, ...Object.values(PANEL_LABELS), POST_OPENING_PLACEHOLDER, LATER_ACT_PLACEHOLDER]
 }
 
 describe('proper nouns in visible text', () => {
