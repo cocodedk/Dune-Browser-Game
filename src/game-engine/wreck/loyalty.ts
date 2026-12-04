@@ -58,10 +58,12 @@ function clampLoyalty(value: number): number {
 export const CHARISMA_PER_PLEDGE = 4
 export const CHARISMA_PER_TITHE = 5
 export const CHARISMA_PER_RAID = 5
+/** Charisma per clan the player may hold: maxPledged = floor(charisma / this). */
+export const CHARISMA_PER_CLAN = 10
 
 /** How many wrecks the player may hold at a given charisma. */
 export function maxPledged(charisma: number): number {
-  return Math.floor(Math.max(0, charisma) / 10)
+  return Math.floor(Math.max(0, charisma) / CHARISMA_PER_CLAN)
 }
 
 /**
@@ -86,7 +88,11 @@ export function pledgeRefusalMessage(reason: PledgeRefusal): string {
     case 'not-loyal-enough':
       return 'They do not trust you enough yet.'
     case 'charisma-cap':
-      return 'Your name does not carry far enough to win another clan.'
+      // Saltglass S145: name the way out. A capped player cannot win a
+      // pledge, so the tithe is the action and the pledge only a source.
+      return 'Your name does not carry far enough to win another clan yet. ' +
+        `Pay a tithe in full to gain ${CHARISMA_PER_TITHE} charisma; each clan that pledges adds ${CHARISMA_PER_PLEDGE}. ` +
+        `Every ${CHARISMA_PER_CLAN} charisma lets you hold one more clan.`
     case 'already-pledged':
       return 'They have already pledged to you.'
   }

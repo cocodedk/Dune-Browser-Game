@@ -8,9 +8,10 @@
 // containing block for `position: fixed`; CenterFrame portals to document.body, which is what keeps this box in the
 // middle of the screen rather than of its caller.
 
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { type, space, button } from './theme'
 import CenterFrame, { CENTER_LAYER } from './CenterFrame'
+import { registerConfirm } from './confirmOpen'
 
 interface Props {
   title: string
@@ -22,6 +23,9 @@ interface Props {
 }
 
 export default function ConfirmModal({ title, lines, confirmLabel = 'Confirm', onConfirm, onCancel }: Props) {
+  // Counted before paint, so a centred card never shows a frame under it.
+  useLayoutEffect(registerConfirm, [])
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Enter') onConfirm()

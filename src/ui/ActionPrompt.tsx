@@ -11,7 +11,9 @@
 // It lays no backdrop: the scene stays visible and clickable around it, and
 // Depart (low down, locationDefs.ts) stays clear of it. An open card may
 // cover Speak; "Not yet" puts it away. Its layer sits under the dialogue's,
-// so an open conversation covers it.
+// so an open conversation covers it. While any confirm step is open (its own,
+// the side panel's, or the scene's Pledge spot's) it hides, so only one box
+// shows in the middle of the screen (Saltglass S146).
 //
 // WHAT IT DOES NOT DO: it never emits a bus event straight from its own
 // button. Both actions are authored as confirmed steps (03-opening-
@@ -34,6 +36,7 @@ import { getGuidanceEnabled, isMarkDismissed, dismissMark } from './settings/loc
 import { pledgeConfirmCopy, orderConfirmCopy, harvestOrderLabel, yieldRangeText } from './confirmCopy'
 import { rangeFor } from './crewCardHelpers'
 import ConfirmModal from './ConfirmModal'
+import { useConfirmOpen } from './confirmOpen'
 import CenterFrame, { CENTER_LAYER } from './CenterFrame'
 import { palette, button } from './theme'
 import type { WorldState } from '../types'
@@ -72,6 +75,7 @@ export default function ActionPrompt() {
   // otherwise show the previous step's wording over the new prompt.
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null)
   const [deferredKey, setDeferredKey] = useState<string | null>(null)
+  const confirmOpen = useConfirmOpen()
 
   // isMarkDismissed is the durable answer, read fresh every render (no cache
   // to invalidate); passing it in lets a put-away crew yield to the next one.
@@ -98,25 +102,27 @@ export default function ActionPrompt() {
     setDeferredKey(key)
   }
 
+  // Its own confirm first: that modal counts as open too, so checking
+  // confirmOpen before it would unmount the modal and loop.
+  if (confirmingKey === key) {
+    return <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
+  }
+  // Another confirm step is open: the card steps aside until it closes.
+  if (confirmOpen) return null
+
   return (
-    // While its own confirm step is open the card steps aside, so only one
-    // box shows in the middle of the screen.
-    confirmingKey === key ? (
-      <ConfirmModal {...confirmStep} onConfirm={act} onCancel={() => setConfirmingKey(null)} />
-    ) : (
-      <CenterFrame zIndex={CENTER_LAYER.prompt} backdrop="none">
-        <div style={styles.title}>{copy.title}</div>
-        {copy.lines.map(line => (
-          <p key={line} style={styles.line}>{line}</p>
-        ))}
-        <div style={styles.actions}>
-          <button style={styles.defer} onClick={notYet}>{DEFER_LABEL}</button>
-          <button style={styles.primary} onClick={() => setConfirmingKey(key)}>
-            {copy.primaryLabel}
-          </button>
-        </div>
-      </CenterFrame>
-    )
+    <CenterFrame zIndex={CENTER_LAYER.prompt} backdrop="none">
+      <div style={styles.title}>{copy.title}</div>
+      {copy.lines.map(line => (
+        <p key={line} style={styles.line}>{line}</p>
+      ))}
+      <div style={styles.actions}>
+        <button style={styles.defer} onClick={notYet}>{DEFER_LABEL}</button>
+        <button style={styles.primary} onClick={() => setConfirmingKey(key)}>
+          {copy.primaryLabel}
+        </button>
+      </div>
+    </CenterFrame>
   )
 }
 

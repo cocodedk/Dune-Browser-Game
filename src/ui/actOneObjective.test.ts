@@ -3,7 +3,7 @@ import { createInitialState } from '../game-engine/GameState'
 import { DAY_SECONDS } from '../game-engine/TimeSystem'
 import { BASE_AMOUNTS, CYCLE_DAYS, FIRST_DEADLINE_DAY } from '../game-engine/tithe/tithe'
 import { PAID_IN_FULL_FLAG, buildPendingSettlement } from '../game-engine/tithe/settlement'
-import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
+import { CHARISMA_PER_PLEDGE, CHARISMA_PER_TITHE, PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 import { groupsForPledgedWreck } from '../data/troopGroups'
 import { actOneStep } from './actOneObjective'
@@ -24,6 +24,7 @@ function afterFirstTithe(clans: string[]): WorldState {
   state.player.glass = LEFT_AFTER_FIRST
   state.tithe = { ...state.tithe, cycleIndex: 1, amount: BASE_AMOUNTS[1], nextDueDay: FIRST_DEADLINE_DAY + CYCLE_DAYS }
   state.flags[PAID_IN_FULL_FLAG] = 1
+  state.charisma += CHARISMA_PER_PLEDGE * clans.length + CHARISMA_PER_TITHE // as real play awards it
   for (const id of clans) state.wrecks.find(w => w.villageId === id)!.pledgedToPlayer = true
   state.troopGroups = clans.map(id => ({ ...groupsForPledgedWreck(id, 0), task: 'harvest', taskTargetId: FIELD[id] }))
   return state
@@ -69,6 +70,19 @@ describe('the Act 1 next action', () => {
     const state = afterFirstTithe([KEEL])
     state.wrecks.find(w => w.villageId === EBBA)!.pledgedToPlayer = true
     expect(actOneStep(state)).toMatchObject({ kind: 'short', clan: null })
+  })
+
+  it('at the charisma cap, a known clan waits: pay the next tithe in full, short or not', () => {
+    const state = afterFirstTithe([KEEL, EBBA])
+    state.flags[PAID_IN_FULL_FLAG] = 0 // tithe 1 paid short: two pledges only, 28, room for 2
+    state.charisma -= CHARISMA_PER_TITHE
+    state.villages.find(v => v.id === 'old_ballast')!.discovered = true
+    const capped = { kind: 'capped', pledged: 2, charisma: 28, need: 30 }
+    expect(actOneStep(state)).toMatchObject(capped)
+    state.troopGroups = state.troopGroups.slice(0, 1) // one crew left: short of the tithe
+    expect(actOneStep(state)).toMatchObject(capped)
+    state.villages.find(v => v.id === 'old_ballast')!.discovered = false
+    expect(actOneStep(state)?.kind).toBe('short') // no clan to win: the cap is not the problem
   })
 
   it('names nothing while the tithe card is open: paying is the only action', () => {

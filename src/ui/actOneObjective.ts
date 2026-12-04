@@ -5,7 +5,8 @@
 // never told him he needed a second clan. Measured: one crew on Normal pays
 // tithe 1 and then falls short; two crews pay every tithe in full.
 //
-// Order: (1) the crews will not cover the next tithe, so win another clan;
+// Order: (0) at the charisma cap with a clan to win, pay a tithe in full
+// (S145); (1) the crews will not cover the next tithe, so win another clan;
 // (2) pay the tithes in full; (3) pledges toward three; (4) find a hidden
 // clan. PURE: reads `world` only, so a fixture never needs the live game.
 
@@ -16,7 +17,7 @@ import { daysRemaining, totalDue } from '../game-engine/tithe/tithe'
 import { projectIncome } from '../game-engine/tithe/projection'
 import { tithesPaidInFull } from '../game-engine/tithe/settlement'
 import { pledgedCount } from '../game-engine/wreck/assignTask'
-import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
+import { CHARISMA_PER_CLAN, PLEDGE_THRESHOLD, maxPledged } from '../game-engine/wreck/loyalty'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 
 /** How far the player is toward finding a hidden clan: whether a skiff is
@@ -31,6 +32,7 @@ export type ActOneStep =
   | { kind: 'tithe'; due: number; dueDay: number; paid: number }
   | { kind: 'pledge'; clan: ClanToWin; pledged: number }
   | { kind: 'find'; find: FindState; pledged: number }
+  | { kind: 'capped'; due: number; dueDay: number; pledged: number; charisma: number; need: number }
 
 function distance(a: { x: number; y: number }, b: { x: number; y: number }): number {
   return Math.hypot(a.x - b.x, a.y - b.y)
@@ -80,6 +82,12 @@ export function actOneStep(world: WorldState): ActOneStep | null {
   const find: FindState = {
     skiff: skiffState(world),
     prospecting: world.troopGroups.some(g => g.task === 'prospect'),
+  }
+  // S145: at the charisma cap a known clan cannot pledge yet, so winning one
+  // is not the next action: a tithe paid in full raises charisma.
+  if (clan && pledged < ACT1_PLEDGES && pledged >= maxPledged(world.charisma)) {
+    const need = (pledged + 1) * CHARISMA_PER_CLAN
+    return { kind: 'capped', due, dueDay, pledged, charisma: world.charisma, need }
   }
   if (!projection.onTrack) return { kind: 'short', have: projection.projectedTotal, due, dueDay, clan, find }
 
