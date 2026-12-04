@@ -16,7 +16,8 @@ import { settleTithe } from '../game-engine/tithe/tithe'
 import { getDifficultyConfig } from '../game-engine/difficulty'
 import { palette, type, space, row, button } from './theme'
 import CenterFrame, { CENTER_LAYER } from './CenterFrame'
-import { bandMessage, carriedArithmetic, clampAmount, flooredDefault } from './SettlementModal.helpers'
+import { PAID_IN_FULL_FLAG } from './moments'
+import { actCostLine, bandMessage, carriedArithmetic, clampAmount, flooredDefault } from './SettlementModal.helpers'
 
 export default function SettlementModal() {
   const { world } = useGameStore()
@@ -54,6 +55,12 @@ export default function SettlementModal() {
   const minPreview = settleTithe(world.tithe, minAmount, config.titheMultiplier)
   const chosenPreview = settleTithe(world.tithe, chosen, config.titheMultiplier)
   const carriedLine = carriedArithmetic(chosenPreview)
+  // S144: under each choice, what it means for finishing act 1. The two
+  // choices cover both answers, so the typed amount needs no line of its own.
+  const paidFlag = world.flags[PAID_IN_FULL_FLAG]
+  const paidInFull = typeof paidFlag === 'number' ? paidFlag : 0
+  const fullCost = actCostLine(fullPreview, world.act, paidInFull)
+  const minCost = actCostLine(minPreview, world.act, paidInFull)
 
   // W3h / evidence finding F3: `legalRange.max` is capped at `stock`, so
   // when stock falls short of the full due it is "all you hold", not "the
@@ -107,6 +114,7 @@ export default function SettlementModal() {
       {minimumOutOfReach ? (
         <>
           <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
+          {fullCost && <div style={type.readable}>{fullCost}</div>}
           <div style={type.note}>
             You hold less than the smallest part payment ({pending.minPartialPayment.toFixed(0)}).
           </div>
@@ -114,7 +122,9 @@ export default function SettlementModal() {
       ) : (
         <>
           <div style={type.note}>{fullResultLabel}: {bandMessage(fullPreview)}</div>
+          {fullCost && <div style={type.readable}>{fullCost}</div>}
           <div style={type.note}>Smallest part: {bandMessage(minPreview)}</div>
+          {minCost && <div style={type.readable}>{minCost}</div>}
         </>
       )}
 

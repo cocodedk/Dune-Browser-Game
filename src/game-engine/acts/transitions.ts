@@ -13,6 +13,9 @@ export type EndingId =
 
 export const ACT_ORDER: readonly ActId[] = ['act1', 'act2', 'act3', 'act4']
 
+/** Tithes paid in full that act 1 needs before it can end. */
+export const ACT1_FULL_TITHES = 3
+
 /**
  * Did the player win?
  *
@@ -68,7 +71,7 @@ export function evaluateActTransition(view: ActWorldView): ActId | null {
     case 'act1':
       // Three tributes paid and three wrecks sworn — the player has proved
       // they can run a glass operation before the story widens.
-      return view.tithesPaid >= 3 && view.pledgedCount >= 3 ? 'act2' : null
+      return view.tithesPaid >= ACT1_FULL_TITHES && view.pledgedCount >= 3 ? 'act2' : null
 
     case 'act2':
       return view.raidsRepelled >= 2 &&
