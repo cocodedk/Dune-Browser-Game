@@ -10,6 +10,7 @@ import { describe, it, expect } from 'vitest'
 import { flooredDefault, bandMessage, carriedArithmetic, clampAmount, actCostLine } from './SettlementModal.helpers'
 import { buildPendingSettlement, validateSettleAmount } from '../game-engine/tithe/settlement'
 import { createTitheState, settleTithe } from '../game-engine/tithe/tithe'
+import { ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 
 describe('flooredDefault', () => {
   it('floors the evidence-report float (66.1774507469833) down to 66.1, not up to 66.2', () => {
@@ -83,15 +84,19 @@ describe('actCostLine', () => {
   const PART = 'A part payment does not count as paid in full, so it does not help you finish act 1.'
 
   it('says a full payment counts toward finishing act 1', () => {
-    expect(actCostLine(settleTithe(createTitheState(), 90, 1), 'act1')).toBe(PAID_IN_FULL)
+    expect(actCostLine(settleTithe(createTitheState(), 90, 1), 'act1', 0)).toBe(PAID_IN_FULL)
   })
 
   it('says a part payment does not count, even exactly at the smallest part (60%)', () => {
-    expect(actCostLine(settleTithe(createTitheState(), 54, 1), 'act1')).toBe(PART)
-    expect(actCostLine(settleTithe(createTitheState(), 10, 1), 'act1')).toBe(PART)
+    expect(actCostLine(settleTithe(createTitheState(), 54, 1), 'act1', 0)).toBe(PART)
+    expect(actCostLine(settleTithe(createTitheState(), 10, 1), 'act1', 0)).toBe(PART)
+  })
+
+  it('says nothing once act 1 has its tithes paid in full', () => {
+    expect(actCostLine(settleTithe(createTitheState(), 90, 1), 'act1', ACT1_FULL_TITHES)).toBeNull()
   })
 
   it('says nothing after act 1', () => {
-    expect(actCostLine(settleTithe(createTitheState(), 90, 1), 'act2')).toBeNull()
+    expect(actCostLine(settleTithe(createTitheState(), 90, 1), 'act2', 0)).toBeNull()
   })
 })

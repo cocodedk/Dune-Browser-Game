@@ -5,7 +5,7 @@
 
 import { ARREARS_SURCHARGE, MAX_PATIENCE, type PaymentOutcome, type PendingSettlement } from '../game-engine/tithe/tithe'
 import { defaultSettleAmount } from '../game-engine/tithe/settlement'
-import { ACT_ORDER, type ActId } from '../game-engine/acts/transitions'
+import { ACT1_FULL_TITHES, ACT_ORDER, type ActId } from '../game-engine/acts/transitions'
 
 /**
  * 03-opening-experience.md Beat 7's settlement wording, shared by every
@@ -68,10 +68,11 @@ const FIRST_ACT: ActId = ACT_ORDER[0]
 /**
  * S144: what a choice means for finishing act 1 — only a tithe paid in full
  * counts (economy/settlementRun.ts raises tithe.paidInFull on band 'full'
- * alone). Null outside act 1, where the count no longer matters.
+ * alone). Null outside act 1, or once enough are paid in full, where the
+ * count no longer matters.
  */
-export function actCostLine(outcome: PaymentOutcome, act: ActId): string | null {
-  if (act !== FIRST_ACT) return null
+export function actCostLine(outcome: PaymentOutcome, act: ActId, paidInFull: number): string | null {
+  if (act !== FIRST_ACT || paidInFull >= ACT1_FULL_TITHES) return null
   if (outcome.band === 'full') return 'This counts as a tithe paid in full, which you need to finish act 1.'
   return 'A part payment does not count as paid in full, so it does not help you finish act 1.'
 }

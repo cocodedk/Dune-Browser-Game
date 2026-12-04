@@ -101,12 +101,11 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   expect(fullText).not.toBe(minText)
   expect(fullText).toContain('restored')
   expect(minText).toContain('added to the next tithe')
-  // S144: under each choice, what it means for finishing act 1. The smallest
-  // part is selected, so its line shows twice (choice and "Your amount").
-  const fullLine = actCostLine(settleTithe(createTitheState(), due), 'act1') ?? ''
-  const partLine = actCostLine(settleTithe(createTitheState(), 0), 'act1') ?? ''
+  // S144: under each choice, one line on what it means for finishing act 1.
+  const fullLine = actCostLine(settleTithe(createTitheState(), due), 'act1', 0) ?? ''
+  const partLine = actCostLine(settleTithe(createTitheState(), 0), 'act1', 0) ?? ''
   await expect(page.getByText(fullLine, { exact: true })).toHaveCount(1)
-  await expect(page.getByText(partLine, { exact: true })).toHaveCount(2)
+  await expect(page.getByText(partLine, { exact: true })).toHaveCount(1)
 
   // Settle in full.
   await clickButton(page, 'Pay in full (', false)
