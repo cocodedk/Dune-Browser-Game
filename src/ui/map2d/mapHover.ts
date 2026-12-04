@@ -1,7 +1,7 @@
 // src/ui/map2d/mapHover.ts
 // Which mark on the 2D map is under the pointer, and its one-line hint. Each
 // mark is hit-tested at the point the map draws it, from the same helpers.
-// Topmost and smallest first: crew, field, traveller, place, route, storm,
+// Topmost and smallest first: traveller, crew, field, place, route, storm,
 // so a large storm drawn underneath never hides what sits inside it. Pure.
 
 import type { Village, WorldState } from '../../types'
@@ -54,14 +54,14 @@ export function markHint(world: WorldState, width: number, height: number, x: nu
   const at = (point: Point) => positionToCanvas(point, width, height)
   const place = (id: string | null) => world.villages.find(v => v.id === id)
 
-  if (crewIcons(world).some(crew => near(p, crewPoint(crew, width, height), CREW_RADIUS_PX + SMALL_MARK_SLACK_PX))) return CREW_HINT
-  const field = fieldIcons(world).find(f => near(p, at(f), FIELD_HALF_PX + SMALL_MARK_SLACK_PX))
-  if (field) return fieldHint(field.id, field.exhausted)
-
   const { player } = world
   const target = player.state === 'traveling' ? place(player.travelTarget) : undefined
   const marker = travelMarker(world)
   if (target && marker && near(p, at(marker), PLAYER_RADIUS_PX + SMALL_MARK_SLACK_PX)) return travellerHint(target)
+
+  if (crewIcons(world).some(crew => near(p, crewPoint(crew, width, height), CREW_RADIUS_PX + SMALL_MARK_SLACK_PX))) return CREW_HINT
+  const field = fieldIcons(world).find(f => near(p, at(f), FIELD_HALF_PX + SMALL_MARK_SLACK_PX))
+  if (field) return fieldHint(field.id, field.exhausted)
 
   const hit = placeAt(world.villages, p, width, height)
   if (hit) return placeHint(hit, !target && hit.id === player.location)

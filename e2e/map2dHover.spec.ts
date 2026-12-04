@@ -14,8 +14,10 @@ import { DASH, HERE, STORM_HINT, fieldHint } from '../src/ui/map2d/mapHints'
 
 /** A seed whose quiet opening brings a storm before the first tithe (webmcp.spec.ts). */
 const STORM_SEED = 1
-/** Game seconds in a day (TimeSystem.ts's DAY_SECONDS). */
+/** Game seconds in a day: TimeSystem.ts's DAY_SECONDS, copied as that module pulls in JSON the spec cannot import. */
 const DAY_SECONDS = 60
+/** Long enough for a frame to draw the day's storms; most days have none, so it stays short. */
+const FRAME_WAIT_MS = 300
 /** Points tried inside a storm patch, as fractions of its radius, until one is clear of other marks. */
 const STORM_PROBES = [[0, 0], [0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]
 
@@ -63,7 +65,7 @@ test('hovering a glass field and a Grey storm shows their lines', async ({ page 
   let storms: Drawn[] = []
   for (let day = 1; storms.length === 0 && day < FIRST_DEADLINE_DAY - 1; day++) {
     await page.evaluate(seconds => window.__DUNE__?.advanceTo?.(seconds), day * DAY_SECONDS)
-    await expect.poll(async () => (storms = await stormsDrawn()).length, { timeout: 2000 }).toBeGreaterThan(0).catch(() => {})
+    await expect.poll(async () => (storms = await stormsDrawn()).length, { timeout: FRAME_WAIT_MS }).toBeGreaterThan(0).catch(() => {})
   }
   expect(storms.length, 'no storm before the first tithe').toBeGreaterThan(0)
 
