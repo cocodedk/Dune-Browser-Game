@@ -68,6 +68,13 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 550,
     rollupOptions: {
+      // The game, plus the dev-only faces contact sheet (portraits.html):
+      // nothing in the game links to it, but vite preview, where Playwright
+      // runs, serves only what the build emits (e2e/faces.spec.ts).
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        portraits: fileURLToPath(new URL('./portraits.html', import.meta.url)),
+      },
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) {
