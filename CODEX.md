@@ -117,7 +117,8 @@ The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 
 The hook picks checks from the staged files (`scripts/check-tier.sh`). It is the only gate:
 GitHub runs no lint, build or test job on pull requests. Screen-tier commits ("anything else"
-below) run the Playwright suite, which includes the WebMCP play scripts.
+below) run the Playwright suite, which includes the opening play script. The act-1 play script
+(about six minutes) is not in the hook: run `npm run test:play` when a slice lands.
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
 - **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
@@ -132,12 +133,15 @@ below) run the Playwright suite, which includes the WebMCP play scripts.
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
   includes every `vehicle-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
-  on the 2D view (the only view since S28). Expected count (S143): 66, counting runtime skips;
-  `npx playwright test --list` prints the total, and a different number means a test was
-  added, removed or ignored
-- `npm run test:play` runs only the WebMCP play scripts (`e2e/play/`): they open the game in
-  the installed Chrome and play it through its WebMCP tools, never by clicking the canvas.
-  This is the screen-tier proof; `npm test` runs them too
+  on the 2D view (the only view since S28). It builds the game first, so it never serves a stale
+  `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Expected count (S148): 67,
+  counting runtime skips; `npx playwright test --list` prints the total, and a different number
+  means a test was added, removed or ignored. The act-1 play script is not in that count:
+  `PLAY_ALL=1 npx playwright test --list` prints 68, with it
+- `npm run test:play` sets `PLAY_ALL=1` and runs both WebMCP play scripts (`e2e/play/`): they open
+  the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
+  canvas. This is the screen-tier proof. `npm test` runs the opening script only, because the
+  act-1 script takes about six minutes
 - `npm run shop:check` type-checks `vehicle-shop/ornihopter/` against its own
   `tsconfig.json` — a separate TS program the root `tsc -b` never sees
 - The pre-commit hook runs the checks the staged files need; see "What the pre-commit hook

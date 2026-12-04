@@ -15,7 +15,8 @@ tests) live in the plan; this board holds only status.
   or `src/ui/store.ts`.
 - Every slice that changes saved state raises `SCHEMA_VERSION`.
 - Proof: the tiered pre-commit hook (`scripts/check-tier.sh`) plus, for screen code, the WebMCP
-  play scripts once S115 lands. There is no CI test job (S116).
+  play scripts once S115 lands. There is no CI test job (S116). The six-minute act-1 play spec runs
+  with `npm run test:play` when a slice lands, not in the hook (#158).
 - The pre-commit hook runs from `.githooks` (`git config core.hooksPath`, checked 2026-12-02).
 
 ## Board
@@ -83,7 +84,7 @@ tests) live in the plan; this board holds only status.
 | S58 | quota to tithe | P6 | S57, S48 | oc-agent |  | **BUILT** |
 | S59 | solaris to marks | P6 | S58 | oc-agent |  | **BUILT** |
 | S60 | Travel modes and equipment to skiffs | P6 | S59 | oc-agent |  | **BUILT** |
-| S61 | ecology to the Return | P6 | S60 | oc-agent |  | TODO |
+| S61 | ecology to the Return | P6 | S60 | oc-agent |  | **BUILT** (#140) |
 | S62 | Act structure | P7 | S61 | session | ❓ | TODO |
 | S63 | Logbook state | P7 | S62 | session |  | TODO |
 | S64 | Dragonfly state and unlock | P7 | S63, S36 | session | ❓ | TODO |
@@ -154,3 +155,33 @@ tests) live in the plan; this board holds only status.
 | S129 | Small screen defects from the second replay | P1 | S128 | session |  | **BUILT** |
 | S130 | Second proper-noun pass | P5 | S123, S37 | session |  | **BUILT** |
 | S131 | A sim policy that leaves act 1 | P7 | S37 | session |  | **BUILT** |
+| S132 | Every text box dead centre in one frame | P11 | — | session |  | **BUILT** (#134) |
+| S133a | Trade opens the shop in the centre frame | P11 | S132 | session |  | **BUILT** (#145) |
+| S133b | Every new crew gets its work prompt | P11 | — | session |  | **BUILT** (#146) |
+| S133c | Pledge and Gift scene spots, and a trade WebMCP tool | P11 | S133a | session |  | **BUILT** (#148) |
+| S134 | One word and one unit per thing | P11 | — | session |  | **BUILT** (#147) |
+| S135 | Hints, notes and the step list are readable | P11 | — | session |  | **BUILT** (#143) |
+| S136 | The map shows routes, glass fields, crews and an unknown-place hint | P11 | — | session |  | **BUILT** (#144) |
+| S137 | Moments land with a tone and a banner | P11 | — | session |  | **BUILT** (#142) |
+| S138 | Joss speaks of fields only when you have crews | P11 | — | session |  | **BUILT** (#141) |
+| S139 | Act 1 can be finished by prospecting | P11 | — | session |  | **BUILT** (#136) |
+| S140 | Messages and the objective banner share the boxes' centre | P11 | S132 | session |  | **BUILT** (#135) |
+| S141 | Messages never cover an open box | P11 | S140 | session |  | **BUILT** (#137) |
+| S142 | The clan find lands on its day, with a countdown | P11 | S139 | session |  | **BUILT** (#150) |
+| S143 | The banner names a next action, and you can wait | P11 | — | session |  | **BUILT** (#151) |
+| S144 | Market and tithe choices say what they cost | P11 | — | session |  | **BUILT** (#149) |
+| S145 | The third-pledge refusal says how to earn it | P11 | S143 | session |  | **BUILT** (#153) |
+| S146 | One centred box at a time, the card hides under any confirm | P11 | S133c | session |  | **BUILT** (#152) |
+| S147 | Every map mark names itself on hover | P11 | S136 | session |  | **BUILT** (#154) |
+| S148 | A play spec reaches act 2 with tools alone | P11 | S142 | session |  | **BUILT** (#155) |
+
+## Chores merged without a slice id
+
+- **#156** Playwright builds the game before it starts the preview server. A stale `dist/`
+  (it is gitignored) made `centerFrame` fail on main with no fault in the code. Local runs now
+  use at most `LOCAL_WORKERS = 4` workers.
+- **#157** Fix: the place scene opens when a trip lands within one frame. An e2e flake found it
+  (`webmcpTrade.spec.ts` timed out about 1 run in 4). Players cannot reach it: a trip lasts at
+  least 4 seconds and one frame adds at most 0.5. Only the debug clock jump that e2e uses can do it.
+- **#158** The act-1 play spec (`e2e/play/act1.play.spec.ts`, about six minutes) runs with
+  `npm run test:play`, not in every commit's hook.
