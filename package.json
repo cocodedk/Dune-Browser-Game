@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "playwright test",
     "test:unit": "vitest run",
-    "test:play": "playwright test e2e/play",
+    "test:play": "PLAY_ALL=1 playwright test e2e/play",
     "shop:check": "node scripts/check-shops.mjs",
     "sweep": "node scripts/run-seed-sweep.mjs",
     "dragonfly:bake": "node scripts/bake-dragonfly.mjs"

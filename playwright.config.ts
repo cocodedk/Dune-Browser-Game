@@ -18,8 +18,14 @@ process.env.no_proxy = process.env.NO_PROXY
 // Local worker cap: more workers make the machine loud for little gain.
 const LOCAL_WORKERS = 4
 
+// The act-1 play spec takes about six minutes, so it runs with
+// `npm run test:play` when a slice lands, not in every commit's hook.
+const SLOW_PLAY_SPECS = ['**/act1.play.spec.ts']
+const RUN_SLOW_PLAY = Boolean(process.env.PLAY_ALL)
+
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: RUN_SLOW_PLAY ? [] : SLOW_PLAY_SPECS,
   timeout: 30000,
   reporter: [['list'], ['html', { open: 'never' }]],
   // One worker under CI: the cap predates the 2D build.
