@@ -19,9 +19,9 @@ vi.mock('../../EventBus', () => ({
 }))
 
 const CREW_SIZE = 30
-const SEEDS = 60
-/** The seed sweep takes about 5 s alone, at vitest's default limit; parallel runs pass it. */
-const SWEEP_TIMEOUT_MS = 30000
+/** Seeds 3, 4, 6 and 10 put a storm over the opening field before the first
+ * tithe, so a rule that buried hand crews fails four of these ten (S168). */
+const SEEDS = 10
 const OPENING_CREW = 'group_terns_keel'
 const OPENING_FIELD = 'field_terns_keel_pan'
 const FIELD_DAY = 9
@@ -98,5 +98,5 @@ describe('the opening crew across many seeds', () => {
       expect(crew, `seed ${seed}`).toMatchObject({ size: start?.size, task: 'harvest' })
     }
     expect(stormDays).toBeGreaterThan(0) // storms did pass the crew's field: the proof is not vacuous
-  }, SWEEP_TIMEOUT_MS)
+  })
 })

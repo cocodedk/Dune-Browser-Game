@@ -4,8 +4,9 @@
 // legal recovery line that can survive the next two settlements when
 // executed correctly"; progress.md Round 16's own W4c reading — this is
 // evidence for W4d/e, not a tuning gate). Runs `recovery` from
-// distressedCampaign(seed) across >=10 seeds on Normal and records how many
-// survive (no ending) through the next two settlements. A low or zero
+// distressedCampaign(seed) on Normal and records how many survive (no ending)
+// through the next two settlements. The default run takes one seed as a
+// structural check; RUN_PROBE=1 takes all ten for the reading (S168). A low or zero
 // survival count is reported as mechanics, per seed — this suite never
 // tunes a balance number to make itself pass.
 
@@ -16,7 +17,10 @@ import { recoveryAgent } from './recovery'
 import { SECOND_DEADLINE_DAY } from '../reserveLine'
 import { CYCLE_DAYS } from '../../tithe/tithe'
 
-const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const RUN_PROBE = process.env.RUN_PROBE === '1'
+const PROBE_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const SMOKE_SEEDS = [1]
+const SEEDS = RUN_PROBE ? PROBE_SEEDS : SMOKE_SEEDS
 // Two more deadlines past the fixture's own hand-off day (SECOND_DEADLINE_DAY).
 const THROUGH_DAY = SECOND_DEADLINE_DAY + 2 * CYCLE_DAYS
 
@@ -48,7 +52,7 @@ function probe(seed: number): ProbeRow {
   }
 }
 
-describe('invariant 2 probe: recovery from the distressed fixture, 10 seeds, Normal', () => {
+describe('invariant 2 probe: recovery from the distressed fixture, Normal (10 seeds with RUN_PROBE=1)', () => {
   it('runs every seed without crashing and reports the reading (evidence, not a pass/fail balance gate)', () => {
     const rows = SEEDS.map(probe)
     const survivors = rows.filter(r => r.survived).length
