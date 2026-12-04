@@ -17,7 +17,9 @@ describe('pledgeChainRefusalMessage', () => {
   it('delegates the three loyalty-owned codes to loyalty.ts wording', () => {
     expect(pledgeChainRefusalMessage('not-loyal-enough')).toBe('They do not trust you enough yet.')
     expect(pledgeChainRefusalMessage('charisma-cap'))
-      .toBe('Your name does not carry far enough to win another clan.')
+      .toBe('Your name does not carry far enough to win another clan yet. ' +
+        'Pay a tithe in full to gain 5 charisma; each clan that pledges adds 4. ' +
+        'Every 10 charisma lets you hold one more clan.')
     expect(pledgeChainRefusalMessage('already-pledged')).toBe('They have already pledged to you.')
   })
 })

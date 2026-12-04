@@ -8,6 +8,7 @@ import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 import type { ObjectiveCopy } from './objectiveCopy'
 import { WAIT_LABEL } from './waitCopy'
+import { CHARISMA_PER_CLAN, CHARISMA_PER_TITHE } from '../game-engine/wreck/loyalty'
 
 export interface ActOneBanner extends ObjectiveCopy {
   /** What the Show button points at; null shows no Show button. */
@@ -35,6 +36,9 @@ function findLine({ skiff, prospecting }: FindState): string {
 const pledgedLine = (n: number): string => `Clans pledged to you: ${n} of ${ACT1_PLEDGES}`
 const clanTarget = (clan: ClanToWin): ObjectiveTargetHint => ({ kind: 'location', id: clan.id })
 const LEDGER: ObjectiveTargetHint = { kind: 'panel', key: 'tithe-ledger' }
+/** The clan the player is working toward, by how many are pledged already. */
+const NEXT_CLAN = ['a first', 'a second', 'a third']
+const nextClan = (pledged: number): string => NEXT_CLAN[pledged] ?? 'another'
 
 /** The banner's wording and Show target for one Act 1 step. */
 export function actOneBanner(step: ActOneStep): ActOneBanner {
@@ -75,6 +79,17 @@ export function actOneBanner(step: ActOneStep): ActOneBanner {
         why: 'No clan you know can still be won. More clans live out in the desert, ' +
           'and only a crew out prospecting can find them.',
         target: null,
+      }
+    case 'capped':
+      return {
+        title: `Pay the next tithe in full to win ${nextClan(step.pledged)} clan`,
+        substeps: [
+          `${glass(step.due)} saltglass due on day ${step.dueDay}. Paying it in full adds ${CHARISMA_PER_TITHE} charisma.`,
+          `Charisma ${step.charisma} of ${step.need}: at ${step.need}, ${nextClan(step.pledged)} clan can pledge.`,
+        ],
+        why: `A clan pledges only to a name it has heard of. Every ${CHARISMA_PER_CLAN} charisma ` +
+          'lets you hold one more clan.',
+        target: LEDGER,
       }
   }
 }
