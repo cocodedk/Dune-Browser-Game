@@ -17,7 +17,7 @@ import type { Village, WorldState } from '../../types'
 import type { Storm } from '../../game-engine/grey/storms'
 import { drawFieldsAndCrews, drawRoutes } from './drawWorld'
 import { seededRandom } from './seededRandom'
-import { STORM_BLANK, STORM_FONT_FAMILY, stormCellPx, stormCells, stormPatches, stormSeed, type StormPatch } from './asciiStorm'
+import { STORM_FONT_FAMILY, STORM_GLYPH_SIZE, forEachStormGlyph, stormPatches, stormScale, type StormPatch } from './asciiStorm'
 
 // World bible palette: bleached salt white (mapStyle.ts), rust, deep teal dusk, amber.
 const RUST = '#9c4a2c'
@@ -149,22 +149,17 @@ function drawLabel(ctx: CanvasRenderingContext2D, label: string, x: number, y: n
   ctx.fillText(label, x, y)
 }
 
-/** Each storm as a patch of seeded ASCII characters centred on its position, shaded by the tint after. */
+/** Each storm as a swirl of small ASCII characters centred on its position, shaded by the tint after. */
 function drawStorms(ctx: CanvasRenderingContext2D, storms: readonly Storm[], width: number, height: number, time: number): void {
-  const cellPx = stormCellPx(width)
-  ctx.font = `bold ${cellPx}px ${STORM_FONT_FAMILY}`
+  const scale = stormScale(width)
+  ctx.font = `bold ${STORM_GLYPH_SIZE * scale}px ${STORM_FONT_FAMILY}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = STORM_INK
   ctx.globalAlpha = STORM_ALPHA
   drawnStorms = stormPatches(storms, width, height)
   for (const patch of drawnStorms) {
-    const rows = stormCells(stormSeed(patch.id, time))
-    const half = rows.length / 2
-    rows.forEach((row, r) => [...row].forEach((glyph, c) => {
-      if (glyph === STORM_BLANK) return
-      ctx.fillText(glyph, patch.x + (c + 0.5 - half) * cellPx, patch.y + (r + 0.5 - half) * cellPx)
-    }))
+    forEachStormGlyph(patch.id, time, (dx, dy, glyph) => ctx.fillText(glyph, patch.x + dx * scale, patch.y + dy * scale))
   }
   ctx.globalAlpha = 1
 }
