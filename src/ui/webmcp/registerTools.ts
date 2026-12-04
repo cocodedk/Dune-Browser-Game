@@ -15,6 +15,7 @@ import { TOOL_NAMES, describePage, listHotspots, listOptions, listPeople, listPl
 import { actionToolDefs } from './actionTools'
 import { openingToolDefs } from './openingTools'
 import { tradeToolDef } from './tradeTool'
+import { gearToolDefs } from './gearTools'
 
 export interface ToolDef {
   name: string
@@ -73,6 +74,7 @@ export function registerWebMcpTools(apply: (signal: EngineSignal) => void): () =
     ...actionToolDefs(),
     ...openingToolDefs({ mode: () => mode, apply }),
     tradeToolDef(),
+    ...gearToolDefs(),
   ]
   for (const def of defs) {
     // One refusal must not stop the rest, and must never reach the page.

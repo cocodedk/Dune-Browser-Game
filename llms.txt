@@ -15,7 +15,7 @@ The game page (https://dune.cocode.dk/app/) declares WebMCP tools with `document
 
 Read tools:
 
-- `describe`: says what the page shows: the scene, where the player is, any decision waiting, and the tool names.
+- `describe`: says what the page shows: the scene, the story act, where the player is, any decision waiting, and the tool names.
 - `map_places`: lists the discovered places on the map, the routes the map draws between them, and how many are still undiscovered.
 - `location_hotspots`: inside a place, lists the spots the player can use.
 - `conversation_options`: in a conversation, gives the speaker, their line and the replies to pick from.
@@ -30,7 +30,9 @@ Action tools:
 - `choose_option`: picks one reply in the open conversation.
 - `depart`: leaves the place the player is inside and returns to the map.
 - `pledge`: asks the clan where the player stands to pledge to them.
-- `order_crew`: sends one crew to harvest one glass field.
+- `order_crew`: sends one crew to harvest one glass field, or a crew with a skiff to prospect for new places.
+- `gift`: gives the clan where the player stands one gift of saltglass for more trust.
+- `issue_equipment`: lists your gear and your crews; given a piece of gear and a crew, hands the gear to that crew.
 - `pay_tithe`: pays the Company tithe that is due.
 - `trade`: at the smuggler's den, opens the market and lists its stock with prices; given an item, also buys one.
 - `set_speed`: runs game time at speed 1, 2 or 5.

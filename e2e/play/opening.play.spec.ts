@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
-import type { Page, TestInfo } from '@playwright/test'
 import { enterGameFromTitle } from '../helpers'
 import { act, callTool, listTools } from './playThroughTools'
+import { BRIEFING_REPLIES, FAST_SPEED, conversation, decision, describe, reply, shot, travelTo } from './playSteps'
 
 // Saltglass S115, S119: the opening played through the page's WebMCP tools
 // only — briefing, the trip to the first clan (The Tern's Keel, by way of
@@ -12,75 +12,21 @@ import { act, callTool, listTools } from './playThroughTools'
 // bundled Chromium has no WebMCP, so this runs the installed Chrome.
 
 const TOOLS = [
-  'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
+  'choose_option', 'conversation_options', 'depart', 'describe', 'gift', 'issue_equipment', 'location_hotspots', 'map_places',
   'map_storms', 'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'trade', 'travel', 'wait_for_event',
 ]
 
-/** The briefing replies, in order (data/dialogue/opening-briefing.ts, opening-ledger.ts). */
-const BRIEFING_REPLIES = [
-  /understand the numbers first/i, /hear him out/i, /show me the rest/i,
-  /what it becomes/i, /we are short/i, /closes it/i, /go earn one/i,
-]
 const WAYPOINT_ID = 'morrow'
 const FIRST_CLAN_ID = 'terns_keel'
 const CLAN_LEADER = 'Harrow'
-/** The fastest speed the status bar offers. */
-const FAST_SPEED = 5
 /** Game days run 60 game seconds, so day 12 at speed 5 is about 144 real seconds. */
 const TITHE_TIMEOUT_MS = 180000
 /** The tithe wait plus both hops of the trip, the title and the briefing. */
 const PLAY_TIMEOUT_MS = 300000
-const HOP_TIMEOUT_MS = 30000
 
-type Decision =
-  | { kind: 'tithe'; due: number; maxPayable: number }
-  | { kind: 'pledge'; placeId: string }
-  | { kind: 'first_harvest'; crewId: string; fieldId: string }
-interface Describe {
-  mode: string; playerLocation: { id: string } | null; traveling: boolean; decision: Decision | null; tools: string[]
-}
 interface People { people: { id: string; name: string }[] }
-interface Options { available: boolean; speaker: string | null; text: string | null; options: { id: string; text: string }[] }
 
 test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'] } })
-
-const describe = (page: Page) => callTool<Describe>(page, 'describe')
-const conversation = (page: Page) => callTool<Options>(page, 'conversation_options')
-
-async function shot(page: Page, info: TestInfo, step: string): Promise<void> {
-  await page.screenshot({ path: info.outputPath(`${step}.png`) })
-}
-
-/** Waits for the reply that matches, picks it with choose_option and returns the line it answered. */
-async function reply(page: Page, wanted: RegExp): Promise<Options> {
-  const seen: { line?: Options; optionId?: string } = {}
-  await expect.poll(async () => {
-    seen.line = await conversation(page)
-    seen.optionId = seen.line.options.find(o => wanted.test(o.text))?.id
-    return seen.optionId !== undefined
-  }, { message: `no reply matching ${wanted}` }).toBe(true)
-  await act(page, 'choose_option', { optionId: seen.optionId })
-  return seen.line as Options
-}
-
-/** Waits until describe offers a decision of `kind` and returns it. */
-async function decision<K extends Decision['kind']>(page: Page, kind: K, timeout?: number): Promise<Extract<Decision, { kind: K }>> {
-  let seen: Describe | undefined
-  await expect.poll(async () => {
-    seen = await describe(page)
-    return seen.decision?.kind
-  }, { timeout, message: `no ${kind} decision` }).toBe(kind)
-  return seen?.decision as Extract<Decision, { kind: K }>
-}
-
-/** Travels to a place and waits until describe says the player stands there. */
-async function travelTo(page: Page, placeId: string): Promise<void> {
-  await act(page, 'travel', { placeId })
-  await expect.poll(async () => {
-    const now = await describe(page)
-    return !now.traveling && now.playerLocation?.id === placeId
-  }, { timeout: HOP_TIMEOUT_MS }).toBe(true)
-}
 
 test('the opening loop plays through WebMCP tools alone', async ({ page }, info) => {
   test.setTimeout(PLAY_TIMEOUT_MS)

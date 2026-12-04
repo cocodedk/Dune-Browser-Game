@@ -10,6 +10,7 @@ import { livePrompt } from '../centreGuidance'
 import { ACTION_TOOL_NAMES } from './actionTools'
 import { OPENING_TOOL_NAMES } from './openingTools'
 import { TRADE_TOOL_NAME } from './tradeTool'
+import { GEAR_TOOL_NAMES } from './gearTools'
 import { knownRoutes, type Route } from '../map2d/mapRoutes'
 import { spotsAt } from '../scene2d/locationScene'
 
@@ -41,6 +42,8 @@ export type Decision =
 export interface DescribeAnswer {
   page: string
   mode: SceneModeId
+  /** The story act, 'act1' to 'act4'. */
+  act: WorldState['act']
   playerLocation: PlaceRef | null
   traveling: boolean
   decision: Decision | null
@@ -111,11 +114,13 @@ export function describePage(world: WorldState, mode: SceneModeId): DescribeAnsw
   return {
     page: PAGE_SUMMARY,
     mode,
+    act: world.act,
     playerLocation: playerPlace(world),
     traveling: world.player.state === 'traveling',
     decision: pendingDecision(world),
     tools: [
       ...Object.values(TOOL_NAMES), ...Object.values(ACTION_TOOL_NAMES), ...Object.values(OPENING_TOOL_NAMES), TRADE_TOOL_NAME,
+      ...Object.values(GEAR_TOOL_NAMES),
     ],
   }
 }

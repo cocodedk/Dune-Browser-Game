@@ -33,6 +33,16 @@ export function visitPlayerWreck(villageId: VillageId): void {
 
 export type GiftRefusal = 'not-present' | 'no-wreck' | 'gift-cap-reached' | 'insufficient-glass'
 
+/** Why a gift at `villageId` would be refused now, or null; read-only, so the WebMCP gift tool asks first. */
+export function checkGift(villageId: VillageId): GiftRefusal | null {
+  if (world.player.location !== villageId) return 'not-present'
+  const wreck = world.wrecks.find(s => s.villageId === villageId)
+  if (!wreck) return 'no-wreck'
+  if (readLoyaltyState(wreck).giftedThisVisit >= GIFT_PER_VISIT_CAP) return 'gift-cap-reached'
+  if (world.player.glass < GIFT_GLASS_COST) return 'insufficient-glass'
+  return null
+}
+
 /**
  * Spend glass for loyalty at the wreck the player is standing at — the
  * player-initiated command seam for wreck/loyalty.ts's giveGift (02
@@ -46,15 +56,11 @@ export type GiftRefusal = 'not-present' | 'no-wreck' | 'gift-cap-reached' | 'ins
  * boolean and cannot distinguish them itself.
  */
 export function giftPlayerWreck(villageId: VillageId): CommandOutcome<'gifted', GiftRefusal> {
-  if (world.player.location !== villageId) return fail('not-present')
+  const refusal = checkGift(villageId)
+  if (refusal) return fail(refusal)
 
   const index = world.wrecks.findIndex(s => s.villageId === villageId)
-  if (index < 0) return fail('no-wreck')
-
   const state = readLoyaltyState(world.wrecks[index])
-  if (state.giftedThisVisit >= GIFT_PER_VISIT_CAP) return fail('gift-cap-reached')
-  if (world.player.glass < GIFT_GLASS_COST) return fail('insufficient-glass')
-
   const result = giveGift(state, world.player.glass)
   world.player.glass -= result.glassSpent
   world.wrecks = world.wrecks.map((s, i) =>
