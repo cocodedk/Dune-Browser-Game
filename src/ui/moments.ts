@@ -13,7 +13,7 @@ import type { MomentKind } from '../audio/momentTones'
 import type { WorldState } from '../types'
 
 /** The tithe counter settlementRun.ts raises on a full payment. */
-const PAID_IN_FULL_FLAG = 'tithe.paidInFull'
+export const PAID_IN_FULL_FLAG = 'tithe.paidInFull'
 
 /** What the banner says for each moment. */
 export const MOMENT_BANNER: Readonly<Record<MomentKind, string>> = {

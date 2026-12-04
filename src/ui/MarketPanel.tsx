@@ -13,7 +13,9 @@ import { availableStock, MARKET_STOCK } from '../game-engine/market/market'
 import { palette, type as typo, space, button } from './theme'
 import CenterFrame, { CENTER_LAYER } from './CenterFrame'
 import { styles as dialogueStyles } from './DialoguePanel.styles'
-import { buyLabel, marketTitle } from './marketCopy'
+import { buyLabel, marketTitle, shortOfTitheLine } from './marketCopy'
+import { daysRemaining, totalDue } from '../game-engine/tithe/tithe'
+import { currentDay } from '../game-engine/TimeSystem'
 
 const DEN_KIND = 'smuggler_den'
 const STANDING_FLAG = 'smuggler.standing'
@@ -58,6 +60,9 @@ export default function MarketPanel() {
   // The single stock-query authority (02 "Market"): this panel renders only
   // what it returns, never the raw MARKET_STOCK table.
   const stock = availableStock({ glass: player.glass, standing, act: world.act })
+  // S144: the same due and day count the Tithe Ledger shows.
+  const titheDue = totalDue(world.tithe)
+  const titheDays = daysRemaining(world.tithe, currentDay())
 
   // A lone crew is not an ambiguous choice, so it auto-targets. With more
   // than one, "issue to the first crew" is exactly what 02 "Equipment"
@@ -106,11 +111,13 @@ export default function MarketPanel() {
       <div style={styles.title}>{marketTitle(here.name)}</div>
       {stock.map(item => {
         const affordable = player.glass >= item.price
+        const shortLine = affordable ? shortOfTitheLine(titheDue - (player.glass - item.price), titheDays) : null
         return (
           <div key={item.kind} style={styles.row}>
             <div style={styles.info}>
               <span style={styles.itemName}>{item.label}</span>
               <span style={styles.desc}>{item.description}</span>
+              {shortLine && <span style={styles.short}>{shortLine}</span>}
             </div>
             <button
               style={{ ...styles.buyBtn, ...(affordable ? {} : styles.btnDisabled) }}
@@ -137,6 +144,7 @@ const styles = {
   info: { display: 'flex', flexDirection: 'column' as const },
   itemName: { color: palette.text, fontSize: 12 },
   desc: typo.note,
+  short: typo.readable,
   buyBtn: { ...button.base, color: palette.text, borderColor: palette.amberGlass, padding: '4px 10px' },
   btnDisabled: button.disabled,
   issueBlock: { marginTop: space.sm, paddingTop: space.sm, borderTop: `1px solid ${palette.lineSoft}` },

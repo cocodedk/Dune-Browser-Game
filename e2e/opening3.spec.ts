@@ -3,6 +3,8 @@ import {
   chooseReply, clickButton, enterGameFromTitle, completeOpeningBriefing,
   advanceUntilArrived, reachFirstCrew,
 } from './helpers'
+import { actCostLine } from '../src/ui/SettlementModal.helpers'
+import { createTitheState, settleTithe } from '../src/game-engine/tithe/tithe'
 
 // Chunk W3e's browser scenario (03-opening-experience.md "Teaching
 // sequence" Beats 6-7): the Tabr gift dilemma, the loyalty climb through
@@ -99,6 +101,11 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   expect(fullText).not.toBe(minText)
   expect(fullText).toContain('restored')
   expect(minText).toContain('added to the next tithe')
+  // S144: under each choice, one line on what it means for finishing act 1.
+  const fullLine = actCostLine(settleTithe(createTitheState(), due), 'act1', 0) ?? ''
+  const partLine = actCostLine(settleTithe(createTitheState(), 0), 'act1', 0) ?? ''
+  await expect(page.getByText(fullLine, { exact: true })).toHaveCount(1)
+  await expect(page.getByText(partLine, { exact: true })).toHaveCount(1)
 
   // Settle in full.
   await clickButton(page, 'Pay in full (', false)

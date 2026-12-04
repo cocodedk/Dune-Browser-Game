@@ -4,15 +4,18 @@ import { hotspotsFor, TRADE_SPOT } from '../src/scene/location/locationDefs'
 import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { MARKET_STOCK } from '../src/game-engine/market/market'
-import { buyLabel, marketTitle } from '../src/ui/marketCopy'
+import { buyLabel, marketTitle, shortOfTitheLine } from '../src/ui/marketCopy'
+import { createTitheState, daysRemaining } from '../src/game-engine/tithe/tithe'
 import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers'
 
 // Saltglass S133a: the den's Trade spot opens the market dead centre, its
 // buy buttons read "Buy (price)", and × or Escape closes it.
 
 const DEN_ID = 'ninefathom'
+/** One game-day in game seconds (TimeSystem's DAY_SECONDS; that module pulls in JSON this runner cannot load). */
+const DAY_SECONDS = 60
 /** Clock steps of one game-day while the crew earns; ten end by day 11, before the day-12 tithe. */
-const EARN_STEP_S = 60
+const EARN_STEP_S = DAY_SECONDS
 const EARN_STEPS = 10
 /** Lets each clock step land before the next. */
 const STEP_WAIT_MS = 300
@@ -58,6 +61,12 @@ test('the Trade spot opens the market centred, and a skiff can be bought', async
 
   const glassBefore = await page.evaluate(() => window.__DUNE__?.player?.().glass ?? 0)
   expect(glassBefore, 'canary: enough glass for a skiff').toBeGreaterThanOrEqual(skiff.price)
+  // S144: the skiff row says what buying it leaves against the day-12 tithe.
+  const tithe = createTitheState()
+  const day = Math.floor(await page.evaluate(() => window.__DUNE__?.worldTime ?? 0) / DAY_SECONDS)
+  const shortLine = shortOfTitheLine(tithe.amount - (glassBefore - skiff.price), daysRemaining(tithe, day))
+  expect(shortLine, 'canary: a skiff leaves you short of the first tithe').not.toBeNull()
+  await expect(page.getByText(shortLine ?? '', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: buyLabel(skiff.price), exact: true }).click()
   await expect.poll(() => page.evaluate(() => window.__DUNE__?.player?.().glass ?? 0))
     .toBeLessThanOrEqual(glassBefore - skiff.price + 1)
