@@ -1,9 +1,9 @@
 // src/ui/DialoguePortrait.tsx
 // The speaker's portrait slot: a user-supplied image if one exists at
 // public/assets/portraits/<portraitId>.png (see data/userPortrait.ts for the
-// exact contract, data/portraits.ts's portraitIdFor for the ids), falling
-// back to a portrait frame drawn through drawSprite with the speaker's
-// initials inside. Split out of DialoguePanel.tsx to keep the onError state
+// exact contract, data/portraits.ts's portraitIdFor for the ids), else the
+// speaker's hand-drawn face (data/faces) at exactly FACE_SCALE, else a
+// portrait frame drawn through drawSprite with the speaker's initials inside. Split out of DialoguePanel.tsx to keep the onError state
 // local and DialoguePanel under the file-length cap.
 //
 // `key={portraitId}` at the call site (DialoguePanel.tsx) is load-bearing:
@@ -14,6 +14,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { userPortraitUrl } from '../data/userPortrait'
 import { drawSprite } from './sprites/drawSprite'
+import { faceFor, type FaceGrid } from '../data/faces'
+import { FACE_GRID_PX, FACE_SCALE } from '../data/faces/faceConstants'
+import { drawFace } from './faces/drawFace'
 
 interface Props {
   /** Undefined when the speaker has no portrait id: always the frame. */
@@ -22,8 +25,8 @@ interface Props {
   label: string
 }
 
-/** The slot's side, in CSS pixels. */
-const PORTRAIT_PX = 64
+/** The slot's side, in CSS pixels: a face grid at exactly FACE_SCALE. */
+const PORTRAIT_PX = FACE_GRID_PX * FACE_SCALE
 const CENTRE_PX = PORTRAIT_PX / 2
 /** The frame's half-side: inside the canvas, leaving room for its line. */
 const FRAME_RADIUS_PX = 30
@@ -53,6 +56,22 @@ function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
   )
 }
 
+function FaceCanvas({ grid, label }: { grid: FaceGrid; label: string }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d')
+    if (!ctx) return
+    ctx.clearRect(0, 0, PORTRAIT_PX, PORTRAIT_PX)
+    drawFace(ctx, grid, FACE_SCALE)
+  }, [grid])
+  return (
+    <canvas
+      ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label}
+      style={{ ...styles.box, ...styles.pixelated }}
+    />
+  )
+}
+
 export default function DialoguePortrait({ portraitId, color, label }: Props) {
   const [broken, setBroken] = useState(false)
   const url = portraitId ? userPortraitUrl(portraitId, __USER_PORTRAITS__) : null
@@ -63,10 +82,13 @@ export default function DialoguePortrait({ portraitId, color, label }: Props) {
         src={url}
         alt={label}
         onError={() => setBroken(true)}
-        style={{ ...styles.box, ...styles.image, borderColor: color }}
+        style={{ ...styles.box, ...styles.image, ...styles.pixelated, borderColor: color }}
       />
     )
   }
+
+  const face = portraitId ? faceFor(portraitId) : undefined
+  if (face) return <FaceCanvas grid={face} label={label} />
 
   return <FramePlaceholder color={color} label={label} />
 }
@@ -81,5 +103,8 @@ const styles = {
     border: '2px solid',
     borderRadius: 4,
     objectFit: 'cover' as const,
+  },
+  pixelated: {
+    imageRendering: 'pixelated' as const,
   },
 }

@@ -134,14 +134,18 @@ below) run the Playwright suite, which includes the opening play script. The act
   includes every `vehicle-shop/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
   on the 2D view (the only view since S28). It builds the game first, so it never serves a stale
-  `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Expected count (S148): 67,
+  `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Expected count (SF2): 68,
   counting runtime skips; `npx playwright test --list` prints the total, and a different number
   means a test was added, removed or ignored. The act-1 play script is not in that count:
-  `PLAY_ALL=1 npx playwright test --list` prints 68, with it
+  `PLAY_ALL=1 npx playwright test --list` prints 69, with it
 - `npm run test:play` sets `PLAY_ALL=1` and runs both WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
   canvas. This is the screen-tier proof. `npm test` runs the opening script only, because the
   act-1 script takes about six minutes
+- `portraits.html` is a dev-only contact sheet of the hand-drawn faces (`src/data/faces`). Nothing
+  in the game links to it, but `vite.config.ts` builds it as a second entry beside `index.html`
+  (`build.rollupOptions.input`), because Playwright runs against `vite preview`, which serves only
+  what the build emits; `e2e/faces.spec.ts` drives its WebMCP tools
 - `npm run shop:check` type-checks `vehicle-shop/ornihopter/` against its own
   `tsconfig.json` — a separate TS program the root `tsc -b` never sees
 - The pre-commit hook runs the checks the staged files need; see "What the pre-commit hook
