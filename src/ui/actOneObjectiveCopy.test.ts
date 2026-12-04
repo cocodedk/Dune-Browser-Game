@@ -14,6 +14,7 @@ const STEPS: ActOneStep[] = [
   { kind: 'pledge', clan: { ...CLAN, trusts: true }, pledged: 2 },
   { kind: 'find', find: { skiff: 'issued', prospecting: true }, pledged: 2 },
   { kind: 'find', find: { skiff: 'issued', prospecting: false }, pledged: 0 },
+  { kind: 'capped', due: 100, dueDay: 20, pledged: 2, charisma: 28, need: 30 },
 ]
 
 describe('the Act 1 banner wording', () => {
@@ -38,6 +39,18 @@ describe('the Act 1 banner wording', () => {
     expect(actOneBanner(STEPS[3]).substeps?.[0]).toContain('Pledge the clan')
     expect(actOneBanner(STEPS[4]).substeps?.[0]).toContain('Wait until something happens')
     expect(actOneBanner(STEPS[4]).target).toBeNull()
+  })
+
+  it('at the charisma cap the banner names the tithe as the way to a third clan', () => {
+    const line = actOneBanner(STEPS[6])
+    expect(line.title).toBe('Pay the next tithe in full to win a third clan')
+    expect(line.substeps).toEqual([
+      '100 saltglass due on day 20. Paying it in full adds 5 charisma.',
+      'Charisma 28 of 30: at 30, a third clan can pledge.',
+    ])
+    expect(line.target).toEqual({ kind: 'panel', key: 'tithe-ledger' })
+    const far = actOneBanner({ kind: 'capped', due: 100, dueDay: 20, pledged: 2, charisma: 20, need: 30 })
+    expect(far.title).toBe('Pay the tithes in full to win a third clan')
   })
 
   it('every step fits the banner: a title, at most two lines, a why, no raw ids', () => {
