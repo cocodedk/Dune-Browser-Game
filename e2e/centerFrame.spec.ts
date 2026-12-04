@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
 import { advanceUntilArrived, chooseReply, clickButton, completeOpeningBriefing, enterGameFromTitle } from './helpers'
-import { hotspotsFor, LEAVE_SPOT, TALK_SPOT } from '../src/scene/location/locationDefs'
+import { hotspotsFor, LEAVE_SPOT, PLEDGE_SPOT, TALK_SPOT } from '../src/scene/location/locationDefs'
 import { hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { INITIAL_VILLAGES } from '../src/data/villages'
+import { pledgeConfirmCopy } from '../src/ui/confirmCopy'
 import { CENTER_FRAME_MAX_WIDTH_PX, CENTER_FRAME_MIN_WIDTH_PX } from '../src/ui/CenterFrame'
 import { COMMAND_COLUMN_WIDTH } from '../src/ui/theme'
 import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers'
@@ -14,6 +15,8 @@ import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers
 
 /** A window narrow enough that a full-width box would reach the command column. */
 const NARROW_VIEWPORT = { width: 1100, height: 720 }
+
+const CLAN_NAME = "The Tern's Keel"
 
 /** Every centred box on screen: its centre's offset from the viewport centre, and its width. */
 async function frames(page: Page): Promise<{ dx: number; dy: number; width: number }[]> {
@@ -49,6 +52,15 @@ async function tagAt(page: Page, villageId: string, spotId: string): Promise<str
   return page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, { x: box.x + p.x, y: box.y + p.y })
 }
 
+/** Click the scene's Pledge spot at The Tern's Keel (scenePledge.spec.ts). */
+async function clickPledgeSpot(page: Page): Promise<void> {
+  const spot = hotspotsFor('wreck', true, { pledge: true, gift: true }).find(s => s.id === PLEDGE_SPOT)
+  if (!spot) throw new Error('no pledge spot')
+  const box = await canvasBox(page)
+  const p = hotspotToCanvas(spot, box.width, box.height)
+  await page.mouse.click(box.x + p.x, box.y + p.y)
+}
+
 test('every text box sits dead centre; Depart and Speak stay clickable with none open', async ({ page }) => {
   test.setTimeout(60000)
   await page.goto('/?debug=1')
@@ -78,6 +90,16 @@ test('every text box sits dead centre; Depart and Speak stay clickable with none
   await expect(page.getByRole('button', { name: 'Not yet' })).toBeVisible()
   await expectCentred(page, 1) // the pledge card
   expect(await tagAt(page, 'terns_keel', LEAVE_SPOT)).toBe('CANVAS')
+
+  // S146: the scene's Pledge spot opens its confirm; the card hides, not goes.
+  await clickPledgeSpot(page)
+  const confirmTitle = page.locator('[data-center-frame]').getByText(pledgeConfirmCopy(CLAN_NAME).title, { exact: true })
+  await expect(confirmTitle).toBeVisible()
+  await expectCentred(page, 1) // the confirm only
+  await expect(page.getByRole('button', { name: 'Not yet' })).toHaveCount(0)
+  await clickButton(page, 'Cancel')
+  await expect(page.getByRole('button', { name: 'Not yet' })).toBeVisible()
+  await expectCentred(page, 1) // the pledge card is back
 
   await clickButton(page, "Pledge The Tern's Keel")
   await expectCentred(page, 1) // the confirm step; the card hides under it
