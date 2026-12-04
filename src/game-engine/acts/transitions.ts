@@ -17,6 +17,12 @@ export const ACT_ORDER: readonly ActId[] = ['act1', 'act2', 'act3', 'act4']
 export const ACT1_FULL_TITHES = 3
 /** Clans pledged to the player that act 1 needs before it can end. */
 export const ACT1_PLEDGES = 3
+/** Raids repelled that act 2 needs before it can end. */
+export const ACT2_RAIDS_REPELLED = 2
+/** Water in the wettest region that act 2 needs before it can end. */
+export const ACT2_WATER = 30
+/** Charisma that act 2 needs before it can end. */
+export const ACT2_CHARISMA = 50
 
 /**
  * Did the player win?
@@ -76,9 +82,9 @@ export function evaluateActTransition(view: ActWorldView): ActId | null {
       return view.tithesPaid >= ACT1_FULL_TITHES && view.pledgedCount >= ACT1_PLEDGES ? 'act2' : null
 
     case 'act2':
-      return view.raidsRepelled >= 2 &&
-        view.maxRegionWater >= 30 &&
-        view.charisma >= 50
+      return view.raidsRepelled >= ACT2_RAIDS_REPELLED &&
+        view.maxRegionWater >= ACT2_WATER &&
+        view.charisma >= ACT2_CHARISMA
         ? 'act3'
         : null
 
