@@ -82,7 +82,7 @@ function pledgeTarget(view: VisibleState): AgentAction | null {
 
 /** Visit the weakest slipping pledge (arriving resets its neglect clock) and
  * gift it when the ledger allows. */
-function keepPledges(view: VisibleState): AgentAction | null {
+export function keepPledges(view: VisibleState): AgentAction | null {
   const threatened = threatenedPledges(view, THREAT_MARGIN)
   if (threatened.length === 0) return null
   const weakest = threatened.reduce((a, b) => (b.loyalty < a.loyalty ? b : a))
