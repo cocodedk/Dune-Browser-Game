@@ -159,3 +159,13 @@ The "Waits for Babak" line above is replaced by:
 - **The act-1 play spec runs at landing, not in the hook (session, #158).** It takes about six minutes.
   `npm run test:play` (`PLAY_ALL=1`) runs it; the hook and `npm test` skip it. The opening play spec stays
   in the hook. `npm test` lists 67 tests, 68 with `PLAY_ALL=1`.
+
+## Update (2026-12-05): act 2 and faces
+
+- **Act 2 was unfinishable** (measured, 64 headless runs): water never rose (no bulb_cache source), raids 1 and 2 could not be won on normal, and the act-2 tithe outran income. The owner was told his save cannot reach act 3.
+- **D1 bulb cache in the market from act 2, price a constant starting at 40** — advisor, delegated (the owner: "no idea").
+- **D2/D3 raids leave act 2; act-2 exit is water 30 + charisma 50** — advisor, delegated, from the bible's arc (open war after the trap).
+- **D4 act 3 reachable on easy and normal; hard with S111** — advisor, delegated.
+- **D5 a fourth pledge is not blocked** — advisor, delegated.
+- **Faces**: the owner rejected the old trait renderer ("the old faces were slop"); the hand-drawn 32×32 grid style was approved by the owner on the three-face sheet ("why not"), #163.
+- **Tests**: the owner: "we are running wild tests". S163 (#168) runs only the needed tests per commit and the full run with `npm run land`; S164 adds a test-only 40× clock.

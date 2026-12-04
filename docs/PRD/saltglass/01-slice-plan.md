@@ -1618,3 +1618,58 @@ Testing (Babak, 2026-12-02): no CI test job; the tiered pre-commit hook (S00) an
 - Should the game itself also get a Persian translation, or only the site?
 - Is the FlightPath path math still needed in 2D once travelMarker interpolates in a straight line, or is it deleted with game-render in S31?
 - Several P8 slices say "any spec that reaches act N". The builder must list those specs with rg at the start of the slice, because only the opening specs were mapped: briefing and ledger in opening, opening7, opening10 and game; Red Wall in opening2, 4, 8 and 11; Tabr in opening3, 5 and 9; debrief in opening3 and 6.
+
+
+## Next slices (written 2026-12-05, not started)
+
+Decisions (advisor, delegated; the owner said "no idea" to D1):
+- **D1**: the market sells a bulb cache from act 2 on; price a named constant starting at 40, set by SA2.
+- **D2/D3**: the bible places open war after the trap, so raids leave act 2: no raids in act 2, and the act-2 exit drops the raid count (water 30 + charisma 50). Raids start in act 3.
+- **D4**: act 3 must be reachable on easy and normal; hard stays with S111.
+- **D5**: a fourth pledge is not blocked.
+
+### SA3 — The market sells a bulb cache from act 2
+- **Goal**: A player can buy a bulb cache at Ninefathom in act 2+, give it to a crew, and plant; water rises.
+- **Files**: src/game-engine/market/market.ts (+test), carried.ts check, tradeTool listing.
+- **Steps**: 1. Add bulb_cache to MARKET_STOCK, act ≥ 2, price BULB_CACHE_PRICE = 40. 2. Confirm issue_equipment and carriedKinds handle it.
+- **Tests**: unit: buyable in act 2, not act 1; a crew of 40 planting with a cache raises water ~1/day via runReturnDay.
+- **Out of scope**: springs, windtraps, water on the map.
+
+### SA4 — Raids leave act 2
+- **Goal**: No raid fires in act 2, and the act-2 exit is water ≥ 30 and charisma ≥ 50.
+- **Files**: src/game-engine/combat/resolve.ts (raidInterval act2 → null), src/game-engine/acts/transitions.ts (drop ACT2_RAIDS_REPELLED from the act-2 check), their tests; SA2's policy and test updated.
+- **Tests**: unit: raidInterval('act2') is null; act 2 → act 3 without raids. SA2 shows which condition is last.
+- **Out of scope**: act 3/4 raid balance.
+
+### SA8 — The act-2 tithe stays payable on normal
+- **Goal**: SA2 turns green on normal: the act-2 tithe growth (×1.5 per cycle after 68) no longer outruns a planting player's income.
+- **Files**: src/game-engine/tithe/tithe.ts (growth as a named constant), tests, SA2 flipped from it.fails.
+- **Steps**: 1. With SA3 and SA4 in, run SA2 and record the day income falls behind. 2. Lower act-2 growth (named constant) to the smallest change that makes all 8 normal seeds reach act 3 by the day limit.
+- **Tests**: SA2 green on easy and normal; act-1 balance tests unchanged.
+- **Out of scope**: act 1 tithes.
+
+### SA6 — Pick the act-2 step (pure)
+- **Goal**: actTwoStep(world) returns one next step with its numbers: short of the tithe first; then water (no cache → buy one at Ninefathom; cache not issued → give it; no one planting → plant; else have/need); then charisma (pay the next tithe in full).
+- **Files**: new src/ui/actTwoObjective.ts + test. Depends on SA3, SA4, SA8.
+- **Tests**: one fixture per step, null cases, numbers match the world.
+
+### SA7 — Act-2 wording on the banner
+- **Goal**: The banner shows the act-2 step with a have/need number and a Show target; the "Why?" lists both act-2 conditions.
+- **Files**: new src/ui/actTwoObjectiveCopy.ts; ObjectiveBanner.tsx uses actOneStep ?? actTwoStep ?? placeholder.
+- **Tests**: unit per step kind; properNouns; one e2e act-2 fixture shows an act-2 title. Text through customer-words.
+
+### SF3 — Faces: outline that reads on the dark panel, and distinctness tests
+- **Goal**: The 1px outline no longer vanishes into the dark dialogue panel (a lighter backing tile behind the portrait or a lighter outline key, whichever the contact sheet shows reads better), and CI fails when two faces share a silhouette or are near copies.
+- **Files**: src/data/faces/palette.ts or DialoguePortrait.tsx; new distinctness.test.ts; faceConstants.ts.
+- **Tests**: a cloned grid with colours swapped fails; a clone with one stray pixel fails; the three faces pass.
+
+### SF4–SF7 — The other 17 faces, by faction
+- SF4 clans: harrow, isra, joss, nima, ober, sorrel (count 9). SF5 Orrin: odile, brannock, rook (12). SF6 Company and outsider: venn, dunmore, dessin, marr (16). SF7 Malvane and runners: gorse, hesper, brask, zurrah (20, matched to INITIAL_CHARACTERS).
+- Each face hand-drawn on the 32×32 grid, its own silhouette, one signature, one asymmetry; craft and distinctness tests; contact-sheet screenshot read before commit.
+
+### SF8 — Retire the old trait files and the Dune wording
+- As in the faces plan: rim colours to src/data/faces/cast.ts, delete portraits*.ts, banned-word test.
+
+### S160b — Pledge icon (issue #160)
+- **Goal**: The scene's Pledge spot draws its own pixel icon in the same style as S160's Gift, Speak and Depart.
+- **Files**: src/ui/sprites/spotIconGrids.ts, locationScene.ts, tests. Depends on S160.
