@@ -11,12 +11,18 @@ import { ICON_COLOURS, ICON_GRID_SIZE } from './spotIconGrids'
 const ICON_SHARE = 0.86
 const MIN_SCALE = 1
 
-/** Canvas pixels per grid pixel for an icon inside a circle of radius `size`. */
+/**
+ * Canvas pixels per grid pixel in a circle of radius `size`; never below 1, so
+ * an icon in a circle under about 10px across outgrows it.
+ */
 export function iconScale(size: number): number {
   return Math.max(MIN_SCALE, Math.floor((size * 2 * ICON_SHARE) / ICON_GRID_SIZE))
 }
 
-/** Draw `grid` centred on (x, y), fitting inside a circle of radius `size`. */
+/**
+ * Draw `grid` centred on (x, y) in a circle of radius `size`. At the scene's
+ * hotspot radius every painted pixel stays inside the ring (spotIcons.test.ts).
+ */
 export function drawPixelIcon(
   ctx: CanvasRenderingContext2D, grid: readonly string[], x: number, y: number, size: number,
 ): void {

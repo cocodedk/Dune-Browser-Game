@@ -141,9 +141,9 @@ spec including both play scripts (about seven minutes).
   on the 2D view (the only view since S28). It builds the game first, so it never serves a stale
   `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Each checkout serves on its own
   port (4200 to 4899, from a hash of its path; `E2E_PORT` overrides it), so parallel worktrees do
-  not collide. Expected count (S160): 68, counting runtime skips; `npx playwright test --list`
+  not collide. Expected count (S160): 69, counting runtime skips; `npx playwright test --list`
   prints the total, and a different number means a test was added, removed or ignored. The two
-  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 70, with them
+  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 71, with them
 - `npm run test:play` sets `PLAY_ALL=1` and runs both WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
   canvas. This is the screen-tier proof. `npm test` skips both, because they take about two and

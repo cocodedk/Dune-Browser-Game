@@ -16,7 +16,6 @@ export const ICON_COLOURS: Record<string, string | null> = {
   w: palette.saltWhite,
   a: palette.amberGlass,
   r: palette.rustRed,
-  d: palette.textDim,
 }
 
 /** Gift: a clay bowl heaped with amber glass. */
