@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Dev-only contact sheet of the hand-drawn faces (src/data/faces). Nothing in
+  the game links here; it exists so the owner can judge the face style, and
+  e2e/faces.spec.ts drives its WebMCP tools. Built beside index.html
+  (vite.config.ts build.rollupOptions.input).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Saltglass faces: contact sheet</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #150f09; color: #e0cfa8; font-family: system-ui, sans-serif; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <main id="sheet"></main>
+    <script type="module" src="/src/ui/faces/contactSheet.ts"></script>
+  </body>
+</html>
