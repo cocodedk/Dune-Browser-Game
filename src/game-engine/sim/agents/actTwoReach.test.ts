@@ -17,6 +17,7 @@ import { runAgentCampaign } from './harness'
 import { actTwoAgent } from './actTwoPolicy'
 import { world } from '../../GameState'
 import { maxWater } from '../../theReturn/theReturn'
+import { ENGINE_WRITTEN_FLAGS } from '../../dialogue/engineFlags'
 import { ACT2_CHARISMA, ACT2_RAIDS_REPELLED, ACT2_WATER, type EndingId } from '../../acts/transitions'
 import type { Difficulty } from '../../../types'
 
@@ -47,7 +48,8 @@ function play(difficulty: Difficulty, seed: number): Run {
   const result = runAgentCampaign(actTwoAgent, seed, difficulty, {
     runner,
     throughDay: ACT_THREE_BY_DAY,
-    // onStep only runs while there is no ending, so a day seen here had none.
+    // onStep only runs while there is no ending, so act 3 seen here started
+    // with none. An ending later in act 3 is past this gate.
     onStep: view => {
       if (view.act === 'act2') actTwoDay ??= view.day
       if (view.act === 'act3') actThreeDay ??= view.day
@@ -89,6 +91,8 @@ describe(`actTwo agent reaches act 3 by day ${ACT_THREE_BY_DAY}`, () => {
   it('plays every seed on both difficulties into act 2', () => {
     const all = runs()
     expect(all).toHaveLength(EXPECTED_RUNS)
+    // The raid count is read by key: a renamed flag would read 0 forever.
+    expect(Object.keys(ENGINE_WRITTEN_FLAGS)).toContain(RAIDS_FLAG)
     expect(all.filter(r => r.actTwoDay === null).map(r => `${r.difficulty} seed ${r.seed}`)).toEqual([])
   }, MATRIX_TIMEOUT_MS)
 
