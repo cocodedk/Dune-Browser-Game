@@ -141,6 +141,9 @@ export function chooseDialogue(choiceId: string): void {
     // One choke point for "a dialogue just ended" (see endDialogue's own
     // logic) rather than duplicating its body here.
     endDialogue();
+    // A choice like "Let me look." hands the player to the market, as the
+    // scene's Trade spot does, once the talk has actually closed.
+    if (choice.effect?.openMarket && world.dialogue === null) EventBus.emit('scene:open_market');
   } else {
     world.dialogue!.currentNodeId = choice.nextId;
   }

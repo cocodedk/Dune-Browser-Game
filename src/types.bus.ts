@@ -50,7 +50,7 @@ export interface BusEvents {
   'player:set_auto_ship': { enabled: boolean; amount?: number };
   // Render -> React only. No engine command may be added here.
   'scene:mode': { mode: SceneModeId };
-  /** The Trade spot was clicked: the market opens in the centre frame. */
+  /** The Trade spot was clicked, or a talk ended on a choice that opens the market: it opens in the centre frame. */
   'scene:open_market': void;
   /** The Pledge spot was clicked: the pledge confirm opens in the centre frame. */
   'scene:open_pledge': void;
