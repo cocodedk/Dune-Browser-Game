@@ -1,0 +1,46 @@
+import { describe, it, expect } from 'vitest'
+import { actOneBanner } from './actOneObjectiveCopy'
+import type { ActOneStep, ClanToWin } from './actOneObjective'
+
+const CLAN: ClanToWin = { id: 'saint_ebba', name: 'Saint Ebba', trusts: false }
+const NO_SKIFF = { hasSkiff: false, prospecting: false }
+/** About what one 12px banner line holds at the centre frame's width. */
+const ONE_LINE_CHARS = 72
+
+const STEPS: ActOneStep[] = [
+  { kind: 'short', have: 78, due: 100, dueDay: 20, clan: CLAN, find: NO_SKIFF },
+  { kind: 'short', have: 78, due: 100, dueDay: 20, clan: null, find: NO_SKIFF },
+  { kind: 'tithe', due: 100, dueDay: 20, paid: 1 },
+  { kind: 'pledge', clan: { ...CLAN, trusts: true }, pledged: 2 },
+  { kind: 'find', find: { hasSkiff: true, prospecting: true }, pledged: 2 },
+]
+
+describe('the Act 1 banner wording', () => {
+  it('the one-crew short case names the shortfall and the clan to win', () => {
+    const line = actOneBanner(STEPS[0])
+    expect(line.substeps?.[0]).toContain('About 78 of 100 saltglass by day 20')
+    expect(line.substeps?.[1]).toContain('Go to Saint Ebba')
+    expect(line.target).toEqual({ kind: 'location', id: 'saint_ebba' })
+  })
+
+  it('short with no clan to win points at prospecting', () => {
+    expect(actOneBanner(STEPS[1]).substeps?.[1]).toContain('Buy a skiff')
+  })
+
+  it('a trusting clan is told to pledge, and a prospecting crew to wait', () => {
+    expect(actOneBanner(STEPS[3]).substeps?.[0]).toContain('Pledge the clan')
+    expect(actOneBanner(STEPS[4]).substeps?.[0]).toContain('Wait until something happens')
+    expect(actOneBanner(STEPS[4]).target).toBeNull()
+  })
+
+  it('every step fits the banner: a title, at most two lines, a why, no raw ids', () => {
+    for (const step of STEPS) {
+      const line = actOneBanner(step)
+      expect(line.title.length).toBeGreaterThan(0)
+      expect(line.substeps?.length ?? 0).toBeLessThanOrEqual(2)
+      expect(line.why.length).toBeGreaterThan(0)
+      for (const s of line.substeps ?? []) expect(s.length).toBeLessThanOrEqual(ONE_LINE_CHARS)
+      expect([line.title, ...(line.substeps ?? []), line.why].join(' ')).not.toMatch(/_/)
+    }
+  })
+})

@@ -122,6 +122,7 @@ test('Tabr dilemma, gift climb, second crew, settlement preview, and the Q1 debr
   await expect(page.locator('text=Castellan Brannock').first()).toBeVisible()
   await chooseReply(page, /Understood/i)
 
-  // The objective surface moves past the opening chain.
-  await expect(page.locator('text=/Act 1 continues: it ends once/')).toBeVisible()
+  // The objective surface moves past the opening chain, to Act 1's next
+  // action (Saltglass S143): the next tithe, met or not.
+  await expect(page.getByTestId('objective-title')).toHaveText(/fall short of the next tithe|Pay the next tithe in full/)
 })

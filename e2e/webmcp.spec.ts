@@ -11,7 +11,7 @@ import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 
 const TOOLS = [
   'choose_option', 'conversation_options', 'depart', 'describe', 'location_hotspots', 'map_places',
-  'map_storms', 'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'trade', 'travel',
+  'map_storms', 'order_crew', 'pause', 'pay_tithe', 'people_here', 'pledge', 'select_place', 'set_speed', 'speak', 'trade', 'travel', 'wait_for_event',
 ]
 
 /** A seed whose quiet opening brings a storm before the first tribute (day 8 headless). */

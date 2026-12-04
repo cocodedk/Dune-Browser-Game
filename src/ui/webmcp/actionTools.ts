@@ -14,6 +14,7 @@ import { rejectionMessage } from '../../game-engine/travel/rules'
 import { dispatchPick } from '../../runtime/pickDispatch'
 import { decideSpeakTo, decideVisit } from '../../runtime/VisitPolicy'
 import { visitRefusalMessage } from '../../runtime/visitRefusal'
+import { GAME_SPEEDS, clockHeld } from '../../game-engine/pause'
 import type { ToolDef } from './registerTools'
 
 /** Every action tool the game page declares, by name. */
@@ -24,16 +25,16 @@ export const ACTION_TOOL_NAMES = {
   choose: 'choose_option',
   speed: 'set_speed',
   pause: 'pause',
+  wait: 'wait_for_event',
 } as const
 
-/** The speeds the status bar offers (StatusBar.tsx's 1×, 2×, 5× buttons). */
-export const GAME_SPEEDS: readonly number[] = [1, 2, 5]
 
 /** Refusals no existing command has words for. */
 export const NO_CONVERSATION = 'You are not in a conversation.'
 export const NO_SUCH_REPLY = 'That reply is not one of the choices.'
 export const SPEED_NOT_OFFERED = 'Choose a speed of 1, 2 or 5.'
 export const TITHE_HOLDS_CLOCK = 'Time is stopped until you pay the tribute. Pay it with pay_tithe, then set the speed.'
+export const CLOCK_HELD = 'Time is stopped right now. Finish the conversation or pay the tithe first.'
 
 /** Every action tool's answer: ok, or refused with the reason the player would read. */
 export interface ActionAnswer { ok: boolean; reason: string | null }
@@ -110,6 +111,13 @@ export function pause(): ActionAnswer {
   return OK
 }
 
+/** Runs time at top speed until the next event or decision, as the Wait button does. */
+export function waitForEvent(): ActionAnswer {
+  if (clockHeld(world)) return refused(CLOCK_HELD)
+  EventBus.emit('game:wait', {})
+  return OK
+}
+
 const ACTS = { readOnlyHint: false }
 export const str = (description: string) => ({ type: 'string', description })
 
@@ -142,5 +150,8 @@ export function actionToolDefs(): ToolDef[] {
     actionTool(ACTION_TOOL_NAMES.pause,
       'Pauses game time, as the 0x button does; set_speed resumes it.',
       {}, pause),
+    actionTool(ACTION_TOOL_NAMES.wait,
+      'Runs game time at top speed until the next event or decision, then back at the speed before, as the Wait button does. Refused while time is stopped for a conversation or the tithe.',
+      {}, waitForEvent),
   ]
 }

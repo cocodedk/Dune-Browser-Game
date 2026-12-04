@@ -27,8 +27,7 @@ function actView(): ActWorldView {
 
   return {
     act: world.act,
-    tithesPaid: typeof world.flags['tithe.paidInFull'] === 'number'
-      ? (world.flags['tithe.paidInFull'] as number) : 0,
+    tithesPaid: tithesPaidInFull(world.flags),
     pledgedCount: pledged.length,
     charisma: world.charisma,
     patience: world.tithe.patience,
@@ -49,6 +48,7 @@ import { currentDay } from '../TimeSystem'
 import { pushEvent } from '../EventSystem'
 import { evaluateEnding, evaluateActTransition, actTitheMultiplier, actNumber } from '../acts/transitions'
 import { onActTransition } from '../tithe/tithe'
+import { tithesPaidInFull } from '../tithe/settlement'
 import type { ActWorldView, EndingId } from '../acts/transitions'
 import type { WreckState } from '../wreck/types'
 import { greenRegionCount, maxWater } from '../theReturn/theReturn'

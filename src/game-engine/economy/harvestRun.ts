@@ -17,6 +17,9 @@ import { currentDay } from '../TimeSystem'
 import { fieldDisplayName } from '../troops/fieldDisplayName'
 import { STORM_FIELD_DAYS, hasMapPlace, stormFieldsDay, underStorm } from '../grey/stormEffects'
 
+/** Starts the daily delivery line, so a reader can tell it from a real event. */
+export const DAILY_DELIVERY_PREFIX = 'Crews deliver'
+
 /**
  * Run one day of harvesting for every assigned crew.
  * Glass accrues continuously to the player's stock — the shipment event is
@@ -107,7 +110,7 @@ export function runHarvestDay(): void {
   if (dayTotal > 0) {
     const scaled = dayTotal * getDifficultyConfig(world.difficulty).playerGlassMultiplier
     world.player.glass += scaled
-    pushEvent('glass_shipment_received', `Crews deliver ${scaled.toFixed(1)} saltglass.`)
+    pushEvent('glass_shipment_received', `${DAILY_DELIVERY_PREFIX} ${scaled.toFixed(1)} saltglass.`)
   }
 }
 

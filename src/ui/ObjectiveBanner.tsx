@@ -25,18 +25,22 @@
 //    active step once its trust goal is met; it never shows a later step.)
 //  - No raw ids — opening6.spec.ts:20 asserts `saint_ebba` count 0, hence
 //    the `replace(/_/g, ' ')` treatment on a location target's label.
+//
+// Past the opening, Saltglass S143's actOneStep chooses the one next action
+// for Act 1 from state; the placeholder line stays only outside Act 1.
 
 import { useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
-import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
+import type { ObjectiveProgress, ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
 import { PANEL_LABELS, POST_OPENING_PLACEHOLDER } from './objectiveCopy'
 import { bannerCopy } from './objectiveBannerCopy'
+import { actOneStep } from './actOneObjective'
+import { actOneBanner, type ActOneBanner } from './actOneObjectiveCopy'
 import { findCoachAnchor } from './coachAnchor'
-import { palette, type as typo } from './theme'
-import { CENTER_FRAME_WIDTH_CSS } from './CenterFrame'
-import { BANNER_TOP_CSS, BANNER_MAX_HEIGHT_PX } from './centreBand'
+import { palette } from './theme'
+import { styles } from './ObjectiveBanner.styles'
 
 const FLASH_MS = 900
 
@@ -68,6 +72,9 @@ function targetLabel(hint: ObjectiveTargetHint, villages: { id: string; name: st
   return PANEL_LABELS[hint.key] ?? hint.key
 }
 
+/** What the banner shows: a title, up to two lines, why, and an optional Show target. */
+interface BannerLine extends ActOneBanner { progress: ObjectiveProgress | null }
+
 export default function ObjectiveBanner() {
   // NOT `useGameStore(s => s.world)` — GameDriver re-emits the SAME mutable
   // object every tick, so a selector keyed on it never re-renders (the bug
@@ -85,30 +92,36 @@ export default function ObjectiveBanner() {
   if (!displayActive && !pastOpening) return null
 
   const copy = displayActive ? bannerCopy(displayActive, world) : undefined
+  const step = pastOpening ? actOneStep(world) : null
+  const line: BannerLine | null = displayActive && copy
+    ? { ...copy, target: displayActive.targetHint, progress: displayActive.progress }
+    : step ? { ...actOneBanner(step), progress: null } : null
 
   return (
     <div style={styles.layer}>
       <div style={styles.block} data-objective-banner="">
-        {pastOpening && <div data-testid="objective-title" style={styles.title}>{POST_OPENING_PLACEHOLDER}</div>}
-        {displayActive && copy && (
+        {!line && <div data-testid="objective-title" style={styles.title}>{POST_OPENING_PLACEHOLDER}</div>}
+        {line && (
           <>
-            <div data-testid="objective-title" style={styles.title}>{copy.title}</div>
+            <div data-testid="objective-title" style={styles.title}>{line.title}</div>
             {/* Substeps step aside while Why is open rather than stacking
                 under it: centreBand.ts budgets this block a fixed height,
                 and the explanation supersedes the summary it explains. */}
-            {!showWhy && copy.substeps?.map(s => (
+            {!showWhy && line.substeps?.map(s => (
               <div key={s} style={styles.substep}>· {s}</div>
             ))}
-            {showWhy && <p style={styles.why}>{copy.why}</p>}
-            {displayActive.progress && (
+            {showWhy && <p style={styles.why}>{line.why}</p>}
+            {line.progress && (
               <div style={styles.progress}>
-                {displayActive.progress.current.toFixed(0)} / {displayActive.progress.target.toFixed(0)}
+                {line.progress.current.toFixed(0)} / {line.progress.target.toFixed(0)}
               </div>
             )}
             <div style={styles.actions}>
-              <button style={styles.link} onClick={() => showTarget(displayActive.targetHint)}>
-                Show — {targetLabel(displayActive.targetHint, world.villages)}
-              </button>
+              {line.target && (
+                <button style={styles.link} onClick={() => showTarget(line.target!)}>
+                  Show — {targetLabel(line.target, world.villages)}
+                </button>
+              )}
               <button style={styles.link} onClick={() => setShowWhy(w => !w)}>
                 {showWhy ? 'Hide why' : 'Why?'}
               </button>
@@ -118,73 +131,4 @@ export default function ObjectiveBanner() {
       </div>
     </div>
   )
-}
-
-/** Tight opaque halo plus a wide soft one — legible over sand or sky. */
-const HALO = [
-  '0 0 2px rgba(8,5,2,0.95)',
-  '0 1px 3px rgba(8,5,2,0.9)',
-  '0 2px 12px rgba(8,5,2,0.75)',
-].join(', ')
-
-/** palette.panel at 90% — dark enough under textDim even over white. */
-const BACKING = `${palette.panel}e6`
-const BACKING_PAD_X_PX = 12
-const BACKING_RADIUS_PX = 4
-
-const styles = {
-  layer: {
-    position: 'fixed' as const,
-    top: BANNER_TOP_CSS,
-    left: 0,
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column' as const,
-    alignItems: 'center',
-    // The map is this game's primary control surface; a transparent strip
-    // across it must not eat clicks. Only the two links opt back in.
-    pointerEvents: 'none' as const,
-    zIndex: 40,
-  },
-  block: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    alignItems: 'center',
-    gap: 3,
-    boxSizing: 'border-box' as const,
-    maxWidth: CENTER_FRAME_WIDTH_CSS,
-    // The budget centreBand.ts hands EventToasts its top from — capped so a
-    // long authored title (WP05's Act 2-4 objectives) cannot grow down into
-    // the message band on a 720px-tall viewport.
-    maxHeight: BANNER_MAX_HEIGHT_PX,
-    overflow: 'hidden' as const,
-    textAlign: 'center' as const,
-    // Saltglass S128: a dark backing, so the text keeps 4.5:1 contrast even
-    // over the light sand of the 2D map. Side padding only: centreBand's
-    // height budget has no room for more.
-    background: BACKING,
-    padding: `0 ${BACKING_PAD_X_PX}px`,
-    borderRadius: BACKING_RADIUS_PX,
-  },
-  title: { color: palette.amberGlass, fontSize: 16, fontWeight: 600 as const, lineHeight: 1.25, textShadow: HALO },
-  substep: { color: palette.textDim, fontSize: 12, lineHeight: 1.3, textShadow: HALO },
-  progress: {
-    color: palette.text, fontSize: 12,
-    fontVariantNumeric: 'tabular-nums' as const, textShadow: HALO,
-  },
-  actions: { display: 'flex', gap: 12, marginTop: 1 },
-  link: {
-    pointerEvents: 'auto' as const,
-    background: 'transparent',
-    border: 'none',
-    color: palette.textDim,
-    fontSize: 11,
-    letterSpacing: '0.04em',
-    textDecoration: 'underline',
-    cursor: 'pointer',
-    padding: 0,
-    textShadow: HALO,
-  },
-  // textDim, not the note's textFaint: textFaint falls under 4.5:1 on BACKING.
-  why: { ...typo.note, color: palette.textDim, fontSize: 12, margin: 0, maxWidth: 560, textShadow: HALO },
 }

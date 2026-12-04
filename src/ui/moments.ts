@@ -11,9 +11,10 @@
 import { EventBus } from '../EventBus'
 import type { MomentKind } from '../audio/momentTones'
 import type { WorldState } from '../types'
+import { PAID_IN_FULL_FLAG, tithesPaidInFull } from '../game-engine/tithe/settlement'
 
 /** The tithe counter settlementRun.ts raises on a full payment. */
-export const PAID_IN_FULL_FLAG = 'tithe.paidInFull'
+export { PAID_IN_FULL_FLAG }
 
 /** What the banner says for each moment. */
 export const MOMENT_BANNER: Readonly<Record<MomentKind, string>> = {
@@ -40,12 +41,11 @@ function hasDelivered(world: WorldState): boolean {
 }
 
 function snapshot(world: WorldState, prev: MomentSnapshot | null): MomentSnapshot {
-  const paid = world.flags[PAID_IN_FULL_FLAG]
   return {
     world,
     pledged: new Set(world.wrecks.filter(w => w.pledgedToPlayer).map(w => w.villageId)),
     delivered: (prev?.world === world && prev.delivered) || hasDelivered(world),
-    paidInFull: typeof paid === 'number' ? paid : 0,
+    paidInFull: tithesPaidInFull(world.flags),
   }
 }
 
