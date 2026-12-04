@@ -75,7 +75,7 @@ export async function payInFull(page: Page, tithe: Extract<Decision, { kind: 'ti
 
 /**
  * Runs game time with wait_for_event until `done` holds, paying each tithe
- * as far as the stock allows and closing any conversation that opens with its first reply.
+ * in full (act 1 counts only full ones) and closing any conversation that opens with its first reply.
  */
 export async function advanceUntil(page: Page, done: () => Promise<boolean>, what: string, timeout: number): Promise<void> {
   let last: Describe | undefined
@@ -83,7 +83,7 @@ export async function advanceUntil(page: Page, done: () => Promise<boolean>, wha
     await expect.poll(async () => {
       if (await done()) return true
       last = await describe(page)
-      if (last.decision?.kind === 'tithe') await act(page, 'pay_tithe', { amount: last.decision.maxPayable })
+      if (last.decision?.kind === 'tithe') await payInFull(page, last.decision)
       else if (last.mode === 'conversation') await closeConversation(page)
       else await callTool(page, 'wait_for_event')
       return false
@@ -103,8 +103,11 @@ export async function closeConversation(page: Page): Promise<void> {
   }, { message: 'the conversation never closed' }).toBe(true)
 }
 
-/** Gifts the clan where the player stands until describe offers its pledge, then pledges. */
+/** Gifts the clan where the player stands until describe offers its pledge, then pledges; a tithe that falls due meanwhile is paid. */
 export async function giftAndPledge(page: Page): Promise<void> {
-  while ((await describe(page)).decision?.kind !== 'pledge') await act(page, 'gift')
+  for (let now = await describe(page); now.decision?.kind !== 'pledge'; now = await describe(page)) {
+    if (now.decision?.kind === 'tithe') await payInFull(page, now.decision)
+    else await act(page, 'gift')
+  }
   await act(page, 'pledge')
 }

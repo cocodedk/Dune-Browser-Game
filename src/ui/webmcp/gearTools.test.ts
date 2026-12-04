@@ -22,7 +22,12 @@ describe('WebMCP gear tools', () => {
   it('gift sends player:gift_wreck at a clan and refuses in the game\'s words', () => {
     world.player.location = 'nowhere'
     expect(gift()).toEqual({ ok: false, reason: giftRefusalMessage('no-wreck') })
+    world.player.location = 'port_lumen' // has a wreck record, but is no clan's
+    expect(gift()).toEqual({ ok: false, reason: giftRefusalMessage('no-wreck') })
     world.player.location = CLAN
+    world.player.state = 'traveling'
+    expect(gift()).toEqual({ ok: false, reason: giftRefusalMessage('not-present') })
+    world.player.state = 'idle'
     world.player.glass = GIFT_GLASS_COST - 1
     expect(gift()).toEqual({ ok: false, reason: giftRefusalMessage('insufficient-glass') })
     world.wrecks = world.wrecks.map(s => (s.villageId === CLAN ? { ...s, giftedThisVisit: GIFT_PER_VISIT_CAP } : s))

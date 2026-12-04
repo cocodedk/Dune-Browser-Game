@@ -30,9 +30,15 @@ export interface CrewItem { id: string; placeId: string; size: number; task: Tro
 /** issue_equipment's answer: ok or refused, plus the gear and the crews. */
 export interface IssueAnswer extends ActionAnswer { gear: GearItem[]; crews: CrewItem[] }
 
-/** Gives one gift of saltglass to the clan where the player stands, as the Gift spot does. */
+/** The owner of a clan's place, the only kind the Gift spot shows at (giftButtonVisibility.ts). */
+const CLAN_OWNER = 'clans'
+const TRAVELING = 'traveling'
+
+/** Gives one gift of saltglass to the clan where the player stands, as the Gift spot does; never under way or at a place that is not a clan's. */
 export function gift(): ActionAnswer {
   const villageId = world.player.location
+  if (world.player.state === TRAVELING) return refused(giftRefusalMessage('not-present'))
+  if (world.villages.find(v => v.id === villageId)?.owner !== CLAN_OWNER) return refused(giftRefusalMessage('no-wreck'))
   const refusal = checkGift(villageId)
   if (refusal) return refused(giftRefusalMessage(refusal))
   EventBus.emit('player:gift_wreck', { villageId })
