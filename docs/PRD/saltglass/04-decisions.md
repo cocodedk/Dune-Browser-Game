@@ -122,3 +122,40 @@ The "Waits for Babak" line above is replaced by:
   dragonfly equipment kind and `canUseDragonfly` answer the same question twice. Two skiff dialogue lines still
   talk about the air.
 - **Still says "tribute":** several dialogue lines (opening briefing, palace, Q1 debrief). Swept in S134.
+
+## Update (2026-12-04)
+
+- **The owner's play questions, word for word, and the slice that answered each.** The match of each
+  question to a slice is the session's reading of what the slice was built for.
+  - "shall I buy a harvester or skiff. i have 110 and have to deliver 90 in 4 days and harvester is 100 and
+    skiff is 80 worth" → **S144**: a market row says how far a buy leaves you short of the next tithe
+    ("Buying this leaves you 80 short of the tithe due in 4 days.").
+  - "what do I do meanwhile?" → **S143**: the banner names one next action, and a Wait button runs the
+    clock until something happens.
+  - "shall I pay full or the smallest and save some to buy skiff" → **S144**: each tithe choice says
+    whether it counts as a tithe paid in full.
+  - "what are the ascii circles" → **S147**: every map mark names itself on hover.
+  - "I paid the third time" → **S145**: the third-pledge refusal says how to earn it (pay a tithe in
+    full, pledge, and every 10 charisma holds one more clan).
+  - "i have paid everything in full and now I am running short" → **S143**: the banner says when the
+    crews will fall short of the next tithe and names the nearest clan to win.
+  - "i have not bought anything" → **S143**, the same answer: the shortfall comes from having one crew,
+    not from spending; **S144** shows what a buy costs.
+- **S142: the clan find lands on its day (advisor, delegated).** In act 1 the first hidden clan is found on
+  the day the prospecting count reaches `PROSPECT_DAYS_TO_WRECK`, with no luck roll. The count is one per
+  campaign day, however many crews prospect, and the constant is now one tithe cycle (8 days). 100 of 100
+  pathfinder runs leave act 1 (66 of 100 after S139).
+- **Balance left alone (advisor, delegated).** `LATER_CYCLE_GROWTH` (1.5) and the hand rate
+  (`EXTRACTION_RATE.hand`, 7) do not change. One crew falls behind as the tithes grow; two crews pay every
+  tithe in full. S143 tells the player so.
+- **S145 says "charisma" (session).** The slice text said "standing". The screen already says charisma, so
+  the refusal and the banner say charisma too.
+- **S147 storm line (session).** It says Grey storms bury crews and leave a glass field behind, as the
+  engine does, not that they "bury fields".
+- **S148 went outside its slice (session).** The play spec needed three changes the slice did not name:
+  `order_crew` takes the task `prospect` (a crew with a skiff searches the desert); `describe` returns the
+  story act; and the gift check became `checkGift` in `WreckVisitSystem.ts`, read-only, so the WebMCP tool
+  and the command ask the same question.
+- **The act-1 play spec runs at landing, not in the hook (session, #158).** It takes about six minutes.
+  `npm run test:play` (`PLAY_ALL=1`) runs it; the hook and `npm test` skip it. The opening play spec stays
+  in the hook. `npm test` lists 67 tests, 68 with `PLAY_ALL=1`.
