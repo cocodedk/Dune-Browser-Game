@@ -54,6 +54,7 @@ export default defineConfig({
     include: [
       'src/**/*.test.ts',
       'vehicle-shop/**/*.test.ts',
+      'scripts/**/*.test.ts',
     ],
     passWithNoTests: true,
     // Cap worker count and recycle workers. On 2026-07-24 unbounded vitest

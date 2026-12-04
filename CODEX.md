@@ -101,6 +101,7 @@ npm run build
 npm run test:unit
 npm test
 npm run test:play
+npm run land
 
 # one-time bake, not part of the gate: re-run only when the ornithopter model changes
 npm run dragonfly:bake
@@ -115,33 +116,38 @@ The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 
 ### What the pre-commit hook runs
 
-The hook picks checks from the staged files (`scripts/check-tier.sh`). It is the only gate:
-GitHub runs no lint, build or test job on pull requests. Screen-tier commits ("anything else"
-below) run the Playwright suite, which includes the opening play script. The act-1 play script
-(about six minutes) is not in the hook: run `npm run test:play` when a slice lands.
+The hook runs a subset: the checks the staged files need (`scripts/check-tier.sh`) and only the
+Playwright specs they need (`scripts/e2e-changed.sh`). GitHub runs no lint, build or test job on
+pull requests, so run `npm run land` before a merge: the whole unit suite, then every Playwright
+spec including both play scripts (about seven minutes).
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
 - **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
   `tsc --noEmit`, `vitest related` on staged files (the whole unit suite when only deletions
   are staged).
 - **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`.
-- **Anything else**: all of the above plus `npm run build` and `npm test` (Playwright).
+- **Anything else**: all of the above plus the Playwright specs `scripts/e2e-changed.sh` prints,
+  which build the game first; with none to run, `npm run build`. `src/ui/map2d/**` and
+  `src/ui/scene2d/**` run the `map2d*` specs, `src/ui/opening/**` the `opening*` specs, a staged
+  spec runs itself, unit tests (`*.test.ts`) run none, and anything else runs a smoke set (title,
+  game, opening, map2d, map2dLoop, loadClean).
 
 ### What They Mean
 
 - `npm run build` runs TypeScript, Vite production build, and bundle-budget enforcement
 - `npm run test:unit` runs Vitest unit tests (fast, no browser, pure functions); this
-  includes every `vehicle-shop/**/*.test.ts`, not just `src/`
+  includes every `vehicle-shop/**/*.test.ts` and `scripts/**/*.test.ts`, not just `src/`
 - `npm test` runs Playwright E2E tests against `vite preview` in one project, `chromium`,
   on the 2D view (the only view since S28). It builds the game first, so it never serves a stale
-  `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Expected count (SF2): 68,
-  counting runtime skips; `npx playwright test --list` prints the total, and a different number
-  means a test was added, removed or ignored. The act-1 play script is not in that count:
-  `PLAY_ALL=1 npx playwright test --list` prints 69, with it
+  `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Each checkout serves on its own
+  port (4200 to 4899, from a hash of its path; `E2E_PORT` overrides it), so parallel worktrees do
+  not collide. Expected count (S163): 67, counting runtime skips; `npx playwright test --list`
+  prints the total, and a different number means a test was added, removed or ignored. The two
+  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 69, with them
 - `npm run test:play` sets `PLAY_ALL=1` and runs both WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
-  canvas. This is the screen-tier proof. `npm test` runs the opening script only, because the
-  act-1 script takes about six minutes
+  canvas. This is the screen-tier proof. `npm test` skips both, because they take about two and
+  six minutes; `npm run land` runs them
 - `portraits.html` is a dev-only contact sheet of the hand-drawn faces (`src/data/faces`). Nothing
   in the game links to it, but `vite.config.ts` builds it as a second entry beside `index.html`
   (`build.rollupOptions.input`), because Playwright runs against `vite preview`, which serves only
