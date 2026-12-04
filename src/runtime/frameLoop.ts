@@ -11,14 +11,20 @@ export interface FrameLoop {
   stop(): void
 }
 
-/** Start the loop; `onFrame` runs after tick(deltaMs) on every frame until stop(). */
-export function startFrameLoop(onFrame: (deltaMs: number) => void): FrameLoop {
+/**
+ * Start the loop; `onFrame` runs after tick(deltaMs) on every frame until stop().
+ * `beforeTick` runs just before the tick: it sees what commands changed
+ * between frames, which a tick that finishes the change in the same frame
+ * (a trip that lands) would otherwise hide from `onFrame`.
+ */
+export function startFrameLoop(onFrame: (deltaMs: number) => void, beforeTick: () => void): FrameLoop {
   let raf = 0
   let last = performance.now()
 
   function frame(now: number): void {
     const deltaMs = Math.min(now - last, MAX_FRAME_DELTA_MS)
     last = now
+    beforeTick()
     tick(deltaMs)
     onFrame(deltaMs)
     raf = requestAnimationFrame(frame)

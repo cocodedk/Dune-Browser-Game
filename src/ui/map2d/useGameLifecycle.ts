@@ -50,19 +50,27 @@ export function useGameLifecycle(
     const detachInput = attachInput2D(apply)
     EventBus.emit('scene:mode', { mode: mode.current })
 
+    // Turns the flips since the last look into mode signals. It runs before and
+    // after each tick: a trip started by a click and landed by the next tick
+    // flips traveling on and off inside one frame, and the after-tick look alone
+    // never saw it, so the player arrived without entering the place.
+    function observe(): void {
+      const next = readModeState(world)
+      for (const signal of modeSignals(modeState, next)) apply(signal)
+      modeState = next
+    }
+
     const loop = startFrameLoop(() => {
       // The engine changes villages in place, so repaint every frame.
       if (canvasRef.current) paint(canvasRef.current, world, mode.current)
       audio.update(world.time)
-      const next = readModeState(world)
-      for (const signal of modeSignals(modeState, next)) apply(signal)
-      modeState = next
+      observe()
       if (debug) {
         debug.frame += 1
         debug.mode = mode.current
         debug.worldTime = world.time
       }
-    })
+    }, observe)
 
     return () => {
       loop.stop()
