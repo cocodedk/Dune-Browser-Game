@@ -10,6 +10,7 @@ import {
 } from '../combat/resolve'
 import { applyCasualty } from '../troops/casualty'
 import { carriedKinds } from './carried'
+import { raidTarget } from './raidTarget'
 import { CHARISMA_PER_RAID } from '../wreck/loyalty'
 import type { RngService } from '../rng/rng'
 
@@ -46,20 +47,8 @@ export function runRaidCheck(rng: RngService): void {
   }
   world.flags['raids.nextDay'] = day + interval
 
-  const pledged = world.wrecks.filter(s => s.pledgedToPlayer)
-  if (pledged.length === 0) return
-
-  // Deterministic target choice: the raid falls on the least defended wreck,
-  // which rewards the player for spreading cover rather than stacking one.
-  const target = pledged.reduce((weakest, s) => {
-    const here = world.troopGroups.filter(g => g.locationId === s.villageId)
-    const strength = here.reduce((sum, g) => sum + g.size * (g.skills.military / 100), 0)
-    const weakestHere = world.troopGroups.filter(g => g.locationId === weakest.villageId)
-    const weakestStrength = weakestHere.reduce(
-      (sum, g) => sum + g.size * (g.skills.military / 100), 0,
-    )
-    return strength < weakestStrength ? s : weakest
-  }, pledged[0])
+  const target = raidTarget(world)
+  if (!target) return
 
   const daysIntoAct = typeof world.flags['act.startedDay'] === 'number'
     ? day - (world.flags['act.startedDay'] as number)
