@@ -32,7 +32,9 @@ export interface DialogueEffect {
   charismaDelta?: number;
   revealLocation?: VillageId;
   recruitCharacter?: string;
-  /** Opens the market (MarketPanel.tsx) once the talk this choice ends has closed. */
+  /** Opens the market (MarketPanel.tsx) once the talk this choice ends has
+   * closed. Only for a closing choice (nextId null) in a closeable tree;
+   * anywhere else it does nothing. */
   openMarket?: true;
 }
 

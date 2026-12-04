@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { enterGameFromTitle } from './helpers'
 import { act, listTools } from './play/playThroughTools'
-import { BRIEFING_REPLIES, closeConversation, conversation, describe, reply, travelTo } from './play/playSteps'
+import { BRIEFING_REPLIES, conversation, describe, reply, travelTo } from './play/playSteps'
 import { INITIAL_VILLAGES } from '../src/data/villages'
 import { marketTitle } from '../src/ui/marketCopy'
 
@@ -11,8 +11,6 @@ import { marketTitle } from '../src/ui/marketCopy'
 
 const DEN_ID = 'ninefathom'
 const LOCATION_MODE = 'location'
-/** How long a conversation may take to open on arrival. */
-const ARRIVAL_CONVERSATION_MS = 3000
 
 test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'] } })
 
@@ -24,10 +22,6 @@ test('"Let me look." at Pell Varga opens the market at Ninefathom', async ({ pag
   await expect.poll(async () => (await describe(page)).mode).toBe('conversation')
   for (const wanted of BRIEFING_REPLIES) await reply(page, wanted)
   await travelTo(page, DEN_ID)
-  // A conversation that opens on arrival is closed, so the talk below starts at Pell's root.
-  await expect.poll(async () => (await conversation(page)).available, { timeout: ARRIVAL_CONVERSATION_MS })
-    .toBe(true).catch(() => {})
-  await closeConversation(page)
 
   // speak with no person is the Talk spot (locationScene.ts emits player:talk).
   await act(page, 'speak')
