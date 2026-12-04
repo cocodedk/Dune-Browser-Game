@@ -28,6 +28,8 @@ test('Wait runs at top speed and drops back to the player speed at the tithe car
   await expect(slow).toHaveAttribute('aria-pressed', 'true')
 
   await page.evaluate(t => window.__DUNE__?.setTime?.(t), FIRST_DEADLINE_DAY * DAY_SECONDS - LEAD_SECONDS)
+  // The skipped days run on the next frames; let them land before waiting.
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
   await wait.click()
   await expect(wait).toHaveAttribute('aria-pressed', 'true')
   await expect(top).toHaveAttribute('aria-pressed', 'true')

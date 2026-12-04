@@ -25,9 +25,10 @@ function winLine(clan: ClanToWin): string {
     : `Go to ${clan.name}: talk, gift saltglass, then pledge the clan.`
 }
 
-function findLine({ hasSkiff, prospecting }: FindState): string {
+function findLine({ skiff, prospecting }: FindState): string {
   if (prospecting) return `Press ${WAIT_LABEL} to see what your crew finds.`
-  if (hasSkiff) return 'Give your skiff to a crew, then send that crew to prospect.'
+  if (skiff === 'issued') return 'Send the crew that has your skiff to prospect.'
+  if (skiff === 'unissued') return 'Give your skiff to a crew, then send that crew to prospect.'
   return 'Buy a skiff at the market for a crew, then send it to prospect.'
 }
 
@@ -42,7 +43,8 @@ export function actOneBanner(step: ActOneStep): ActOneBanner {
       return {
         title: 'Your crews will fall short of the next tithe',
         substeps: [
-          `About ${glass(step.have)} of ${glass(step.due)} saltglass by day ${step.dueDay}. Win another clan.`,
+          `About ${glass(step.have)} of ${glass(step.due)} saltglass by day ${step.dueDay}. ` +
+            (step.clan ? 'Win another clan.' : 'Find another clan.'),
           step.clan ? winLine(step.clan) : findLine(step.find),
         ],
         why: 'One crew cannot carry the tithes alone. Each clan that pledges to you ' +
@@ -70,8 +72,8 @@ export function actOneBanner(step: ActOneStep): ActOneBanner {
       return {
         title: 'Find a hidden clan',
         substeps: [findLine(step.find), pledgedLine(step.pledged)],
-        why: 'Every clan you know has pledged to you already. More clans live out in ' +
-          'the desert, and only a crew out prospecting can find them.',
+        why: 'No clan you know can still be won. More clans live out in the desert, ' +
+          'and only a crew out prospecting can find them.',
         target: null,
       }
   }

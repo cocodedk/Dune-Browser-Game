@@ -3,7 +3,7 @@ import { actOneBanner } from './actOneObjectiveCopy'
 import type { ActOneStep, ClanToWin } from './actOneObjective'
 
 const CLAN: ClanToWin = { id: 'saint_ebba', name: 'Saint Ebba', trusts: false }
-const NO_SKIFF = { hasSkiff: false, prospecting: false }
+const NO_SKIFF = { skiff: 'none', prospecting: false } as const
 /** About what one 12px banner line holds at the centre frame's width. */
 const ONE_LINE_CHARS = 72
 
@@ -12,7 +12,8 @@ const STEPS: ActOneStep[] = [
   { kind: 'short', have: 78, due: 100, dueDay: 20, clan: null, find: NO_SKIFF },
   { kind: 'tithe', due: 100, dueDay: 20, paid: 1 },
   { kind: 'pledge', clan: { ...CLAN, trusts: true }, pledged: 2 },
-  { kind: 'find', find: { hasSkiff: true, prospecting: true }, pledged: 2 },
+  { kind: 'find', find: { skiff: 'issued', prospecting: true }, pledged: 2 },
+  { kind: 'find', find: { skiff: 'issued', prospecting: false }, pledged: 0 },
 ]
 
 describe('the Act 1 banner wording', () => {
@@ -23,8 +24,14 @@ describe('the Act 1 banner wording', () => {
     expect(line.target).toEqual({ kind: 'location', id: 'saint_ebba' })
   })
 
-  it('short with no clan to win points at prospecting', () => {
-    expect(actOneBanner(STEPS[1]).substeps?.[1]).toContain('Buy a skiff')
+  it('short with no clan to win points at finding one, not winning one', () => {
+    const line = actOneBanner(STEPS[1])
+    expect(line.substeps?.[0]).toContain('Find another clan.')
+    expect(line.substeps?.[1]).toContain('Buy a skiff')
+  })
+
+  it('an issued skiff is not offered again', () => {
+    expect(actOneBanner(STEPS[5]).substeps?.[0]).toBe('Send the crew that has your skiff to prospect.')
   })
 
   it('a trusting clan is told to pledge, and a prospecting crew to wait', () => {

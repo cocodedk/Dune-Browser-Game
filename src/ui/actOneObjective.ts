@@ -19,8 +19,9 @@ import { pledgedCount } from '../game-engine/wreck/assignTask'
 import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 
-/** How far the player is toward finding a hidden clan. */
-export interface FindState { hasSkiff: boolean; prospecting: boolean }
+/** How far the player is toward finding a hidden clan: whether a skiff is
+ * owned and whether it is already with a crew. */
+export interface FindState { skiff: 'none' | 'unissued' | 'issued'; prospecting: boolean }
 
 /** A clan the player could still win, nearest first. */
 export interface ClanToWin { id: string; name: string; trusts: boolean }
@@ -49,9 +50,21 @@ export function nearestClanToWin(world: WorldState): ClanToWin | null {
   return { id: nearest.id, name: nearest.name, trusts: trust >= PLEDGE_THRESHOLD }
 }
 
-/** The next Act 1 step, or null outside Act 1 or once both of its goals are met. */
+function skiffState(world: WorldState): FindState['skiff'] {
+  const skiffs = world.equipment.filter(e => e.kind === 'skiff')
+  if (skiffs.length === 0) return 'none'
+  return skiffs.some(e => e.groupId !== null) ? 'issued' : 'unissued'
+}
+
+/**
+ * The next Act 1 step, or null outside Act 1, while the tithe card is open
+ * (paying is then the only action), or once both of its goals are met.
+ */
 export function actOneStep(world: WorldState): ActOneStep | null {
-  if (world.act !== 'act1') return null
+  if (world.act !== 'act1' || world.pendingSettlement !== null) return null
+  const paid = tithesPaidInFull(world.flags)
+  const pledged = pledgedCount(world.wrecks)
+  if (paid >= ACT1_FULL_TITHES && pledged >= ACT1_PLEDGES) return null
   const day = Math.floor(world.time / DAY_SECONDS)
   const due = totalDue(world.tithe)
   const dueDay = world.tithe.nextDueDay
@@ -65,16 +78,13 @@ export function actOneStep(world: WorldState): ActOneStep | null {
   })
   const clan = nearestClanToWin(world)
   const find: FindState = {
-    hasSkiff: world.equipment.some(e => e.kind === 'skiff'),
+    skiff: skiffState(world),
     prospecting: world.troopGroups.some(g => g.task === 'prospect'),
   }
   if (!projection.onTrack) return { kind: 'short', have: projection.projectedTotal, due, dueDay, clan, find }
 
-  const paid = tithesPaidInFull(world.flags)
   if (paid < ACT1_FULL_TITHES) return { kind: 'tithe', due, dueDay, paid }
 
-  const pledged = pledgedCount(world.wrecks)
-  if (pledged >= ACT1_PLEDGES) return null
   if (clan) return { kind: 'pledge', clan, pledged }
   return { kind: 'find', find, pledged }
 }

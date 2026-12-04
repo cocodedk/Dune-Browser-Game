@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { createInitialState } from '../game-engine/GameState'
 import { DAY_SECONDS } from '../game-engine/TimeSystem'
 import { BASE_AMOUNTS, CYCLE_DAYS, FIRST_DEADLINE_DAY } from '../game-engine/tithe/tithe'
-import { PAID_IN_FULL_FLAG } from '../game-engine/tithe/settlement'
+import { PAID_IN_FULL_FLAG, buildPendingSettlement } from '../game-engine/tithe/settlement'
 import { PLEDGE_THRESHOLD } from '../game-engine/wreck/loyalty'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
 import { groupsForPledgedWreck } from '../data/troopGroups'
@@ -56,11 +56,13 @@ describe('the Act 1 next action', () => {
   it('with no known clan left to win, a hidden clan is to be found', () => {
     const state = afterFirstTithe([KEEL, EBBA])
     state.flags[PAID_IN_FULL_FLAG] = ACT1_FULL_TITHES
-    expect(actOneStep(state)).toMatchObject({ kind: 'find', pledged: 2, find: { hasSkiff: false, prospecting: false } })
+    expect(actOneStep(state)).toMatchObject({ kind: 'find', pledged: 2, find: { skiff: 'none', prospecting: false } })
     state.equipment.push({ id: 'eq_skiff', kind: 'skiff', groupId: null } as WorldState['equipment'][number])
     state.troopGroups[0].task = 'prospect'
     state.player.glass = BASE_AMOUNTS[1] // still covers the tithe with one crew away
-    expect(actOneStep(state)).toMatchObject({ kind: 'find', find: { hasSkiff: true, prospecting: true } })
+    expect(actOneStep(state)).toMatchObject({ kind: 'find', find: { skiff: 'unissued', prospecting: true } })
+    state.equipment[state.equipment.length - 1].groupId = state.troopGroups[0].id
+    expect(actOneStep(state)).toMatchObject({ kind: 'find', find: { skiff: 'issued' } })
   })
 
   it('a short crew with no known clan left is pointed at finding one', () => {
@@ -69,12 +71,20 @@ describe('the Act 1 next action', () => {
     expect(actOneStep(state)).toMatchObject({ kind: 'short', clan: null })
   })
 
+  it('names nothing while the tithe card is open: paying is the only action', () => {
+    const state = afterFirstTithe([KEEL])
+    state.pendingSettlement = buildPendingSettlement(state.tithe, state.player.glass)
+    expect(actOneStep(state)).toBeNull()
+  })
+
   it('names nothing once both Act 1 goals are met, or outside Act 1', () => {
     const state = afterFirstTithe([KEEL, EBBA])
     state.flags[PAID_IN_FULL_FLAG] = ACT1_FULL_TITHES
     state.villages.find(v => v.id === 'old_ballast')!.discovered = true
     state.wrecks.find(w => w.villageId === 'old_ballast')!.pledgedToPlayer = true
     expect(ACT1_PLEDGES).toBe(3)
+    expect(actOneStep(state)).toBeNull()
+    state.troopGroups = [] // off track too: the met goals still win
     expect(actOneStep(state)).toBeNull()
     expect(actOneStep({ ...afterFirstTithe([KEEL]), act: 'act2' })).toBeNull()
   })
