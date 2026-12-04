@@ -5,38 +5,19 @@
 
 import { dispatchPick } from '../../runtime/pickDispatch'
 import type { EngineSignal } from '../../scene/SceneModes'
-import type { SceneModeId, Village, WorldState } from '../../types'
-import { positionToCanvas } from './positionToCanvas'
+import type { SceneModeId, WorldState } from '../../types'
 import { drawMap } from './drawMap'
-import { UNKNOWN_PLACE_HINT } from './mapLabels'
+import { markHint, placeAt } from './mapHover'
 import { drawPlayerMarker } from './drawPlayerMarker'
 import { activateHotspot, drawLocationScene, showsLocationScene, spotsAt } from '../scene2d/locationScene'
 import { hotspotAtPoint } from '../scene2d/hotspotHit'
 import { drawConversationScene, showsConversationScene } from '../scene2d/conversationScene'
-
-/** A click this close to a marker's centre picks it. */
-const PICK_RADIUS_PX = 18
 
 type ViewId = 'map' | 'location' | 'conversation'
 
 interface ModeView {
   draw(canvas: HTMLCanvasElement, world: WorldState): void
   pick(canvas: HTMLCanvasElement, world: WorldState, x: number, y: number, apply: (signal: EngineSignal) => void): void
-}
-
-/** The village whose marker is nearest (x, y) within PICK_RADIUS_PX, if any. */
-function pickNearest(canvas: HTMLCanvasElement, villages: Village[], x: number, y: number): string | null {
-  let best: string | null = null
-  let bestDistance = PICK_RADIUS_PX
-  for (const village of villages) {
-    const p = positionToCanvas(village.position, canvas.width, canvas.height)
-    const distance = Math.hypot(p.x - x, p.y - y)
-    if (distance <= bestDistance) {
-      best = village.id
-      bestDistance = distance
-    }
-  }
-  return best
 }
 
 const VIEWS: Record<ViewId, ModeView> = {
@@ -46,8 +27,8 @@ const VIEWS: Record<ViewId, ModeView> = {
       drawPlayerMarker(canvas, world)
     },
     pick(canvas, world, x, y) {
-      const id = pickNearest(canvas, world.villages, x, y)
-      if (id) dispatchPick(id)
+      const place = placeAt(world.villages, { x, y }, canvas.width, canvas.height)
+      if (place) dispatchPick(place.id)
     },
   },
   location: {
@@ -81,12 +62,9 @@ export function paint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneM
   VIEWS[viewFor(world, mode)].draw(canvas, world)
 }
 
-/** The line shown while the pointer is over an undiscovered place on the map, else null. */
+/** The line shown while the pointer is over a mark on the map, else null. */
 export function hoverHint(canvas: HTMLCanvasElement, world: WorldState, mode: SceneModeId, x: number, y: number): string | null {
-  if (mapHidden(world, mode)) return null
-  const id = pickNearest(canvas, world.villages, x, y)
-  const place = world.villages.find(v => v.id === id)
-  return place && !place.discovered ? UNKNOWN_PLACE_HINT : null
+  return mapHidden(world, mode) ? null : markHint(world, canvas.width, canvas.height, x, y)
 }
 
 /** Routes a click at canvas point (x, y) to the current view's pick. */
