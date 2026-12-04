@@ -2,12 +2,12 @@
 
 ## Evidence authority
 
-- Commit: 1725691
+- Commit: 5292630
 - Seeds file: `docs/PRD/game-completion/baseline/wp04-sweep/seeds.txt` (100 published seeds)
 - Configs: 14 (4 agents x 3 difficulties opening-scope, + recovery-normal, + pathfinder-normal)
 - Scope: opening through two tribute cycles (day <=22); recovery config through its own day <=36 window; pathfinder config through day <=44, to see act 1 left.
 - Regenerate: `node scripts/run-seed-sweep.mjs`
-- Wall clock: 104.7s
+- Wall clock: 106.8s
 - Sampling caveat: min/max stock is sampled once per agent decision-point (every loop iteration of agents/harness.ts's runAgentCampaign), NOT once per calendar day — a multi-day forceAdvance can cross a lower or higher value than either sampled endpoint. Every other number here is exact, read from production state, not estimated.
 - Raw traces are regenerable (not committed); this report and seeds.txt are the committed evidence.
 
@@ -29,7 +29,7 @@ reserve cycle-1 full 100%, partial 0%, short 0% (of 100); capacity cycle-1 full 
 
 **Status:** HOLDS
 
-66/100 pathfinder-normal runs left act 1 by day 44 (seeds: 1, 5, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 23, 24, 27, 28, 29, 30, 31, 32, 34, 35, 37, 38, 41, 43, 44, 47, 48, 51, 52, 54, 58, 59, 62, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 82, 84, 85, 87, 88, 89, 90, 92, 93, 94, 97, 98, 99, 100).
+100/100 pathfinder-normal runs left act 1 by day 44 (seeds: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100).
 
 ### Invariant 6: Difficulty changes margins, not rules (full-band rate monotonic Easy>=Normal>=Hard, cycles 1 and 2)
 
@@ -342,9 +342,9 @@ Patience after cycle 1: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
 
 Patience after cycle 2: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
 
-Stock (decision-point sampled): min p10=0.0 p50=9.9 p90=20.0; max p50=226.5.
+Stock (decision-point sampled): min p10=0.0 p50=5.9 p90=9.9; max p50=226.5.
 
-Mean per run: gifts=6.43, pledges=2.74, crews=2.74, fields-assigned=1.39, idle-decisions=44.82.
+Mean per run: gifts=6.19, pledges=3.00, crews=3.00, fields-assigned=1.62, idle-decisions=45.00.
 
 Endings: none (still in progress at window end)=100.
 
