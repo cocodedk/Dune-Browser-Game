@@ -30,6 +30,8 @@ export const ACT_TWO_WHY = `Act 2 ends once one place has water ${ACT2_REGION_WA
 const glass = (n: number): string => n.toFixed(0)
 const PERCENT = 100
 const SHORT_WHY = `Paying less than ${PARTIAL_PAYMENT_FRACTION * PERCENT}% of a tithe costs the Company's patience. `
+const HARVEST_WHY = 'Saltglass for the tithes comes from crews cutting glass. A prospecting crew ' +
+  'looks for new fields and only now and then brings back a small cache.'
 const crewWords = (crew: PlantCrew): string => `the crew of ${crew.size} at ${crew.place}`
 /** At the crew's place the Crews panel has its card; elsewhere, Show points at the place. */
 const crewTarget = (crew: PlantCrew): ObjectiveTargetHint =>
@@ -46,9 +48,9 @@ export function actTwoBanner(step: ActTwoStep): ActTwoBanner {
           step.crew.here
             ? `In the Crews panel, press ${field} on the prospecting crew.`
             : `Go to ${step.crew.place}, then press ${field} on its crew card.`,
-          `No crew works ${field}. Prospecting earns no saltglass.`,
+          `No crew works ${field}. Prospecting earns little saltglass.`,
         ],
-        why: ACT_TWO_WHY,
+        why: HARVEST_WHY,
         target: crewTarget(step.crew),
         progress: null,
       }

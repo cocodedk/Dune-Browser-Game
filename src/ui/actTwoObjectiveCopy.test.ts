@@ -27,9 +27,10 @@ describe('the act 2 banner wording', () => {
     expect(away.title).toBe('Set the crew at Saint Ebba to harvest')
     expect(away.substeps).toEqual([
       'Go to Saint Ebba, then press Saint Ebba Shallows on its crew card.',
-      'No crew works Saint Ebba Shallows. Prospecting earns no saltglass.',
+      'No crew works Saint Ebba Shallows. Prospecting earns little saltglass.',
     ])
     expect(away.target).toEqual({ kind: 'location', id: 'saint_ebba' })
+    expect(away.why).not.toContain('Act 2') // also shown once act 1 is finished
     const here = actTwoBanner(ACT_TWO_STEPS[10])
     expect(here.substeps?.[0]).toBe('In the Crews panel, press Saint Ebba Shallows on the prospecting crew.')
     expect(here.target).toEqual({ kind: 'panel', key: 'crew-panel' })
