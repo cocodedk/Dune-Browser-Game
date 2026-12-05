@@ -119,7 +119,7 @@ The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 The hook runs a subset: the checks the staged files need (`scripts/check-tier.sh`) and only the
 Playwright specs they need (`scripts/e2e-changed.sh`). GitHub runs no lint, build or test job on
 pull requests, so run `npm run land` before a merge: the whole unit suite and, at the same time,
-every Playwright spec including the four play scripts (about two minutes). The hook takes its
+every Playwright spec including the four play scripts (about three minutes). The hook takes its
 scripts from its own repository (`core.hooksPath` may point at another checkout's `.githooks`).
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
@@ -152,8 +152,7 @@ scripts from its own repository (`core.hooksPath` may point at another checkout'
   play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 75, with them
 - `npm run test:play` sets `PLAY_ALL=1` and runs the four WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
-  canvas. This is the screen-tier proof. `npm test` skips them, because together they take about
-  three minutes: the opening about 20 seconds, act 1 about one minute, act 2 (from a debug state)
+  canvas. This is the screen-tier proof. `npm test` skips them, because they are slow: the opening about 20 seconds, act 1 about one minute, act 2 (from a debug state)
   about 25 seconds, and the whole campaign, a new game on Normal to the end card, about two minutes;
   `npm run land` runs them
 - `portraits.html` is a dev-only contact sheet of the hand-drawn faces (`src/data/faces`). Nothing
