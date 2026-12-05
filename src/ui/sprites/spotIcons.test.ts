@@ -3,10 +3,10 @@ import { GIFT_SPOT, LEAVE_SPOT, PLEDGE_SPOT, TALK_SPOT, TRADE_SPOT } from '../..
 import { HOTSPOT_RADIUS_PX } from '../scene2d/hotspotHit'
 import { palette } from '../theme'
 import { iconScale } from './pixelIcon'
-import { DEPART_ICON, GIFT_ICON, ICON_COLOURS, ICON_GRID_SIZE, SPEAK_ICON } from './spotIconGrids'
+import { DEPART_ICON, GIFT_ICON, ICON_COLOURS, ICON_GRID_SIZE, PLEDGE_ICON, SPEAK_ICON } from './spotIconGrids'
 import { spriteForSpot } from './spriteIds'
 
-const GRIDS = { GIFT_ICON, SPEAK_ICON, DEPART_ICON }
+const GRIDS = { GIFT_ICON, SPEAK_ICON, DEPART_ICON, PLEDGE_ICON }
 /** The icon at the scene's hotspot radius: 16 grid pixels at 3 canvas pixels each. */
 const SCENE_SCALE = 3
 /** The ring's line width (placeholders' HOTSPOT_RING_PX): painted pixels stay this far inside its centre line. */
@@ -14,11 +14,11 @@ const RING_PX = 2
 const CORNERS: Array<[number, number]> = [[0, 0], [1, 0], [0, 1], [1, 1]]
 
 describe('scene spot icons', () => {
-  it('maps Gift, Speak and Depart to their own sprites, every other spot to the hotspot', () => {
+  it('maps Gift, Speak, Depart and Pledge to their own sprites, every other spot to the hotspot', () => {
     expect(spriteForSpot(GIFT_SPOT)).toBe('spotGift')
     expect(spriteForSpot(TALK_SPOT)).toBe('spotSpeak')
     expect(spriteForSpot(LEAVE_SPOT)).toBe('spotDepart')
-    expect(spriteForSpot(PLEDGE_SPOT)).toBe('hotspot')
+    expect(spriteForSpot(PLEDGE_SPOT)).toBe('spotPledge')
     expect(spriteForSpot(TRADE_SPOT)).toBe('hotspot')
   })
 

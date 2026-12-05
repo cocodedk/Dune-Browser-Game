@@ -1,5 +1,5 @@
 // src/ui/sprites/spotIconGrids.ts
-// Pixel art for the scene spots Gift, Speak and Depart (S160): one 16 x 16
+// Pixel art for the scene spots Gift, Speak, Depart (S160) and Pledge (S160b): one 16 x 16
 // grid each, one character per pixel. ICON_COLOURS says what each character
 // paints; '.' paints nothing, so the hotspot disc shows through. Each icon is
 // drawn round, so its painted pixels stay inside the hotspot ring.
@@ -76,4 +76,24 @@ export const DEPART_ICON: readonly string[] = [
   '..kkkkkkkkkkkk..',
   '................',
   '................',
+]
+
+/** Pledge: a striped pennant planted in a heap of sand. */
+export const PLEDGE_ICON: readonly string[] = [
+  '................',
+  '.....kkk........',
+  '....kwawk.......',
+  '....kaakkkkkkk..',
+  '....kaakrrrrrkk.',
+  '....kaakrrrrrrk.',
+  '....kaakwwwwwk..',
+  '....kaakwwwwk...',
+  '....kaakrrrrrk..',
+  '....kaakrrrrrrk.',
+  '....kaakkkkkkkk.',
+  '....kaak........',
+  '...kwaawkkk.....',
+  '..kwaaaaaaakk...',
+  '...kaaaaaarrk...',
+  '.....kkkkkk.....',
 ]

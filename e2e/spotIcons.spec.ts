@@ -1,15 +1,15 @@
 import { test, expect, type Page } from '@playwright/test'
 import { advanceUntilArrived, chooseReply, clickButton, completeOpeningBriefing, enterGameFromTitle } from './helpers'
-import { GIFT_SPOT, hotspotsFor, LEAVE_SPOT, TALK_SPOT } from '../src/scene/location/locationDefs'
+import { GIFT_SPOT, hotspotsFor, LEAVE_SPOT, PLEDGE_SPOT, TALK_SPOT } from '../src/scene/location/locationDefs'
 import { HOTSPOT_RADIUS_PX, hotspotToCanvas } from '../src/ui/scene2d/hotspotHit'
 import { DEFER_LABEL } from '../src/ui/centreGuidanceCopy'
 import { iconScale } from '../src/ui/sprites/pixelIcon'
-import { DEPART_ICON, GIFT_ICON, ICON_COLOURS, ICON_GRID_SIZE, SPEAK_ICON } from '../src/ui/sprites/spotIconGrids'
+import { DEPART_ICON, GIFT_ICON, ICON_COLOURS, ICON_GRID_SIZE, PLEDGE_ICON, SPEAK_ICON } from '../src/ui/sprites/spotIconGrids'
 import { canvasBox, settleFrames } from './screens2dHelpers'
 
-// Saltglass S160: at a clan place, Gift, Speak and Depart each draw their own
-// pixel icon inside the hotspot ring: every painted cell of each grid shows
-// its colour where drawPixelIcon puts it.
+// Saltglass S160, S160b: at a clan place, Gift, Speak, Depart and Pledge each
+// draw their own pixel icon inside the hotspot ring: every painted cell of
+// each grid shows its colour where drawPixelIcon puts it.
 
 /** Canvas pixels per grid pixel, and half the drawn icon's side. */
 const SCALE = iconScale(HOTSPOT_RADIUS_PX)
@@ -37,7 +37,7 @@ async function wrongCells(page: Page, grid: readonly string[], x: number, y: num
   }, { grid, colours: ICON_COLOURS, left: Math.round(x - ICON_HALF_PX), top: Math.round(y - ICON_HALF_PX), scale: SCALE })
 }
 
-test('?view=2d: Gift, Speak and Depart draw their own icons at a clan place', async ({ page }, info) => {
+test('?view=2d: Gift, Speak, Depart and Pledge draw their own icons at a clan place', async ({ page }, info) => {
   test.setTimeout(60000)
   await page.goto('/?view=2d&debug=1')
   await enterGameFromTitle(page)
@@ -68,7 +68,7 @@ test('?view=2d: Gift, Speak and Depart draw their own icons at a clan place', as
   await page.screenshot({ path: info.outputPath('spot-icons.png') })
   await page.screenshot({ path: info.outputPath('spot-icons-close.png'), clip })
 
-  const icons: Array<[string, readonly string[]]> = [[GIFT_SPOT, GIFT_ICON], [TALK_SPOT, SPEAK_ICON], [LEAVE_SPOT, DEPART_ICON]]
+  const icons: Array<[string, readonly string[]]> = [[GIFT_SPOT, GIFT_ICON], [TALK_SPOT, SPEAK_ICON], [LEAVE_SPOT, DEPART_ICON], [PLEDGE_SPOT, PLEDGE_ICON]]
   for (const [id, grid] of icons) {
     const p = at(id)
     expect(await wrongCells(page, grid, p.x, p.y), id).toEqual([])
