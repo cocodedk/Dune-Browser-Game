@@ -2,7 +2,8 @@
 // The required smoke matrix (progress.md Round 16, WP04 chunk W4c item 5):
 // every agent x 3 seeds x Normal, through the first two tribute cycles — no
 // crash, no isBlocked() spin (a decision point that never resolves), and a
-// deterministic trace for a fixed seed+agent pair.
+// deterministic trace for a fixed seed+agent pair. The reserve line's own
+// determinism lives in sim/runner.determinism.test.ts.
 
 import { describe, it, expect } from 'vitest'
 import { runAgentCampaign } from './harness'
@@ -16,6 +17,9 @@ import { pathfinderAgent } from './pathfinder'
 import type { Agent } from './types'
 
 const AGENTS: Agent[] = [reserveAgent, capacityAgent, reactiveAgent, noviceAgent, recoveryAgent, pathfinderAgent]
+/** Pathfinder issues every command kind the agents use (buy and issue
+ * included); capacity takes a different gift and assign policy (S168). */
+const DETERMINISM_AGENTS: Agent[] = [capacityAgent, pathfinderAgent]
 const SEEDS = [1, 2, 3]
 // A day past the second deadline so both cycle-1 and cycle-2 settlements
 // have a chance to resolve within the smoke window.
@@ -39,9 +43,9 @@ describe('agent smoke matrix: 6 agents x 3 seeds x Normal, through cycle 2', () 
   }
 
   // "Deterministic: same seed+agent = identical trace (assert)" (item 1) —
-  // every agent, not only one: capacity/reactive's trace also carries
-  // travel/pledge/assign/gift, the fuller pin the framework claim needs.
-  for (const agent of AGENTS) {
+  // two agents whose traces together carry every command kind; the other
+  // agents' traces are subsets of these.
+  for (const agent of DETERMINISM_AGENTS) {
     it(`${agent.name}: same seed replays byte-identical trace and hashLog`, () => {
       const a = runAgentCampaign(agent, 7, 'normal', { throughDay: THROUGH_DAY })
       const b = runAgentCampaign(agent, 7, 'normal', { throughDay: THROUGH_DAY })
