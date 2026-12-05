@@ -43,6 +43,11 @@ describe('e2e-changed.sh', () => {
     expect(specsFor('e2e/play/playSteps.ts')).toContain('e2e/play/opening.play.spec.ts')
   })
 
+  it('takes a helper already reached through another staged helper', () => {
+    // A bare `return` handed back the failed [ -z ] status, and set -e quit.
+    expect(specsFor('e2e/helpers.ts', 'e2e/parityDriver.ts')).toContain('e2e/parity.spec.ts')
+  })
+
   it('runs a changed spec itself, and nothing for a deleted one', () => {
     expect(specsFor('e2e/faces.spec.ts')).toEqual(['e2e/faces.spec.ts'])
     expect(specsFor('e2e/no-such.spec.ts')).toEqual([])
