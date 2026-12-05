@@ -10,7 +10,7 @@
 // to a crew at its market. Charisma comes from tithes paid in full.
 //
 // Order: (0) the crews will not cover the next tithe; then, while the water
-// is short: (1) buy a bulb cache, (2) give it to a big enough crew, (3) set
+// is short: (0b) with no crew big enough to plant, win one; (1) buy a bulb cache, (2) give it to a big enough crew, (3) set
 // that crew to plant, (4) keep planting; then (5) pay tithes in full for
 // charisma. PURE: reads `world` only.
 
@@ -31,6 +31,7 @@ export interface PlantCrew { id: string; placeId: string; place: string; size: n
 
 export type ActTwoStep =
   | { kind: 'short'; have: number; due: number; dueDay: number }
+  | { kind: 'crew' }
   | { kind: 'buy'; glass: number; price: number }
   | { kind: 'give' }
   | { kind: 'plant'; crew: PlantCrew }
@@ -66,6 +67,8 @@ export function actTwoStep(world: WorldState): ActTwoStep | null {
   const water = maxWater(world.returnState)
   if (water < ACT2_REGION_WATER) {
     const crew = planter(world)
+    // Storms can cut every crew below a planting team: a cache would help no one yet.
+    if (!crew && !world.troopGroups.some(bigEnough)) return { kind: 'crew' }
     if (!crew) {
       // A cache held by a crew too small to plant is lost: no command takes gear back.
       return cacheInStore(world) ? { kind: 'give' } : { kind: 'buy', glass: world.player.glass, price: BULB_CACHE_PRICE }

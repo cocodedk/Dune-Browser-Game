@@ -45,6 +45,17 @@ export function actTwoBanner(step: ActTwoStep): ActTwoBanner {
         target: LEDGER,
         progress: null,
       }
+    case 'crew':
+      return {
+        title: `You need a crew of ${TEAM_SIZE} or more to plant`,
+        substeps: [
+          'Win another clan: each clan that pledges to you adds a crew.',
+          'Smaller crews can still harvest saltglass.',
+        ],
+        why: ACT_TWO_WHY,
+        target: null,
+        progress: null,
+      }
     case 'buy':
       return {
         title: `Buy a bulb cache at ${MARKET_NAME}`,

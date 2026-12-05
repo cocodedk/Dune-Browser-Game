@@ -60,6 +60,14 @@ describe('the act 2 next action', () => {
     expect(actTwoStep(state)?.kind).toBe('buy')
   })
 
+  it('with every crew too small to plant, win a bigger one before any cache', () => {
+    const state = actTwoStart()
+    for (const g of state.troopGroups) g.size = TEAM_SIZE - 1
+    expect(actTwoStep(state)).toEqual({ kind: 'crew' })
+    state.equipment.push(cache(null))
+    expect(actTwoStep(state)).toEqual({ kind: 'crew' })
+  })
+
   it('the crew holding the cache is told to plant, named by place, here or away', () => {
     const state = actTwoStart()
     const ebba = state.troopGroups[1]

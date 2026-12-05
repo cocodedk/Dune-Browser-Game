@@ -15,6 +15,7 @@ const ACT_TWO_STEPS: ActTwoStep[] = [
   { kind: 'plant', crew: HERE },
   { kind: 'water', water: 9.7, crew: HERE },
   { kind: 'charisma', charisma: 47, due: 45, dueDay: 36 },
+  { kind: 'crew' },
 ]
 
 describe('the act 2 banner wording', () => {
@@ -51,6 +52,12 @@ describe('the act 2 banner wording', () => {
     expect(charisma.substeps).toEqual(['45 saltglass due on day 36. Paying it in full adds 5 charisma.', 'Charisma 47 of 50.'])
     expect(charisma.progress).toEqual({ current: 47, target: 50 })
     expect(charisma.target).toEqual({ kind: 'panel', key: 'tithe-ledger' })
+  })
+
+  it('with no crew big enough, the banner says how to get one and shows nothing', () => {
+    const line = actTwoBanner(ACT_TWO_STEPS[7])
+    expect(line.title).toBe('You need a crew of 20 or more to plant')
+    expect(line.target).toBeNull()
   })
 
   it('why names both act 2 goals with their numbers', () => {
