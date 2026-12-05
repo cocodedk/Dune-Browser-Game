@@ -3,8 +3,8 @@
 // standing up behind one ear, and a stiff white stand-up collar on a dark
 // teal steward's coat.
 // Signature: a round amber-rimmed reading lens over one eye.
-// Asymmetry: the lens and the quill sit on his left side; his brows are
-// heavy and white, and his thin mouth turns down at one corner.
+// Asymmetry: the lens and the quill sit on his left side, his one bare eye
+// sits under a heavy white brow, and his thin mouth turns down at one corner.
 
 import type { FaceGrid } from './index'
 
@@ -28,7 +28,7 @@ export const brannock: FaceGrid = {
     '.........kqqppqqqqqqqqrk........',
     '.........kqrppqqqqqqqrrk........',
     '.........kqrpqqkkkkqqrrk........',
-    '..........kqqqqqqqqrrrk.........',
+    '..........kqqqqqqqqkrrk.........',
     '..........kqrqqqqqqrrrk.........',
     '..........kkrrqqqqrrrkk.........',
     '....kkkkkkwskkrrrrrkkswkkkkkk...',
