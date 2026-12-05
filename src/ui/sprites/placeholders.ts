@@ -7,7 +7,7 @@
 import { palette } from '../theme'
 import type { SpriteId } from './spriteIds'
 import { drawPixelIcon } from './pixelIcon'
-import { DEPART_ICON, GIFT_ICON, SPEAK_ICON } from './spotIconGrids'
+import { DEPART_ICON, GIFT_ICON, PLEDGE_ICON, SPEAK_ICON } from './spotIconGrids'
 
 /** Draws one sprite centred on (x, y); `colour` replaces its main fill. */
 export type SpriteDrawer = (
@@ -158,4 +158,5 @@ export const PLACEHOLDERS: Record<SpriteId, SpriteDrawer> = {
   spotGift: spotIcon(GIFT_ICON),
   spotSpeak: spotIcon(SPEAK_ICON),
   spotDepart: spotIcon(DEPART_ICON),
+  spotPledge: spotIcon(PLEDGE_ICON),
 }

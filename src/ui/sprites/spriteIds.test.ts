@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { PLACEHOLDERS } from './placeholders'
 import { SPRITE_FOR_KIND, SPRITE_IDS } from './spriteIds'
 
-const SPRITE_COUNT = 12
+const SPRITE_COUNT = 13
 
 describe('sprite registry', () => {
   it('lists every sprite once', () => {
