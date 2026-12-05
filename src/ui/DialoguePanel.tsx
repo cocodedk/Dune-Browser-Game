@@ -7,7 +7,7 @@ import { FACTION_CSS_COLORS } from '../scene/factionColors'
 import { displaySpeaker } from '../game-engine/dialogue/resident'
 import { speakerCharacter } from '../game-engine/dialogue/speakerCharacter'
 import { INITIAL_CHARACTERS } from '../data/characters'
-import { portraitFor, portraitIdFor } from '../data/portraits'
+import { PORTRAIT_RIMS, portraitIdFor } from '../data/portraits'
 import DialoguePortrait from './DialoguePortrait'
 import CenterFrame, { CENTER_LAYER } from './CenterFrame'
 import { styles } from './DialoguePanel.styles'
@@ -44,13 +44,12 @@ export default function DialoguePanel() {
   const speaker = !portraitKey
     ? speakerCharacter(INITIAL_CHARACTERS, currentDialogueNode.speaker, world.player.location)
     : undefined
-  const residentPortrait = speaker ? portraitFor(speaker.id) : undefined
   // A generic tree's archetype speaker ("Village Elder") has no roster card,
   // so it takes the archetype's own portrait id and PNG slot.
   const portraitId = speaker?.id ?? portraitIdFor(currentDialogueNode.speaker)
   const portraitColor = factionId
     ? FACTION_CSS_COLORS[factionId]
-    : residentPortrait?.rim ?? '#d4a017'
+    : (speaker && PORTRAIT_RIMS[speaker.id]) ?? '#d4a017'
   const portraitLabel = speakerName.toUpperCase()
 
   // The opening's two mandatory beats refuse to close early (canCloseDialogue

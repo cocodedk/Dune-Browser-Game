@@ -101,9 +101,8 @@ size on screen and draws at 1:1.
   salt background. (The slot draws pixelated, so 128×128 shrinks to the 64×64 slot at an exact
   2:1; the portraits README asks for 64×64 or a whole multiple.)
 - **Frames:** 1 (code: a still image).
-- **Look:** each character's headgear, hair, beard, age, skin tone and rim colour are already set
-  per id in `portraits.cast.ts` and `portraits.fremen.ts` (code: the procedural fallback, types in
-  `src/data/portraits.ts`). Art follows those shapes, or those files change with it.
+- **Look:** each character's hand-drawn face in `src/data/faces/` sets their look; their rim colour
+  (the PNG's border) is set per id in `src/data/portraits.ts` (code). Art follows those faces.
 
 | Id today | Name | File |
 |---|---|---|

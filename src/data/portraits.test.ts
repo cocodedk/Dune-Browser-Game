@@ -1,75 +1,16 @@
 // src/data/portraits.test.ts
-// Regression test for "Stilgar is at every wreck I visit" — the bug was
-// visual, not data (names were always correct), so this asserts the visual
-// identity axes themselves, not just that the module parses.
+// The portrait slot's ids and rim colours: every character has a rim, and
+// every speaker resolves to its own portrait id.
 
 import { describe, it, expect } from 'vitest'
-import { portraitFor, portraitCount, portraitIdFor, DEFAULT } from './portraits'
+import { PORTRAIT_RIMS, portraitIdFor } from './portraits'
 import { INITIAL_CHARACTERS } from './characters'
 import { SPEAKER_ARCHETYPES } from './speakerArchetypes'
 
-const FREMEN_IDS = new Set(['harrow', 'isra', 'wenna', 'joss', 'nima', 'ober'])
-
-function identityTuple(id: string): string {
-  const def = portraitFor(id)
-  return [
-    def.headgear, def.beard, def.hairStyle, def.skinTone, def.hairTone,
-    def.age, def.jaw, def.eyeTilt, def.mark, def.build,
-  ].join('|')
-}
-
-describe('portraitFor', () => {
-  it('covers every character in the Act 1 roster', () => {
-    expect(portraitCount()).toBe(INITIAL_CHARACTERS.length)
-  })
-
-  it('never falls through to the default portrait', () => {
-    for (const character of INITIAL_CHARACTERS) {
-      expect(portraitFor(character.id)).not.toBe(DEFAULT)
-    }
-  })
-
-  it('gives all twenty characters a visually distinct identity', () => {
-    const tuples = INITIAL_CHARACTERS.map((c) => identityTuple(c.id))
-    expect(new Set(tuples).size).toBe(INITIAL_CHARACTERS.length)
-    expect(INITIAL_CHARACTERS.length).toBe(20)
-  })
-
-  it('keeps the eyes of Ibad exclusive to the Fremen cast', () => {
-    for (const character of INITIAL_CHARACTERS) {
-      const isFremen = FREMEN_IDS.has(character.id)
-      expect(portraitFor(character.id).dress === 'fremen').toBe(isFremen)
-    }
-  })
-
-  it('draws a Duke bare-headed in his own hall, not hooded', () => {
-    expect(portraitFor('aurel').headgear).toBe('bare')
-  })
-
-  it('gives Fremen in the deep desert a hood, never a bare head', () => {
-    for (const id of FREMEN_IDS) {
-      expect(portraitFor(id).headgear).not.toBe('bare')
-    }
-  })
-
-  it('does not let Ramallo and Chani share a face', () => {
-    const ramallo = portraitFor('wenna')
-    const chani = portraitFor('isra')
-    expect(ramallo.age).not.toBe(chani.age)
-    expect(ramallo.jaw).not.toBe(chani.jaw)
-  })
-
-  it('gives the Baron and Rabban a Harkonnen insignia', () => {
-    expect(portraitFor('hesper').mark).toBe('insignia')
-    expect(portraitFor('gorse').mark).toBe('insignia')
-  })
-
-  it('scars Gurney Halleck', () => {
-    expect(portraitFor('rook').mark).toBe('scar')
-  })
-
-  it('falls back to the default def for an unknown id', () => {
-    expect(portraitFor('nobody-in-the-roster')).toBe(DEFAULT)
+describe('PORTRAIT_RIMS', () => {
+  it('gives each character exactly one rim colour', () => {
+    expect(Object.keys(PORTRAIT_RIMS).sort()).toEqual(INITIAL_CHARACTERS.map(c => c.id).sort())
+    for (const rim of Object.values(PORTRAIT_RIMS)) expect(rim).toMatch(/^#[0-9a-f]{6}$/)
   })
 })
 

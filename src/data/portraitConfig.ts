@@ -19,16 +19,6 @@ export const DIALOGUE_PORTRAITS: Record<string, PortraitKey> = {
   neutral_settlement: 'neutral_elder',
 };
 
-export const PORTRAIT_ASSETS: Record<PortraitKey, string> = {
-  elder: 'portraits/elder',
-  harkonnen: 'portraits/harkonnen',
-  fremen_naib: 'portraits/fremen_naib',
-  atreides_envoy: 'portraits/atreides_envoy',
-  smuggler_baron: 'portraits/smuggler_baron',
-  imperial_legate: 'portraits/imperial_legate',
-  neutral_elder: 'portraits/neutral_elder',
-};
-
 export const PORTRAIT_FACTION: Record<PortraitKey, FactionId> = {
   elder: 'pantowns',
   harkonnen: 'malvane',
