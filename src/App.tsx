@@ -12,6 +12,7 @@ import DialoguePanel from './ui/DialoguePanel'
 import SettlementModal from './ui/SettlementModal'
 import EventLog from './ui/EventLog'
 import GoalOverlay from './ui/GoalOverlay'
+import BuiltEndCard from './ui/BuiltEndCard'
 import { COMMAND_COLUMN_WIDTH, palette } from './ui/theme'
 import EventToasts from './ui/EventToasts'
 import OrnamentFrame from './ui/Ornament'
@@ -113,6 +114,7 @@ export default function App() {
       {/* The market opens dead centre from the den's Trade spot. */}
       {showMarket && <MarketPanel />}
       <DialoguePanel />
+      <BuiltEndCard />
       <SettlementModal />
       <GoalOverlay />
     </div>

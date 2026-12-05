@@ -51,6 +51,10 @@ import type { ActWorldView, EndingId } from '../acts/transitions'
 import type { WreckState } from '../wreck/types'
 import { greenRegionCount, maxWater } from '../theReturn/theReturn'
 import { destroyedCount, capitalDestroyed } from '../acts/endgame'
+import { LAST_BUILT_ACT, BUILT_END_FLAG, BUILT_END_REACHED, builtEndReached } from '../acts/builtEnd'
+
+/** The event the day runner logs once when the built game ends (Saltglass SEND). */
+export const BUILT_END_MESSAGE = 'You have finished act 2, the last act built so far.'
 
 /**
  * The single ending-authority function (docs/PRD/game-completion/
@@ -90,6 +94,15 @@ export function runActCheck(): void {
   if (world.ending !== null) return
 
   const nextAct = evaluateActTransition(actView())
+  // Saltglass SEND: acts past LAST_BUILT_ACT have no content yet, so the
+  // run stays in it and marks the end once (the goals stay met every day).
+  if (nextAct && world.act === LAST_BUILT_ACT) {
+    if (!builtEndReached(world.flags)) {
+      world.flags[BUILT_END_FLAG] = BUILT_END_REACHED
+      pushEvent('poc_goal_achieved', BUILT_END_MESSAGE)
+    }
+    return
+  }
   if (nextAct) {
     world.act = nextAct
     // Mirrored as a number because dialogue gates compare numerically; see

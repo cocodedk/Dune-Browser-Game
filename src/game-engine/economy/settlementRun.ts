@@ -18,7 +18,7 @@ import { getDifficultyConfig } from '../difficulty'
 import { CHARISMA_PER_TITHE } from '../wreck/loyalty'
 import { settleTithe } from '../tithe/tithe'
 import type { PaymentOutcome } from '../tithe/tithe'
-import { AUTO_SHIP_UNLOCKED_FLAG, PAID_IN_FULL_FLAG, tithesPaidInFull } from '../tithe/settlement'
+import { AUTO_SHIP_UNLOCKED_FLAG, PAID_IN_FULL_FLAG, TITHE_CYCLE_FLAG, tithesPaidInFull } from '../tithe/settlement'
 
 /** Apply a settlement payment of `paid` glass against `world.tithe`. */
 export function applySettlement(paid: number): PaymentOutcome {
@@ -27,7 +27,7 @@ export function applySettlement(paid: number): PaymentOutcome {
   world.player.glass -= outcome.paid
   world.tithe = outcome.tithe
 
-  world.flags['tithe.cycle'] = outcome.tithe.cycleIndex
+  world.flags[TITHE_CYCLE_FLAG] = outcome.tithe.cycleIndex
   world.flags['tithe.patience'] = outcome.tithe.patience
   world.flags['tithe.arrears'] = outcome.tithe.arrears
   if (!world.flags[AUTO_SHIP_UNLOCKED_FLAG]) world.flags[AUTO_SHIP_UNLOCKED_FLAG] = 1

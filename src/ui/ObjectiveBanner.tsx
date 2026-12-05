@@ -28,7 +28,8 @@
 //
 // Past the opening, Saltglass S143's actOneStep chooses the one next action
 // for Act 1 from state; when it has none, placeholderFor picks the line by
-// act, so acts 2 to 4 never show Act 1's goals (Saltglass SA1).
+// act, so acts 2 to 4 never show Act 1's goals (Saltglass SA1), and once
+// the built game has ended it says so (Saltglass SEND).
 
 import { useState } from 'react'
 import { useGameStore } from './store'
@@ -36,6 +37,7 @@ import { EventBus } from '../EventBus'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
 import type { ObjectiveProgress, ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
 import { PANEL_LABELS, placeholderFor } from './objectiveCopy'
+import { builtEndReached } from '../game-engine/acts/builtEnd'
 import { bannerCopy } from './objectiveBannerCopy'
 import { actOneStep } from './actOneObjective'
 import { actOneBanner, type ActOneBanner } from './actOneObjectiveCopy'
@@ -101,7 +103,7 @@ export default function ObjectiveBanner() {
   return (
     <div style={styles.layer}>
       <div style={styles.block} data-objective-banner="">
-        {!line && <div data-testid="objective-title" style={styles.title}>{placeholderFor(world.act)}</div>}
+        {!line && <div data-testid="objective-title" style={styles.title}>{placeholderFor(world.act, builtEndReached(world.flags))}</div>}
         {line && (
           <>
             <div data-testid="objective-title" style={styles.title}>{line.title}</div>

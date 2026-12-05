@@ -31,6 +31,7 @@ import { runAssaultCommand } from '../game-engine/commands/assaultCommand'
 import { assaultCommandRefusalMessage } from '../game-engine/acts/assaultCommandRefusal'
 import { OPENING_COMPLETE_FLAG } from '../game-engine/acts/openingObjectives'
 import { saveGame } from '../game-engine/persistence'
+import { BUILT_END_FLAG, BUILT_END_CLOSED, builtEndCardOpen } from '../game-engine/acts/builtEnd'
 import { EventBus } from '../EventBus'
 import type { BusEvents } from '../types'
 
@@ -175,6 +176,12 @@ export const onSettle = ({ amount }: BusEvents['player:settle_tribute']): void =
 export const onAutoShip = ({ enabled, amount }: BusEvents['player:set_auto_ship']): void => {
   const outcome = runSetAutoShipCommand(enabled, amount)
   if (!outcome.ok) pushEvent('tribute_refused', autoShipRefusalMessage(outcome.reason))
+}
+/** Saltglass SEND: the card stays closed for this campaign, saved with it. */
+export const onCloseBuiltEnd = (): void => {
+  if (!builtEndCardOpen(world.flags)) return
+  world.flags[BUILT_END_FLAG] = BUILT_END_CLOSED
+  EventBus.emit('world:updated', { state: world })
 }
 export const onPause = ({ paused }: BusEvents['game:pause']): void => {
   world.paused = paused
