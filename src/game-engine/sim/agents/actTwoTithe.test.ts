@@ -17,13 +17,16 @@
 // a full crew on an opening pan falls from about 8 glass a day to under 3
 // (seed 1: 612 of 760 left on day 20, 219 on day 120). Income drops below
 // the 60 a cycle (7.5 a day) and the run is lost on patience or abandoned
-// on days 117 to 132 on every seed. A better player does not close the gap
-// (SA8b scratch probe, seeds 1-30): moving both harvesters to the fullest
-// field, prospecting with the third crew and buying a harvester survives
-// 11 of 30. Prospecting finds stop after FINDS_PER_REGION in the crew's
-// home region, and storm fields fade in STORM_FIELD_DAYS. A fix needs a
-// rule that brings glass back (field regrowth, or no tithe after the built
-// end), which is the owner's call. It is carried as it.fails until then.
+// on days 117 to 132 on every seed. SA8b scratch probe, seeds 1-30, after
+// the built end: moving both harvesters to the field with the most left
+// survives 8 of 30; adding a prospecting third crew (finds stop after
+// FINDS_PER_REGION in its home region) and a harvester bought when 100
+// plus the tithe is in hand survives 11 of 30. The three authored fields
+// still hidden (data/glassFields.ts: Rakehold, Ninefathom, Morrow; 1,440
+// glass) are never revealed by any rule; revealed at the built end, the
+// move-to-fullest player survives 30 of 30. Any fix (reveal them, field
+// regrowth, or no tithe after the built end) decides what a player can
+// reach, so it is the owner's call; it.fails until then.
 
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from '../runner'
