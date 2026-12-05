@@ -10,28 +10,25 @@
 // 67 on every seed, with the next tithe due on day 68; the tightest
 // settlement is cycle 7, 60 due against 103 in stock (seeds 1, 3, 4, 6, 7).
 //
-// (b) A player who has met act 2's goals and keeps the same orders (two
-// crews harvest, one plants) survives to day 200. This does not hold: the
-// game has no glass that comes back. A field's yield falls with what is
-// left in it (troops/types.ts effectiveDensity) and nothing refills it, so
-// a full crew on an opening pan falls from about 8 glass a day to under 3
-// (seed 1: 612 of 760 left on day 20, 219 on day 120). Income drops below
-// the 60 a cycle (7.5 a day) and the run is lost on patience or abandoned
-// on days 117 to 132 on every seed. SA8b scratch probe, seeds 1-30, after
-// the built end: moving both harvesters to the field with the most left
-// survives 8 of 30; adding a prospecting third crew (finds stop after
-// FINDS_PER_REGION in its home region) and a harvester bought when 100
-// plus the tithe is in hand survives 11 of 30. The three authored fields
-// still hidden (data/glassFields.ts: Rakehold, Ninefathom, Morrow; 1,440
-// glass) are never revealed by any rule; revealed at the built end, the
-// move-to-fullest player survives 30 of 30. Any fix (reveal them, field
-// regrowth, or no tithe after the built end) decides what a player can
-// reach, so it is the owner's call; it.fails until then.
+// (b) A player who keeps playing after the end card survives to day 200
+// (Saltglass SKEEP). At the built end the three hidden authored fields
+// (data/glassFields.ts: Rakehold, Ninefathom, Morrow; 1,440 glass) open
+// (economy/builtEndFields.ts), and this player (agents/keeper.ts) puts every
+// crew, the planter too, on the field with the most glass left, moving one
+// only when another field holds over 1.5 times what its own has. A field's
+// yield falls with what is left in it and nothing refills it, so without
+// the reveal this player still loses on days 120-132 on seeds 1, 3, 4, 6
+// and 7. Measured with the reveal (SKEEP probe, seeds 1-30): 30 of 30 alive
+// on day 200, patience 3, the lowest stock 72 glass (seed 7). The player
+// who keeps the actTwo orders (two crews harvest the same pans, one plants)
+// still loses on days 117-132: fields running dry is the cause, and field
+// regrowth is out of SKEEP's scope.
 
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from '../runner'
 import { runAgentCampaign } from './harness'
-import { actTwoAgent, createActTwoAgent } from './actTwoPolicy'
+import { createActTwoAgent } from './actTwoPolicy'
+import { createKeeperAgent } from './keeper'
 import { world } from '../../GameState'
 import { builtEndReached } from '../../acts/builtEnd'
 import type { Agent, SettlementRecord } from './types'
@@ -74,9 +71,9 @@ function play(agent: Agent, seed: number, throughDay: number): Run {
 }
 
 let keepers: Run[] | null = null
-/** (b)'s runs, shared by its two tests. */
+/** (b)'s runs (the keeper player), shared by its two tests. */
 function keeperRuns(): Run[] {
-  keepers ??= SEEDS.map(seed => play(actTwoAgent, seed, SURVIVE_TO_DAY))
+  keepers ??= SEEDS.map(seed => play(createKeeperAgent(), seed, SURVIVE_TO_DAY))
   return keepers
 }
 
@@ -98,7 +95,7 @@ describe('SA8: the tithe ceiling, normal, seeds 1-8', () => {
     expect(keeperRuns().filter(r => r.endDay === null).map(r => r.seed), 'runs that never met the goals').toEqual([])
   }, MATRIX_TIMEOUT_MS)
 
-  it.fails(`a player who keeps two crews harvesting survives to day ${SURVIVE_TO_DAY}`, () => {
+  it(`a player who keeps playing after the end card survives to day ${SURVIVE_TO_DAY}`, () => {
     expect(keeperRuns().filter(r => r.ending !== null).map(r => `seed ${r.seed}: ${r.ending} on day ${r.finalDay}`)).toEqual([])
   }, MATRIX_TIMEOUT_MS)
 })

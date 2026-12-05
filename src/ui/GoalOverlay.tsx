@@ -1,6 +1,7 @@
 import { useGameStore } from './store'
 import { isVictory } from '../game-engine/acts/transitions'
 import { CENTER_LAYER } from './CenterFrame'
+import { goalSubtitle } from './goalOverlayCopy'
 
 /**
  * The end of a run.
@@ -14,8 +15,7 @@ export default function GoalOverlay() {
   const { world } = useGameStore()
   if (!world.goalAchieved) return null
 
-  const goalEvent = [...world.events].reverse().find(e => e.type === 'poc_goal_achieved')
-  const subtitle = goalEvent?.message ?? 'The run is over.'
+  const subtitle = goalSubtitle(world.events)
   const won = isVictory(world.ending)
 
   return (
