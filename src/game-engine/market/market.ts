@@ -54,7 +54,7 @@ export const MARKET_STOCK: readonly MarketItem[] = [
     label: 'Bulb cache',
     price: BULB_CACHE_PRICE,
     tier: 1,
-    description: 'Seed bulbs. A crew of 20 or more that carries them can plant and bring water back.',
+    description: 'Seed bulbs for planting. Give them to a crew of 20 or more, then set that crew to plant, and water slowly returns to its region.',
     fromAct: 'act2',
   },
   // Tier 3: the smuggler holds his best gear for buyers he trusts, in a

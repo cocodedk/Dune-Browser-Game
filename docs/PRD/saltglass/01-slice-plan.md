@@ -1642,6 +1642,7 @@ Decisions (advisor, delegated; the owner said "no idea" to D1):
 - **Out of scope**: act 3/4 raid balance.
 
 ### SA8 — The act-2 tithe stays payable on normal
+- **Built (#178):** a ceiling, `TITHE_CEILING = 60`, caps every cycle from cycle 4 on, in every act, not only act 2.
 - **Goal**: SA2 turns green on normal: the act-2 tithe growth (×1.5 per cycle after 68) no longer outruns a planting player's income.
 - **Files**: src/game-engine/tithe/tithe.ts (growth as a named constant), tests, SA2 flipped from it.fails.
 - **Steps**: 1. With SA3 and SA4 in, run SA2 and record the day income falls behind. 2. Lower act-2 growth (named constant) to the smallest change that makes all 8 normal seeds reach act 3 by the day limit.
@@ -1682,7 +1683,7 @@ Run order (id order is not run order): SB10 first (it decides what the other sli
 
 Plan gate: plan-gate.sh did not score these slices. Its OpenRouter key was rejected (HTTP 401), so the answer was UNSURE and simplicity was judged by hand. The verdict: SB1 and SB3 were each too wide (engine, screen and tools; or actions, policy and test in one), so each is split in two; every other slice touches one concern in one or two files and stands as written.
 
-❓ **No slice here changes the act-3 and act-4 tithe.** Both reports found that the tithe, growing by half each cycle (`LATER_CYCLE_GROWTH = 1.5`), ends the run within 20 to 35 days of reaching act 3 and 22 days into act 4. SA8 covers act 2 only. The act-3 reach test (SB3b) stays red until the owner decides how the tithe grows after act 2.
+❓ **No slice here changes the act-3 and act-4 tithe.** Both reports found that the tithe, growing by half each cycle (`LATER_CYCLE_GROWTH = 1.5`), ends the run within 20 to 35 days of reaching act 3 and 22 days into act 4. SA8 (#178) now caps the tithe at 60 in every act. The act-3 reach test (SB3b) stays red until the owner decides how the tithe grows after act 2.
 
 ### SB1a — Crew march order: the engine
 - **Goal**: A crew of at least 15 hands can be ordered to a discovered place and stands there after the travel days; while it marches it does not defend, drill, harvest or plant.
@@ -1735,7 +1736,7 @@ Plan gate: plan-gate.sh did not score these slices. Its OpenRouter key was rejec
   1. `actThreePolicy.ts`: keep pledged wrecks visited; travel to Port Lumen and `talk` to Rook, picking the reply that sets `recruited.rook` (`src/data/dialogue/act2.ts:24`) through the agent's `onOptionalDialogue` hook (read at `dialoguePolicy.ts:36`); drill; march crews to Ninefathom then Rakehold; assault when the odds are at least 0.9; keep paying the tithe.
   2. The test plays seeds 1 to 8 on easy and normal, copying the conventions of `actTwoReach.test.ts`: act 4 must start by a named `ACT_FOUR_BY_DAY` with no ending; the matrix is `it.fails`; the run count is asserted.
 - **Tests**: the new test (red, `it.fails`).
-- **Out of scope**: Balance and the act-3 tithe. The test stays red until the owner decides how the tithe grows after act 2 (SA8 covers act 2 only).
+- **Out of scope**: Balance and the act-3 tithe. The test stays red until the owner decides how the tithe grows after act 2 (SA8, #178, caps it at 60 in every act).
 
 ### SB4 — The fort panel shows the odds
 - **Goal**: The fort panel shows the chance to take a fort, from the same numbers the engine uses, and says "ready" only when that chance is at least 50 percent; below it says "risky".
