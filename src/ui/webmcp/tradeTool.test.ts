@@ -1,13 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { EventBus } from '../../EventBus'
 import { world, setWorld, createInitialState } from '../../game-engine/GameState'
-import { availableStock, purchaseRefusalMessage } from '../../game-engine/market/market'
+import { BULB_CACHE_PRICE, availableStock, purchaseRefusalMessage } from '../../game-engine/market/market'
 import { marketContext } from '../../game-engine/economy/marketOps'
 import { TRADE_TOOL_NAME, trade, tradeToolDef } from './tradeTool'
 
 const keys = (o: object): string[] => Object.keys(o).sort()
 const CHEAP_ITEM = 'krys'
 const DEAR_ITEM = 'harvester'
+const BULB_CACHE = 'bulb_cache'
 
 function atDen(): void {
   world.player.location = world.villages.find(v => v.kind === 'smuggler_den')!.id
@@ -52,6 +53,15 @@ describe('WebMCP trade tool', () => {
     expect(trade({ item: DEAR_ITEM })).toMatchObject({ ok: false, reason: purchaseRefusalMessage('cannot-afford') })
     expect(trade({ item: 'moon' })).toMatchObject({ ok: false, reason: purchaseRefusalMessage('unknown-item') })
     expect(emit).not.toHaveBeenCalledWith('player:buy_equipment', expect.anything())
+  })
+
+  it('lists and sells the bulb cache from act 2, not before', () => {
+    atDen()
+    expect(trade({}).stock.map(s => s.item)).not.toContain(BULB_CACHE)
+    world.act = 'act2'
+    expect(trade({}).stock).toContainEqual({ item: BULB_CACHE, label: 'Bulb cache', price: BULB_CACHE_PRICE })
+    expect(trade({ item: BULB_CACHE }).ok).toBe(true)
+    expect(emit).toHaveBeenCalledWith('player:buy_equipment', { kind: BULB_CACHE })
   })
 
   it('declares an action tool with an optional item', () => {

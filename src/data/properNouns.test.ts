@@ -10,6 +10,8 @@ import {
   TABR_DILEMMA_NODES, Q1_DEBRIEF_NODES,
 } from './dialogue'
 import { INITIAL_CHARACTERS } from './characters'
+import { actTwoBanner } from '../ui/actTwoObjectiveCopy'
+import type { ActTwoStep } from '../ui/actTwoObjective'
 import { LATER_ACT_PLACEHOLDER, OBJECTIVE_COPY, PANEL_LABELS, POST_OPENING_PLACEHOLDER, TRUST_MET_COPY } from '../ui/objectiveCopy'
 import type { DialogueNode, GameEvent } from '../types'
 import { EventBus } from '../EventBus'
@@ -64,10 +66,19 @@ function dialogueStrings(): string[] {
   ])
 }
 
+/** One act 2 step of each kind (SA7), so every banner line is scanned. */
+const PLANT_CREW = { id: 'group_saint_ebba', placeId: 'saint_ebba', place: 'Saint Ebba', size: 40, here: false }
+const ACT_TWO_STEPS: ActTwoStep[] = [
+  { kind: 'short', have: 90, due: 152, dueDay: 60 }, { kind: 'buy', glass: 16, price: 40 }, { kind: 'give' },
+  { kind: 'plant', crew: PLANT_CREW }, { kind: 'plant', crew: { ...PLANT_CREW, here: true } },
+  { kind: 'water', water: 10, crew: PLANT_CREW }, { kind: 'charisma', charisma: 47, due: 45, dueDay: 36 },
+]
+
 function copyStrings(): string[] {
+  const actTwo = ACT_TWO_STEPS.map(actTwoBanner).flatMap(o => [o.title, ...(o.substeps ?? []), o.why])
   const roster = INITIAL_CHARACTERS.flatMap(c => [c.name, c.role])
   const objectives = [...Object.values(OBJECTIVE_COPY), TRUST_MET_COPY].flatMap(o => [o.title, ...(o.substeps ?? []), o.why])
-  return [...roster, ...objectives, ...Object.values(PANEL_LABELS), POST_OPENING_PLACEHOLDER, LATER_ACT_PLACEHOLDER]
+  return [...roster, ...objectives, ...actTwo, ...Object.values(PANEL_LABELS), POST_OPENING_PLACEHOLDER, LATER_ACT_PLACEHOLDER]
 }
 
 describe('proper nouns in visible text', () => {
