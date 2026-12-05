@@ -51,7 +51,7 @@ At act-3 entry (day 57): three crews of 40, one at skill 70; cutlasses; 109 to 1
 - **One crew of 40, skill 70, cutlasses, sent alone:** it loses 28 of 40 against Ninefathom, on every seed.
 - **One crew, tutored to 100:** Ninefathom falls day 65 (95 percent). Rakehold fails the next day (0 percent). The run ends day 84 to 92.
 - **Two crews, tutor, cutlasses:** Ninefathom day 61, Rakehold days 73 to 74. Act 4 starts. The capital attempt on day 77 fails with 38 to 40 hands. Patience runs out day 84.
-- **Two crews, tutor, two disruptors:** forts fall days 60 and 61, the capital day 73, and the military win comes day 74. The capital roll was 44 to 82 percent. This costs 300 glass; the player holds 109 to 154. It is not affordable.
+- **Two crews, tutor, two disruptors:** forts fall days 60 and 61, the capital day 73, and the military win comes day 74. The capital roll was 44 to 82 percent. The run charged 300 glass for the two disruptors, against the 109 to 154 the player holds. By the code one disruptor arms both crews (section 2), so 150 may be enough; that was not run.
 - **Three crews, tutor, nobody harvesting:** forts fall days 63 and 64. The capital fails on days 77 and 78. Lost day 84.
 - **Without the tutor:** at most one fort. Two crews at the cap of 70 take Ninefathom (days 54 to 72); the 54 to 58 survivors have 0 percent against Rakehold.
 - **Normal, two crews, tutor, cutlasses:** Ninefathom day 54, Rakehold day 67 on 3 of 4 seeds (on the fourth the assault lost at 87 percent), lost day 68.
@@ -70,8 +70,8 @@ At act-3 entry (day 57): three crews of 40, one at skill 70; cutlasses; 109 to 1
 | Cinderhold (capital) | 145 / 131 / 119 | 81 / 73 / 66 | 102 / 92 / 83 | 57 / 51 / 46 |
 
 - A crew is 40 hands at most (`src/data/troopGroups.ts:61`, `:71`). The capital needs at least 46 hands, with the best skill, the best weapon and the best roll. One crew can never do it.
-- With a way to move crews, two crews of 40 plus the tutor plus disruptors can. That needs 300 glass at a time when the player holds 109 to 154 and the tithe is due.
-- Skill is a plain average over the crews present, not weighted by size (`endgameOps.ts:19-21`). One disruptor arms every crew present (`endgameOps.ts:54`); this was read, not measured.
+- With a way to move crews, two crews of 40 plus the tutor plus disruptors can (the runs used two, charged 300 glass). By the code one disruptor may be enough (next bullet). 150 glass is at or above the 109 to 154 the player holds at act-3 entry, with the tithe due.
+- Skill is a plain average over the crews present, not weighted by size (`endgameOps.ts:19-21`). The weapon tier is the best kit among all crews present (`endgameOps.ts:54`, `src/game-engine/combat/resolve.ts:55-59`), so one disruptor (150 glass, `src/game-engine/market/market.ts`) arms every crew present. This was read, not measured.
 - Training: +2 a day up to 70, +4 a day up to 100 with Rook (`resolve.ts:13-17`; flag read at `src/game-engine/economy/upkeepRun.ts:51`). Rook is at Port Lumen (`src/data/characters.ts:62-66`); three replies set the flag (`src/data/dialogue/act2.ts:24`, `:48`, `:59`). The agents never pick them.
 - The capital's strength constant, `CAPITAL_STRENGTH`, is never used (`src/game-engine/acts/endgame.ts:18`). The data file writes 400 itself (`src/data/forts.ts:12`).
 
@@ -134,7 +134,7 @@ Runs from the made-up act-4 start (day 110, six crews of 40, patience 3, normal)
 
 These are probes. The numbers are not decisions.
 
-1. **Open act 3:** let a crew be sent to a place and stand there. The reports' shortest wire counted crews whose order target is the fort (the same pattern as `upkeepRun.ts:22`), but real travel time would be a new mechanic; the slices below build the march order with travel time. Mark the fort places known at act-3 entry in `runActCheck` (`actRun.ts:95-106`).
+1. **Open act 3:** let a crew be sent to a place and stand there. The reports' shortest wire counted crews whose order target is the fort (the same pattern as `upkeepRun.ts:22`), but real travel time would be a new mechanic; the slices in 01-slice-plan.md build the march order with travel time. Mark the fort places known at act-3 entry in `runActCheck` (`actRun.ts:95-106`).
 2. **The tithe:** one constant, `LATER_CYCLE_GROWTH` (see section 5).
 3. **Balance:** the fort divisor at `endgameOps.ts:57` (4 to 6 was tried by one report) or the untutored skill cap at `resolve.ts:16`.
 4. **Faster greening:** sell a windtrap and count it as a spring in `upkeepRun.ts:29-33`, which halves greening time; or raise `GROWTH_PER_TEAM_DAY` (`theReturn.ts:10`).
