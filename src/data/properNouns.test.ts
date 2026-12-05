@@ -69,7 +69,7 @@ function dialogueStrings(): string[] {
 /** One act 2 step of each kind (SA7), so every banner line is scanned. */
 const PLANT_CREW = { id: 'group_saint_ebba', placeId: 'saint_ebba', place: 'Saint Ebba', size: 40, here: false }
 const ACT_TWO_STEPS: ActTwoStep[] = [
-  { kind: 'short', have: 90, due: 152, dueDay: 60 }, { kind: 'buy', glass: 16, price: 40 }, { kind: 'give' }, { kind: 'crew' },
+  { kind: 'short', have: 90, due: 152, dueDay: 60, next: { kind: 'give' } }, { kind: 'buy', glass: 16, price: 40 }, { kind: 'give' }, { kind: 'crew' },
   { kind: 'plant', crew: PLANT_CREW }, { kind: 'plant', crew: { ...PLANT_CREW, here: true } },
   { kind: 'water', water: 10, crew: PLANT_CREW }, { kind: 'charisma', charisma: 47, due: 45, dueDay: 36 },
 ]

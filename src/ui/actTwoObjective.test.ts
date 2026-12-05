@@ -94,11 +94,17 @@ describe('the act 2 next action', () => {
     expect(actTwoStep(state)).toEqual({ kind: 'charisma', charisma: CHARISMA_AT_START, due: DUE, dueDay: DUE_DAY })
   })
 
-  it('crews that will not cover the next tithe come first', () => {
+  it('crews that will not cover the next tithe come first, carrying the planting step they hide', () => {
     const state = actTwoStart()
     state.player.glass = 0
-    state.troopGroups = []
-    expect(actTwoStep(state)).toMatchObject({ kind: 'short', due: DUE, dueDay: DUE_DAY })
+    state.troopGroups = state.troopGroups.map(g => ({ ...g, task: 'idle', taskTargetId: null }))
+    expect(actTwoStep(state)).toEqual({ kind: 'short', have: 0, due: DUE, dueDay: DUE_DAY, next: { kind: 'buy', glass: 0, price: BULB_CACHE_PRICE } })
+    const ebba = state.troopGroups[1]
+    state.equipment.push(cache(ebba.id))
+    ebba.task = 'ecology'
+    expect(actTwoStep(state)).toMatchObject({ kind: 'short', next: null }) // planting already: nothing hidden
+    state.returnState[0].water = ACT2_REGION_WATER
+    expect(actTwoStep(state)).toMatchObject({ kind: 'short', next: null })
   })
 
   it('names nothing with both goals met, while the tithe card is open, at the built end, or outside act 2', () => {

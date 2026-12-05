@@ -8,7 +8,8 @@ const HERE: PlantCrew = { ...AWAY, here: true }
 const ONE_LINE_CHARS = 72
 
 const ACT_TWO_STEPS: ActTwoStep[] = [
-  { kind: 'short', have: 90, due: 152, dueDay: 60 },
+  { kind: 'short', have: 90, due: 152, dueDay: 60, next: null },
+  { kind: 'short', have: 90, due: 152, dueDay: 60, next: { kind: 'buy', glass: 16, price: 40 } },
   { kind: 'buy', glass: 16.2, price: 40 },
   { kind: 'give' },
   { kind: 'plant', crew: AWAY },
@@ -19,8 +20,15 @@ const ACT_TWO_STEPS: ActTwoStep[] = [
 ]
 
 describe('the act 2 banner wording', () => {
+  it('short names the shortfall, and the planting step it hides, if any', () => {
+    const line = actTwoBanner(ACT_TWO_STEPS[0])
+    expect(line.substeps).toEqual(['About 90 of 152 saltglass by day 60.', 'Keep your other crews harvesting, and pay what you can.'])
+    expect(line.why).toContain('Paying less than 60% of a tithe costs')
+    expect(actTwoBanner(ACT_TWO_STEPS[1]).substeps?.[1]).toBe('Still to do: Buy a bulb cache at Ninefathom.')
+  })
+
   it('buy names the market, the price and the stock, and shows how far the stock is', () => {
-    const line = actTwoBanner(ACT_TWO_STEPS[1])
+    const line = actTwoBanner(ACT_TWO_STEPS[2])
     expect(line.title).toBe('Buy a bulb cache at Ninefathom')
     expect(line.substeps).toEqual(['Go to Ninefathom, press Trade and buy a Bulb cache.', 'It costs 40 saltglass. You have 16.'])
     expect(line.target).toEqual({ kind: 'location', id: 'ninefathom' })
@@ -28,34 +36,34 @@ describe('the act 2 banner wording', () => {
   })
 
   it('give says where the cache is handed out and to whom', () => {
-    const line = actTwoBanner(ACT_TWO_STEPS[2])
+    const line = actTwoBanner(ACT_TWO_STEPS[3])
     expect(line.title).toBe('Give the bulb cache to a crew of 20 or more')
     expect(line.substeps?.[0]).toContain('issue to crew')
     expect(line.target).toEqual({ kind: 'location', id: 'ninefathom' })
   })
 
   it('plant sends the player to the crew, or to its card once there', () => {
-    const away = actTwoBanner(ACT_TWO_STEPS[3])
+    const away = actTwoBanner(ACT_TWO_STEPS[4])
     expect(away.title).toBe('Set the crew at Saint Ebba to plant')
     expect(away.substeps?.[0]).toBe('Go to Saint Ebba, then press plant on its crew card.')
     expect(away.target).toEqual({ kind: 'location', id: 'saint_ebba' })
-    const here = actTwoBanner(ACT_TWO_STEPS[4])
+    const here = actTwoBanner(ACT_TWO_STEPS[5])
     expect(here.substeps?.[0]).toBe('In the Crews panel, press plant on the crew of 40 at Saint Ebba.')
     expect(here.target).toEqual({ kind: 'panel', key: 'crew-panel' })
   })
 
   it('water and charisma count toward their goals on the progress row', () => {
-    const water = actTwoBanner(ACT_TWO_STEPS[5])
+    const water = actTwoBanner(ACT_TWO_STEPS[6])
     expect(water.substeps?.[0]).toBe('Water 10 of 30. Keep the crew of 40 at Saint Ebba planting.')
     expect(water.progress).toEqual({ current: 9.7, target: 30 })
-    const charisma = actTwoBanner(ACT_TWO_STEPS[6])
+    const charisma = actTwoBanner(ACT_TWO_STEPS[7])
     expect(charisma.substeps).toEqual(['45 saltglass due on day 36. Paying it in full adds 5 charisma.', 'Charisma 47 of 50.'])
     expect(charisma.progress).toEqual({ current: 47, target: 50 })
     expect(charisma.target).toEqual({ kind: 'panel', key: 'tithe-ledger' })
   })
 
   it('with no crew big enough, the banner says how to get one and shows nothing', () => {
-    const line = actTwoBanner(ACT_TWO_STEPS[7])
+    const line = actTwoBanner(ACT_TWO_STEPS[8])
     expect(line.title).toBe('You need a crew of 20 or more to plant')
     expect(line.target).toBeNull()
   })

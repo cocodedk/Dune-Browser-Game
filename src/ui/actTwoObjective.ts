@@ -9,7 +9,8 @@
 // upkeepRun.ts); the cache is sold at Ninefathom from act 2 on and handed
 // to a crew at its market. Charisma comes from tithes paid in full.
 //
-// Order: (0) the crews will not cover the next tithe; then, while the water
+// Order: (0) the crews will not cover the next tithe (naming the planting
+// step it hides, if any); then, while the water
 // is short: (0b) with no crew big enough to plant, win one; (1) buy a bulb cache, (2) give it to a big enough crew, (3) set
 // that crew to plant, (4) keep planting; then (5) pay tithes in full for
 // charisma. PURE: reads `world` only.
@@ -30,13 +31,16 @@ const PLANT_TASK = 'ecology'
 export interface PlantCrew { id: string; placeId: string; place: string; size: number; here: boolean }
 
 export type ActTwoStep =
-  | { kind: 'short'; have: number; due: number; dueDay: number }
+  | { kind: 'short'; have: number; due: number; dueDay: number; next: PlantingStep | null }
   | { kind: 'crew' }
   | { kind: 'buy'; glass: number; price: number }
   | { kind: 'give' }
   | { kind: 'plant'; crew: PlantCrew }
   | { kind: 'water'; water: number; crew: PlantCrew }
   | { kind: 'charisma'; charisma: number; due: number; dueDay: number }
+
+/** The steps that get a crew planting, which a short tithe would otherwise hide. */
+export type PlantingStep = Extract<ActTwoStep, { kind: 'crew' | 'buy' | 'give' | 'plant' }>
 
 const bigEnough = (g: TroopGroup): boolean => g.size >= TEAM_SIZE
 
@@ -62,20 +66,25 @@ const cacheInStore = (world: WorldState): boolean =>
 export function actTwoStep(world: WorldState): ActTwoStep | null {
   if (world.act !== ACT_TWO || world.pendingSettlement !== null || builtEndReached(world.flags)) return null
   const { due, dueDay, have, onTrack } = titheOutlook(world)
-  if (!onTrack) return { kind: 'short', have, due, dueDay }
-
   const water = maxWater(world.returnState)
-  if (water < ACT2_REGION_WATER) {
-    const crew = planter(world)
-    // Storms can cut every crew below a planting team: a cache would help no one yet.
-    if (!crew && !world.troopGroups.some(bigEnough)) return { kind: 'crew' }
-    if (!crew) {
-      // A cache held by a crew too small to plant is lost: no command takes gear back.
-      return cacheInStore(world) ? { kind: 'give' } : { kind: 'buy', glass: world.player.glass, price: BULB_CACHE_PRICE }
-    }
-    if (crew.task !== PLANT_TASK) return { kind: 'plant', crew: plantCrew(world, crew) }
-    return { kind: 'water', water, crew: plantCrew(world, crew) }
-  }
+  const planting = water < ACT2_REGION_WATER ? plantingStep(world, water) : null
+  // The short tithe comes first, but carries the planting step it hides, so
+  // a player who falls short before planting is still told how to start.
+  if (!onTrack) return { kind: 'short', have, due, dueDay, next: planting?.kind === 'water' ? null : planting }
+  if (planting) return planting
   if (world.charisma < ACT2_CHARISMA) return { kind: 'charisma', charisma: world.charisma, due, dueDay }
   return null
+}
+
+/** While the water is short: the step toward a crew planting, or keep planting. */
+function plantingStep(world: WorldState, water: number): PlantingStep | Extract<ActTwoStep, { kind: 'water' }> {
+  const crew = planter(world)
+  // Storms can cut every crew below a planting team: a cache would help no one yet.
+  if (!crew && !world.troopGroups.some(bigEnough)) return { kind: 'crew' }
+  if (!crew) {
+    // A cache held by a crew too small to plant is lost: no command takes gear back.
+    return cacheInStore(world) ? { kind: 'give' } : { kind: 'buy', glass: world.player.glass, price: BULB_CACHE_PRICE }
+  }
+  if (crew.task !== PLANT_TASK) return { kind: 'plant', crew: plantCrew(world, crew) }
+  return { kind: 'water', water, crew: plantCrew(world, crew) }
 }

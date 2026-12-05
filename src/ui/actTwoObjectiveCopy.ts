@@ -8,6 +8,7 @@ import type { ObjectiveProgress, ObjectiveTargetHint } from '../game-engine/acts
 import { ACT2_CHARISMA, ACT2_REGION_WATER } from '../game-engine/acts/transitions'
 import { TEAM_SIZE } from '../game-engine/theReturn/theReturn'
 import { CHARISMA_PER_TITHE } from '../game-engine/wreck/loyalty'
+import { PARTIAL_PAYMENT_FRACTION } from '../game-engine/tithe/tithe'
 import type { ActOneBanner } from './actOneObjectiveCopy'
 
 export interface ActTwoBanner extends ActOneBanner {
@@ -26,6 +27,8 @@ export const ACT_TWO_WHY = `Act 2 ends once one place has water ${ACT2_REGION_WA
   `is ${ACT2_CHARISMA}. Water comes back where a crew of ${TEAM_SIZE} or more plants with a bulb cache.`
 
 const glass = (n: number): string => n.toFixed(0)
+const PERCENT = 100
+const SHORT_WHY = `Paying less than ${PARTIAL_PAYMENT_FRACTION * PERCENT}% of a tithe costs the Company's patience. `
 const crewWords = (crew: PlantCrew): string => `the crew of ${crew.size} at ${crew.place}`
 /** At the crew's place the Crews panel has its card; elsewhere, Show points at the place. */
 const crewTarget = (crew: PlantCrew): ObjectiveTargetHint =>
@@ -39,9 +42,9 @@ export function actTwoBanner(step: ActTwoStep): ActTwoBanner {
         title: 'Your crews will fall short of the next tithe',
         substeps: [
           `About ${glass(step.have)} of ${glass(step.due)} saltglass by day ${step.dueDay}.`,
-          'Keep your other crews harvesting. What you cannot pay is carried over.',
+          step.next ? `Still to do: ${actTwoBanner(step.next).title}.` : 'Keep your other crews harvesting, and pay what you can.',
         ],
-        why: `A tithe paid in full adds ${CHARISMA_PER_TITHE} charisma. ${ACT_TWO_WHY}`,
+        why: SHORT_WHY + ACT_TWO_WHY,
         target: LEDGER,
         progress: null,
       }
