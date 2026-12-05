@@ -33,8 +33,9 @@ export const LATER_CYCLE_GROWTH = 1.5
  * The most the base demand of one cycle can reach (SA8).
  *
  * Measured: from cycle 4 the demand grew by half each cycle while income
- * stayed flat (about 75 glass a cycle from two harvesting crews and one
- * planter in act 2), so every run that reached act 3 lost on patience and
+ * did not (about 75 glass a cycle from two harvesting crews and one
+ * planter in act 2, falling later), so every run that reached act 3 lost
+ * on patience and
  * act-4 demands reached 3,893. The cap leaves cycles 0-3 (90/100/30/45,
  * which cover act 1) as they were, turns cycle 4's 68 into 60 and holds
  * there, below what two crews earn.

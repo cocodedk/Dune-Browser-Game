@@ -10,12 +10,14 @@
 //
 // (b) A three-crew player who has finished act 2 and keeps the same orders
 // (two crews harvest, one plants) survives to day 200. This does not hold,
-// and no ceiling of 45 or more (cycle 3 is 45) makes it hold: in act 3 the
-// raids, every 4 days and stronger each day, fall on the least defended
-// pledged wreck and wear one harvesting crew from 40 hands down to 1 within
-// about 3 cycles, and the one crew left earns about 20 to 30 glass a cycle.
-// Measured: loss on patience on day 100 on every seed at the chosen 60,
-// and on days 116 to 124 even at 45.
+// and no ceiling of 45 or more (cycle 3 is 45) passes. Two causes, both
+// measured: in act 3 the raids, every 4 days and stronger each day, fall on
+// the least defended pledged wreck and wear one harvesting crew from 40
+// hands down to 1 within about 3 cycles; and a full crew's yield keeps
+// falling (seed 1: about 16.5 glass a day in act 1, 9.5 late in act 2,
+// 3.3 by day 99), so the crew left earns about 20 to 30 glass a cycle.
+// Loss on patience on day 100 on every seed at the chosen 60; at 45
+// (seeds 1, 2 and 8 only) on days 116 to 124.
 // It is carried as it.fails until act-3 defence or income changes.
 
 import { describe, it, expect } from 'vitest'

@@ -13,9 +13,9 @@ import {
   FIRST_DEADLINE_DAY,
   STARTING_PATIENCE,
   BASE_AMOUNTS,
-  TITHE_CEILING,
 } from './tithe'
 import type { TitheState } from './tithe'
+import { TITHE_CEILING } from './titheCurve'
 
 function tithe(overrides: Partial<TitheState> = {}): TitheState {
   return { ...createTitheState(), ...overrides }

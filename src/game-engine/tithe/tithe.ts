@@ -16,7 +16,7 @@
 
 // The demand curve lives in titheCurve.ts; re-exported so callers keep one import.
 import { BASE_AMOUNTS, baseAmountForCycle } from './titheCurve'
-export { BASE_AMOUNTS, LATER_CYCLE_GROWTH, TITHE_CEILING, baseAmountForCycle } from './titheCurve'
+export { BASE_AMOUNTS, baseAmountForCycle } from './titheCurve'
 
 export const CYCLE_DAYS = 8
 /**
