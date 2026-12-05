@@ -1,7 +1,7 @@
 // Auditor Sable Venn, the Company's envoy, drawn by hand. Palette keys: data/faces/palette.ts.
 // Silhouette: a sharp black bob that flares out at the jaw, over a tall
 // stiff white collar whose wings stand up around the chin, on the narrow
-// shoulders of a Company coat in dun.
+// shoulders of a cream Company coat.
 // Signature: heavy, half-closed lids (patience made flesh), and the amber
 // sun pin of the Lumen Charter Company on the coat.
 // Asymmetry: the hair parts on her left and sweeps across her right brow,
@@ -28,21 +28,21 @@ export const venn: FaceGrid = {
     '.......kkkkkpppprrqqqkkkk.......',
     '.......kkkkkqpppppkqqkkkk.......',
     '.......kkkkkkqpkkkqqkkkkk.......',
-    '.......kkkkkqqppqqrkkkkkk.......',
-    '.......kkkkkwkqqqrrkwkkkk.......',
-    '.......kkkkwwkqqrkwwwk..........',
-    '........kkwwwskqrkswwwk.........',
-    '.......kkwwwwskkkswwwwk.........',
-    '.....kkkSSkwwwskkswwwkkkkkk.....',
-    '...kkSSSSSSkkwwskkswwkkSSSSkk...',
-    '..kSsssSSSSSSSkkkkkkSSSSSSSSSk..',
-    '.kSsssSSSSSSSSSSkkSSSSSSSSSSSSk.',
-    'kSssssSSSSSSaASSkkSSSSSSSSSSSSSk',
-    'kSsssSSSSSSSAbSSkkSSSSSSSSSSSSSk',
-    'kSsssSSSSSSSSSSSkkSSSSSSSSSSSSSk',
-    'kSssSSSSSSSSSSSSkkSSSSSSSSSSSSSk',
-    'kSssSSSSSSSSSSSSkkSSSSSSSSSSSSSk',
-    'kSssSSSSSSSSSSSSkkSSSSSSSSSSSSSk',
-    'kSssSSSSSSSSSSSSkkSSSSSSSSSSSSSk',
+    '.......kkkkkqqprrqrkkkkkk.......',
+    '.......kkkkkWkqqqrrkWkkkk.......',
+    '.......kkkkWWkqqrkWWWk..........',
+    '........kkWWWwkqrkwWWWk.........',
+    '.......kkWWWWwkkkwWWWWk.........',
+    '.....kkksskWWWwkkwWWWkkkkkk.....',
+    '...kksssssskkWWwkkwWWkksssskk...',
+    '..kswwwssssssskkkkkksssssssssk..',
+    '.kswwwsssssssssskkssssssssssssk.',
+    'kswwwwssssssaAsskksssssssssssssk',
+    'kswwwsssssssAbsskksssssssssssssk',
+    'kswwwssssssssssskksssssssssssssk',
+    'kswwsssssssssssskksssssssssssssk',
+    'kswwsssssssssssskksssssssssssssk',
+    'kswwsssssssssssskksssssssssssssk',
+    'kswwsssssssssssskksssssssssssssk',
   ],
 }

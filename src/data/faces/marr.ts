@@ -1,36 +1,36 @@
 // Surveyor Elio Marr, the outsider at The Morrow, drawn by hand. Palette keys: data/faces/palette.ts.
-// Silhouette: a tall salt-white pith helmet with a teal band and a wide
-// brim, over brown hair and a short grey beard, on broad shoulders in an
-// ochre field jacket open over a white shirt.
+// Silhouette: a tall, domed salt-white pith helmet with a teal band and a
+// brim that droops at both ends, over brown hair and a clean-shaven face,
+// on broad shoulders in an ochre field jacket open over a white shirt.
 // Signature: a small glass vial of spring water on a cord at his chest,
 // and the pith helmet.
-// Asymmetry: the light falls from the left, so the helmet's right side
-// and his right cheek are in shadow, and his eyes glance to one side.
+// Asymmetry: his patient smile lifts higher on his left, and the light
+// falls from the left, so the helmet's far side is in shadow.
 
 import type { FaceGrid } from './index'
 
 export const marr: FaceGrid = {
   skin: 'pqr',
   rows: [
-    '................................',
-    '............kkkkkkkk............',
-    '..........kkwwsssssskk..........',
+    '.............kkkkkk.............',
+    '...........kkwwsssskk...........',
+    '..........kwwssssssSSk..........',
     '.........kwwsssssssSSSk.........',
-    '........kwwssssssssSSSSk........',
-    '........kwssssssssSSSSSk........',
-    '....kkkkkuuuuuuuuuuuuuukkkkk....',
-    '...kwwwwssssssssssssssSSSSSSk...',
-    '...kkkkkkkkkkkkkkkkkkkkkkkkkk...',
-    '........kBBqqqqqqqqqqBBk........',
+    '.........kwssssssssSSSk.........',
+    '........kwsssssssssSSSSk........',
+    '......kkkuuuuuuuuuuuuuukkk......',
+    '.....kwwsssssssssssssssSSSk.....',
+    '....kSSkkkkkkkkkkkkkkkkkkSSk....',
+    '.....kk.kBBqqqqqqqqqqBBk.kk.....',
     '........kBBpkkkppkkkqBBk........',
     '........kBBpuwppppuwqBBk........',
     '........kBBppppqppqqrBBk........',
-    '........kBBppppqrqqrrBBk........',
-    '........kBBppSSSSSSqqBBk........',
-    '.........kSSqkrrrkkqSSk.........',
-    '.........kSSSqqSSqqSSSk.........',
-    '..........kSSSSSSSSSSk..........',
-    '...........kSkkqqkkSk...........',
+    '........kBBppppqrrqrrBBk........',
+    '.........kBpppppppkqrBk.........',
+    '.........kBppkpppkqqrBk.........',
+    '.........kBpppkkkqqqrBk.........',
+    '..........kqqpppppqqrk..........',
+    '...........kkqqqqqqkk...........',
     '.........kkwwwkqqkwwwkk.........',
     '....kkkkkbbkwwkqqkwwkbbkkkkk....',
     '..kkAAAAAkwwwwkwwkwwwwkAAAAAkk..',
