@@ -2,7 +2,8 @@
 // The speaker's portrait slot: a user-supplied image if one exists at
 // public/assets/portraits/<portraitId>.png (see data/userPortrait.ts for the
 // exact contract, data/portraits.ts's portraitIdFor for the ids), else the
-// speaker's hand-drawn face (data/faces) at exactly FACE_SCALE, else a
+// speaker's hand-drawn face (data/faces) at exactly FACE_SCALE on a lighter
+// tile (FACE_TILE_COLOUR, so its dark outline reads on the panel), else a
 // portrait frame drawn through drawSprite with the speaker's initials inside. Split out of DialoguePanel.tsx to keep the onError state
 // local and DialoguePanel under the file-length cap.
 //
@@ -15,7 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 import { userPortraitUrl } from '../data/userPortrait'
 import { drawSprite } from './sprites/drawSprite'
 import { faceFor, type FaceGrid } from '../data/faces'
-import { FACE_GRID_PX, FACE_SCALE } from '../data/faces/faceConstants'
+import { FACE_GRID_PX, FACE_SCALE, FACE_TILE_COLOUR, FACE_TILE_PAD_PX } from '../data/faces/faceConstants'
 import { drawFace } from './faces/drawFace'
 
 interface Props {
@@ -52,7 +53,7 @@ function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
     ctx.fillText(initials(label), CENTRE_PX, CENTRE_PX)
   }, [color, label])
   return (
-    <canvas ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label} style={styles.box} />
+    <canvas ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label} style={{ ...styles.box, ...styles.untiled }} />
   )
 }
 
@@ -67,7 +68,7 @@ function FaceCanvas({ grid, label }: { grid: FaceGrid; label: string }) {
   return (
     <canvas
       ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label}
-      style={{ ...styles.box, ...styles.pixelated }}
+      style={{ ...styles.box, ...styles.pixelated, ...styles.tile }}
     />
   )
 }
@@ -82,7 +83,7 @@ export default function DialoguePortrait({ portraitId, color, label }: Props) {
         src={url}
         alt={label}
         onError={() => setBroken(true)}
-        style={{ ...styles.box, ...styles.image, ...styles.pixelated, borderColor: color }}
+        style={{ ...styles.box, ...styles.image, ...styles.pixelated, ...styles.untiled, borderColor: color }}
       />
     )
   }
@@ -106,5 +107,15 @@ const styles = {
   },
   pixelated: {
     imageRendering: 'pixelated' as const,
+  },
+  // Padding outside the canvas's own box, so the face stays exactly FACE_SCALE.
+  tile: {
+    background: FACE_TILE_COLOUR,
+    padding: FACE_TILE_PAD_PX,
+    boxSizing: 'content-box' as const,
+  },
+  // A slot without the tile keeps the same footprint, so the panel never shifts between speakers.
+  untiled: {
+    margin: FACE_TILE_PAD_PX,
   },
 }
