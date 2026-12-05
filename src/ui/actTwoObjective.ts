@@ -9,7 +9,10 @@
 // upkeepRun.ts); the cache is sold at Ninefathom from act 2 on and handed
 // to a crew at its market. Charisma comes from tithes paid in full.
 //
-// Order: (0) the crews will not cover the next tithe (naming the planting
+// Order: (h) a crew is prospecting while a found field with glass left has
+// no crew (SA9: act 1 leaves the skiff crew prospecting, and the tithes
+// cannot be paid in full without it), also once act 1's goals are met and
+// before the act moves on; (0) the crews will not cover the next tithe (naming the planting
 // step it hides, if any); then, while the water
 // is short: (0b) with no crew big enough to plant, win one; (1) buy a bulb cache, (2) give it to a big enough crew, (3) set
 // that crew to plant, (4) keep planting; then (5) pay tithes in full for
@@ -21,16 +24,23 @@ import { TEAM_SIZE, maxWater } from '../game-engine/theReturn/theReturn'
 import { BULB_CACHE_PRICE } from '../game-engine/market/market'
 import { ACT2_CHARISMA, ACT2_REGION_WATER } from '../game-engine/acts/transitions'
 import { builtEndReached } from '../game-engine/acts/builtEnd'
+import { MIN_TASK_SIZE } from '../game-engine/troops/types'
+import { recommendedField } from '../game-engine/troops/harvestRecommendation'
 import { titheOutlook } from './titheOutlook'
+import { actOneDone } from './actOneObjective'
 
+const ACT_ONE = 'act1'
 const ACT_TWO = 'act2'
+const HARVEST_TASK = 'harvest'
+const PROSPECT_TASK = 'prospect'
 const BULB_CACHE = 'bulb_cache'
 const PLANT_TASK = 'ecology'
 
-/** The crew the planting steps are about: where it stands and how many hands. */
+/** The crew a step names: where it stands and how many hands. */
 export interface PlantCrew { id: string; placeId: string; place: string; size: number; here: boolean }
 
 export type ActTwoStep =
+  | { kind: 'harvest'; crew: PlantCrew; fieldId: string }
   | { kind: 'short'; have: number; due: number; dueDay: number; next: PlantingStep | null }
   | { kind: 'crew' }
   | { kind: 'buy'; glass: number; price: number }
@@ -64,7 +74,11 @@ const cacheInStore = (world: WorldState): boolean =>
  * (paying is then the only action), or once the built game has ended.
  */
 export function actTwoStep(world: WorldState): ActTwoStep | null {
-  if (world.act !== ACT_TWO || world.pendingSettlement !== null || builtEndReached(world.flags)) return null
+  if (world.pendingSettlement !== null || builtEndReached(world.flags)) return null
+  if (world.act === ACT_ONE && actOneDone(world)) return harvestStep(world)
+  if (world.act !== ACT_TWO) return null
+  const harvest = harvestStep(world)
+  if (harvest) return harvest
   const { due, dueDay, have, onTrack } = titheOutlook(world)
   const water = maxWater(world.returnState)
   const planting = water < ACT2_REGION_WATER ? plantingStep(world, water) : null
@@ -74,6 +88,16 @@ export function actTwoStep(world: WorldState): ActTwoStep | null {
   if (planting) return planting
   if (world.charisma < ACT2_CHARISMA) return { kind: 'charisma', charisma: world.charisma, due, dueDay }
   return null
+}
+
+/** A prospecting crew able to work, and the nearest found field with glass left that no crew harvests, or null. */
+function harvestStep(world: WorldState): Extract<ActTwoStep, { kind: 'harvest' }> | null {
+  const crew = world.troopGroups.find(g => g.task === PROSPECT_TASK && g.size >= MIN_TASK_SIZE)
+  if (!crew) return null
+  const worked = new Set(world.troopGroups.filter(g => g.task === HARVEST_TASK).map(g => g.taskTargetId))
+  const from = world.villages.find(v => v.id === crew.locationId)?.position ?? { x: 0, y: 0 }
+  const field = recommendedField(from, world.glassFields.filter(f => !worked.has(f.id)))
+  return field ? { kind: 'harvest', crew: plantCrew(world, crew), fieldId: field.id } : null
 }
 
 /** While the water is short: the step toward a crew planting, or keep planting. */

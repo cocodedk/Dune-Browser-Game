@@ -56,15 +56,20 @@ function skiffState(world: WorldState): FindState['skiff'] {
   return skiffs.some(e => e.groupId !== null) ? 'issued' : 'unissued'
 }
 
+/** Both act 1 goals met: the act moves on at the next day's act check (acts/transitions.ts). */
+export function actOneDone(world: WorldState): boolean {
+  return tithesPaidInFull(world.flags) >= ACT1_FULL_TITHES && pledgedCount(world.wrecks) >= ACT1_PLEDGES
+}
+
 /**
  * The next Act 1 step, or null outside Act 1, while the tithe card is open
  * (paying is then the only action), or once both of its goals are met.
  */
 export function actOneStep(world: WorldState): ActOneStep | null {
   if (world.act !== 'act1' || world.pendingSettlement !== null) return null
+  if (actOneDone(world)) return null
   const paid = tithesPaidInFull(world.flags)
   const pledged = pledgedCount(world.wrecks)
-  if (paid >= ACT1_FULL_TITHES && pledged >= ACT1_PLEDGES) return null
   const { due, dueDay, have, onTrack } = titheOutlook(world)
   const clan = nearestClanToWin(world)
   const find: FindState = {

@@ -7,6 +7,9 @@ import { BUILT_END_FLAG, BUILT_END_REACHED } from '../game-engine/acts/builtEnd'
 import { BULB_CACHE_PRICE } from '../game-engine/market/market'
 import { TEAM_SIZE } from '../game-engine/theReturn/theReturn'
 import { groupsForPledgedWreck } from '../data/troopGroups'
+import { MIN_TASK_SIZE } from '../game-engine/troops/types'
+import { PAID_IN_FULL_FLAG } from '../game-engine/tithe/settlement'
+import { ACT1_FULL_TITHES, ACT1_PLEDGES } from '../game-engine/acts/transitions'
 import { actTwoStep } from './actTwoObjective'
 import type { WorldState } from '../types'
 
@@ -39,6 +42,54 @@ function actTwoStart(): WorldState {
 
 const cache = (groupId: string | null) =>
   ({ id: 'eq_bulbs', kind: 'bulb_cache', locationId: null, groupId, condition: 100 }) as WorldState['equipment'][number]
+
+/** Act 2 with the Saint Ebba crew prospecting, as act 1 leaves the skiff crew. */
+function prospecting(): WorldState {
+  const state = actTwoStart()
+  state.troopGroups[1] = { ...state.troopGroups[1], task: 'prospect', taskTargetId: EBBA }
+  return state
+}
+
+describe('the act 2 harvest step (SA9)', () => {
+  it('a prospecting crew is sent back to the nearest field with glass and no crew, even when short', () => {
+    const state = prospecting()
+    const ebba = state.troopGroups[1]
+    const crew = { id: ebba.id, placeId: EBBA, place: 'Saint Ebba', size: CREW_SIZE, here: false }
+    expect(actTwoStep(state)).toEqual({ kind: 'harvest', crew, fieldId: FIELD[EBBA] })
+    state.player.glass = 0
+    expect(actTwoStep(state)?.kind).toBe('harvest')
+  })
+
+  it('also once act 1 is finished, before the act moves on, but not while act 1 is open', () => {
+    const state = { ...prospecting(), act: 'act1' as const }
+    expect(actTwoStep(state)).toBeNull()
+    state.flags[PAID_IN_FULL_FLAG] = ACT1_FULL_TITHES
+    expect(actTwoStep(state)).toBeNull() // pledges still short
+    state.wrecks.slice(0, ACT1_PLEDGES).forEach(w => { w.pledgedToPlayer = true })
+    expect(actTwoStep(state)?.kind).toBe('harvest')
+  })
+
+  it('names nothing with no prospector, a prospector too small to work, or no free field with glass', () => {
+    expect(actTwoStep(actTwoStart())?.kind).toBe('buy')
+    const small = prospecting()
+    small.troopGroups[1].size = MIN_TASK_SIZE - 1
+    expect(actTwoStep(small)?.kind).not.toBe('harvest')
+    // Only the two opening fields start found; the Tern's Keel crew works its own.
+    const covered = prospecting()
+    covered.troopGroups.push({ ...covered.troopGroups[0], id: 'group_third', taskTargetId: FIELD[EBBA] })
+    expect(actTwoStep(covered)?.kind).not.toBe('harvest') // every found field has a crew
+    const ebbaField = (s: WorldState) => s.glassFields.find(f => f.id === FIELD[EBBA])!
+    const empty = prospecting()
+    ebbaField(empty).remaining = 0
+    expect(actTwoStep(empty)?.kind).not.toBe('harvest') // the free field is worked out
+    const hidden = prospecting()
+    ebbaField(hidden).discovered = false
+    expect(actTwoStep(hidden)?.kind).not.toBe('harvest') // the free field is not found yet
+    const open = prospecting()
+    open.pendingSettlement = buildPendingSettlement(open.tithe, open.player.glass)
+    expect(actTwoStep(open)).toBeNull() // the tithe card comes first
+  })
+})
 
 describe('the act 2 next action', () => {
   it('at the start, buy a bulb cache, with stock and price', () => {

@@ -9,6 +9,7 @@ import { ACT2_CHARISMA, ACT2_REGION_WATER } from '../game-engine/acts/transition
 import { TEAM_SIZE } from '../game-engine/theReturn/theReturn'
 import { CHARISMA_PER_TITHE } from '../game-engine/wreck/loyalty'
 import { PARTIAL_PAYMENT_FRACTION } from '../game-engine/tithe/tithe'
+import { fieldDisplayName } from '../game-engine/troops/fieldDisplayName'
 import type { ActOneBanner } from './actOneObjectiveCopy'
 
 export interface ActTwoBanner extends ActOneBanner {
@@ -37,6 +38,21 @@ const crewTarget = (crew: PlantCrew): ObjectiveTargetHint =>
 /** The banner's wording, Show target and progress for one act 2 step. */
 export function actTwoBanner(step: ActTwoStep): ActTwoBanner {
   switch (step.kind) {
+    case 'harvest': {
+      const field = fieldDisplayName(step.fieldId)
+      return {
+        title: `Set the crew at ${step.crew.place} to harvest`,
+        substeps: [
+          step.crew.here
+            ? `In the Crews panel, press ${field} on the prospecting crew.`
+            : `Go to ${step.crew.place}, then press ${field} on its crew card.`,
+          `No crew works ${field}. Prospecting earns no saltglass.`,
+        ],
+        why: ACT_TWO_WHY,
+        target: crewTarget(step.crew),
+        progress: null,
+      }
+    }
     case 'short':
       return {
         title: 'Your crews will fall short of the next tithe',

@@ -12,6 +12,7 @@ import { advanceUntil, closeConversation, describe, journey, shot, type TithePol
 import { actTwoBanner } from '../../src/ui/actTwoObjectiveCopy'
 import { BUILT_END_BANNER, BUILT_END_TITLE } from '../../src/ui/builtEndCopy'
 import { BULB_CACHE_PRICE } from '../../src/game-engine/market/market'
+import { INITIAL_GLASS_FIELDS } from '../../src/data/glassFields'
 
 const SMUGGLER_DEN = 'ninefathom'
 /** Next to both the den and the third clan, so every hop is in range. */
@@ -22,11 +23,9 @@ const PLANT = 'ecology'
 const NEXT_TITHE = 45
 const STEP_WAIT_MS = 120000
 const PROSPECT = 'prospect'
-/** Where the skiff crew (Saint Ebba's) harvests, as in debugActTwo.ts. */
-const SKIFF_CREW_FIELD = 'field_saint_ebba_shallows'
 
 interface Gear { gear: { id: string; kind: string; crewId: string | null }[]; crews: { id: string; placeId: string; size: number; task: string }[] }
-interface Places { routes: { from: string; to: string }[] }
+interface Places { places: { id: string; name: string }[]; routes: { from: string; to: string }[] }
 
 const title = (page: Page) => page.getByTestId('objective-title')
 const glass = (page: Page) => page.evaluate(() => window.__DUNE__?.player?.().glass ?? 0)
@@ -53,14 +52,25 @@ export async function playActTwo(page: Page, info: TestInfo, policy: TithePolicy
     await hop(placeId)
   }
 
-  // 0. Every crew harvests, as the sim's act-2 agent starts: act 1 leaves the
-  // third clan's crew idle (describe offers its harvest) and the skiff crew prospecting.
+  // 0. Act 1 leaves the third clan's crew idle (describe offers its harvest)
+  // and the skiff crew prospecting, which the banner sends back to harvest (SA9).
   const offered = (await describe(page)).decision
   if (offered?.kind === 'first_harvest') await act(page, 'order_crew', { crewId: offered.crewId, fieldId: offered.fieldId })
   const prospector = (await callTool<Gear>(page, 'issue_equipment')).crews.find(c => c.task === PROSPECT)
   if (prospector) {
+    const { places } = await callTool<Places>(page, 'map_places')
+    const crew = { ...prospector, place: places.find(p => p.id === prospector.placeId)?.name ?? '', here: false }
+    // The title names the crew; the field is the one whose line the banner shows.
+    const named = (fieldId: string) => actTwoBanner({ kind: 'harvest', crew, fieldId }).substeps![1]
+    await banner(actTwoBanner({ kind: 'harvest', crew, fieldId: '' }).title, 'harvest')
+    await shot(page, info, 'a2-00-harvest')
+    const field = await (async () => {
+      for (const f of INITIAL_GLASS_FIELDS) if (await page.getByText(named(f.id)).count()) return f.id
+      return null
+    })()
+    expect(field, 'the banner names no known glass field').not.toBeNull()
     await go(prospector.placeId)
-    await act(page, 'order_crew', { crewId: prospector.id, fieldId: SKIFF_CREW_FIELD })
+    await act(page, 'order_crew', { crewId: prospector.id, fieldId: field })
   }
 
   // 1. Buy a bulb cache at Ninefathom, once the stock spares it.

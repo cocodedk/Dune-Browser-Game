@@ -17,9 +17,25 @@ const ACT_TWO_STEPS: ActTwoStep[] = [
   { kind: 'water', water: 9.7, crew: HERE },
   { kind: 'charisma', charisma: 47, due: 45, dueDay: 36 },
   { kind: 'crew' },
+  { kind: 'harvest', crew: AWAY, fieldId: 'field_saint_ebba_shallows' },
+  { kind: 'harvest', crew: HERE, fieldId: 'field_saint_ebba_shallows' },
 ]
 
 describe('the act 2 banner wording', () => {
+  it('harvest names the prospecting crew and the free field, and points at the crew card', () => {
+    const away = actTwoBanner(ACT_TWO_STEPS[9])
+    expect(away.title).toBe('Set the crew at Saint Ebba to harvest')
+    expect(away.substeps).toEqual([
+      'Go to Saint Ebba, then press Saint Ebba Shallows on its crew card.',
+      'No crew works Saint Ebba Shallows. Prospecting earns no saltglass.',
+    ])
+    expect(away.target).toEqual({ kind: 'location', id: 'saint_ebba' })
+    const here = actTwoBanner(ACT_TWO_STEPS[10])
+    expect(here.substeps?.[0]).toBe('In the Crews panel, press Saint Ebba Shallows on the prospecting crew.')
+    expect(here.target).toEqual({ kind: 'panel', key: 'crew-panel' })
+    expect(here.progress).toBeNull()
+  })
+
   it('short names the shortfall, and the planting step it hides, if any', () => {
     const line = actTwoBanner(ACT_TWO_STEPS[0])
     expect(line.substeps).toEqual(['About 90 of 152 saltglass by day 60.', 'Keep your other crews harvesting, and pay what you can.'])
