@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { enterGameFromTitle } from '../helpers'
+import { FAST_CLOCK_QUERY } from '../testSpeed'
 import { act, callTool, listTools } from './playThroughTools'
 import { BRIEFING_REPLIES, FAST_SPEED, conversation, decision, describe, reply, shot, travelTo } from './playSteps'
 
@@ -19,7 +20,7 @@ const TOOLS = [
 const WAYPOINT_ID = 'morrow'
 const FIRST_CLAN_ID = 'terns_keel'
 const CLAN_LEADER = 'Harrow'
-/** Game days run 60 game seconds, so day 12 at speed 5 is about 144 real seconds. */
+/** A ceiling: day 12 at speed 5 was about 144 real seconds before the fast test clock. */
 const TITHE_TIMEOUT_MS = 180000
 /** The tithe wait plus both hops of the trip, the title and the briefing. */
 const PLAY_TIMEOUT_MS = 300000
@@ -30,7 +31,7 @@ test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'
 
 test('the opening loop plays through WebMCP tools alone', async ({ page }, info) => {
   test.setTimeout(PLAY_TIMEOUT_MS)
-  await page.goto('/?view=2d')
+  await page.goto(`/?view=2d&${FAST_CLOCK_QUERY}`)
   await shot(page, info, '01-title')
   await enterGameFromTitle(page)
 
