@@ -1,6 +1,6 @@
 // Factor Dessin, the Company's ledger clerk, drawn by hand. Palette keys: data/faces/palette.ts.
 // Silhouette: a bald dome under a teal clerk's eyeshade, with tufts of
-// brown hair sticking out above the ears, on a thin neck and narrow,
+// grey hair sticking out above the ears, on a thin neck and narrow,
 // sloping shoulders in a cream Company coat over a white shirt.
 // Signature: small round spectacles with a glint on each lens, and a
 // small rust bow tie.
@@ -22,11 +22,11 @@ export const dessin: FaceGrid = {
     '.......kttttttttttttttttk.......',
     '......kuuuuuuuuuuuuuuuuuuk......',
     '......kkkkkkkkkkkkkkkkkkkk......',
-    '.......kBBBqqqqqqqqqqBBBk.......',
-    '.......kBBBqkkqqqqqqqBBBk.......',
-    '.......kBBBkWxkkkqkkqBBBk.......',
-    '.......kBBBpkkpppkWxkBBBk.......',
-    '........kBBpppprrqkkqBBk........',
+    '.......kSSSqqqqqqqqqqSSSk.......',
+    '.......kSSSqkkqqqqqqqSSSk.......',
+    '.......kSSSkWxkkkqkkqSSSk.......',
+    '.......kSSSpkkpppkWxkSSSk.......',
+    '........kSSpppprrqkkqSSk........',
     '.........kkpppprqqqqrkk.........',
     '..........kpppqkkqqqrk..........',
     '...........kqpppqqrrk...........',

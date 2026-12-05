@@ -1,5 +1,5 @@
 // Sergeant Brask of the Malvane garrison, drawn by hand. Palette keys: data/faces/palette.ts.
-// Silhouette: a round iron helmet with a rim and cheek guards that hang
+// Silhouette: a low, round iron helmet with a rim and cheek guards that hang
 // down either side of the face, on mail-clad shoulders and a rust-red
 // Malvane tabard.
 // Signature: a grey moustache that droops past the corners of the mouth,
@@ -14,12 +14,12 @@ export const brask: FaceGrid = {
   skin: 'pq',
   rows: [
     '................................',
+    '................................',
+    '................................',
     '............kkkkkkkk............',
     '..........kkwssssSSSkk..........',
     '.........kwsssssssSSSkk.........',
-    '.........kwsssssssSSSk..........',
     '........kwssssssssSSSSkk........',
-    '........kwwsssssssSSSSSk........',
     '.......kSssssssssssssssSk.......',
     '.......kkkkkkkkkkkkkkkkkk.......',
     '........kskqqqqqqqqqqkSk........',
@@ -33,17 +33,17 @@ export const brask: FaceGrid = {
     '.........kkkqqqqqqqqkkk.........',
     '...........kkqqqqqqkk...........',
     '.........kkSSkqqqqkSSkk.........',
-    '.....kkkksskkSkqqkSkkSSkkkk.....',
-    '...kkssssskSSkkkkkkSSkSSSSSkk...',
-    '..ksssssskkkRRRRRRRRkkkSSSSSSk..',
-    '.kssssssskRRRRRRRRRRRRkSSSSSSSk.',
-    'ksssssssskRRRRRRRRRRRRkSSSSSSSSk',
-    'ksssssssskRRRRRaaRRRRRkSSSSSSSSk',
-    'ksssssssskRRRRabbaRRRRkSSSSSSSSk',
-    'ksssssssskRRRRabbaRRRRkSSSSSSSSk',
-    'ksssssssskRRRRRaaRRRRRkSSSSSSSSk',
-    'ksssssssskRRRRRRRRRRRRkSSSSSSSSk',
-    'ksssssssskRRRRRRRRRRRRkSSSSSSSSk',
-    'ksssssssskRRRRRRRRRRRRkSSSSSSSSk',
+    '.....kkkkSSkkSkqqkSkkSSkkkk.....',
+    '...kkSSSSSkSSkkkkkkSSkSSSSSkk...',
+    '..ksSSSSSkkkRRRRRRRRkkkSSSSSSk..',
+    '.ksSSSSSSkRRRRRRRRRRRRkSSSSSSSk.',
+    'ksSSSSSSSkRRRRRRRRRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRRaaRRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRabbaRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRabbaRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRRaaRRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRRRRRRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRRRRRRRRRkSSSSSSSSk',
+    'ksSSSSSSSkRRRRRRRRRRRRkSSSSSSSSk',
   ],
 }
