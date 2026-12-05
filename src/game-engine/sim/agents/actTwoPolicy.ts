@@ -107,11 +107,12 @@ function wantedTask(crew: VisibleCrew, sower: VisibleCrew | null): TroopTask {
   return crew === sower ? 'ecology' : 'harvest'
 }
 
-/** Give one role crew its wanted task; a crew mid-changeover is left alone. */
-function assignRoles(view: VisibleState): AgentAction | null {
+/** Give one role crew its wanted task; a crew mid-changeover is left alone.
+ * With `planting` false every role crew harvests. */
+function assignRoles(view: VisibleState, planting = true): AgentAction | null {
   const crews = roleCrews(view)
   const candidate = planter(view)
-  const sower = candidate && carries(view, candidate, BULB_CACHE) ? candidate : null
+  const sower = planting && candidate && carries(view, candidate, BULB_CACHE) ? candidate : null
   for (const crew of crews) {
     if (crew.changeoverDaysLeft > 0) continue
     const task = wantedTask(crew, sower)
@@ -123,18 +124,29 @@ function assignRoles(view: VisibleState): AgentAction | null {
 }
 
 const ACT_TWO_STEPS = [issueGear, buyBulbs, assignRoles, keepPledges]
+/** While planting waits, every crew harvests: no cache bought, none issued. */
+const WAITING_STEPS = [(view: VisibleState) => assignRoles(view, false), keepPledges]
 
-export const actTwoAgent: Agent = {
-  name: 'actTwo',
-  decide(view: VisibleState): AgentAction | null {
-    if (view.pendingSettlement) {
-      return { kind: 'settle', amount: fullAvailable(view.pendingSettlement) }
-    }
-    if (view.act !== ACT_TWO) return pathfinderAgent.decide(view)
-    for (const step of ACT_TWO_STEPS) {
-      const action = step(view)
-      if (action) return action
-    }
-    return null
-  },
+/** The actTwo agent, holding off planting for `plantDelayDays` after act 2
+ * starts (SA8's slow player). Stateful: build one per run. */
+export function createActTwoAgent(plantDelayDays = 0): Agent {
+  let actTwoDay: number | null = null
+  return {
+    name: 'actTwo',
+    decide(view: VisibleState): AgentAction | null {
+      if (view.pendingSettlement) {
+        return { kind: 'settle', amount: fullAvailable(view.pendingSettlement) }
+      }
+      if (view.act !== ACT_TWO) return pathfinderAgent.decide(view)
+      actTwoDay ??= view.day
+      const steps = view.day < actTwoDay + plantDelayDays ? WAITING_STEPS : ACT_TWO_STEPS
+      for (const step of steps) {
+        const action = step(view)
+        if (action) return action
+      }
+      return null
+    },
+  }
 }
+
+export const actTwoAgent: Agent = createActTwoAgent()

@@ -8,8 +8,9 @@
 // Both reach tests pass since SA3 and SA4 (the market sells a bulb cache
 // from act 2; raids start in act 3). Measured when they landed: every seed
 // reached act 3 on day 57 on easy and days 61-63 on normal; charisma was
-// met by day 36 and water was the last condition. Every run still ends on
-// patience later in act 3 (the act-2 tithe growth, tithe.ts; SA8), which
+// met by day 36 and water was the last condition. Since SA8 the tithe
+// stops growing at TITHE_CEILING; runs still end on patience later in act
+// 3, where raids wear down a harvesting crew (actTwoTithe.test.ts), which
 // is past this gate. If a seed goes red, the assertion message lists the
 // act-2 conditions it missed.
 
