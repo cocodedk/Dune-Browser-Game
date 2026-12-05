@@ -21,6 +21,7 @@ import { travelCheckTo } from '../TravelSystem'
 import { currentNode } from '../DialogueSystem'
 import { activeOpeningObjective } from '../acts/openingObjectives'
 import { recommendedField } from '../troops/harvestRecommendation'
+import { builtEndReached } from '../acts/builtEnd'
 import type { VisibleState, VisibleDialogue } from './visibleTypes'
 
 /** The player-visible view of the live singleton `world` — see module header. */
@@ -81,6 +82,8 @@ export function visibleState(): VisibleState {
       if (!village) return null
       return recommendedField(village.position, world.glassFields)?.id ?? null
     },
+    fields: world.glassFields.filter(f => f.discovered && f.remaining > 0).map(f => ({ id: f.id, remaining: f.remaining })),
+    builtEnd: builtEndReached(world.flags),
   }
 }
 

@@ -1,6 +1,7 @@
 // src/data/glassFields.ts
 // Act 1 glass fields. Two start discovered so the player can begin harvesting
-// immediately; the rest are prospecting rewards.
+// immediately; the other three open when act 2's goals are met
+// (economy/builtEndFields.ts), so a player who keeps playing has glass.
 //
 // Capacity is density x 8, so a rich field is also a deep one — but every
 // field runs out, which is what pushes the player to keep exploring.

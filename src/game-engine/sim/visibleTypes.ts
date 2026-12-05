@@ -20,6 +20,13 @@ export interface VisibleDialogue {
   choices: { id: string; text: string }[]
 }
 
+/** One field in CrewCard.tsx's harvest list (discovered, glass left), with
+ * the "N glass left in this field" its button shows. */
+export interface VisibleField {
+  id: string
+  remaining: number
+}
+
 /** CrewCard.tsx's own field set (src/ui/CrewCard.tsx). */
 export interface VisibleCrew {
   id: string
@@ -120,4 +127,9 @@ export interface VisibleState {
    * their own. Null when the village is unknown or nothing qualifies (see
    * harvestRecommendation.ts's own doc). */
   recommendedFieldId: (locationId: VillageId) => string | null
+  /** CrewCard.tsx's own harvest list: discovered fields with glass left. */
+  fields: VisibleField[]
+  /** ObjectiveBanner.tsx's own builtEndReached() read: the banner says the
+   * built game is finished (acts/builtEnd.ts). */
+  builtEnd: boolean
 }
