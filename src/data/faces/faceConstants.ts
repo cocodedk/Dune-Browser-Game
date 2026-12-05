@@ -35,6 +35,6 @@ export const FACE_TILE_PAD_PX = 4
 export const MIN_SILHOUETTE_DIFF_PX = 24
 /**
  * Two faces must differ in at least this share of all FACE_GRID_PX² cells
- * (any key change counts). The twelve faces differ by 0.444 to 0.676.
+ * (any key change counts). The twelve faces differ by 0.440 to 0.676.
  */
 export const MIN_FACE_DIFF_RATIO = 0.25

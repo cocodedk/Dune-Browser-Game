@@ -3,8 +3,8 @@
 // on a thick neck, with steel shoulder plates that rise above the shoulder
 // line over the teal of the house.
 // Signature: a brass drill whistle at the throat, and the flat-top crop.
-// Asymmetry: a broken nose bends to one side, and the light falls from the
-// left, catching only the left edge of the crop and the left shoulder plate.
+// Asymmetry: a broken nose bends to one side, her right brow is raised, and
+// the light falls from the left, so the left shoulder plate is the brighter.
 
 import type { FaceGrid } from './index'
 
