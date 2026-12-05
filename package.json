@@ -10,7 +10,7 @@
     "test": "playwright test",
     "test:unit": "vitest run",
     "test:play": "PLAY_ALL=1 playwright test e2e/play",
-    "land": "npm run test:unit && PLAY_ALL=1 playwright test",
+    "land": "npm run test:unit & unit=$!; PLAY_ALL=1 playwright test; play=$?; wait $unit && exit $play",
     "shop:check": "node scripts/check-shops.mjs",
     "sweep": "node scripts/run-seed-sweep.mjs",
     "dragonfly:bake": "node scripts/bake-dragonfly.mjs"

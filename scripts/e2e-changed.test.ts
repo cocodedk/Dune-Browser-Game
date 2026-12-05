@@ -28,10 +28,19 @@ describe('e2e-changed.sh', () => {
     expect(specsFor('src/ui/map2d/y.ts')).toEqual(specs)
   })
 
-  it('runs the opening specs for an opening change', () => {
-    const specs = specsFor('src/ui/opening/x.tsx')
-    expect(specs).toContain('e2e/opening.spec.ts')
-    expect(specs.every(s => s.startsWith('e2e/opening'))).toBe(true)
+  it('runs the opening scene spec and the smoke set for an opening change', () => {
+    expect(specsFor('src/ui/opening/x.tsx'))
+      .toEqual([...SMOKE, 'e2e/openingScene.spec.ts'].sort())
+  })
+
+  it('runs the specs that import a changed e2e helper', () => {
+    const helpers = specsFor('e2e/helpers.ts')
+    expect(helpers).toContain('e2e/title.spec.ts')
+    expect(helpers).toContain('e2e/parity.spec.ts') // through parityDriver.ts
+    expect(helpers).toContain('e2e/play/act1.play.spec.ts')
+    expect(helpers.every(s => s.endsWith('.spec.ts'))).toBe(true)
+    expect(specsFor('e2e/parityDriver.ts')).toEqual(['e2e/parity.spec.ts'])
+    expect(specsFor('e2e/play/playSteps.ts')).toContain('e2e/play/opening.play.spec.ts')
   })
 
   it('runs a changed spec itself, and nothing for a deleted one', () => {

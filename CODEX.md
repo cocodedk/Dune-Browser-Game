@@ -118,19 +118,25 @@ The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 
 The hook runs a subset: the checks the staged files need (`scripts/check-tier.sh`) and only the
 Playwright specs they need (`scripts/e2e-changed.sh`). GitHub runs no lint, build or test job on
-pull requests, so run `npm run land` before a merge: the whole unit suite, then every Playwright
-spec including both play scripts (about seven minutes).
+pull requests, so run `npm run land` before a merge: the whole unit suite and, at the same time,
+every Playwright spec including both play scripts (about seven minutes). The hook takes its
+scripts from its own repository (`core.hooksPath` may point at another checkout's `.githooks`).
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
-- **Engine or data** (`src/game-engine/**`, `src/data/**`): length, eslint on staged files,
-  `tsc --noEmit`, `vitest related` on staged files (the whole unit suite when only deletions
-  are staged).
-- **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`.
-- **Anything else**: all of the above plus the Playwright specs `scripts/e2e-changed.sh` prints,
-  which build the game first; with none to run, `npm run build`. `src/ui/map2d/**` and
-  `src/ui/scene2d/**` run the `map2d*` specs and every spec that imports from them, `src/ui/opening/**` the `opening*` specs, a staged
-  spec runs itself, unit tests (`*.test.ts`) run none, and anything else runs a smoke set (title,
-  game, opening, map2d, map2dLoop, loadClean).
+- **Engine, data or unit tests** (`src/game-engine/**`, `src/data/**`, `*.test.ts`): length,
+  eslint on staged files, `tsc --noEmit`, `vitest related` on staged files (the whole unit suite
+  when only deletions are staged).
+- **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`; `package.json`,
+  `package-lock.json` and `tsconfig*.json` add `shop:check` to the full tier.
+- **Scripts** (`scripts/x.sh`): the full tier, and `vitest related` also names `scripts/x.test.ts`.
+- **Anything else**: the engine checks, then the Playwright specs `scripts/e2e-changed.sh`
+  prints, which build the game first; with none to run, `npm run build`. The build type-checks,
+  so this tier skips `tsc --noEmit`. `src/ui/map2d/**` and `src/ui/scene2d/**` run the
+  `map2d*` specs and every spec that imports from them, `src/ui/opening/**` `openingScene` plus
+  the smoke set, a staged spec runs itself, an e2e helper (`e2e/helpers.ts`,
+  `e2e/play/playSteps.ts`, ...) the specs that import it directly or through other helpers,
+  unit tests run none, and anything else runs a smoke set (title, game, opening, map2d,
+  map2dLoop, loadClean).
 
 ### What They Mean
 
@@ -141,9 +147,9 @@ spec including both play scripts (about seven minutes).
   on the 2D view (the only view since S28). It builds the game first, so it never serves a stale
   `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Each checkout serves on its own
   port (4200 to 4899, from a hash of its path; `E2E_PORT` overrides it), so parallel worktrees do
-  not collide. Expected count (S163): 67, counting runtime skips; `npx playwright test --list`
+  not collide. Expected count (S160): 69, counting runtime skips; `npx playwright test --list`
   prints the total, and a different number means a test was added, removed or ignored. The two
-  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 69, with them
+  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 71, with them
 - `npm run test:play` sets `PLAY_ALL=1` and runs both WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
   canvas. This is the screen-tier proof. `npm test` skips both, because they take about two and
@@ -218,7 +224,7 @@ Before claiming work is done, run:
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run land   # the unit suite, then every Playwright spec with both play scripts
+npm run land   # the unit suite and every Playwright spec with both play scripts, side by side
 ```
 
 If your change affects commits, also consider:

@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { enterGameFromTitle } from '../helpers'
+import { ACT1_TEST_SPEED, fastClockQuery } from '../testSpeed'
 import { act, callTool, listTools } from './playThroughTools'
 import {
-  BRIEFING_REPLIES, FAST_SPEED, advanceUntil, closeConversation, conversation, decision, describe, giftAndPledge,
+  BRIEFING_REPLIES, advanceUntil, closeConversation, conversation, decision, describe, giftAndPledge,
   payInFull, reply, shot, travelTo,
 } from './playSteps'
 
@@ -16,12 +17,14 @@ import {
 
 /** The seed this run is pinned to (store.ts reads ?seed= for a new campaign). */
 const PLAY_SEED = 1
+/** 1x on a slower test clock (ACT1_TEST_SPEED): faster, days slip by between tool calls. */
+const PLAY_SPEED = 1
 const SECOND_CLAN_ID = 'saint_ebba'
 const SMUGGLER_DEN = 'ninefathom'
 const SKIFF = 'skiff'
 const PROSPECT = 'prospect'
 const FULL_TITHES_BEFORE_SKIFF = 2
-/** Game days run 12 real seconds at speed 5; a tithe falls due every 8 days. */
+/** Ceilings from before the fast test clock (12 real seconds a day at speed 5); a tithe falls due every 8 days. */
 const TITHE_WAIT_MS = 150000
 const FIND_WAIT_MS = 240000
 const ACT_TWO_WAIT_MS = 240000
@@ -63,7 +66,7 @@ async function closeLateConversation(page: Page): Promise<void> {
 
 test('a new campaign reaches act 2 through WebMCP tools alone', async ({ page }, info) => {
   test.setTimeout(PLAY_TIMEOUT_MS)
-  await page.goto(`/?view=2d&seed=${PLAY_SEED}`)
+  await page.goto(`/?view=2d&seed=${PLAY_SEED}&${fastClockQuery(ACT1_TEST_SPEED)}`)
   await enterGameFromTitle(page)
   const { notProved } = await listTools(page, ['gift', 'issue_equipment', 'order_crew', 'trade', 'wait_for_event'])
   expect(notProved, `not proved (not listed by getTools): ${notProved.join(', ')}`).toEqual([])
@@ -71,7 +74,7 @@ test('a new campaign reaches act 2 through WebMCP tools alone', async ({ page },
   // The opening: the briefing, the first clan's trust, its pledge and harvest.
   await expect.poll(async () => (await describe(page)).mode).toBe('conversation')
   for (const wanted of BRIEFING_REPLIES) await reply(page, wanted)
-  await act(page, 'set_speed', { speed: FAST_SPEED })
+  await act(page, 'set_speed', { speed: PLAY_SPEED })
   await travelTo(page, 'morrow')
   await travelTo(page, 'terns_keel')
   await reply(page, /fair exchange/i)
