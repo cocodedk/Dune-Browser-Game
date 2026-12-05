@@ -174,6 +174,30 @@ tests) live in the plan; this board holds only status.
 | S146 | One centred box at a time, the card hides under any confirm | P11 | S133c | session |  | **BUILT** (#152) |
 | S147 | Every map mark names itself on hover | P11 | S136 | session |  | **BUILT** (#154) |
 | S148 | A play spec reaches act 2 with tools alone | P11 | S142 | session |  | **BUILT** (#155) |
+| SF1+SF2 | Hand-drawn 32×32 faces: Aurel, Wenna, Varga | P12 | — | session |  | **BUILT** (#163) |
+| SA5 | Act-2 goal constants and a pure raid target | P12 | — | session |  | **BUILT** (#161) |
+| SA1 | No "act 1 continues" in act 2 | P12 | — | session |  | **BUILT** (#162) |
+| S162 | Grey storms as a dense swirl of small characters | P12 | — | session |  | **BUILT** (#164) |
+| SA2 | A day-loop gate that act 2 can be finished | P12 | — | session |  | **BUILT** (#165) |
+| S161 | "Let me look." opens the market | P12 | — | session |  | **BUILT** (#166) |
+| S160 | Pixel icons for Gift, Speak and Depart | P12 | — | session |  | **BUILT** (#167) |
+| S163 | The hook runs only the tests a change needs | P12 | — | session |  | **BUILT** (#168) |
+| S168 | The slowest unit tests cut to what they prove | P12 | — | session |  | **BUILT** (#170) |
+| S165 | The hook, round 2 | P12 | — | session |  | **BUILT** (#171) |
+| S164 | A test-only 40× clock; full run 6.4 → 1.5 min | P12 | — | session |  | **BUILT** (#172) |
+| S160b | Pixel icon for Pledge | P12 | — | session |  | **BUILT** (#173) |
+| SA3+SA4 | Bulb cache in the market; no raids in act 2 | P12 | — | session |  | **BUILT** (#174) |
+| SF3 | A lighter tile behind each face; distinctness tests | P12 | — | session |  | **BUILT** (#176) |
+| SEND | The built game ends at the end of act 2, and says so | P12 | — | session |  | **BUILT** (#177) |
+| SA8 | The tithe stops growing at a ceiling of 60 | P12 | — | session |  | **BUILT** (#178) |
+| SF4 | Six clan faces | P12 | — | session |  | **BUILT** (#179) |
+| SF5 | Three House Orrin faces | P12 | — | session |  | **BUILT** (#180) |
+| SA6+SA7 | The banner names the next step in act 2 | P12 | — | session |  | **BUILT** (#181) |
+| SF6+SF7 | The last eight faces (20 of 20) | P12 | — | session |  | **BUILT** (#182) |
+| SPLAY | One play spec: new game to the end card on Normal | P12 | — | session |  | **BUILT** (#183) |
+| S169 | Tests wait on game state; duplicate specs folded | P12 | — | session |  | **BUILT** (#184) |
+| SF8 | The procedural trait tables retired | P12 | — | session |  | **BUILT** (#185) |
+| SA9 | The banner sends the prospecting crew back to harvest | P12 | — | session |  | **BUILT** (#186) |
 
 ## Chores merged without a slice id
 
