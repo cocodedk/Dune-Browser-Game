@@ -9,7 +9,7 @@
 // trade is the spine of the Act 1 slice.
 
 import type { EquipmentKind } from '../troops/types'
-import type { ActId } from '../acts/transitions'
+import { actNumber, type ActId } from '../acts/transitions'
 
 export interface MarketItem {
   kind: EquipmentKind
@@ -18,7 +18,12 @@ export interface MarketItem {
   /** Act 1 stock is tier 1-2; tier 3 needs standing and a later act. */
   tier: 1 | 2 | 3
   description: string
+  /** The first act the market stocks this item in; absent means from the start. */
+  fromAct?: ActId
 }
+
+/** Glass a bulb cache costs: within reach of an act-2 ledger that still pays its tithe. */
+export const BULB_CACHE_PRICE = 40
 
 export const MARKET_STOCK: readonly MarketItem[] = [
   {
@@ -41,6 +46,16 @@ export const MARKET_STOCK: readonly MarketItem[] = [
     price: 40,
     tier: 1,
     description: 'Arms a crew for the fighting to come.',
+  },
+  // Act 2's water goal needs a crew planting with a bulb cache
+  // (theReturn.ts), and nothing else gives one: sold from act 2 on.
+  {
+    kind: 'bulb_cache',
+    label: 'Bulb cache',
+    price: BULB_CACHE_PRICE,
+    tier: 1,
+    description: 'Seed bulbs. A crew of 20 or more that carries them can plant and bring water back.',
+    fromAct: 'act2',
   },
   // Tier 3: the smuggler holds his best gear for buyers he trusts, in a
   // theatre worth bringing it to. `checkPurchase`'s tier-3 branch existed
@@ -85,9 +100,15 @@ function tier3Unlocked(ctx: MarketContext): boolean {
   return (ctx.act === 'act3' || ctx.act === 'act4') && ctx.standing >= 2
 }
 
+/** Whether the act has reached the one the item is first stocked in. */
+function inSeason(item: MarketItem, ctx: MarketContext): boolean {
+  return !item.fromAct || actNumber(ctx.act) >= actNumber(item.fromAct)
+}
+
 export function checkPurchase(kind: EquipmentKind, ctx: MarketContext): PurchaseCheck {
   const item = MARKET_STOCK.find(i => i.kind === kind)
-  if (!item) return { ok: false, reason: 'unknown-item' }
+  // Not stocked yet reads as not sold: the panel does not list it either.
+  if (!item || !inSeason(item, ctx)) return { ok: false, reason: 'unknown-item' }
   if (item.tier === 3 && !tier3Unlocked(ctx)) {
     return { ok: false, reason: 'tier-locked' }
   }
@@ -118,5 +139,5 @@ export function purchaseRefusalMessage(reason: PurchaseRefusal): string {
  * `MARKET_STOCK` table.
  */
 export function availableStock(ctx: MarketContext): MarketItem[] {
-  return MARKET_STOCK.filter(item => item.tier < 3 || tier3Unlocked(ctx))
+  return MARKET_STOCK.filter(item => inSeason(item, ctx) && (item.tier < 3 || tier3Unlocked(ctx)))
 }

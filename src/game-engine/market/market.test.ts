@@ -56,7 +56,7 @@ describe('checkPurchase', () => {
 describe('availableStock', () => {
   it('shows tier 1-2 from the start, withholding tier 3', () => {
     const stock = availableStock(ctx())
-    expect(stock.length).toBe(MARKET_STOCK.filter(i => i.tier < 3).length)
+    expect(stock.length).toBe(MARKET_STOCK.filter(i => i.tier < 3 && !i.fromAct).length)
     expect(stock.every(i => i.tier < 3)).toBe(true)
   })
 
