@@ -43,9 +43,10 @@ export const LATER_CYCLE_GROWTH = 1.5
  * (acts/builtEnd.ts) still runs short (sim/agents/actTwoTithe.test.ts).
  *
  * It caps the BASE demand only. Difficulty still multiplies it
- * (settleTithe), and the act-3 entry bump (actRun.ts, actTitheMultiplier)
- * still raises the one cycle in hand at the transition, so the peak single
- * demand is ceiling x 1.5 x difficulty, plus any arrears.
+ * (settleTithe). The act-3 entry bump (actRun.ts, actTitheMultiplier)
+ * would raise the one cycle in hand at the transition by 1.5, but since
+ * SEND the built game stops in act 2 (acts/builtEnd.ts), so today the peak
+ * single demand is ceiling x difficulty, plus any arrears.
  */
 export const TITHE_CEILING = 60
 
