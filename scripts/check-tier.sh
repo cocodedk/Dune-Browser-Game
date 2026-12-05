@@ -21,6 +21,9 @@ while IFS= read -r path; do
   case "$path" in
     *.md|docs/*) ;;
     vehicle-shop/*) add "$LINT" "$TYPES" "$SHOP" "$UNIT" ;;
+    # The shop resolves three and typescript from the root, so a root
+    # dependency or tsconfig change can break it (S165 review).
+    package.json|package-lock.json|tsconfig*.json) add "$LINT" "$TYPES" "$SHOP" "$UNIT" "$BUILD" "$E2E" ;;
     src/game-engine/*|src/data/*|*.test.ts) add "$LINT" "$TYPES" "$UNIT" ;;
     *) add "$LINT" "$TYPES" "$UNIT" "$BUILD" "$E2E" ;;
   esac

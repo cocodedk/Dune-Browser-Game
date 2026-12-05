@@ -124,10 +124,11 @@ scripts from its own repository (`core.hooksPath` may point at another checkout'
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
 - **Engine, data or unit tests** (`src/game-engine/**`, `src/data/**`, `*.test.ts`): length,
-  eslint on staged files, `tsc --noEmit`, `vitest related` on staged files (a staged
-  `scripts/x.sh` also names `scripts/x.test.ts`; the whole unit suite when only deletions are
-  staged).
-- **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`.
+  eslint on staged files, `tsc --noEmit`, `vitest related` on staged files (the whole unit suite
+  when only deletions are staged).
+- **Shop** (`vehicle-shop/**`): the engine checks plus `shop:check`; `package.json`,
+  `package-lock.json` and `tsconfig*.json` add `shop:check` to the full tier.
+- **Scripts** (`scripts/x.sh`): the full tier, and `vitest related` also names `scripts/x.test.ts`.
 - **Anything else**: the engine checks, then the Playwright specs `scripts/e2e-changed.sh`
   prints, which build the game first; with none to run, `npm run build`. The build type-checks,
   so this tier skips `tsc --noEmit`. `src/ui/map2d/**` and `src/ui/scene2d/**` run the

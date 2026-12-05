@@ -32,6 +32,6 @@ describe('check-tier.sh', () => {
   it('runs build and Playwright, but not the shop check, for anything else', () => {
     expect(checksFor('src/ui/StatusBar.tsx')).toEqual(FULL_TIER)
     expect(checksFor('src/ui/opening/OpeningScene.tsx')).toEqual(FULL_TIER)
-    expect(checksFor('package.json', 'docs/x.md')).toEqual(FULL_TIER)
+    expect(checksFor('package.json', 'docs/x.md')).toEqual([...FULL_TIER, 'shop'].sort())
   })
 })
