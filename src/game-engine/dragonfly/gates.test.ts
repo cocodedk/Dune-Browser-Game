@@ -47,10 +47,19 @@ describe('remote orders', () => {
 describe('raid warning', () => {
   it('uses the fixed constant', () => {
     expect(RAID_NOTICE_DAYS).toBe(OLD_WARNING_DAYS)
-    world.act = 'act2'
+    // Raids start in act 3 (04-decisions.md D2).
+    world.act = 'act3'
     world.flags['raids.nextDay'] = currentDay() + RAID_NOTICE_DAYS
     runRaidCheck(createRng(world.rng))
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('3 days')
+  })
+
+  it('drops a raid date an older save left in act 2', () => {
+    world.act = 'act2'
+    world.flags['raids.nextDay'] = currentDay()
+    runRaidCheck(createRng(world.rng))
+    expect(world.flags['raids.nextDay']).toBeUndefined()
+    expect(world.events).toHaveLength(0)
   })
 })

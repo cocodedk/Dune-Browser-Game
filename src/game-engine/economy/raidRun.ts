@@ -29,7 +29,11 @@ export const RAID_NOTICE_DAYS = 3
  */
 export function runRaidCheck(rng: RngService): void {
   const interval = raidInterval(world.act)
-  if (interval === null) return
+  if (interval === null) {
+    // A raid date an older save set in act 2 would strike unwarned on act 3's first day.
+    delete world.flags['raids.nextDay']
+    return
+  }
 
   const day = currentDay()
   const nextRaid = typeof world.flags['raids.nextDay'] === 'number'

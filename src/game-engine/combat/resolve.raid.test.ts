@@ -11,8 +11,9 @@ describe('raid clock', () => {
     expect(raidInterval('act1')).toBeNull()
   })
 
-  it('tightens the interval in later acts', () => {
-    expect(raidInterval('act3')!).toBeLessThan(raidInterval('act2')!)
+  it('leaves act 2 raid-free too: raids start in act 3', () => {
+    expect(raidInterval('act2')).toBeNull()
+    expect(raidInterval('act3')).toBeGreaterThan(0)
   })
 
   it('grows raid strength with days into the act', () => {

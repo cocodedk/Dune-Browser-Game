@@ -1,15 +1,14 @@
 // src/game-engine/sim/agents/actTwoPolicy.ts
 // The `actTwo` agent (SA2): the pathfinder's act 1, then a scripted act 2
-// that works toward act 3's three conditions (acts/transitions.ts): raids
-// repelled, water in a region, and charisma. In act 2 it arms every crew
-// with cutlasses, keeps one crew harvesting, drills the rest while the
-// ledger still shows the next tithe paid, and once the market sells a bulb
-// cache, buys one and sends one crew to plant with it. Anything it has no
-// use for falls to keeping pledges; the pathfinder's prospecting stops,
-// so its skiff crew takes a role like any other.
+// that works toward act 3's two conditions (acts/transitions.ts): water in
+// a region and charisma. Act 2 has no raids, so it buys no arms and drills
+// no one: it buys a bulb cache, sends one crew to plant with it and keeps
+// every other crew harvesting, so tithes keep being paid (charisma).
+// Anything it has no use for falls to keeping pledges; the pathfinder's
+// prospecting stops, so its skiff crew takes a role like any other.
 //
-// A pure policy over VisibleState: it never sees crew skill, water or raid
-// counts, so it acts on tasks, gear and the ledger alone.
+// A pure policy over VisibleState: it never sees crew skill or water, so it
+// acts on tasks, gear and the ledger alone.
 
 import { availableStock } from '../../market/market'
 import { TEAM_SIZE } from '../../theReturn/theReturn'
@@ -21,11 +20,7 @@ import type { VisibleCrew, VisibleState } from '../visibleTypes'
 
 const ACT_TWO = 'act2'
 const SMUGGLER_DEN = 'ninefathom'
-const CUTLASSES: EquipmentKind = 'krys'
 const BULB_CACHE: EquipmentKind = 'bulb_cache'
-/** Glass the ledger must show beyond the next tithe before another crew
- * stops harvesting to drill. A policy choice, not a rule. */
-const DRILL_SURPLUS = 40
 
 /** The price of `kind` in the stock the market panel lists, or null while it
  * is not on sale. Standing is not on screen; it only gates act-3 stock, and
@@ -82,11 +77,8 @@ function order(view: VisibleState, crew: VisibleCrew, task: TroopTask): AgentAct
   return fieldId ? { kind: 'assign', groupId: crew.id, task, targetId: fieldId } : null
 }
 
-/** Hand stored cutlasses to an unarmed crew and a stored bulb cache to the planter. */
+/** Hand a stored bulb cache to the planter. */
 function issueGear(view: VisibleState): AgentAction | null {
-  const cutlasses = stored(view, CUTLASSES)
-  const unarmed = view.crews.find(c => !carries(view, c, CUTLASSES))
-  if (cutlasses && unarmed) return { kind: 'issue', equipmentId: cutlasses, groupId: unarmed.id }
   const bulbs = stored(view, BULB_CACHE)
   const crew = planter(view)
   if (bulbs && crew && !carries(view, crew, BULB_CACHE)) {
@@ -109,21 +101,10 @@ function buyBulbs(view: VisibleState): AgentAction | null {
   return hasUsableBulbs(view) ? null : buy(view, BULB_CACHE)
 }
 
-/** Cutlasses until every crew carries a set. */
-function buyCutlasses(view: VisibleState): AgentAction | null {
-  const unarmed = view.crews.filter(c => !carries(view, c, CUTLASSES)).length
-  const spare = view.equipment.filter(e => e.kind === CUTLASSES && e.groupId === null).length
-  return unarmed > spare ? buy(view, CUTLASSES) : null
-}
-
 /** The task a role crew should hold: the planter plants once it holds a bulb
- * cache, the first other crew harvests, the rest drill while the ledger allows. */
-function wantedTask(view: VisibleState, crew: VisibleCrew, sower: VisibleCrew | null, earner: VisibleCrew | undefined): TroopTask {
-  if (crew === sower) return 'ecology'
-  if (crew === earner) return 'harvest'
-  const { surplus } = view.projection
-  const drilling = crew.task === 'train'
-  return (drilling && surplus >= 0) || surplus >= DRILL_SURPLUS ? 'train' : 'harvest'
+ * cache; every other crew harvests. */
+function wantedTask(crew: VisibleCrew, sower: VisibleCrew | null): TroopTask {
+  return crew === sower ? 'ecology' : 'harvest'
 }
 
 /** Give one role crew its wanted task; a crew mid-changeover is left alone. */
@@ -131,10 +112,9 @@ function assignRoles(view: VisibleState): AgentAction | null {
   const crews = roleCrews(view)
   const candidate = planter(view)
   const sower = candidate && carries(view, candidate, BULB_CACHE) ? candidate : null
-  const earner = crews.find(c => c !== sower)
   for (const crew of crews) {
     if (crew.changeoverDaysLeft > 0) continue
-    const task = wantedTask(view, crew, sower, earner)
+    const task = wantedTask(crew, sower)
     if (crew.task === task) continue
     const action = order(view, crew, task)
     if (action) return action
@@ -142,7 +122,7 @@ function assignRoles(view: VisibleState): AgentAction | null {
   return null
 }
 
-const ACT_TWO_STEPS = [issueGear, buyBulbs, buyCutlasses, assignRoles, keepPledges]
+const ACT_TWO_STEPS = [issueGear, buyBulbs, assignRoles, keepPledges]
 
 export const actTwoAgent: Agent = {
   name: 'actTwo',

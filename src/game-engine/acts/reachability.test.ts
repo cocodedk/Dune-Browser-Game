@@ -10,11 +10,9 @@
 // Every test here asserts progress is possible, not that a formula is correct.
 
 import { describe, it, expect } from 'vitest'
-import { evaluateActTransition, evaluateEnding } from './transitions'
+import { evaluateActTransition, evaluateEnding, ACT2_CHARISMA, ACT2_REGION_WATER } from './transitions'
 import type { ActWorldView } from './transitions'
-import {
-  CHARISMA_PER_PLEDGE, CHARISMA_PER_TITHE, CHARISMA_PER_RAID,
-} from '../wreck/loyalty'
+import { CHARISMA_PER_PLEDGE, CHARISMA_PER_TITHE, CHARISMA_PER_RAID } from '../wreck/loyalty'
 
 const STARTING_CHARISMA = 20
 
@@ -24,7 +22,6 @@ const view = (over: Partial<ActWorldView> = {}): ActWorldView => ({
   pledgedCount: 0,
   charisma: STARTING_CHARISMA,
   patience: 3,
-  raidsRepelled: 0,
   maxRegionWater: 0,
   fortsDestroyed: 0,
   capitalFortDestroyed: false,
@@ -43,19 +40,19 @@ describe('act progression is reachable', () => {
   it('can reach the charisma the act 3 gate demands', () => {
     // The exact deadlock that shipped: this threshold was unreachable because
     // no code path increased charisma at all.
+    // Act 2 has no raids (04-decisions.md D2), so tithes and pledges alone
+    // must get there: act 1's three tithes and pledges, then act 2's first tithe.
     const earned = STARTING_CHARISMA
       + 3 * CHARISMA_PER_PLEDGE
-      + 3 * CHARISMA_PER_TITHE
-      + 2 * CHARISMA_PER_RAID
-    expect(earned).toBeGreaterThanOrEqual(50)
+      + 4 * CHARISMA_PER_TITHE
+    expect(earned).toBeGreaterThanOrEqual(ACT2_CHARISMA)
   })
 
   it('advances out of act 2 once that renown is earned', () => {
-    const earned = STARTING_CHARISMA + 3 * CHARISMA_PER_PLEDGE + 3 * CHARISMA_PER_TITHE
-      + 2 * CHARISMA_PER_RAID
+    const earned = STARTING_CHARISMA + 3 * CHARISMA_PER_PLEDGE + 4 * CHARISMA_PER_TITHE
     expect(evaluateActTransition(view({
-      act: 'act2', tithesPaid: 5, pledgedCount: 4, charisma: earned,
-      raidsRepelled: 2, maxRegionWater: 30,
+      act: 'act2', tithesPaid: 4, pledgedCount: 3, charisma: earned,
+      maxRegionWater: ACT2_REGION_WATER,
     }))).toBe('act3')
   })
 
