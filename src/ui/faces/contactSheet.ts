@@ -1,12 +1,13 @@
 // src/ui/faces/contactSheet.ts
 // Entry module of the dev-only contact sheet (portraits.html): every
-// hand-drawn face side by side at 1x, at 2x and as a black silhouette, so
-// the owner can judge the style before more faces are drawn. It declares
+// hand-drawn face side by side at 1x, at 2x (on the dialogue panel's tile)
+// and as a black silhouette, so the owner can judge the style before more
+// faces are drawn. It declares
 // two WebMCP tools, describe and listFaces, so an agent can read the sheet.
 
 import { FACES, type FaceGrid } from '../../data/faces'
 import { TRANSPARENT } from '../../data/faces/palette'
-import { FACE_GRID_PX, FACE_SCALE } from '../../data/faces/faceConstants'
+import { FACE_GRID_PX, FACE_SCALE, FACE_TILE_COLOUR, FACE_TILE_PAD_PX } from '../../data/faces/faceConstants'
 import { INITIAL_CHARACTERS } from '../../data/characters'
 import { palette as theme, space } from '../theme'
 import type { ToolDef } from '../webmcp/registerTools'
@@ -56,6 +57,9 @@ function viewCanvas(face: FaceGrid, view: SheetView, label: string): HTMLCanvasE
   canvas.style.imageRendering = 'pixelated'
   canvas.setAttribute('role', 'img')
   canvas.setAttribute('aria-label', `${label}, ${view}`)
+  if (view === '2x') {
+    Object.assign(canvas.style, { background: FACE_TILE_COLOUR, padding: `${FACE_TILE_PAD_PX}px` })
+  }
   const ctx = canvas.getContext('2d')
   drawFace(ctx, face, scale)
   if (ctx && view === 'silhouette') {

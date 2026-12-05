@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { FACES } from '../src/data/faces'
-import { FACE_GRID_PX, FACE_SCALE } from '../src/data/faces/faceConstants'
+import { FACE_GRID_PX, FACE_SCALE, FACE_TILE_COLOUR } from '../src/data/faces/faceConstants'
+import { cssRgb } from './faceTile'
 
 // Saltglass SF2: the dev-only faces contact sheet (portraits.html) shows
-// every hand-drawn face at 1x, at 2x and as a silhouette, and declares two
+// every hand-drawn face at 1x, at 2x (on the panel tile, SF3) and as a silhouette, and declares two
 // WebMCP tools. Like webmcp.spec.ts, it runs the installed Chrome with
 // WebMCP on; a tool getTools() does not list is not proved. The screenshot
 // is taken at twice the pixel density, so the faces show at 2x and 4x.
@@ -66,13 +67,17 @@ test('the faces contact sheet lists its WebMCP tools and shows every face', asyn
   const cards = await page.locator('figure').evaluateAll(figures => figures.map(figure => {
     const [one, two, shadow] = [...figure.querySelectorAll('canvas')]
     const middle = (c: HTMLCanvasElement) => [...c.getContext('2d')!.getImageData(c.width / 2, c.height / 2, 1, 1).data]
-    return { label: one.getAttribute('aria-label'), sizes: [one.width, two.width, shadow.width], face: middle(two), shadow: middle(shadow) }
+    return {
+      label: one.getAttribute('aria-label'), sizes: [one.width, two.width, shadow.width],
+      face: middle(two), shadow: middle(shadow), tile: getComputedStyle(two).backgroundColor,
+    }
   }))
   expect(cards.map(c => c.label)).toEqual(listedFaces.map(f => `${f.name}, 1x`))
   for (const card of cards) {
     expect(card.sizes).toEqual([FACE_GRID_PX, FACE_GRID_PX * FACE_SCALE, FACE_GRID_PX * FACE_SCALE])
     expect(card.shadow).toEqual(OPAQUE_BLACK)
     expect(card.face).not.toEqual(OPAQUE_BLACK)
+    expect(card.tile).toBe(cssRgb(FACE_TILE_COLOUR))
   }
   const shot = await page.locator('#sheet').screenshot({ path: testInfo.outputPath('faces-contact-sheet.png') })
   expect(shot.byteLength).toBeGreaterThan(0)
