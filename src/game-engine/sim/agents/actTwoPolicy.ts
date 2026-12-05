@@ -137,7 +137,10 @@ export function createActTwoAgent(plantDelayDays = 0): Agent {
       if (view.pendingSettlement) {
         return { kind: 'settle', amount: fullAvailable(view.pendingSettlement) }
       }
-      if (view.act !== ACT_TWO) return pathfinderAgent.decide(view)
+      if (view.act !== ACT_TWO) {
+        actTwoDay = null // every campaign starts in act 1, so a reused agent starts fresh
+        return pathfinderAgent.decide(view)
+      }
       actTwoDay ??= view.day
       const steps = view.day < actTwoDay + plantDelayDays ? WAITING_STEPS : ACT_TWO_STEPS
       for (const step of steps) {
