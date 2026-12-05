@@ -30,7 +30,7 @@ Action tools:
 - `choose_option`: picks one reply in the open conversation.
 - `depart`: leaves the place the player is inside and returns to the map.
 - `pledge`: asks the clan where the player stands to pledge to them.
-- `order_crew`: sends one crew to harvest one glass field, or a crew with a skiff to prospect for new places.
+- `order_crew`: sends one crew to harvest one glass field, a crew with a skiff to prospect for new places, or a crew to plant (task `ecology`), which brings water back for a crew of 20 or more carrying a bulb cache.
 - `gift`: gives the clan where the player stands one gift of saltglass for more trust.
 - `issue_equipment`: lists your gear and your crews; given a piece of gear and a crew, hands the gear to that crew.
 - `pay_tithe`: pays the Company tithe that is due.

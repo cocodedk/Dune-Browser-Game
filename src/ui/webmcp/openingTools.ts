@@ -28,11 +28,13 @@ export const OPENING_TOOL_NAMES = {
   payTithe: 'pay_tithe',
 } as const
 
-/** The tasks order_crew gives: a harvest needs a field, a prospect (a crew with a skiff) does not. */
+/** The tasks order_crew gives: a harvest needs a field; a prospect (a crew with a skiff) and a plant
+ * (ecology, the crew card's plant button; it waters the crew's place) do not. */
 export const HARVEST_TASK = 'harvest'
 export const PROSPECT_TASK = 'prospect'
-const ORDER_TASKS: readonly TroopTask[] = [HARVEST_TASK, PROSPECT_TASK]
-export const TASK_NOT_OFFERED = 'Choose the task harvest or prospect.'
+export const PLANT_TASK = 'ecology'
+const ORDER_TASKS: readonly TroopTask[] = [HARVEST_TASK, PROSPECT_TASK, PLANT_TASK]
+export const TASK_NOT_OFFERED = 'Choose the task harvest, prospect or ecology.'
 /** The scene mode Depart leaves. */
 export const DEPART_MODE: SceneModeId = 'location'
 export const NOT_AT_A_PLACE = 'Depart works only when you are inside a place.'
@@ -59,7 +61,7 @@ export function pledge(): ActionAnswer {
   return OK
 }
 
-/** Sends a crew to harvest a field, or to prospect, as the crew card's orders do. */
+/** Sends a crew to harvest a field, to prospect or to plant, as the crew card's orders do. */
 export function orderCrew(input: unknown): ActionAnswer {
   const groupId = text(input, 'crewId')
   const task = (field(input, 'task') ?? HARVEST_TASK) as TroopTask
@@ -93,10 +95,10 @@ export function openingToolDefs(host: OpeningHost): ToolDef[] {
       'Asks the clan where the player stands to pledge to them, as the pledge button does. describe shows when a pledge is ready.',
       {}, pledge),
     actionTool(OPENING_TOOL_NAMES.orderCrew,
-      'Sends one crew to harvest one glass field, or (task prospect, with a skiff) to search the desert, as the crew card does. The player must be near the crew. describe gives the ids when a first harvest is ready; issue_equipment lists every crew.',
+      'Sends one crew to harvest one glass field, (task prospect, with a skiff) to search the desert, or (task ecology, the plant button) to plant where it stands, as the crew card does; planting brings water back only for a crew of 20 or more carrying a bulb cache. The player must be near the crew. describe gives the ids when a first harvest is ready; issue_equipment lists every crew.',
       {
         crewId: str('A crew id from describe or issue_equipment.'),
-        task: { type: 'string', enum: ORDER_TASKS, description: 'harvest (the default) or prospect.' },
+        task: { type: 'string', enum: ORDER_TASKS, description: 'harvest (the default), prospect or ecology (plant).' },
         fieldId: str('For a harvest, a glass field id from describe.'),
       },
       orderCrew, ['crewId']),
