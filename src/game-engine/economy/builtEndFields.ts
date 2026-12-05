@@ -3,7 +3,7 @@
 // built-end flag), the authored glass fields still hidden
 // (data/glassFields.ts: Rakehold, Ninefathom, Morrow) are revealed, so a
 // player who keeps playing after the end card has glass to cut. Without
-// them every field runs dry and the run is lost around day 120-132 on
+// them every field runs dry and the run is lost around day 117-140 on
 // Normal (sim/agents/actTwoTithe.test.ts, check b). Decided 2026-12-05
 // (docs/PRD/saltglass/04-decisions.md).
 

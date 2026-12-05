@@ -17,9 +17,9 @@
 // crew, the planter too, on the field with the most glass left, moving one
 // only when another field holds over 1.5 times what its own has. A field's
 // yield falls with what is left in it and nothing refills it, so without
-// the reveal this player still loses on days 120-132 on seeds 1, 3, 4, 6
-// and 7. Measured with the reveal (SKEEP probe, seeds 1-30): 30 of 30 alive
-// on day 200, patience 3, the lowest stock 72 glass (seed 7). The player
+// the reveal this player still loses on day 140 on seeds 1, 3, 4, 6 and 7.
+// Measured with the reveal (SKEEP probe, seeds 1-30): 30 of 30 alive on
+// day 200 with patience 3, the smallest stock on day 200 72 glass (seed 7). The player
 // who keeps the actTwo orders (two crews harvest the same pans, one plants)
 // still loses on days 117-132: fields running dry is the cause, and field
 // regrowth is out of SKEEP's scope.
