@@ -22,7 +22,7 @@ export const hesper: FaceGrid = {
     '..........kwpppppppqSk..........',
     '..........kppppppkkkqSk.........',
     '..........kpkkkpppppqSk.........',
-    '..........kpkxpppkxqqSk.........',
+    '..........kpwxpppwxqqSk.........',
     '..........kpppppqppqqSk.........',
     '..........kpppppqppqqSk.........',
     '..........kppppppppqqSk.........',
