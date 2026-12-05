@@ -31,8 +31,6 @@ function actView(): ActWorldView {
     pledgedCount: pledged.length,
     charisma: world.charisma,
     patience: world.tithe.patience,
-    raidsRepelled: typeof world.flags['raids.repelled'] === 'number'
-      ? (world.flags['raids.repelled'] as number) : 0,
     maxRegionWater: maxWater(world.returnState),
     fortsDestroyed: destroyedCount(world.forts),
     capitalFortDestroyed: capitalDestroyed(world.forts),
