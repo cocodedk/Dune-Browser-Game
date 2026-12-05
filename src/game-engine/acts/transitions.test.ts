@@ -8,7 +8,6 @@ import {
   evaluateAct,
   actTitheMultiplier,
   ACT_ORDER,
-  ACT2_RAIDS_REPELLED,
   ACT2_REGION_WATER,
   ACT2_CHARISMA,
 } from './transitions'
@@ -21,7 +20,6 @@ function view(overrides: Partial<ActWorldView> = {}): ActWorldView {
     pledgedCount: 0,
     charisma: 20,
     patience: 3,
-    raidsRepelled: 0,
     maxRegionWater: 0,
     fortsDestroyed: 0,
     capitalFortDestroyed: false,
@@ -54,15 +52,16 @@ describe('act 1 exit', () => {
 // ---------------------------------------------------------------------------
 
 describe('later act exits', () => {
-  it('gates act 2 on raids, greening and charisma together', () => {
+  it('ends act 2 on water and charisma alone, with no raid repelled', () => {
     const nearly = view({
       act: 'act2',
-      raidsRepelled: ACT2_RAIDS_REPELLED,
       maxRegionWater: ACT2_REGION_WATER,
       charisma: ACT2_CHARISMA - 1,
     })
     expect(evaluateActTransition(nearly)).toBeNull()
     expect(evaluateActTransition({ ...nearly, charisma: ACT2_CHARISMA })).toBe('act3')
+    expect(evaluateActTransition({ ...nearly, charisma: ACT2_CHARISMA, maxRegionWater: ACT2_REGION_WATER - 1 }))
+      .toBeNull()
   })
 
   it('gates act 3 on two forts', () => {

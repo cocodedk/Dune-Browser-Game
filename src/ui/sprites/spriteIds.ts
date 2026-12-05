@@ -4,11 +4,11 @@
 // 'unknown' is an undiscovered place: one shape for every kind, as on the 3D map.
 
 import type { LocationKind } from '../../types'
-import { GIFT_SPOT, LEAVE_SPOT, TALK_SPOT } from '../../scene/location/locationDefs'
+import { GIFT_SPOT, LEAVE_SPOT, PLEDGE_SPOT, TALK_SPOT } from '../../scene/location/locationDefs'
 
 export const SPRITE_IDS = [
   'wreck', 'pantown', 'city', 'unknown', 'skiff', 'player', 'storm', 'hotspot', 'portraitFrame',
-  'spotGift', 'spotSpeak', 'spotDepart',
+  'spotGift', 'spotSpeak', 'spotDepart', 'spotPledge',
 ] as const
 
 export type SpriteId = (typeof SPRITE_IDS)[number]
@@ -27,11 +27,12 @@ export const SPRITE_FOR_KIND: Record<LocationKind, SpriteId> = {
   field_camp: 'pantown',
 }
 
-/** Scene spots with their own icon (S160); every other spot draws the plain hotspot. */
+/** Scene spots with their own icon (S160, S160b); every other spot draws the plain hotspot. */
 const SPRITE_FOR_SPOT: Record<string, SpriteId> = {
   [GIFT_SPOT]: 'spotGift',
   [TALK_SPOT]: 'spotSpeak',
   [LEAVE_SPOT]: 'spotDepart',
+  [PLEDGE_SPOT]: 'spotPledge',
 }
 
 /** The sprite a scene spot draws as. */

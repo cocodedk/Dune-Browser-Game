@@ -128,15 +128,14 @@ export function resolveCombat(
 
 // --- Raid clock -------------------------------------------------------------
 
-export const RAID_INTERVAL_ACT2 = 6
 export const RAID_INTERVAL_ACT3 = 4
 export const RAID_BASE_POWER = 60
 export const RAID_POWER_PER_DAY = 8
 
-/** Days between raids for an act. Act 1 is deliberately raid-free. */
+/** Days between raids for an act. Acts 1 and 2 are raid-free: open war
+ * comes after the trap (04-decisions.md D2, 2026-12-05). */
 export function raidInterval(act: string): number | null {
-  if (act === 'act1') return null
-  return act === 'act2' ? RAID_INTERVAL_ACT2 : RAID_INTERVAL_ACT3
+  return act === 'act1' || act === 'act2' ? null : RAID_INTERVAL_ACT3
 }
 
 /**

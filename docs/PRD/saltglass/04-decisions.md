@@ -169,3 +169,4 @@ The "Waits for Babak" line above is replaced by:
 - **D5 a fourth pledge is not blocked** — advisor, delegated.
 - **Faces**: the owner rejected the old trait renderer ("the old faces were slop"); the hand-drawn 32×32 grid style was approved by the owner on the three-face sheet ("why not"), #163.
 - **Tests**: the owner: "we are running wild tests". S163 (#168) runs only the needed tests per commit and the full run with `npm run land`; S164 adds a test-only 40× clock.
+- 2026-12-05 — The built game ends at the end of act 2: a last-built-act constant and an end card say so; acts 3-4 measured and sliced, not built (advisor, delegated).
