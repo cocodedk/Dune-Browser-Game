@@ -30,11 +30,11 @@ export const FACE_TILE_COLOUR = theme.textFaint
 export const FACE_TILE_PAD_PX = 4
 /**
  * Two faces must differ in at least this many opaque-or-not cells (the XOR
- * of their opaque masks). The three approved faces differ by 54 to 114.
+ * of their opaque masks). The nine faces differ by 47 to 204.
  */
 export const MIN_SILHOUETTE_DIFF_PX = 24
 /**
  * Two faces must differ in at least this share of all FACE_GRID_PX² cells
- * (any key change counts). The three approved faces differ by 0.561 to 0.563.
+ * (any key change counts). The nine faces differ by 0.453 to 0.676.
  */
 export const MIN_FACE_DIFF_RATIO = 0.25

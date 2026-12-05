@@ -67,6 +67,12 @@ export interface DebugHandle {
   giveHarvester?: () => void
   /** Populated by debugSources.ts. Issues any equipment kind to every crew. */
   giveEquipment?: (kind: string) => void
+  /**
+   * Populated by debugSources.ts (Saltglass SEND). Puts the run in act 2
+   * with its goals met, then runs the day runner's act check, so the real
+   * stop at the last built act sets its flag.
+   */
+  meetActTwoGoals?: () => void
   /** Populated by debugSources.ts. Ends the run with a chosen ending. */
   endRun?: (ending: string) => void
   /**

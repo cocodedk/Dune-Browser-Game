@@ -9,6 +9,7 @@
 
 import type { ObjectiveId } from '../game-engine/acts/openingObjectives'
 import type { ActId } from '../game-engine/acts/transitions'
+import { BUILT_END_BANNER } from './builtEndCopy'
 
 export interface ObjectiveCopy {
   /** One verb-first sentence (03 "Objective presentation"). */
@@ -109,7 +110,9 @@ export const POST_OPENING_PLACEHOLDER =
 export const LATER_ACT_PLACEHOLDER =
   'A new act has begun. Keep your crews at work and pay each tithe when it falls due.'
 
-/** The placeholder line for the current act: Act 1's goals only in Act 1. */
-export function placeholderFor(act: ActId): string {
+/** The placeholder line for the current act: Act 1's goals only in Act 1;
+ * once the built game has ended (Saltglass SEND), the line that says so. */
+export function placeholderFor(act: ActId, builtEnd: boolean): string {
+  if (builtEnd) return BUILT_END_BANNER
   return act === 'act1' ? POST_OPENING_PLACEHOLDER : LATER_ACT_PLACEHOLDER
 }

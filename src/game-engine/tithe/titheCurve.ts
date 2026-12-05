@@ -38,7 +38,9 @@ export const LATER_CYCLE_GROWTH = 1.5
  * on patience and
  * act-4 demands reached 3,893. The cap leaves cycles 0-3 (90/100/30/45,
  * which cover act 1) as they were, turns cycle 4's 68 into 60 and holds
- * there, below what two crews earn.
+ * there, below what two crews earn while their fields are still full.
+ * Fields do not refill, so a run that goes on after the built end
+ * (acts/builtEnd.ts) still runs short (sim/agents/actTwoTithe.test.ts).
  *
  * It caps the BASE demand only. Difficulty still multiplies it
  * (settleTithe), and the act-3 entry bump (actRun.ts, actTitheMultiplier)
