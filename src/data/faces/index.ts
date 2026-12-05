@@ -3,15 +3,19 @@
 
 import { aurel } from './aurel'
 import { brannock } from './brannock'
+import { dessin } from './dessin'
+import { dunmore } from './dunmore'
 import { harrow } from './harrow'
 import { isra } from './isra'
 import { joss } from './joss'
+import { marr } from './marr'
 import { nima } from './nima'
 import { ober } from './ober'
 import { odile } from './odile'
 import { rook } from './rook'
 import { sorrel } from './sorrel'
 import { varga } from './varga'
+import { venn } from './venn'
 import { wenna } from './wenna'
 
 /** One face: FACE_GRID_PX rows of FACE_GRID_PX palette keys, and the keys that are skin. */
@@ -21,7 +25,10 @@ export interface FaceGrid {
   rows: readonly string[]
 }
 
-export const FACES: Readonly<Record<string, FaceGrid>> = { aurel, wenna, varga, harrow, isra, joss, nima, ober, sorrel, odile, brannock, rook }
+export const FACES: Readonly<Record<string, FaceGrid>> = {
+  aurel, wenna, varga, harrow, isra, joss, nima, ober, sorrel, odile, brannock, rook,
+  venn, dunmore, dessin, marr,
+}
 
 /** The face drawn for character `id`, or undefined when none is drawn yet. */
 export function faceFor(id: string): FaceGrid | undefined {

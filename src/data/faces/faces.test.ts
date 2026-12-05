@@ -6,8 +6,11 @@ import {
 } from './faceConstants'
 import { drawFace } from '../../ui/faces/drawFace'
 
-/** The faces drawn so far: the three reference faces, the six clan faces (SF4) and three of House Orrin (SF5). */
-const FACE_COUNT = 12
+/**
+ * The faces drawn so far: the three reference faces, the six clan faces (SF4),
+ * three of House Orrin (SF5) and the Company and outsider four (SF6).
+ */
+const FACE_COUNT = 16
 /** Rec. 601 luma weights for red, green and blue. */
 const LUMA_WEIGHTS = [0.299, 0.587, 0.114]
 const CHANNEL_MAX = 255
