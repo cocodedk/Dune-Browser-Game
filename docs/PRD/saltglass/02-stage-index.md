@@ -198,6 +198,7 @@ tests) live in the plan; this board holds only status.
 | S169 | Tests wait on game state; duplicate specs folded | P12 | — | session |  | **BUILT** (#184) |
 | SF8 | The procedural trait tables retired | P12 | — | session |  | **BUILT** (#185) |
 | SA9 | The banner sends the prospecting crew back to harvest | P12 | — | session |  | **BUILT** (#186) |
+| SKEEP | Three hidden fields open at the act-2 goals; the end card shows the newest ending | P12 | SEND | session |  | **BUILT** (#189) |
 
 ## Chores merged without a slice id
 
