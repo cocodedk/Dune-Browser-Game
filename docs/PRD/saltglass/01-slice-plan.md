@@ -1673,3 +1673,122 @@ Decisions (advisor, delegated; the owner said "no idea" to D1):
 ### S160b — Pledge icon (issue #160)
 - **Goal**: The scene's Pledge spot draws its own pixel icon in the same style as S160's Gift, Speak and Depart.
 - **Files**: src/ui/sprites/spotIconGrids.ts, locationScene.ts, tests. Depends on S160.
+
+## Acts 3 and 4 (sliced 2026-12-05, not started)
+
+Source: 08-acts-3-4-measured.md (two measurement reports; every number and file:line is there). The built game ends at the end of act 2 (04-decisions.md, 2026-12-05); these slices open act 3 and act 4 when the owner chooses to build them. Ten slices, one concern each. ❓ marks a decision only the owner can make before that slice starts; each ❓ slice names a recommended pick, which is not a decision.
+
+Run order (id order is not run order): SB10 first (it decides what the other slices aim at), then SB5, SB7 and SB4 (small, independent), then SB1 and SB2, then SB3, then SB6, SB8 and SB9.
+
+The gate did not score these slices: plan-gate.sh answered UNSURE (the OpenRouter call returned HTTP 401), so simplicity was judged by hand. SB1 and SB3 are the widest; split them if review finds them too big.
+
+❓ **No slice here changes the act-3 and act-4 tithe.** Both reports found that the tithe, growing by half each cycle (`LATER_CYCLE_GROWTH = 1.5`), ends the run within 20 to 35 days of reaching act 3 and 22 days into act 4. SA8 covers act 2 only. The act-3 reach test (SB3) stays red until the owner decides how the tithe grows after act 2.
+
+### SB1 — Crew march order
+- **Goal**: A crew of at least 15 hands can be ordered to a discovered place and stands there after the travel days; while it marches it does not defend, drill, harvest or plant.
+- **Depends on**: —
+- **Files**: `src/game-engine/troops/types.ts`, new `src/game-engine/troops/march.ts` (+ test), new `src/game-engine/commands/marchCrewCommand.ts` (+ test), `src/game-engine/dayRunner.ts`, `src/game-engine/sim/runner.ts`, `src/ui/CrewCard.tsx`, the file that registers the `order_crew` WebMCP tool (S148).
+- **Steps**:
+  1. Give the crew two fields, `marchTargetId` and `marchDaysLeft`; the save version rises (S33).
+  2. `march.ts`: a pure `checkMarch` (size at least `MIN_TASK_SIZE`, place discovered, not already there) and `marchDays`, which calls `travelDurationFor` on foot (`src/game-engine/travel/rules.ts:38`).
+  3. The command sets the order. One new day step in `dayRunner.ts` counts it down and, on arrival, sets `locationId` and clears the order.
+  4. `CrewCard` gets a March list of discovered places; the runner gets `marchCrew`; `order_crew` accepts the march order.
+- **Tests**: unit: a crew ordered to Ninefathom stands there after the travel days and not before; refusals (too small, place unknown, already there); a marching crew is counted by neither `attackForce` nor `raidRun`; save and load keep the order.
+- **Out of scope**: Assaults, how forts become known (SB2), a separate recall order (marching home is a march).
+- ❓ **For the owner**: a crew away from its wreck leaves that wreck undefended, because `raidRun.ts:59` counts only crews standing there. Recommended: keep that rule, it is the price of marching.
+
+### SB2 — The forts become known
+- **Goal**: When act 3 starts, the player can travel to all four fort places and see them on the map.
+- **Depends on**: the owner's answer below.
+- **Files**: `src/game-engine/economy/actRun.ts` (+ test), `src/data/forts.ts` (read only).
+- **Steps**:
+  1. In `runActCheck` (`actRun.ts:95-106`), when the new act is act 3, set `discovered` on each place named in `INITIAL_FORTS` and push one event line saying the forts are now on the map.
+  2. Run the event line through customer-words.
+- **Tests**: unit: entering act 3 marks all four places known and travel to Rakehold is no longer refused as undiscovered; entering act 2 marks none.
+- **Out of scope**: How the player reaches them (SB1), any change to prospecting.
+- ❓ **For the owner**: how forts become known sets how act 3 feels. Recommended: all four known the day act 3 starts, because the story has open war by then. Today a hidden place is revealed only by a 5 percent roll on a prospecting find, after six hidden clan places are found first. Other ways: a character names each fort, or a scout crew must find it.
+
+### SB3 — A sim agent that marches and assaults, and an act-3 reach test that starts red
+- **Goal**: An automated agent can march crews and assault forts, and a day-loop test says whether a player who does the obvious things can leave act 3. Like SA2, it starts red.
+- **Depends on**: SB1, SB2, SB4 (the odds), SB10 (whether the test expects `win_military`).
+- **Files**: `src/game-engine/sim/agents/types.ts`, `harness.ts`, `actTwoPolicy.ts` (`:153` hands act 3 on), new `actThreePolicy.ts`, new `actThreeReach.test.ts`.
+- **Steps**:
+  1. Add `march` and `assault` to `AgentAction` (`types.ts:21-28`) and to the switch in `harness.ts:149-156`; the runner already has `assaultFort` (`runner.ts:90`).
+  2. `actThreePolicy.ts`: keep pledged wrecks visited, talk to Rook once (sets `recruited.rook`), drill, march crews to Ninefathom then Rakehold, assault when the odds are at least 0.9, keep paying the tithe.
+  3. The test plays seeds 1 to 8 on easy and normal, copying the conventions of `actTwoReach.test.ts`: act 4 must start by a named `ACT_FOUR_BY_DAY` with no ending; the matrix is `it.fails`; the run count is asserted.
+- **Tests**: the new test (red, `it.fails`); the harness smoke test lists the two new action kinds.
+- **Out of scope**: Balance and the act-3 tithe. This test stays red until the owner decides how the tithe grows after act 2 (SA8 covers act 2 only).
+
+### SB4 — The fort panel shows the odds
+- **Goal**: The fort panel shows the chance to take a fort, from the same numbers the engine uses, and says "ready" only when that chance is at least 50 percent; below it says "risky".
+- **Depends on**: —
+- **Files**: `src/game-engine/combat/resolve.ts` (new `winChance`), `src/game-engine/economy/endgameOps.ts` (new `fortDefender` and `assaultOdds`), `src/ui/FortPanel.tsx`, tests.
+- **Steps**:
+  1. `winChance(attacker, defender)`: the share of the plus or minus 10 percent swing (`NOISE_SPREAD`, `resolve.ts:53`) for which the attacker's power beats the defender's.
+  2. `fortDefender(fort)` holds the garrison numbers now written inline at `endgameOps.ts:57`; `assaultFort` uses it too, so panel and engine cannot disagree.
+  3. `FortPanel` drops its own crew filter (`:29-31`) for `attackForce(fortId)` and shows `assaultOdds`; `ASSAULT_READY_ODDS` = 0.5 is a named constant; the button stays enabled below it, so the player may still try.
+  4. Run the panel text through customer-words.
+- **Tests**: unit: `winChance` matches the measured table (40 hands, skill 70, cutlasses against Ninefathom: 0; 40 hands, skill 100, cutlasses: 0.95; 40 hands, skill 70, disruptor against Rakehold: 0.53); the panel says "risky" for the lone crew of 40 at skill 70 and "ready" for 80 hands at skill 70 with cutlasses against Ninefathom.
+- **Out of scope**: The assault rules (20 hands, skill 60), fort strength.
+
+### SB5 — A losing crew always loses someone
+- **Goal**: A crew of one hand can die, so it stops soaking up every raid for free.
+- **Depends on**: —
+- **Files**: `src/game-engine/combat/resolve.ts` (`:118`), its test, the raid tests that count losses.
+- **Steps**:
+  1. `loserLosses` becomes the larger of 1 and `floor(size × LOSER_LOSS_FACTOR)` when the loser has at least one hand; the existing casualty rule (`troops/casualty.ts:83`) then dissolves the crew.
+- **Tests**: unit: a defending crew of 1 that loses a raid is dissolved; a crew of 40 still loses 28 and a crew of 80 still loses 56 when beaten.
+- **Out of scope**: Raid power and targets (SB8).
+
+### SB6 — A lost raid costs the wreck something
+- **Goal**: When raiders win, the raided wreck loses something real, so leaving a wreck without a crew is felt.
+- **Depends on**: the owner's answer below.
+- **Files**: `src/game-engine/economy/raidRun.ts` (`:91-95` rewrites `pledgedToPlayer` to itself, a no-op), `src/game-engine/wreck/loyalty.ts` (the constant), tests.
+- **Steps**:
+  1. Replace the no-op at `raidRun.ts:95` with the owner's pick; with the recommended pick, loyalty falls by `RAID_LOSS_LOYALTY`, a named constant starting at 10, never below 0.
+  2. The raid message says what was lost; run it through customer-words.
+- **Tests**: unit: after a lost raid loyalty is lower by the constant and not below 0; after a repelled raid it is unchanged.
+- **Out of scope**: Raid power and targets (SB8).
+- ❓ **For the owner**: what a lost raid costs. Recommended: loyalty, since the ecology win and the pledge already depend on it. Others: the pledge ends when the crew is gone, or the raiders take glass.
+
+### SB7 — One number for the capital's strength
+- **Goal**: The capital's garrison strength is written in one place.
+- **Depends on**: SB10 (if the capital is cut, this slice is dropped).
+- **Files**: `src/data/forts.ts` (`:12` writes 400), `src/game-engine/acts/endgame.ts` (`:18` `CAPITAL_STRENGTH`, never used), `endgame.test.ts`.
+- **Steps**:
+  1. `forts.ts` imports `CAPITAL_STRENGTH` for Cinderhold.
+- **Tests**: unit: the capital's strength in `INITIAL_FORTS` equals `CAPITAL_STRENGTH`, and it is the strongest fort.
+- **Out of scope**: The other three strengths.
+
+### SB8 — Raids in acts 3 and 4 stop grinding the weakest crew
+- **Goal**: On easy and normal, a crew drilled to 70 with cutlasses still wins its raids until day `RAID_HOLD_DAYS` of an act (a named constant, starting at 24, three tithe cycles; the owner may change it). Today it is beaten from about day 8 of act 3 on normal and day 14 on easy.
+- **Depends on**: SB3, SB5, SB6.
+- **Files**: `src/game-engine/combat/resolve.ts` (`:133-134` base power and power per day), `src/game-engine/economy/raidTarget.ts` (`:22-27`), tests.
+- **Steps**:
+  1. With the SB3 agent, measure for each crew the day it first loses a raid.
+  2. Make the smallest change that reaches `RAID_HOLD_DAYS`: either lower `RAID_POWER_PER_DAY`, or make the target rotate so one wreck is not hit twice in a row.
+- **Tests**: unit: the target rule or the constant as changed; a play test on seeds 1 to 4, easy and normal, for the hold days.
+- **Out of scope**: Act 2 raids (SA4), the tithe.
+
+### SB9 — Windtraps and springs count toward the Sea ending
+- **Goal**: A player can buy a windtrap, and a planting crew that carries one raises its region's water twice as fast, so the Sea ending takes about half the days.
+- **Depends on**: SA3 (the cache is sold).
+- **Files**: `src/game-engine/market/market.ts` (stock), `src/game-engine/economy/upkeepRun.ts` (`:16-35`), `src/game-engine/theReturn/theReturn.ts` (`:61` the doubling, `:68` `windtrapBuildDays`), tests.
+- **Steps**:
+  1. `MARKET_STOCK` sells a `windtrap` (the kind exists at `troops/types.ts:11`) from act 3 on, at a named price.
+  2. In the daily Return step, a crew carrying a windtrap sets its region's `springs` to 1 after `windtrapBuildDays(skill)` days of planting there (`GameState.ts:94` starts every region at 0); the existing doubling then applies.
+- **Tests**: unit: not for sale in act 2; after the build days the region's springs is 1 and a crew of 40 raises water twice as fast as without; 30 water to 60 takes about 14 days, not 28.
+- **Out of scope**: The glass-income cost of greening (`theReturn.ts:94` is never called), the loyalty floor for green regions (`:78`), water on the map.
+- ❓ **For the owner**: whether an ecology win on the first day of act 4 is acceptable. Water at 30 or more never drains and growth carries across acts, so a player who greens three regions in acts 2 and 3 wins at the first act-4 day boundary. Windtraps make that quicker.
+
+### SB10 — ❓ Does the military win stay?
+- **Goal**: The owner decides whether taking the capital stays a way to win, and the code follows.
+- **Depends on**: —
+- **Facts**: As shipped it cannot be won: no crew can stand at a fort, and one crew is at most 40 hands, while the capital needs at least 46 at the best skill, weapon and roll. With crews that can march (SB1), two crews of 40, the tutor and two disruptors take it on easy; two disruptors cost 300 glass against 109 to 154 held at act-3 entry.
+- **Options**: (a) keep it and make it affordable, by pricing disruptors or fort strength; (b) cut it, so the Sea ending is the only win; (c) leave it unreachable, which keeps dead code and is not recommended. Recommended: (a).
+- **Files**: `04-decisions.md`; for (b), `src/game-engine/acts/transitions.ts` (`win_military`, `:71`), `endgame.ts` (`:76-118` the Emperor's demand and countdown, no callers), `actRun.ts` (`:39` `palaceHeld`, `:42` countdown), tests.
+- **Steps**:
+  1. The owner picks; the pick is written to `04-decisions.md`.
+  2. For (b): delete the capital, `win_military`, `loss_palace` and the demand code in one commit. For (a): wiring the demand and `palaceHeld` becomes its own slice.
+- **Tests**: for (b): the reachability and transitions tests list the endings left; no unused export remains.
+- **Out of scope**: The balance numbers for (a).
