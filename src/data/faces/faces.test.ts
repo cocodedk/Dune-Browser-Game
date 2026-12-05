@@ -6,8 +6,8 @@ import {
 } from './faceConstants'
 import { drawFace } from '../../ui/faces/drawFace'
 
-/** The faces drawn so far: the three reference faces. */
-const FACE_COUNT = 3
+/** The faces drawn so far: the three reference faces and the six clan faces (SF4). */
+const FACE_COUNT = 9
 /** Rec. 601 luma weights for red, green and blue. */
 const LUMA_WEIGHTS = [0.299, 0.587, 0.114]
 const CHANNEL_MAX = 255

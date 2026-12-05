@@ -2,6 +2,12 @@
 // Every hand-drawn face, by character id (data/characters.ts).
 
 import { aurel } from './aurel'
+import { harrow } from './harrow'
+import { isra } from './isra'
+import { joss } from './joss'
+import { nima } from './nima'
+import { ober } from './ober'
+import { sorrel } from './sorrel'
 import { varga } from './varga'
 import { wenna } from './wenna'
 
@@ -12,7 +18,7 @@ export interface FaceGrid {
   rows: readonly string[]
 }
 
-export const FACES: Readonly<Record<string, FaceGrid>> = { aurel, wenna, varga }
+export const FACES: Readonly<Record<string, FaceGrid>> = { aurel, wenna, varga, harrow, isra, joss, nima, ober, sorrel }
 
 /** The face drawn for character `id`, or undefined when none is drawn yet. */
 export function faceFor(id: string): FaceGrid | undefined {
