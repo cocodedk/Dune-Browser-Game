@@ -65,6 +65,8 @@ export function validateSettleAmount(
  * unset (a recorded canonical-numbers decision, not an engine invention).
  */
 export const AUTO_SHIP_UNLOCKED_FLAG = 'settlement.autoShipUnlocked'
+/** How many tithes have been settled, any band; settlementRun.ts writes it. */
+export const TITHE_CYCLE_FLAG = 'tithe.cycle'
 /** How many tithes have been paid in full; settlementRun.ts raises it. */
 export const PAID_IN_FULL_FLAG = 'tithe.paidInFull'
 

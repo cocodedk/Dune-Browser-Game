@@ -15,7 +15,7 @@ import { EventBus } from '../EventBus'
 import {
   onTalk, onSpeakTo, onTravel, onChoose, onSpeed,
   onPledge, onGift, onAssignCrew, onBuy, onIssue, onAssault,
-  onSettle, onAutoShip, onPause,
+  onSettle, onAutoShip, onPause, onCloseBuiltEnd,
 } from './commandHandlers'
 import { wireWait } from './waitRun'
 
@@ -38,6 +38,7 @@ export function wireCommands(): () => void {
   EventBus.on('game:pause', onPause)
   EventBus.on('player:settle_tribute', onSettle)
   EventBus.on('player:set_auto_ship', onAutoShip)
+  EventBus.on('player:close_built_end', onCloseBuiltEnd)
   const unwireWait = wireWait()
 
   return () => {
@@ -56,5 +57,6 @@ export function wireCommands(): () => void {
     EventBus.off('game:pause', onPause)
     EventBus.off('player:settle_tribute', onSettle)
     EventBus.off('player:set_auto_ship', onAutoShip)
+    EventBus.off('player:close_built_end', onCloseBuiltEnd)
   }
 }
