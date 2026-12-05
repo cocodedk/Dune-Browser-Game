@@ -42,14 +42,26 @@ async function expectCentred(page: Page, count: number): Promise<void> {
   }
 }
 
-/** The tag of the element under a hotspot of the village the player stands at. */
-async function tagAt(page: Page, villageId: string, spotId: string): Promise<string | undefined> {
+/** Where a hotspot of the village the player stands at sits on the page. */
+async function spotAt(page: Page, villageId: string, spotId: string): Promise<{ x: number; y: number }> {
   const village = INITIAL_VILLAGES.find(v => v.id === villageId)
   const spot = village && hotspotsFor(village.kind, true).find(s => s.id === spotId)
   if (!spot) throw new Error(`no ${spotId} spot at ${villageId}`)
   const box = await canvasBox(page)
   const p = hotspotToCanvas(spot, box.width, box.height)
-  return page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, { x: box.x + p.x, y: box.y + p.y })
+  return { x: box.x + p.x, y: box.y + p.y }
+}
+
+/** The tag of the element under a hotspot of the village the player stands at. */
+async function tagAt(page: Page, villageId: string, spotId: string): Promise<string | undefined> {
+  const at = await spotAt(page, villageId, spotId)
+  return page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, at)
+}
+
+/** Click a hotspot of the village the player stands at. */
+async function clickSpot(page: Page, villageId: string, spotId: string): Promise<void> {
+  const at = await spotAt(page, villageId, spotId)
+  await page.mouse.click(at.x, at.y)
 }
 
 /** Click the scene's Pledge spot at The Tern's Keel (scenePledge.spec.ts). */
@@ -81,6 +93,9 @@ test('every text box sits dead centre; Depart and Speak stay clickable with none
   await expectCentred(page, 0)
   expect(await tagAt(page, 'morrow', TALK_SPOT)).toBe('CANVAS')
   expect(await tagAt(page, 'morrow', LEAVE_SPOT)).toBe('CANVAS')
+  // A click on Depart really leaves the place (S118, moved from readiness2d).
+  await clickSpot(page, 'morrow', LEAVE_SPOT)
+  await page.waitForFunction(() => window.__DUNE__?.mode !== 'location')
 
   await page.getByRole('button', { name: /^The Tern's Keel/ }).dispatchEvent('click')
   await advanceUntilArrived(page, 'terns_keel')

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { advanceUntilArrived } from './helpers'
+import { FIRST_BRIEFING_REPLY, advanceUntilArrived } from './helpers'
 import { tabToButtonAndActivate } from './keyboardHelpers'
 
 // Chunk W3g: browser scenario #6 (03-opening-experience.md "Browser
@@ -30,12 +30,13 @@ test('keyboard-only traversal reaches every required opening control with no mou
   await tabToButtonAndActivate(page, /^Start Campaign$/)
   await tabToButtonAndActivate(page, /^Skip$/) // S94's opening
   await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
-  await page.waitForTimeout(2000)
+  // Ready once the briefing shows its first reply (waiting is not a mouse action).
+  await page.getByRole('button', { name: FIRST_BRIEFING_REPLY }).waitFor({ state: 'visible' })
 
   // Both opening beats (Duke Leto, then Thufir) — completeOpeningBriefing's
   // own reply list (e2e/helpers.ts), walked via Tab/Enter instead of a click.
   const briefingReplies = [
-    /understand the numbers first/i,
+    FIRST_BRIEFING_REPLY,
     /hear him out/i,
     /show me the rest/i,
     /what it becomes/i,

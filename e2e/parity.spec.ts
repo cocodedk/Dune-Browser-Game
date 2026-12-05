@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { loadFixture, driveSteps, enterAtSeed, establishParitySync, reloadAndContinue } from './parityDriver'
+import { loadFixture, driveSteps, enterAtSeed, establishParitySync } from './parityDriver'
+import { reloadAndContinue } from './waits'
 import { FIRST_DEADLINE_DAY } from '../src/game-engine/tithe/tithe'
 
 // docs/PRD/game-completion/07-balance-playtest-and-release.md "Determinism

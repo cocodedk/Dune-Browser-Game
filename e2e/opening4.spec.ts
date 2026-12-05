@@ -3,6 +3,7 @@ import {
   chooseReply, clickButton, enterGameFromTitle, completeOpeningBriefing,
   advanceUntilArrived, reachFirstCrew,
 } from './helpers'
+import { pageNow, reloadAndContinue } from './waits'
 
 // Chunk W3f: two 03-opening-experience.md "Recovery and refusal behavior"
 // rows with no browser-level assertion before this chunk, plus a positive-
@@ -123,13 +124,9 @@ test('reload during the pending Q1 settlement restores the same decision, no dup
   // it), and `defaultSettleAmount` is a pure function of it.
   const defaultAmountBefore = await page.locator('input[type="number"]').inputValue()
 
+  const beforeSave = await pageNow(page)
   await clickButton(page, 'Save')
-  await page.waitForTimeout(500) // IndexedDB round trip, no on-screen signal
-
-  await page.reload()
-  await page.getByRole('button', { name: /^Continue/ }).click()
-  await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
-  await page.waitForTimeout(1000)
+  await reloadAndContinue(page, beforeSave) // waits for this save's row, not an older autosave
 
   const hashAfter = await page.evaluate(() => window.__DUNE__?.hashState?.())
   expect(hashAfter).toBe(hashBefore)

@@ -38,7 +38,6 @@ import type { Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { enterGameFromTitle } from './helpers'
-import { SAVE_DB_NAME, SAVE_STORE_NAME, SAVE_KEY } from '../src/game-engine/saveStore'
 
 /** game-engine/TimeSystem.ts's own constant — see this file's header. */
 const DAY_SECONDS = 60
@@ -119,39 +118,4 @@ export async function establishParitySync(page: Page, targetSeconds: number): Pr
     window.__DUNE__?.setTime?.(t)
     return window.__DUNE__?.parityHash?.()
   }, targetSeconds)
-}
-
-/**
- * The browser half of the reload checkpoint (07's protocol item 4): a real
- * page reload, then the title's own Continue button — the production
- * save/load path, e2e/opening6.spec.ts's own proven sequence. The wait
- * before reloading lets the settlement-pending autosave's fire-and-forget
- * IndexedDB write (runtime/pendingSettlementAutosave.ts) land first —
- * opening6.spec.ts's own race-invariant note explains why the FLAG this
- * driver depends on (pendingSettlement existing at all) is synchronous, but
- * the actual disk write is not.
- */
-export async function reloadAndContinue(page: Page): Promise<void> {
-  // Deterministic durability wait, not a blind timeout: the autosave's
-  // IndexedDB write is fire-and-forget, and under full-suite load a 500ms
-  // guess lost the race — the reloaded title then had no Continue button at
-  // all (measured: passed 6/6 standalone, failed inside the commit gate's
-  // run). Poll the actual save row instead.
-  await page.waitForFunction(({ dbName, storeName, key }) => new Promise<boolean>(resolve => {
-    const req = indexedDB.open(dbName)
-    req.onsuccess = () => {
-      const db = req.result
-      try {
-        const get = db.transaction(storeName, 'readonly')
-          .objectStore(storeName).get(key)
-        get.onsuccess = () => { db.close(); resolve(!!get.result) }
-        get.onerror = () => { db.close(); resolve(false) }
-      } catch { db.close(); resolve(false) }
-    }
-    req.onerror = () => resolve(false)
-  }), { dbName: SAVE_DB_NAME, storeName: SAVE_STORE_NAME, key: SAVE_KEY })
-  await page.reload()
-  await page.getByRole('button', { name: /^Continue/ }).click()
-  await page.locator('#scene-container canvas').waitFor({ state: 'attached' })
-  await page.waitForTimeout(1000)
 }

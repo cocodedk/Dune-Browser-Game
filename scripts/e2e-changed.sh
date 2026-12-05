@@ -15,7 +15,7 @@ add() { specs="${specs} $*"; }
 # The specs that import this e2e helper, directly or through other helpers.
 seen=" "
 importers() {
-  case "$seen" in *" $1 "*) return ;; esac
+  case "$seen" in *" $1 "*) return 0 ;; esac
   seen="$seen$1 "
   for file in $(grep -l -e "/$(basename "$1" .ts)'" e2e/*.ts e2e/play/*.ts || true); do
     case "$file" in

@@ -7,6 +7,7 @@ import { MARKET_STOCK } from '../src/game-engine/market/market'
 import { buyLabel, marketTitle, shortOfTitheLine } from '../src/ui/marketCopy'
 import { createTitheState, daysRemaining } from '../src/game-engine/tithe/tithe'
 import { CENTRE_TOLERANCE_PX, canvasBox, settleFrames } from './screens2dHelpers'
+import { jumpClock } from './waits'
 
 // Saltglass S133a: the den's Trade spot opens the market dead centre, its
 // buy buttons read "Buy (price)", and × or Escape closes it.
@@ -17,8 +18,6 @@ const DAY_SECONDS = 60
 /** Clock steps of one game-day while the crew earns; ten end by day 11, before the day-12 tithe. */
 const EARN_STEP_S = DAY_SECONDS
 const EARN_STEPS = 10
-/** Lets each clock step land before the next. */
-const STEP_WAIT_MS = 300
 
 test('the Trade spot opens the market centred, and a skiff can be bought', async ({ page }, info) => {
   test.setTimeout(60000)
@@ -33,9 +32,7 @@ test('the Trade spot opens the market centred, and a skiff can be bought', async
   // Let the first crew earn enough for a skiff (glass starts below its price).
   for (let i = 0; i < EARN_STEPS; i++) {
     if (await page.evaluate(() => window.__DUNE__?.player?.().glass ?? 0) >= skiff.price) break
-    const now = await page.evaluate(() => window.__DUNE__?.worldTime ?? 0)
-    await page.evaluate(t => window.__DUNE__?.setTime?.(t), now + EARN_STEP_S)
-    await page.waitForTimeout(STEP_WAIT_MS)
+    await jumpClock(page, EARN_STEP_S)
   }
   await page.getByRole('button', { name: new RegExp(`^${den.name}`) }).dispatchEvent('click')
   await advanceUntilArrived(page, DEN_ID)
