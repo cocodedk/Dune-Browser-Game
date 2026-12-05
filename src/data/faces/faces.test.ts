@@ -5,9 +5,14 @@ import {
   FACE_GRID_PX, FACE_SCALE, LIGHT_LUMA, MAX_FACE_COLOURS, MAX_PALETTE_COLOURS, MAX_SHADES_PER_MATERIAL, MIN_LIGHT_SHARE,
 } from './faceConstants'
 import { drawFace } from '../../ui/faces/drawFace'
+import { INITIAL_CHARACTERS } from '../characters'
 
-/** The faces drawn so far: the three reference faces, the six clan faces (SF4) and three of House Orrin (SF5). */
-const FACE_COUNT = 12
+/**
+ * Every face: the three reference faces, the six clan faces (SF4), three of
+ * House Orrin (SF5), the Company and outsider four (SF6) and the Malvane and
+ * runner four (SF7).
+ */
+const FACE_COUNT = 20
 /** Rec. 601 luma weights for red, green and blue. */
 const LUMA_WEIGHTS = [0.299, 0.587, 0.114]
 const CHANNEL_MAX = 255
@@ -60,6 +65,10 @@ describe('the face palette', () => {
 describe('the hand-drawn faces', () => {
   it(`has ${FACE_COUNT} faces`, () => {
     expect(Object.keys(FACES)).toHaveLength(FACE_COUNT)
+  })
+
+  it('draws a face for every character in the roster, and none for anyone else', () => {
+    expect(Object.keys(FACES).sort()).toEqual(INITIAL_CHARACTERS.map(c => c.id).sort())
   })
 
   it('finds a face by character id and nothing for an unknown or inherited id', () => {
