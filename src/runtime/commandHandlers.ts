@@ -181,6 +181,7 @@ export const onAutoShip = ({ enabled, amount }: BusEvents['player:set_auto_ship'
 export const onCloseBuiltEnd = (): void => {
   if (!builtEndCardOpen(world.flags)) return
   world.flags[BUILT_END_FLAG] = BUILT_END_CLOSED
+  void saveGame(world).catch(() => {})
   EventBus.emit('world:updated', { state: world })
 }
 export const onPause = ({ paused }: BusEvents['game:pause']): void => {

@@ -55,9 +55,9 @@ export const CENTER_LAYER = {
   prompt: 90,
   /** The market: an open conversation covers it. */
   market: 95,
+  /** The end of the built game: a conversation or a tithe covers it. */
+  builtEnd: 98,
   dialogue: 100,
-  /** The end of the built game: an open conversation finishes first; a tithe covers it. */
-  builtEnd: 120,
   /** The tithe decision: one decision at a time. */
   settlement: 150,
   /** A confirm step is never itself interrupted. */

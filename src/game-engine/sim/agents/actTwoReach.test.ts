@@ -41,6 +41,8 @@ interface Run {
   endDay: number | null
   /** The act on that day, or at the end of the run without it. */
   act: string
+  /** The act when the run stopped: the stop must hold every later day too. */
+  finalAct: string
   ending: EndingId | null
   water: number
   charisma: number
@@ -65,7 +67,7 @@ function play(difficulty: Difficulty, seed: number): Run {
   })
   // Read now: the next createCampaignRunner re-points the world singleton.
   const last = { endDay: null, act: world.act, water: maxWater(world.returnState), charisma: world.charisma }
-  return { difficulty, seed, actTwoDay, ending: result.ending, ...(reached ?? last) }
+  return { difficulty, seed, actTwoDay, ending: result.ending, finalAct: world.act, ...(reached ?? last) }
 }
 
 let matrix: Run[] | null = null
@@ -85,8 +87,8 @@ function unmet(run: Run): string[] {
 function failures(difficulty: Difficulty): string[] {
   return runs()
     .filter(r => r.difficulty === difficulty)
-    .filter(r => r.endDay === null || r.endDay > GOALS_BY_DAY || r.act !== 'act2' || unmet(r).length > 0)
-    .map(r => `seed ${r.seed}: ending ${r.ending ?? 'none'}, act ${r.act}, unmet ${unmet(r).join(', ') || 'none'}`)
+    .filter(r => r.endDay === null || r.endDay > GOALS_BY_DAY || r.act !== 'act2' || r.finalAct !== 'act2' || unmet(r).length > 0)
+    .map(r => `seed ${r.seed}: ending ${r.ending ?? 'none'}, act ${r.act} then ${r.finalAct}, unmet ${unmet(r).join(', ') || 'none'}`)
 }
 
 describe(`actTwo agent meets act 2's goals by day ${GOALS_BY_DAY}`, () => {

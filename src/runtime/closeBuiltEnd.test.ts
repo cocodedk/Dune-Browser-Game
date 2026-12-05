@@ -10,6 +10,8 @@ import { BUILT_END_FLAG, BUILT_END_REACHED, BUILT_END_CLOSED, builtEndCardOpen }
 vi.mock('../EventBus', () => ({
   EventBus: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
 }))
+const saveGame = vi.hoisted(() => vi.fn(() => Promise.resolve()))
+vi.mock('../game-engine/persistence', () => ({ saveGame }))
 
 describe('onCloseBuiltEnd', () => {
   it('closes an open card', () => {
@@ -18,11 +20,15 @@ describe('onCloseBuiltEnd', () => {
     onCloseBuiltEnd()
     expect(world.flags[BUILT_END_FLAG]).toBe(BUILT_END_CLOSED)
     expect(builtEndCardOpen(world.flags)).toBe(false)
+    // Saved now, so a reload straight after does not reopen the card.
+    expect(saveGame).toHaveBeenCalledWith(world)
   })
 
   it('sets nothing before the end is reached', () => {
     setWorld(createInitialState(1))
+    saveGame.mockClear()
     onCloseBuiltEnd()
     expect(world.flags[BUILT_END_FLAG]).toBeUndefined()
+    expect(saveGame).not.toHaveBeenCalled()
   })
 })
