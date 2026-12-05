@@ -8,10 +8,13 @@ import { world } from '../game-engine/GameState'
 import { initLoop as engineInitLoop } from '../game-engine/GameLoop'
 import { EventBus } from '../EventBus'
 import { runtimeTick } from './runtimeTick'
+import { pageTestSpeed } from './debug/DebugHandle'
 
 const UI_UPDATE_INTERVAL_MS = 100 // throttle for world:updated / renderer refresh
 
 let updateTimer = 0
+/** Read once: the URL does not change while the page runs. */
+const TEST_SPEED = pageTestSpeed()
 
 /**
  * Reset engine time/events and the UI throttle, then broadcast the initial
@@ -36,7 +39,8 @@ export function tick(deltaMs: number): boolean {
   // Beat 7's debrief, recovery row (f)'s settlement autosave) and why that
   // shape now lives in one place both this driver and the headless runner
   // (game-engine/sim/runner.ts) call.
-  runtimeTick(deltaMs / 1000)
+  // Only game time is scaled (debug/testSpeed.ts); the UI throttle stays real time.
+  runtimeTick((deltaMs * TEST_SPEED) / 1000)
 
   updateTimer += deltaMs
   if (updateTimer < UI_UPDATE_INTERVAL_MS) return false

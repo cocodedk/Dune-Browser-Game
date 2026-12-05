@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { chooseReply, completeOpeningBriefing, enterGameFromTitle } from './helpers'
+import { FAST_CLOCK_QUERY } from './testSpeed'
 import { FIRST_DEADLINE_DAY } from '../src/game-engine/tithe/tithe'
 import { positionToCanvas } from '../src/ui/map2d/positionToCanvas'
 
@@ -54,7 +55,7 @@ async function callTool(page: Page, name: string): Promise<Record<string, unknow
 
 test('the 2D page lists every WebMCP tool and each read tool call answers its shape', async ({ page }) => {
   test.setTimeout(TRIP_TIMEOUT_MS * 2)
-  await page.goto('/?view=2d&debug=1')
+  await page.goto(`/?view=2d&${FAST_CLOCK_QUERY}`)
   await enterGameFromTitle(page)
   await page.waitForFunction(() => window.__DUNE__?.mode === 'conversation')
 
@@ -78,7 +79,7 @@ test('the 2D page lists every WebMCP tool and each read tool call answers its sh
   expect((await callTool(page, 'location_hotspots')).available).toBe(false)
 
   await chooseReply(page, /The Morrow/)
-  // The 2D debug handle has no setTime, so the trip runs in real time.
+  // The 2D debug handle has no setTime, so the trip runs on the fast test clock.
   await page.waitForFunction(() => window.__DUNE__?.mode === 'location', undefined, { timeout: TRIP_TIMEOUT_MS })
   const spots = await callTool(page, 'location_hotspots')
   expect(spots.available).toBe(true)
