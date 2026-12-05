@@ -17,15 +17,20 @@ export async function waitFrames(page: Page, count: number): Promise<void> {
 }
 
 /**
- * Move the game clock on by `seconds` and wait until a frame has seen it.
- * setTime is a raw write; the handle's worldTime is copied once per frame,
- * after that frame's tick, so the jump's effects have landed when it shows.
+ * Move the game clock on by `seconds` and wait for the next frame. setTime
+ * is a raw write made between frames, and each frame runs the engine tick
+ * before it bumps the handle's frame count (runtime/frameLoop.ts), so the
+ * jump has been ticked once that count moves. Waiting on the count, not on
+ * worldTime reaching the target, also returns when the tick pulls the clock
+ * back (a tithe deadline or an ending pins it) or skips it (paused).
  */
 export async function jumpClock(page: Page, seconds: number): Promise<void> {
-  const now = await page.evaluate(() => window.__DUNE__?.worldTime ?? 0)
-  const target = now + seconds
-  await page.evaluate(t => window.__DUNE__?.setTime?.(t), target)
-  await page.waitForFunction(t => (window.__DUNE__?.worldTime ?? 0) >= t, target)
+  const frame = await page.evaluate(s => {
+    const debug = window.__DUNE__
+    debug?.setTime?.((debug?.worldTime ?? 0) + s)
+    return debug?.frame ?? 0
+  }, seconds)
+  await page.waitForFunction(f => (window.__DUNE__?.frame ?? 0) > f, frame)
 }
 
 /**

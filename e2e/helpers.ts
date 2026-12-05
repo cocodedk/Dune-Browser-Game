@@ -133,9 +133,10 @@ export async function reachFirstCrew(page: Page): Promise<void> {
  * `targetId` — the "setTime for time advancement" labeled pattern (docs/
  * PRD/game-completion/progress.md Round 9's browser-trace note). Requires
  * the page to have been entered via '/?debug=1' (window.__DUNE__ only
- * attaches then). 15 game-seconds is comfortably over every opening-era
- * hop's duration (travel/rules.ts's MIN_DURATION is 4) without crossing a
- * day boundary (TimeSystem.DAY_SECONDS is 60).
+ * attaches then). ARRIVAL_STEP_S nudges add up past every opening-era
+ * hop's duration (travel/rules.ts's MIN_DURATION is 4); the loop stops at
+ * the first frame that sees the arrival, normally well short of a day
+ * boundary (TimeSystem.DAY_SECONDS is 60).
  */
 export async function advanceUntilArrived(page: Page, targetId: string): Promise<void> {
   // Re-issue the time jump in small slices instead of one +15 shot: if the
