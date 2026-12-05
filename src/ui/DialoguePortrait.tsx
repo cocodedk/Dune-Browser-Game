@@ -53,7 +53,7 @@ function FramePlaceholder({ color, label }: Omit<Props, 'portraitId'>) {
     ctx.fillText(initials(label), CENTRE_PX, CENTRE_PX)
   }, [color, label])
   return (
-    <canvas ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label} style={styles.box} />
+    <canvas ref={ref} width={PORTRAIT_PX} height={PORTRAIT_PX} role="img" aria-label={label} style={{ ...styles.box, ...styles.untiled }} />
   )
 }
 
@@ -83,7 +83,7 @@ export default function DialoguePortrait({ portraitId, color, label }: Props) {
         src={url}
         alt={label}
         onError={() => setBroken(true)}
-        style={{ ...styles.box, ...styles.image, ...styles.pixelated, borderColor: color }}
+        style={{ ...styles.box, ...styles.image, ...styles.pixelated, ...styles.untiled, borderColor: color }}
       />
     )
   }
@@ -113,5 +113,9 @@ const styles = {
     background: FACE_TILE_COLOUR,
     padding: FACE_TILE_PAD_PX,
     boxSizing: 'content-box' as const,
+  },
+  // A slot without the tile keeps the same footprint, so the panel never shifts between speakers.
+  untiled: {
+    margin: FACE_TILE_PAD_PX,
   },
 }
