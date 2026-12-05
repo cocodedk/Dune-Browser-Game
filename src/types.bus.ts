@@ -48,6 +48,8 @@ export interface BusEvents {
   'player:issue_equipment': { equipmentId: string; groupId: string | null };
   'player:settle_tribute': { amount: number };
   'player:set_auto_ship': { enabled: boolean; amount?: number };
+  /** Close the end-of-built-game card (Saltglass SEND); the player plays on. */
+  'player:close_built_end': Record<string, never>;
   // To React only (scene:open_market may also come from the engine, at the
   // end of a talk). No engine command may be added here.
   'scene:mode': { mode: SceneModeId };
