@@ -54,4 +54,12 @@ describe('raid warning', () => {
     expect(world.events).toHaveLength(1)
     expect(world.events[0].message).toContain('3 days')
   })
+
+  it('drops a raid date an older save left in act 2', () => {
+    world.act = 'act2'
+    world.flags['raids.nextDay'] = currentDay()
+    runRaidCheck(createRng(world.rng))
+    expect(world.flags['raids.nextDay']).toBeUndefined()
+    expect(world.events).toHaveLength(0)
+  })
 })
