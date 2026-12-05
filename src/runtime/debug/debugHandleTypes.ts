@@ -73,6 +73,9 @@ export interface DebugHandle {
    * stop at the last built act sets its flag.
    */
   meetActTwoGoals?: () => void
+  /** Populated by debugSources.ts (Saltglass SA6). Puts the run where a real one
+   * stands on the day act 2 begins (debugActTwo.ts), for the act-2 play spec. */
+  startActTwo?: () => void
   /** Populated by debugSources.ts. Ends the run with a chosen ending. */
   endRun?: (ending: string) => void
   /**

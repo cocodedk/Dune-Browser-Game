@@ -14,13 +14,10 @@ import { parityHash, parityView } from '../../game-engine/state/parityView'
 import { advanceSeconds } from '../../game-engine/sim/advance'
 import { EventBus } from '../../EventBus'
 import { runActCheck } from '../../game-engine/economy/actRun'
-import {
-  BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_TERNS_KEEL_FLAG, EARNED_TRUST_FLAG,
-  FIRST_HARVEST_FLAG, OPENING_COMPLETE_FLAG,
-} from '../../game-engine/acts/openingObjectives'
 import { TITHE_CYCLE_FLAG } from '../../game-engine/tithe/settlement'
 import { ACT2_CHARISMA, ACT2_REGION_WATER, actNumber } from '../../game-engine/acts/transitions'
 import type { DebugHandle } from './DebugHandle'
+import { OPENING_FLAGS, startActTwo } from './debugActTwo'
 
 /** The opening ends with the first tithe settled. */
 const OPENING_SETTLEMENTS = 1
@@ -70,8 +67,7 @@ export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): 
     },
     meetActTwoGoals: () => {
       // A run in act 2 has finished the opening; the banner reads these.
-      for (const flag of [BRIEFING_COMPLETE_FLAG, LEDGER_READ_FLAG, TRAVEL_TERNS_KEEL_FLAG,
-        EARNED_TRUST_FLAG, FIRST_HARVEST_FLAG, OPENING_COMPLETE_FLAG]) world.flags[flag] = true
+      for (const flag of OPENING_FLAGS) world.flags[flag] = true
       world.flags[TITHE_CYCLE_FLAG] = Math.max(OPENING_SETTLEMENTS, Number(world.flags[TITHE_CYCLE_FLAG] ?? 0))
       world.act = 'act2'
       world.flags['act'] = actNumber('act2')
@@ -79,6 +75,7 @@ export function wireDebugSources(debug: DebugHandle | null, audio?: AudioLike): 
       for (const region of world.returnState) region.water = ACT2_REGION_WATER
       runActCheck()
     },
+    startActTwo,
     endRun: ending => {
       world.goalAchieved = true
       world.ending = ending as typeof world.ending

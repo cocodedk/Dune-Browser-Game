@@ -5,7 +5,7 @@ import { buildPendingSettlement } from '../../game-engine/tithe/settlement'
 import type { TroopGroup } from '../../game-engine/troops/types'
 import { describePage } from './tools'
 import {
-  HARVEST_TASK, NOT_AT_A_PLACE, OPENING_TOOL_NAMES, PROSPECT_TASK, TASK_NOT_OFFERED, depart, openingToolDefs, orderCrew, payTithe, pledge,
+  HARVEST_TASK, NOT_AT_A_PLACE, OPENING_TOOL_NAMES, PLANT_TASK, PROSPECT_TASK, TASK_NOT_OFFERED, depart, openingToolDefs, orderCrew, payTithe, pledge,
 } from './openingTools'
 
 const OK = { ok: true, reason: null }
@@ -74,6 +74,16 @@ describe('WebMCP opening tools', () => {
     world.equipment = [{ id: 'eq_skiff_t', kind: 'skiff', locationId: null, groupId: CREW_ID, condition: 100 }]
     expect(orderCrew({ crewId: CREW_ID, task: PROSPECT_TASK })).toEqual(OK)
     expect(emit).toHaveBeenCalledWith('player:assign_crew', { groupId: CREW_ID, task: PROSPECT_TASK, targetId: null })
+    expect(emit).toHaveBeenCalledTimes(1)
+  })
+
+  it('order_crew sends a crew to plant where it stands, as the plant button does, and only once', () => {
+    atRedWall(60)
+    world.troopGroups = [idleCrew()]
+    expect(orderCrew({ crewId: CREW_ID, task: PLANT_TASK })).toEqual(OK)
+    expect(emit).toHaveBeenCalledWith('player:assign_crew', { groupId: CREW_ID, task: PLANT_TASK, targetId: null })
+    world.troopGroups = [{ ...idleCrew(), task: PLANT_TASK }]
+    expect(orderCrew({ crewId: CREW_ID, task: PLANT_TASK })).toEqual({ ok: false, reason: 'They are already at that work.' })
     expect(emit).toHaveBeenCalledTimes(1)
   })
 

@@ -12,13 +12,11 @@
 
 import type { WorldState } from '../types'
 import type { WreckState } from '../game-engine/wreck/types'
-import { DAY_SECONDS } from '../game-engine/TimeSystem'
-import { daysRemaining, totalDue } from '../game-engine/tithe/tithe'
-import { projectIncome } from '../game-engine/tithe/projection'
 import { tithesPaidInFull } from '../game-engine/tithe/settlement'
 import { pledgedCount } from '../game-engine/wreck/assignTask'
 import { CHARISMA_PER_CLAN, PLEDGE_THRESHOLD, maxPledged } from '../game-engine/wreck/loyalty'
 import { ACT1_PLEDGES, ACT1_FULL_TITHES } from '../game-engine/acts/transitions'
+import { titheOutlook } from './titheOutlook'
 
 /** How far the player is toward finding a hidden clan: whether a skiff is
  * owned and whether it is already with a crew. */
@@ -67,17 +65,7 @@ export function actOneStep(world: WorldState): ActOneStep | null {
   const paid = tithesPaidInFull(world.flags)
   const pledged = pledgedCount(world.wrecks)
   if (paid >= ACT1_FULL_TITHES && pledged >= ACT1_PLEDGES) return null
-  const day = Math.floor(world.time / DAY_SECONDS)
-  const due = totalDue(world.tithe)
-  const dueDay = world.tithe.nextDueDay
-  const projection = projectIncome({
-    groups: world.troopGroups,
-    fields: world.glassFields,
-    equipment: world.equipment,
-    daysRemaining: daysRemaining(world.tithe, day),
-    currentStock: world.player.glass,
-    amountDue: due,
-  })
+  const { due, dueDay, have, onTrack } = titheOutlook(world)
   const clan = nearestClanToWin(world)
   const find: FindState = {
     skiff: skiffState(world),
@@ -89,7 +77,7 @@ export function actOneStep(world: WorldState): ActOneStep | null {
     const need = (pledged + 1) * CHARISMA_PER_CLAN
     return { kind: 'capped', due, dueDay, pledged, charisma: world.charisma, need }
   }
-  if (!projection.onTrack) return { kind: 'short', have: projection.projectedTotal, due, dueDay, clan, find }
+  if (!onTrack) return { kind: 'short', have, due, dueDay, clan, find }
 
   if (paid < ACT1_FULL_TITHES) return { kind: 'tithe', due, dueDay, paid }
 

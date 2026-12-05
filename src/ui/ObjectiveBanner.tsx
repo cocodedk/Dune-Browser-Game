@@ -27,7 +27,8 @@
 //    the `replace(/_/g, ' ')` treatment on a location target's label.
 //
 // Past the opening, Saltglass S143's actOneStep chooses the one next action
-// for Act 1 from state; when it has none, placeholderFor picks the line by
+// for Act 1 from state, and SA6's actTwoStep the one for act 2; when neither
+// has one, placeholderFor picks the line by
 // act, so acts 2 to 4 never show Act 1's goals (Saltglass SA1), and once
 // the built game has ended it says so (Saltglass SEND).
 
@@ -35,12 +36,15 @@ import { useState } from 'react'
 import { useGameStore } from './store'
 import { EventBus } from '../EventBus'
 import { activeOpeningObjective } from '../game-engine/acts/openingObjectives'
-import type { ObjectiveProgress, ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
+import type { ObjectiveTargetHint } from '../game-engine/acts/openingObjectives'
+import type { WorldState } from '../types'
 import { PANEL_LABELS, placeholderFor } from './objectiveCopy'
 import { builtEndReached } from '../game-engine/acts/builtEnd'
 import { bannerCopy } from './objectiveBannerCopy'
 import { actOneStep } from './actOneObjective'
-import { actOneBanner, type ActOneBanner } from './actOneObjectiveCopy'
+import { actOneBanner } from './actOneObjectiveCopy'
+import { actTwoStep } from './actTwoObjective'
+import { actTwoBanner, type ActTwoBanner } from './actTwoObjectiveCopy'
 import { findCoachAnchor } from './coachAnchor'
 import { palette } from './theme'
 import { styles } from './ObjectiveBanner.styles'
@@ -75,8 +79,16 @@ function targetLabel(hint: ObjectiveTargetHint, villages: { id: string; name: st
   return PANEL_LABELS[hint.key] ?? hint.key
 }
 
-/** What the banner shows: a title, up to two lines, why, and an optional Show target. */
-interface BannerLine extends ActOneBanner { progress: ObjectiveProgress | null }
+/** What the banner shows: a title, up to two lines, why, an optional Show target and progress. */
+type BannerLine = ActTwoBanner
+
+/** Past the opening: act 1's next step, else act 2's (Saltglass SA6), else none. */
+function stepLine(world: WorldState): BannerLine | null {
+  const one = actOneStep(world)
+  if (one) return { ...actOneBanner(one), progress: null }
+  const two = actTwoStep(world)
+  return two ? actTwoBanner(two) : null
+}
 
 export default function ObjectiveBanner() {
   // NOT `useGameStore(s => s.world)` — GameDriver re-emits the SAME mutable
@@ -95,10 +107,9 @@ export default function ObjectiveBanner() {
   if (!displayActive && !pastOpening) return null
 
   const copy = displayActive ? bannerCopy(displayActive, world) : undefined
-  const step = pastOpening ? actOneStep(world) : null
   const line: BannerLine | null = displayActive && copy
     ? { ...copy, target: displayActive.targetHint, progress: displayActive.progress }
-    : step ? { ...actOneBanner(step), progress: null } : null
+    : pastOpening ? stepLine(world) : null
 
   return (
     <div style={styles.layer}>
