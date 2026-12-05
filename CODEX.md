@@ -119,7 +119,7 @@ The game does not load the sheet yet: `atlas.ts` reads `atlas.png` only.
 The hook runs a subset: the checks the staged files need (`scripts/check-tier.sh`) and only the
 Playwright specs they need (`scripts/e2e-changed.sh`). GitHub runs no lint, build or test job on
 pull requests, so run `npm run land` before a merge: the whole unit suite and, at the same time,
-every Playwright spec including the three play scripts (about seven minutes). The hook takes its
+every Playwright spec including the four play scripts (about three minutes). The hook takes its
 scripts from its own repository (`core.hooksPath` may point at another checkout's `.githooks`).
 
 - **Docs only** (`*.md`, `docs/**`): the file-length check.
@@ -148,12 +148,12 @@ scripts from its own repository (`core.hooksPath` may point at another checkout'
   `dist/`, and runs at most 4 workers locally (`LOCAL_WORKERS`). Each checkout serves on its own
   port (4200 to 4899, from a hash of its path; `E2E_PORT` overrides it), so parallel worktrees do
   not collide. Expected count (SA6): 71, counting runtime skips; `npx playwright test --list`
-  prints the total, and a different number means a test was added, removed or ignored. The three
-  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 74, with them
-- `npm run test:play` sets `PLAY_ALL=1` and runs the three WebMCP play scripts (`e2e/play/`): they open
+  prints the total, and a different number means a test was added, removed or ignored. The four
+  play scripts are not in that count: `PLAY_ALL=1 npx playwright test --list` prints 75, with them
+- `npm run test:play` sets `PLAY_ALL=1` and runs the four WebMCP play scripts (`e2e/play/`): they open
   the game in the installed Chrome and play it through its WebMCP tools, never by clicking the
-  canvas. This is the screen-tier proof. `npm test` skips them, because the opening and act-1
-  scripts take about two and six minutes (act 2 starts from a debug state and takes under a minute);
+  canvas. This is the screen-tier proof. `npm test` skips them, because they are slow: the opening about 20 seconds, act 1 about one minute, act 2 (from a debug state)
+  about 25 seconds, and the whole campaign, a new game on Normal to the end card, about two minutes;
   `npm run land` runs them
 - `portraits.html` is a dev-only contact sheet of the hand-drawn faces (`src/data/faces`). Nothing
   in the game links to it, but `vite.config.ts` builds it as a second entry beside `index.html`
@@ -225,7 +225,7 @@ Before claiming work is done, run:
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run land   # the unit suite and every Playwright spec with the three play scripts, side by side
+npm run land   # the unit suite and every Playwright spec with the four play scripts, side by side
 ```
 
 If your change affects commits, also consider:
