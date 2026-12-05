@@ -5,9 +5,14 @@
 // pushed both over the 200-line cap.
 
 import type { Page, Response } from '@playwright/test'
+import { jumpClock } from './waits'
 
 /** The opening briefing's first reply (completeOpeningBriefing's first step). */
-const FIRST_BRIEFING_REPLY = /understand the numbers first/i
+export const FIRST_BRIEFING_REPLY = /understand the numbers first/i
+/** Game seconds per clock nudge while waiting for an arrival. */
+const ARRIVAL_STEP_S = 5
+/** Nudges before giving up on the per-frame arrival check. */
+const ARRIVAL_TRIES = 12
 
 /**
  * Click through the title screen's New Campaign path, assuming the page is
@@ -138,16 +143,14 @@ export async function advanceUntilArrived(page: Page, targetId: string): Promise
   // the journey (measured as a ~2/9 flake at this exact step), a single
   // jump is consumed with the player still idle at the origin and the
   // arrival never comes. Slicing keeps nudging the clock until the arrival
-  // check has actually fired.
-  for (let i = 0; i < 12; i++) {
+  // check has actually fired. Each nudge waits for the frame that sees it.
+  for (let i = 0; i < ARRIVAL_TRIES; i++) {
     const arrived = await page.evaluate(
       id => window.__DUNE__?.player?.().location === id,
       targetId,
     )
     if (arrived) return
-    const worldTime = await page.evaluate(() => window.__DUNE__?.worldTime ?? 0)
-    await page.evaluate(t => window.__DUNE__?.setTime?.(t), worldTime + 5)
-    await page.waitForTimeout(250)
+    await jumpClock(page, ARRIVAL_STEP_S)
   }
   await page.waitForFunction(
     id => window.__DUNE__?.player?.().location === id,

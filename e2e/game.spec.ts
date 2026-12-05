@@ -160,7 +160,6 @@ test('a production pick action emits a logged event', async ({ page }) => {
   await completeOpeningBriefing(page)
 
   await page.evaluate(() => window.__DUNE__?.pick('port_lumen'))
-  await page.waitForTimeout(500)
 
   // A day marker ("day" and a number) is present in an event entry once
   // the dialogue_start event lands in EventLog.
