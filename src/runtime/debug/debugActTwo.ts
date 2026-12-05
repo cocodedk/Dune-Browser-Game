@@ -1,7 +1,7 @@
 // src/runtime/debug/debugActTwo.ts
 // Saltglass SA6: window.__DUNE__.startActTwo puts a fresh campaign where a
 // real one stands on the day act 2 begins, so the act-2 play spec can follow
-// the banner without first playing act 1 (about six minutes). The numbers are
+// the banner without first playing act 1 (about one minute). The numbers are
 // the actTwo agent's on normal, seed 1 (sim/agents/actTwoReach.test.ts):
 // act 2 on day 29, three clans pledged with crews of 40, three tithes paid
 // in full, charisma 47, 16 saltglass, the fourth tithe due on day 36.

@@ -73,17 +73,20 @@ export async function payInFull(page: Page, tithe: Extract<Decision, { kind: 'ti
   await act(page, 'pay_tithe', { amount: tithe.maxPayable })
 }
 
+/** How a tithe that falls due is paid: in full (act 1 counts only full ones) or as far as the stock goes. */
+export type TithePolicy = 'full' | 'stock'
+
 /**
  * Runs game time with wait_for_event until `done` holds, paying each tithe
- * in full (act 1 counts only full ones) and closing any conversation that opens with its first reply.
+ * by `policy` and closing any conversation that opens with its first reply.
  */
-export async function advanceUntil(page: Page, done: () => Promise<boolean>, what: string, timeout: number): Promise<void> {
+export async function advanceUntil(page: Page, done: () => Promise<boolean>, what: string, timeout: number, policy: TithePolicy = 'full'): Promise<void> {
   let last: Describe | undefined
   try {
     await expect.poll(async () => {
       if (await done()) return true
       last = await describe(page)
-      if (last.decision?.kind === 'tithe') await payInFull(page, last.decision)
+      if (last.decision?.kind === 'tithe') await payTithe(page, last.decision, policy)
       else if (last.mode === 'conversation') await closeConversation(page)
       else await callTool(page, 'wait_for_event')
       return false
@@ -91,6 +94,22 @@ export async function advanceUntil(page: Page, done: () => Promise<boolean>, wha
   } catch (error) {
     throw new Error(`never ${what}; last describe: ${JSON.stringify(last)}`, { cause: error })
   }
+}
+
+async function payTithe(page: Page, tithe: Extract<Decision, { kind: 'tithe' }>, policy: TithePolicy): Promise<void> {
+  if (policy === 'full') await payInFull(page, tithe)
+  else await act(page, 'pay_tithe', { amount: tithe.maxPayable })
+}
+
+/** Travels to a place while time runs on, paying any tithe that falls due on the way; already there, it does nothing. */
+export async function journey(page: Page, placeId: string, timeout: number, policy: TithePolicy = 'full'): Promise<void> {
+  const here = async () => {
+    const now = await describe(page)
+    return !now.traveling && now.playerLocation?.id === placeId
+  }
+  if (await here()) return
+  await act(page, 'travel', { placeId })
+  await advanceUntil(page, here, `reached ${placeId}`, timeout, policy)
 }
 
 /** Picks the first reply until the conversation closes. */

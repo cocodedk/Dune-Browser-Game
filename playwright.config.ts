@@ -19,10 +19,10 @@ process.env.no_proxy = process.env.NO_PROXY
 // Local worker cap: more workers make the machine loud for little gain.
 const LOCAL_WORKERS = 4
 
-// The play specs drive a whole stretch of the game through WebMCP (act 1
-// takes about six minutes), so they run with `npm run land` before a merge,
+// The play specs drive a whole stretch of the game through WebMCP (the
+// campaign takes about two minutes), so they run with `npm run land` before a merge,
 // not in the suite the hook picks from.
-const SLOW_PLAY_SPECS = ['**/act1.play.spec.ts', '**/act2.play.spec.ts', '**/opening.play.spec.ts']
+const SLOW_PLAY_SPECS = ['**/act1.play.spec.ts', '**/act2.play.spec.ts', '**/opening.play.spec.ts', '**/campaign.play.spec.ts']
 const RUN_SLOW_PLAY = Boolean(process.env.PLAY_ALL)
 
 // Each checkout gets its own preview port, so builders in parallel worktrees
