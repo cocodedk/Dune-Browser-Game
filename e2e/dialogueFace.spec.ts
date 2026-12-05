@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { enterGameFromTitle } from './helpers'
+import { chooseReply, enterGameFromTitle } from './helpers'
 import { FACE_GRID_PX, FACE_SCALE, FACE_TILE_COLOUR, FACE_TILE_PAD_PX } from '../src/data/faces/faceConstants'
 import { cssRgb } from './faceTile'
 
@@ -12,6 +12,8 @@ import { cssRgb } from './faceTile'
 
 const SPEAKER = 'Lord Aurel Orrin'
 const PORTRAIT_LABEL = SPEAKER.toUpperCase()
+/** The opening's second speaker: no hand-drawn face yet, so no tile. */
+const UNTILED_LABEL = 'CASTELLAN BRANNOCK'
 const FACE_PX = FACE_GRID_PX * FACE_SCALE
 
 test.use({ channel: 'chrome', launchOptions: { args: ['--enable-features=WebMCP'] } })
@@ -52,4 +54,13 @@ test("Lord Aurel's face sits on a lighter tile in his dialogue", async ({ page }
   const panel = portrait.locator('xpath=../..')
   const shot = await panel.screenshot({ path: testInfo.outputPath('faces-dialogue-aurel.png') })
   expect(shot.byteLength).toBeGreaterThan(0)
+
+  // The slot keeps its footprint for a speaker without a face, so the panel does not shift.
+  const rowHeight = (label: string) => page.getByRole('img', { name: label })
+    .evaluate(el => el.parentElement!.getBoundingClientRect().height)
+  const tiledRow = await rowHeight(PORTRAIT_LABEL)
+  await chooseReply(page, /understand the numbers first/i)
+  await chooseReply(page, /hear him out/i)
+  await expect(page.getByRole('img', { name: UNTILED_LABEL })).toBeVisible()
+  expect(await rowHeight(UNTILED_LABEL)).toBe(tiledRow)
 })
