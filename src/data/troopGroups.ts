@@ -55,7 +55,7 @@ export const INITIAL_TROOP_GROUPS: TroopGroup[] = [
  * needing to fund both a genuine loyalty-decay gift (recovery.ts's own
  * correct policy — lastVisitedDay is never refreshed by a gift, only by a
  * true arrival, so a neglected pledge keeps decaying under it) and the
- * cycle-3 settlement from the same ~5/day income — see tithe.ts's
+ * cycle-3 settlement from the same ~5/day income — see titheCurve.ts's
  * BASE_AMOUNTS citation for the other half of this round's fix.
  */
 export const MIN_PLEDGE_CREW_SIZE = 40

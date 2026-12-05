@@ -21,7 +21,7 @@ function makeField(
 
 // WP04 chunk W4e (balance tuning, round 1): both opening densities raised —
 // one leg of the combined yield lever alongside troopGroups.ts's crew-size
-// floor and tithe.ts's BASE_AMOUNTS[1]/[2] cut — see troopGroups.ts's own
+// floor and titheCurve.ts's BASE_AMOUNTS[1]/[2] cut — see troopGroups.ts's own
 // citation for the measured problem this answers. Both are set to
 // MAX_AUTHORED_DENSITY exactly (harvestRecommendation.ts's own documented
 // ceiling for GlassField.density, "Initial richness, 10-95" — types.ts)
