@@ -14,6 +14,10 @@
 // later WP04 chunk (Round 16's own reading); these tests pin the mechanics
 // it will rely on.
 
+// The demand curve lives in titheCurve.ts; re-exported so callers keep one import.
+import { BASE_AMOUNTS, baseAmountForCycle } from './titheCurve'
+export { BASE_AMOUNTS, baseAmountForCycle } from './titheCurve'
+
 export const CYCLE_DAYS = 8
 /**
  * The first tribute falls later than the rest — the Emperor grants a
@@ -30,33 +34,6 @@ export const STARTING_PATIENCE = 3
 export const MAX_PATIENCE = 3
 export const PARTIAL_PAYMENT_FRACTION = 0.6
 export const ARREARS_SURCHARGE = 0.25
-
-/**
- * First three cycles are hand-authored; later ones scale geometrically.
- *
- * Retuned from 100/250/450 after balance/simulate.ts's parallel-economy
- * harness (deleted at WP04 chunk W4a — game-engine/sim/runner.ts is its
- * runtime-faithful successor, per 07-balance-playtest-and-release.md)
- * showed that curve was unpayable: Act 1 yields ~470 glass including the
- * starting 60, against 800 demanded, and left no window in which the
- * 100-glass harvester was affordable.
- *
- * WP04 chunk W4e (balance tuning): [1]/[2] retuned across two rounds,
- * 150/260 -> 100/173 (round 1) -> 100/30 (round 2). [0]=90 is FORBIDDEN,
- * unchanged. Round 1: the reserve line (exactly one crew, by design) could
- * not out-earn a 150 cycle-2 demand in 8 days even after troopGroups.ts's
- * and glassFields.ts's yield legs of the same round — measured before the
- * cut (baseline/wp04-sweep/sweep-report.md): cycle-2 stock 12.18 vs a 166
- * amountDue, 0/100 seeds even partial. Round 2: `recoveryProbe.test.ts`'s
- * distressed fixture reaches cycle index 2 (day 28) carrying real arrears
- * from two forced-short settlements (a fixed ~56 from [0]/[1] and the
- * forbidden 0.25 surcharge); a single crew recovering from a hand-set
- * exhausted field still could not out-earn [2]'s 173 while also funding
- * recovery.ts's genuine loyalty-protection gifts. See progress.md's round
- * record for the day-by-day arithmetic and measured post-change numbers.
- */
-export const BASE_AMOUNTS = [90, 100, 30] as const
-export const LATER_CYCLE_GROWTH = 1.5
 
 export interface TitheState {
   nextDueDay: number
@@ -112,14 +89,6 @@ export function createTitheState(difficultyMultiplier = 1): TitheState {
     arrears: 0,
     restoredThisAct: false,
   }
-}
-
-/** Base demand for a cycle, before arrears and difficulty. */
-export function baseAmountForCycle(cycleIndex: number): number {
-  if (cycleIndex < BASE_AMOUNTS.length) return BASE_AMOUNTS[cycleIndex]
-  const stepsBeyond = cycleIndex - (BASE_AMOUNTS.length - 1)
-  const last = BASE_AMOUNTS[BASE_AMOUNTS.length - 1]
-  return Math.round(last * Math.pow(LATER_CYCLE_GROWTH, stepsBeyond))
 }
 
 /** Total owed this cycle: the demand plus any carried arrears. */

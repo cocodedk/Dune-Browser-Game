@@ -10,10 +10,11 @@
 // Both reach tests pass since SA3 and SA4 (the market sells a bulb cache
 // from act 2; raids start in act 3). Measured when they landed: every seed
 // met the goals on day 57 on easy and days 61-63 on normal; charisma was
-// met by day 36 and water was the last condition. A run may still end on
-// patience later (the act-2 tithe growth, tithe.ts; SA8), which is past
-// this gate. If a seed goes red, the assertion message lists the act-2
-// conditions it missed.
+// met by day 36 and water was the last condition. Since SA8 the tithe
+// stops growing at TITHE_CEILING (tithe/titheCurve.ts); whether a run
+// survives past the goals is actTwoTithe.test.ts's check, not this gate.
+// If a seed goes red, the assertion message lists the act-2 conditions it
+// missed.
 
 import { describe, it, expect } from 'vitest'
 import { createCampaignRunner } from '../runner'

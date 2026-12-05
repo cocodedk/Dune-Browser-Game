@@ -95,7 +95,7 @@ export const CHANGEOVER_DAYS = 1
  * crew-size and field-density legs alone left the invariant-2 recovery
  * probe (game-engine/sim/agents/recoveryProbe.test.ts) dying at its second
  * post-handoff settlement even after troopGroups.ts's round-2 crew-size
- * bump and tithe.ts's BASE_AMOUNTS[2] cut — a single hand-tier crew still
+ * bump and titheCurve.ts's BASE_AMOUNTS[2] cut — a single hand-tier crew still
  * could not out-earn both a genuine loyalty-protection gift and two
  * consecutive settlements. This is the calibration-affecting lever
  * harvest.test.ts's own header names ("updating those pins IS the authored

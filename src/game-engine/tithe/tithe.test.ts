@@ -15,6 +15,7 @@ import {
   BASE_AMOUNTS,
 } from './tithe'
 import type { TitheState } from './tithe'
+import { TITHE_CEILING } from './titheCurve'
 
 function tithe(overrides: Partial<TitheState> = {}): TitheState {
   return { ...createTitheState(), ...overrides }
@@ -42,8 +43,7 @@ describe('tithe schedule', () => {
 
   it('grows geometrically after the authored cycles', () => {
     expect(baseAmountForCycle(3)).toBe(45)
-    expect(baseAmountForCycle(4)).toBe(68)
-    expect(baseAmountForCycle(5)).toBeGreaterThan(baseAmountForCycle(4))
+    expect(baseAmountForCycle(4)).toBe(TITHE_CEILING) // 68 before SA8's cap
   })
 
   it('scales the opening demand by difficulty', () => {
