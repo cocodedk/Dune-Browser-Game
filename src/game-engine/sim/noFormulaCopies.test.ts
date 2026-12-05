@@ -16,7 +16,8 @@
 import { describe, it, expect } from 'vitest'
 
 /** Formula-internal calls balance/simulate.ts used to reimplement directly
- * (troops/harvest.ts, troops/types.ts, tithe/tithe.ts, wreck/morale.ts). */
+ * (troops/harvest.ts, troops/types.ts, tithe/tithe.ts, tithe/titheCurve.ts,
+ * wreck/morale.ts). */
 const FORBIDDEN_CALLS = [
   'harvestYield(', 'effectiveDensity(', 'settleTithe(', 'moraleMultiplier(', 'baseAmountForCycle(',
 ]
