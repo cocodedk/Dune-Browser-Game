@@ -52,6 +52,8 @@ interface Run {
   ending: EndingId | null
   finalDay: number
   settlements: SettlementRecord[]
+  /** Glass fields still hidden when the run stopped. */
+  hiddenFields: number
 }
 
 function play(agent: Agent, seed: number, throughDay: number): Run {
@@ -67,7 +69,8 @@ function play(agent: Agent, seed: number, throughDay: number): Run {
       endDueDay = view.day + view.tithe.daysRemaining
     },
   })
-  return { seed, endDay, endDueDay, ending: result.ending, finalDay: result.finalDay, settlements: result.settlements }
+  const hiddenFields = world.glassFields.filter(f => !f.discovered).length
+  return { seed, endDay, endDueDay, ending: result.ending, finalDay: result.finalDay, settlements: result.settlements, hiddenFields }
 }
 
 let keepers: Run[] | null = null
@@ -96,6 +99,8 @@ describe('SA8: the tithe ceiling, normal, seeds 1-8', () => {
   }, MATRIX_TIMEOUT_MS)
 
   it(`a player who keeps playing after the end card survives to day ${SURVIVE_TO_DAY}`, () => {
+    // Not vacuous: the hidden fields opened on every seed.
+    expect(keeperRuns().filter(r => r.hiddenFields > 0).map(r => r.seed), 'runs with fields still hidden').toEqual([])
     expect(keeperRuns().filter(r => r.ending !== null).map(r => `seed ${r.seed}: ${r.ending} on day ${r.finalDay}`)).toEqual([])
   }, MATRIX_TIMEOUT_MS)
 })

@@ -9,15 +9,17 @@ import { createActTwoAgent } from './actTwoPolicy'
 import { keepPledges } from './pathfinder'
 import { travelToward } from './policyHelpers'
 import type { Agent, AgentAction } from './types'
-import type { TroopTask } from '../../troops/types'
+import { MIN_TASK_SIZE, type TroopTask } from '../../troops/types'
 import type { VisibleField, VisibleState } from '../visibleTypes'
 
 /** A crew moves only when the better field holds this many times what its
  * own field has left: a move costs a changeover day. */
 const MOVE_RATIO = 1.5
 /** Crews put to the fields once the game is finished: the planter too, since
- * the water goal is already met. */
-const WORKERS: readonly TroopTask[] = ['harvest', 'ecology']
+ * the water goal is already met, and a crew left idle (a storm burial idles
+ * a shrunk crew, economy/harvestRun.ts). Only a harvester weighs MOVE_RATIO:
+ * the others have no field to compare. */
+const WORKERS: readonly TroopTask[] = ['harvest', 'ecology', 'idle']
 
 /** The field with the most left among `fields`, or null. */
 function fullest(fields: readonly VisibleField[]): VisibleField | null {
@@ -28,7 +30,7 @@ function fullest(fields: readonly VisibleField[]): VisibleField | null {
 function moveToFullest(view: VisibleState): AgentAction | null {
   const left = (id: string | null) => view.fields.find(f => f.id === id)?.remaining ?? 0
   for (const crew of view.crews) {
-    if (!WORKERS.includes(crew.task) || crew.changeoverDaysLeft > 0) continue
+    if (!WORKERS.includes(crew.task) || crew.changeoverDaysLeft > 0 || crew.size < MIN_TASK_SIZE) continue
     const held = new Set(view.crews.filter(c => c !== crew && c.task === 'harvest').map(c => c.taskTargetId))
     const best = fullest(view.fields.filter(f => !held.has(f.id)))
     if (!best || best.id === crew.taskTargetId) continue
