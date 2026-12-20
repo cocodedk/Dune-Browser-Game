@@ -1,6 +1,6 @@
 # Saltglass
 
-![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 Saltglass is a free strategy and adventure game you play in your browser. Nothing to install.
 
@@ -132,4 +132,4 @@ website/            # Static website (GitHub Pages)
 
 ## License
 
-Apache-2.0 | © 2026 [Cocode](https://cocode.dk) | Created by [Babak Bandpey](https://linkedin.com/in/babakbandpey)
+MITNC-1.0 | © 2026 [Cocode](https://cocode.dk) | Created by [Babak Bandpey](https://linkedin.com/in/babakbandpey)
