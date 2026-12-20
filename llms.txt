@@ -67,7 +67,7 @@ Action tools:
 - [Hook installer](scripts/install-hooks.sh): sets up the pre-commit and commit-msg hooks
 - [Repo setup](scripts/setup-repo.sh): branch protection and merge strategy (run once)
 - [version.txt](version.txt): current version (MAJOR.MINOR.PATCH)
-- [License](LICENSE): Apache License 2.0
+- [License](LICENSE): MITNC-1.0
 
 ## Links
 
